@@ -27,9 +27,12 @@ from pathlib import Path
 
 TABLE = Path(__file__).with_name("data") / "null_floors.csv.gz"
 
+# The column must be the variant the CLI computes. `scipy_wtau` is weightedtau
+# with scipy's default rank=True, the paper's weighted kernel; rank=False weighs
+# pairs by row index, so its value changes when the cells are reordered. The
+# rank=False column stays reachable by its own name.
 KERNELS = {"taub": "kendalltau",
-           "weighted": "weightedtau_rankFalse",
-           "weighted-ranked": "weightedtau_rankTrue"}
+           "weighted": "weightedtau_rankTrue"}
 
 
 @lru_cache(maxsize=1)

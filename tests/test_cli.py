@@ -7,7 +7,8 @@ breaks the claim breaks a test rather than shipping quietly.
   F2  a score with real ordering skill must clear its own measured floor
   F3  the haematopoietic direction inversion must be named before any margin
   F4  the CLI's estimator must return exactly what the library returns
-  F5  the published floors must come back out of the shipped grid
+  F5  the published floors must come back out of the shipped grid, from the
+      column of the kernel that was computed
   F6  the guards must refuse rather than compute
 """
 import json
@@ -264,6 +265,49 @@ def test_joint_four_covariate_floor():
 def test_floors_refuse_to_extrapolate():
     r = floors.floor(120, 0.5, "taub", 1, 12)
     assert r["floor"] is None and "outside the measured grid" in r["reason"]
+
+
+@pytest.mark.parametrize("kernel", ["taub", "weighted"])
+def test_the_floor_is_read_from_the_column_of_the_kernel_computed(kernel, tmp_path):
+    """
+    `check --kernel weighted` computed weightedtau with rank=True and read its
+    floor from the rank=False column, about 0.10 where the rank=True floor is
+    0.22 at n = 39,505, rho = 0.5. The value, the null column and the receipt
+    label must all name one variant, and the fixture must tell the two weighted
+    variants apart or this pins nothing.
+    """
+    from scipy.stats import kendalltau, weightedtau
+    variant = {
+        "kendalltau": (lambda a, b: kendalltau(a, b).statistic,
+                       "kendalltau (variant=b)"),
+        "weightedtau_rankTrue": (lambda a, b: weightedtau(a, b, rank=True).statistic,
+                                 "scipy.stats.weightedtau (rank=True)"),
+        "weightedtau_rankFalse": (lambda a, b: weightedtau(a, b, rank=False).statistic,
+                                  "scipy.stats.weightedtau (rank=False)"),
+    }
+    rng = np.random.default_rng(SEED + 4)
+    n = 1200
+    o, prim = _staged(n, 12, rng)
+    score = 0.5 * prim + 1.0 * o + rng.normal(0, 1.0, n)
+    v = _vecs(tmp_path, score=score, ordinal=o, gc=prim)
+    code, rep = _run(["check", "--score", v["score"], "--ordinal", v["ordinal"],
+                      "--ordinal-source", "experimental",
+                      "--primitive", "gene-count", "--gene-count", v["gc"],
+                      "--kernel", kernel, "--boot", "20"], tmp_path)
+    assert code == 0
+    row = rep["by_primitive"]["gene_count"]
+    col = row["null"]["kernel"]
+    fn, label = variant[col]
+
+    resid = rank_resid_multi(align(score, o), [prim])
+    wt_true = variant["weightedtau_rankTrue"][0](resid, o)
+    wt_false = variant["weightedtau_rankFalse"][0](resid, o)
+    assert abs(wt_true - wt_false) > 0.05, "the fixture cannot tell rank=True from rank=False"
+
+    assert row["conditional_skill"]["tau"] == fn(resid, o), \
+        f"--kernel {kernel} computed a value that is not the {col} variant it read the floor for"
+    assert rep["receipt"]["kernel"] == label
+    assert row["null"]["floor"] == floors.floor(n, row["rho_score_primitive"], col, 1, 12)["floor"]
 
 
 # ------------------------------------------------------------------ F6

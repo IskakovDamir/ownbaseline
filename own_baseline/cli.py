@@ -281,7 +281,7 @@ def _receipt(args, extra):
          "numpy": ver("numpy"), "scipy": ver("scipy"),
          "seed": args.seed,
          "kernel": {"taub": "kendalltau (variant=b)",
-                    "weighted": "scipy.stats.weightedtau (rank=False)"}[args.kernel],
+                    "weighted": "scipy.stats.weightedtau (rank=True)"}[args.kernel],
          "estimator": "rank_resid_multi (rank, OLS with intercept)",
          "argv": sys.argv[1:],
          "primitives_from": getattr(args, "primitives", None),

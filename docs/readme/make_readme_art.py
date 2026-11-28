@@ -331,7 +331,9 @@ def boxed(cap):
     out = []
     for line in cap["check_phone"]:
         if line == "@top":
-            head = [["╭─ own-baseline 0.2.2  ", "a"], ["·", "ad"], "  ", ["Damir Iskakov", "vb"]]
+            # the title runs of the captured box, so no name is written into code
+            # (tests/test_cli.py keeps the author in own_baseline/__init__.py only)
+            head = cap["check"][0][:4]
             n = len(plain(head))
             out.append(head + [" " + "─" * (inner - n) + "╮"])
             continue

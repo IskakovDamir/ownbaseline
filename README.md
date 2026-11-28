@@ -1,6 +1,15 @@
-[![tests](https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg)](https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+<p align="center">
+  <a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></a>
+</p>
+
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
+
+<p align="center">
+  <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
+  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?color=A855F7&label=pypi" alt="PyPI"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="Python 3.9+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+</p>
 
 # own-baseline
 
@@ -19,7 +28,14 @@ strong hypothesis, that the whole family reduces to a fixed low-order
 statistic, is false: four scores clear it whichever way a score's direction is
 read.
 
-[![The own-baseline test and the field audit, 25 seconds](https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/media/overview.gif)](https://cdn.jsdelivr.net/gh/IskakovDamir/ownbaseline@preprint-2026-10-21/docs/media/overview.mp4)
+## One run
+
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/check.svg" width="820" alt="A real run of ownbaseline check: a score built as 0.93 times its primitive plus noise. Conditional skill +0.0187 against its own floor +0.0479, DOES NOT CLEAR."></a></p>
+
+A score built as 0.93 times its primitive plus noise. It tracks the ordinal at
+AUC 0.800 and still fails: the residual is +0.0187 against a floor of +0.0479.
+The fixture is synthetic and seeded, so every number in the run reproduces;
+the other verbs are on [iskakov.dev/ownbaseline](https://iskakov.dev/ownbaseline).
 
 ## The decision rule
 
@@ -59,11 +75,87 @@ slowly, from 0.0741 at n = 500 to 0.0228 at n = 127,607 for τ_b at rho = 0.5,
 so at n = 39,505 the τ_b floors sit two to seven interval half-widths above
 zero.
 
+## What the audit found
+
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/audit.svg" width="820" alt="The field audit on GSE106474: nine scores, Kendall tau-b after removing each score's own primitive, against its own null floor, switching between the registered reading and the authors' direction. Six clear under each reading, four under both."></a></p>
+
+On a 12-stage visually staged zebrafish ordinal (GSE106474, 39,505
+whole-embryo cells), nine scores could be placed on the ordinal. The value is
+Kendall τ_b after rank residualization on the score's own primitive, against
+its own measured null floor (✓ clears it). The registered estimator reads each
+score in the direction of its own correlation with the stages; published
+benchmarks fix the direction from the authors' definition instead, so the
+second column reads every row that way, post hoc
+(`experiments/w6_direction/DEVIATIONS.md`). Six clear under each reading, and
+four under both: CytoTRACE, NCG, dpath and StemFinder.
+
+| score | primitive | τ_b, registered | τ_b, authors' direction | joint-4, registered |
+|---|---|---|---|---|
+| CytoTRACE v1 | gene count | 0.653 vs 0.0247 ✓ | 0.653 vs 0.0249 ✓ | 0.288 |
+| SCENT SR | `PCC(x, degree)` | 0.430 vs 0.0311 ✓ | −0.430 vs 0.0326 | 0.183 |
+| ORIGINS | `PCC(x, degree)` | 0.402 vs 0.0247 ✓ | −0.402 vs 0.0249 | 0.156 |
+| NCG † | `PCC(x, degree)` | 0.402 vs 0.0411 ✓ | 0.402 vs 0.0414 ✓ | - |
+| dpath † | Shannon entropy | 0.120 vs 0.0411 ✓ | 0.120 vs 0.0414 ✓ | 0.134 |
+| StemFinder | cell-cycle gene-set score | 0.098 vs 0.0247 ✓ | 0.098 vs 0.0249 ✓ | 0.167 |
+| SLICE † | Shannon entropy | −0.113 vs 0.0479 | −0.113 vs 0.0453 | - |
+| CCAT | `PCC(x, degree)` | −0.221 vs 0.0115 | 0.221 vs 0.0120 ✓ | - |
+| MCE | `PCC(x, degree)` | −0.490 vs 0.0325 | 0.490 vs 0.0342 ✓ | −0.131 |
+
+† on a fixed 3,000-cell subsample, not the full 39,505. NCG is residualized on
+`PCC(x, degree)` like the others; its score itself is computed on its own
+gene-ontology-weighted connectome. The four rows whose value changes sign
+(SCENT SR, ORIGINS, CCAT, MCE) are the scores that rise with stage on these
+embryos, against their authors' polarity, as their primitive `PCC(x, degree)`
+does.
+
+These counts rest on one experiment. The ground truth here is three staged
+series, two of them zebrafish, plus two sorted atlases with four and three tiers:
+
+| series | what it is | rows run |
+|---|---|---|
+| GSE106474 | zebrafish, Drop-seq, 12 stages, 39,505 cells | nine, the audit above |
+| GSE112294 | zebrafish, inDrops, 7 times, 36,749 cells, another laboratory | four, pre-registered before any score met a stage |
+| GSE113074 | *Xenopus*, inDrops, 10 stages, 127,607 cells | six |
+
+**What held on real cells and on another series** (`experiments/conditional_null/PREREG.md`,
+pushed as `f8808f6` before the run):
+
+- All six rows that clear also clear a floor measured on the real cells, by
+  permuting the score among cells of nearly equal primitive value, and they stay
+  above it after any curve of the primitive is removed.
+- StemFinder and dpath fall below their floors inside sequencing batch DS4, at
+  −0.049 and −0.037. CytoTRACE, SR, ORIGINS and NCG stay above theirs in all four
+  batches.
+- On GSE112294 the verdicts of CytoTRACE (0.823), SR (0.214), CCAT (−0.190) and
+  MCE (−0.219) replicate. Two direction predictions failed: gene count does not
+  fall with stage there, and CytoTRACE runs at Spearman +0.939 with stage against
+  −0.933 on GSE106474, the opposite of its authors' direction.
+- On all three series SR clears `PCC(x, degree)` against its authors' direction
+  and CCAT's residual is negative.
+
+**The strong hypothesis is refuted.** This work set out to show that every
+unsupervised potency score is a reparametrization of a fixed low-order
+statistic, so that agreement between such scores across contexts is guaranteed
+by construction rather than by biology. That holds for CCAT, its primitive by
+definition, and for StemID and cmEntropy, which equal a transcriptome entropy
+by construction; SLICE leaves a negative residual against its own under either
+reading. It is false for CytoTRACE and NCG; dpath and StemFinder clear under both readings
+and fail inside one batch, so the claim is withdrawn for them. CytoTRACE keeps τ_b
+0.288 after four primitives are removed at once. The two
+entropy-rate scores split: signalling entropy's residual beyond the degree
+correlation runs toward the later stages and MCE's toward the earlier ones, so
+the registered rule credits the first and the authors' direction the second.
+MCE was registered in advance as a score that would keep skill, and under the
+registered rule it does not (`experiments/w5_new_rows/REPORT.md`). What the surviving residual consists
+of is open: a staged timecourse traces a developmental manifold, and a score
+tracking that manifold keeps skill whether or not it measures potency in any
+deeper sense.
+
 ## Paper
 
 *Pairwise correlation cannot tell you if a single-cell potency score adds
-biology: an own-baseline test and a field audit.* A preprint is in
-preparation; its link will be added here once it is posted.
+biology: an own-baseline test and a field audit.* The PDF, 45 pages:
+[iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
 
 Its numbers are those of tag `preprint-2026-11-05`: commit `e44b9d8`, the
 stage-gap and per-transition concordances of the paper's Appendix B
@@ -74,6 +166,8 @@ test of Appendix H was run in a notebook from inputs prepared from GSE150949 and
 GSE223003 and is
 not in this repository. `python3 reproduce.py --ledger` lists what regenerates
 here and what does not.
+
+[![The own-baseline test and the field audit, 25 seconds](https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/media/overview.gif)](https://cdn.jsdelivr.net/gh/IskakovDamir/ownbaseline@preprint-2026-10-21/docs/media/overview.mp4)
 
 ## Quick start
 
@@ -209,9 +303,9 @@ Two entry points, in increasing strength:
 | function | what it computes | when to use it |
 |---|---|---|
 | `run_own_baseline(adata, score, gt_ordinal)` | marginal gap `tau(score, ordinal) − tau(gene counts, ordinal)` | a first look; one line, no residualization |
-| `conditional_skill_report(score, ordinal, primitives)` | rank residual on the primitive(s), scored under two kernels with a bootstrap interval, plus a direction check |
+| `conditional_skill_report(score, ordinal, primitives)` | rank residual on the primitive(s), scored under two kernels with a bootstrap interval, plus a direction check | the test the paper reports, **prefer this** |
 | `conditional_null.permutation_floor(score, ordinal, primitive)` | conditional skill against a floor measured on your own cells, no simulator | when the curve of a score on its primitive could be shared with the ordinal |
-| `conditional_null.gcm(score, ordinal, primitives)` | the generalised covariance measure, for several primitives at once | where strata are too wide; read at T > 3.5 | the test the paper reports, **prefer this** |
+| `conditional_null.gcm(score, ordinal, primitives)` | the generalised covariance measure, for several primitives at once | where strata are too wide; read at T > 3.5 |
 
 The marginal gap reports `REDUCES-TO-PRIMITIVE`, `INCONCLUSIVE` or
 `ADDS-BEYOND-PRIMITIVE`. The conditional-skill labels `TAUTOLOG`,
@@ -251,6 +345,9 @@ For what is on `main` and not yet released:
 pip install "git+https://github.com/IskakovDamir/ownbaseline"
 ```
 
+<details>
+<summary><b>If the install fails, or the command is not found</b></summary>
+
 **If the install succeeds and the command is still not found.** `pip install`
 outside a virtual environment falls back to a user install, and on macOS that
 puts the command in `~/Library/Python/3.x/bin`, which is not on `PATH` by
@@ -284,6 +381,8 @@ python3 -m venv ~/.ownbaseline
 ~/.ownbaseline/bin/pip install own-baseline
 ~/.ownbaseline/bin/ownbaseline
 ```
+
+</details>
 
 That gives the diagnostic, the shipped 200-seed null grid and the `ownbaseline`
 command. It does not give the reproduction chain: the score implementations,
@@ -391,80 +490,6 @@ it reads the frozen run artefacts in `data/run_record/` and does not recompute
 anything. The two agree where both can run; `make_paper_a_figures.py
 --crosscheck` prints the comparison.
 
-## What the audit found
-
-On a 12-stage visually staged zebrafish ordinal (GSE106474, 39,505
-whole-embryo cells), nine scores could be placed on the ordinal. The value is
-Kendall τ_b after rank residualization on the score's own primitive, against
-its own measured null floor (✓ clears it). The registered estimator reads each
-score in the direction of its own correlation with the stages; published
-benchmarks fix the direction from the authors' definition instead, so the
-second column reads every row that way, post hoc
-(`experiments/w6_direction/DEVIATIONS.md`). Six clear under each reading, and
-four under both: CytoTRACE, NCG, dpath and StemFinder.
-
-| score | primitive | τ_b, registered | τ_b, authors' direction | joint-4, registered |
-|---|---|---|---|---|
-| CytoTRACE v1 | gene count | 0.653 vs 0.0247 ✓ | 0.653 vs 0.0249 ✓ | 0.288 |
-| SCENT SR | `PCC(x, degree)` | 0.430 vs 0.0311 ✓ | −0.430 vs 0.0326 | 0.183 |
-| ORIGINS | `PCC(x, degree)` | 0.402 vs 0.0247 ✓ | −0.402 vs 0.0249 | 0.156 |
-| NCG † | `PCC(x, degree)` | 0.402 vs 0.0411 ✓ | 0.402 vs 0.0414 ✓ | - |
-| dpath † | Shannon entropy | 0.120 vs 0.0411 ✓ | 0.120 vs 0.0414 ✓ | 0.134 |
-| StemFinder | cell-cycle gene-set score | 0.098 vs 0.0247 ✓ | 0.098 vs 0.0249 ✓ | 0.167 |
-| SLICE † | Shannon entropy | −0.113 vs 0.0479 | −0.113 vs 0.0453 | - |
-| CCAT | `PCC(x, degree)` | −0.221 vs 0.0115 | 0.221 vs 0.0120 ✓ | - |
-| MCE | `PCC(x, degree)` | −0.490 vs 0.0325 | 0.490 vs 0.0342 ✓ | −0.131 |
-
-† on a fixed 3,000-cell subsample, not the full 39,505. NCG is residualized on
-`PCC(x, degree)` like the others; its score itself is computed on its own
-gene-ontology-weighted connectome. The four rows whose value changes sign
-(SCENT SR, ORIGINS, CCAT, MCE) are the scores that rise with stage on these
-embryos, against their authors' polarity, as their primitive `PCC(x, degree)`
-does.
-
-These counts rest on one experiment. The ground truth here is three staged
-series, two of them zebrafish, plus two sorted atlases with four and three tiers:
-
-| series | what it is | rows run |
-|---|---|---|
-| GSE106474 | zebrafish, Drop-seq, 12 stages, 39,505 cells | nine, the audit above |
-| GSE112294 | zebrafish, inDrops, 7 times, 36,749 cells, another laboratory | four, pre-registered before any score met a stage |
-| GSE113074 | *Xenopus*, inDrops, 10 stages, 127,607 cells | six |
-
-**What held on real cells and on another series** (`experiments/conditional_null/PREREG.md`,
-pushed as `f8808f6` before the run):
-
-- All six rows that clear also clear a floor measured on the real cells, by
-  permuting the score among cells of nearly equal primitive value, and they stay
-  above it after any curve of the primitive is removed.
-- StemFinder and dpath fall below their floors inside sequencing batch DS4, at
-  −0.049 and −0.037. CytoTRACE, SR, ORIGINS and NCG stay above theirs in all four
-  batches.
-- On GSE112294 the verdicts of CytoTRACE (0.823), SR (0.214), CCAT (−0.190) and
-  MCE (−0.219) replicate. Two direction predictions failed: gene count does not
-  fall with stage there, and CytoTRACE runs at Spearman +0.939 with stage against
-  −0.933 on GSE106474, the opposite of its authors' direction.
-- On all three series SR clears `PCC(x, degree)` against its authors' direction
-  and CCAT's residual is negative.
-
-**The strong hypothesis is refuted.** This work set out to show that every
-unsupervised potency score is a reparametrization of a fixed low-order
-statistic, so that agreement between such scores across contexts is guaranteed
-by construction rather than by biology. That holds for CCAT, its primitive by
-definition, and for StemID and cmEntropy, which equal a transcriptome entropy
-by construction; SLICE leaves a negative residual against its own under either
-reading. It is false for CytoTRACE and NCG; dpath and StemFinder clear under both readings
-and fail inside one batch, so the claim is withdrawn for them. CytoTRACE keeps τ_b
-0.288 after four primitives are removed at once. The two
-entropy-rate scores split: signalling entropy's residual beyond the degree
-correlation runs toward the later stages and MCE's toward the earlier ones, so
-the registered rule credits the first and the authors' direction the second.
-MCE was registered in advance as a score that would keep skill, and under the
-registered rule it does not (`experiments/w5_new_rows/REPORT.md`). What the surviving residual consists
-of is open: a staged timecourse traces a developmental manifold, and a score
-tracking that manifold keeps skill whether or not it measures potency in any
-deeper sense.
-
 ## Scope, what this does not do
 
 - **It does not tell you a score is good.** Clearing the floor means the score
@@ -489,6 +514,9 @@ deeper sense.
 - **It is calibrated on development and the scores are deployed on patients.**
 
 ## Known defects
+
+<details>
+<summary>F-2 in the estimator, the figure provenance fix, two residual implementations</summary>
 
 Recorded rather than patched, because fixing them changes what the estimator
 computes and the manuscript's numbers were traced to specific runs of it. Full
@@ -550,7 +578,12 @@ detail in the commit messages and in `tests/test_estimator.py`.
   covariate. Measured difference: |Δτ| up to 3.7e-2 at n = 106, 6.6e-07 at
   n = 39,505. Which is correct is a numerical decision for the authors.
 
+</details>
+
 ## Layout
+
+<details>
+<summary>what lives where</summary>
 
 ```
 own_baseline/          the diagnostic
@@ -583,6 +616,8 @@ data/run_record/       the run JSONs the figures read, committed verbatim
 ran, apart from the path changes needed to make them import off the author's
 machine.
 
+</details>
+
 ## Scores (R packages)
 
 The audit ran published implementations wherever one existed: SCENT
@@ -611,3 +646,5 @@ max |Δ| < 1e-13), ORIGINS to rank agreement only (Spearman 1.000).
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+<p align="center"><sub>the terminals and the chart at the top are drawn by <code>docs/readme/make_readme_art.py</code> · <a href="https://iskakov.dev/ownbaseline">iskakov.dev/ownbaseline</a></sub></p>

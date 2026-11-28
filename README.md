@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></a>
+  <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/splash-phone.svg"><img src="docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
 </p>
 
 <p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
@@ -30,7 +30,7 @@ read.
 
 ## One run
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/check.svg" width="820" alt="A real run of ownbaseline check: a score built as 0.93 times its primitive plus noise. Conditional skill +0.0187 against its own floor +0.0479, DOES NOT CLEAR."></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/check-phone.svg"><img src="docs/readme/check.svg" width="820" alt="A real run of ownbaseline check: a score built as 0.93 times its primitive plus noise. Conditional skill +0.0187 against its own floor +0.0479, DOES NOT CLEAR."></picture></a></p>
 
 A score built as 0.93 times its primitive plus noise. It tracks the ordinal at
 AUC 0.800 and still fails: the residual is +0.0187 against a floor of +0.0479.
@@ -77,7 +77,7 @@ zero.
 
 ## What the audit found
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/audit.svg" width="820" alt="The field audit on GSE106474: nine scores, Kendall tau-b after removing each score's own primitive, against its own null floor, switching between the registered reading and the authors' direction. Six clear under each reading, four under both."></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/audit-phone.svg"><img src="docs/readme/audit.svg" width="820" alt="The field audit on GSE106474: nine scores, Kendall tau-b after removing each score's own primitive, against its own null floor, switching between the registered reading and the authors' direction. Six clear under each reading, four under both."></picture></a></p>
 
 On a 12-stage visually staged zebrafish ordinal (GSE106474, 39,505
 whole-embryo cells), nine scores could be placed on the ordinal. The value is

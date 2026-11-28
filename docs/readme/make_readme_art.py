@@ -53,6 +53,7 @@ def _woff2(ttf: Path, text: str) -> str:
     sub.populate(text=text)
     sub.subset(font)
     buf = io.BytesIO()
+    font.recalcTimestamp = False      # same input, same bytes: no churn in the diff
     font.flavor = "woff2"
     font.save(buf)
     return base64.b64encode(buf.getvalue()).decode()
@@ -218,9 +219,16 @@ def frame(w, h, label, css, body):
 
 # ---------------------------------------------------------------- splash
 
-def draw_splash(cap):
-    W, FS, LH, PAD, BAR = 820, 14.0, 19.0, 26, 40
+def draw_splash(cap, phone=False):
+    if phone:
+        W, FS, LH, PAD, BAR = 400, 14.0, 19.0, 18, 40
+    else:
+        W, FS, LH, PAD, BAR = 820, 14.0, 19.0, 26, 40
     CW = FS * 0.6
+    lines = cap["splash_phone" if phone else "splash"]
+    # block letters are rects, so on a phone they shrink to fit 47 columns
+    BCW = min(CW, (W - 2 * PAD) / 47)
+    BK = BCW / CW
     tl = Timeline(period=15.0)
     body = []
 
@@ -230,7 +238,7 @@ def draw_splash(cap):
     fs_c = 11.5
     cw_c = fs_c * 0.6
     x0 = 18
-    pre = "damir@macbook "
+    pre = "" if phone else "damir@macbook "
     body.append(text_el(x0, by, pre, "ch", f' font-size="{fs_c}"'))
     body.append(text_el(x0 + len(pre) * cw_c, by, "~ %", "ch b", f' font-size="{fs_c}"'))
     cmd = cap["splash_prompt"]
@@ -255,7 +263,6 @@ def draw_splash(cap):
     body.append('<g class="cyc">')
     y = BAR + 22 + FS
     t = enter + 0.12
-    lines = cap["splash"]
     block_row = 0
     for li, line in enumerate(lines):
         rs = runs(line)
@@ -266,12 +273,12 @@ def draw_splash(cap):
                 color = VOLT if "v" in st else ACCENT
                 for c in s:
                     if c == "█":
-                        x = PAD + col * CW
+                        x = PAD + col * BCW
                         delay = t + col * 0.02 + block_row * 0.035
                         body.append(
                             f'<rect class="{tl.appear(delay, rise=-6)}" x="{x:.2f}" '
-                            f'y="{y - FS * 0.92:.2f}" width="{CW + 0.35:.2f}" '
-                            f'height="{LH * 0.86:.2f}" fill="{color}"/>')
+                            f'y="{y - FS * 0.92:.2f}" width="{BCW + 0.35:.2f}" '
+                            f'height="{LH * 0.86 * BK:.2f}" fill="{color}"/>')
                     col += 1
             block_row += 1
             if block_row == 10:
@@ -295,7 +302,7 @@ def draw_splash(cap):
                 col += len(s)
             body.append(f'<g class="{cls_line}">' + "".join(parts) + "</g>")
             t += 0.07 if block_row == 0 else 0.11
-        y += LH
+        y += LH * (BK if is_block else 1)
 
     # the prompt comes back, waiting
     y += LH * 0.9
@@ -318,22 +325,48 @@ def draw_splash(cap):
 
 # ------------------------------------------------------------- check run
 
-def draw_check(cap):
-    W, FS, LH, PAD, BAR = 820, 13.6, 17.6, 18, 40
+def boxed(cap):
+    """The phone run: the same report, reflowed inside a 44-column box."""
+    inner = 42
+    out = []
+    for line in cap["check_phone"]:
+        if line == "@top":
+            head = [["╭─ own-baseline 0.2.2  ", "a"], ["·", "ad"], "  ", ["Damir Iskakov", "vb"]]
+            n = len(plain(head))
+            out.append(head + [" " + "─" * (inner - n) + "╮"])
+            continue
+        if line == "@bottom":
+            out.append([["╰" + "─" * inner + "╯", "a"]])
+            continue
+        if line == "@after":
+            continue
+        rs = [[t, st] if st else t for t, st in runs(line)] if line else []
+        n = len(plain(line)) if line else 0
+        assert n <= inner, (n, plain(line))
+        out.append([["│", "a"]] + rs + [" " * (inner - n), ["│", "a"]])
+    return out + [[], "wrote report.json"]
+
+
+def draw_check(cap, phone=False):
+    if phone:
+        W, FS, LH, PAD, BAR = 400, 13.0, 17.0, 16, 40
+    else:
+        W, FS, LH, PAD, BAR = 820, 13.6, 17.6, 18, 40
     CW = FS * 0.6
+    report = boxed(cap) if phone else cap["check"]
     tl = Timeline(period=17.0, fade=0.18, rise=3.0)
     body = []
 
     bar, by = chrome(W, BAR, None, 11.5, 18)
     body += bar
-    body.append(text_el(18, by, "a real run · seeded synthetic fixture", "ch",
-                        ' font-size="11.5"'))
+    chrome_left = "a real run" if phone else "a real run · seeded synthetic fixture"
+    body.append(text_el(18, by, chrome_left, "ch", ' font-size="11.5"'))
 
     body.append('<g class="cyc">')
     y = BAR + 20 + FS
     # typed command
     t = 0.5
-    prompt_lines = cap["check_prompt"]
+    prompt_lines = cap["check_prompt_phone" if phone else "check_prompt"]
     caret_track = []
     for pi, pl in enumerate(prompt_lines):
         lead = "~ % " if pi == 0 else ""
@@ -362,16 +395,22 @@ def draw_check(cap):
 
     y += LH * 0.5
     t = enter + 0.45      # the bootstrap
-    verdict_y = None
-    for line in cap["check"]:
+    for line in report:
         rs = runs(line)
         txt = plain(line)
         if not txt.strip():
             y += LH
             t += 0.03
             continue
-        if "DOES NOT CLEAR" in txt:
-            verdict_y = y
+        # the verdict gets a marker that sweeps in under it once the box is drawn
+        for key in ("-> DOES NOT CLEAR", "(+0.0187 against"):
+            if key in txt and "VERDICT" not in txt:
+                seg = txt[txt.index(key):].split("│")[0].rstrip()
+                hx = PAD + (txt.index(key) - 0.5) * CW
+                body.append(f'<rect class="__SW__" x="{hx:.2f}" y="{y - FS * 0.95:.2f}" '
+                            f'width="{(len(seg) + 1) * CW:.2f}" height="{LH:.2f}" rx="3" '
+                            f'fill="{ACCENT}" fill-opacity=".22"/>')
+                break
         parts = []
         col = 0
         for s, st in rs:
@@ -387,23 +426,13 @@ def draw_check(cap):
         t += 0.055
     done = t
 
-    # the verdict line gets a marker that sweeps in after the box is drawn
-    if verdict_y is not None:
-        hx = PAD + 4.5 * CW
-        hw = len("-> DOES NOT CLEAR (+0.0187 against +0.0479)") * CW + CW
-        sw = f"sw{int(done * 100)}"
-        tl.frames[sw] = (
-            f"@keyframes {sw}{{0%,{tl.pct(done + 0.3)}{{transform:scaleX(0)}}"
-            f"{tl.pct(done + 0.9)},100%{{transform:scaleX(1)}}}}\n"
-            f".{sw}{{transform-origin:0 0;animation:{sw} {tl.period}s infinite "
-            f"cubic-bezier(.2,.7,.2,1)}}\n")
-        # inserted under the text
-        mark = (f'<rect class="{sw}" x="{hx:.2f}" y="{verdict_y - FS * 0.95:.2f}" '
-                f'width="{hw:.2f}" height="{LH:.2f}" rx="3" fill="{ACCENT}" '
-                f'fill-opacity=".22"/>')
-        # put the marker before the first text of the box so it sits underneath
-        idx = next(i for i, b in enumerate(body) if "DOES NOT CLEAR" in b)
-        body.insert(idx, mark)
+    sw = f"sw{int(done * 100)}"
+    tl.frames[sw] = (
+        f"@keyframes {sw}{{0%,{tl.pct(done + 0.3)}{{transform:scaleX(0)}}"
+        f"{tl.pct(done + 0.9)},100%{{transform:scaleX(1)}}}}\n"
+        f".{sw}{{transform-origin:0 0;animation:{sw} {tl.period}s infinite "
+        f"cubic-bezier(.2,.7,.2,1)}}\n")
+    body = [b.replace("__SW__", sw) for b in body]
 
     y += LH * 0.4
     body.append(f'<g class="{tl.appear(done + 0.5)}">' +
@@ -414,8 +443,8 @@ def draw_check(cap):
     body.append("</g>")
     H = int(y + 22)
 
-    all_text = ("".join(plain(l) for l in cap["check"]) + "".join(prompt_lines) +
-                "~%a real run · seeded synthetic fixture" + URL + "↗")
+    all_text = ("".join(plain(l) for l in report) + "".join(prompt_lines) +
+                "~%" + chrome_left + URL + "↗")
     css = font_css(all_text) + COMMON_CSS + tl.css(hold_until=tl.period - 1.0)
     label = ("A real run of ownbaseline check on a seeded synthetic score built as "
              "0.93 times its primitive plus noise: conditional skill +0.0187 against "
@@ -445,13 +474,15 @@ def _num(v, d=3):
     return ("−" if v < 0 else "") + s
 
 
-def draw_audit():
-    W, PAD = 820, 24
-    FS = 12.5
+def draw_audit(phone=False):
+    if phone:
+        # one row is a name line with the value on the right, and the bar below it
+        W, PAD, FS, ROW, TOP = 400, 18, 12.0, 58, 156
+        X0, X1 = 18, 382
+    else:
+        W, PAD, FS, ROW, TOP = 820, 24, 12.5, 36, 124
+        X0, X1 = 236, 556                 # chart area
     CW = FS * 0.6
-    ROW = 36
-    TOP = 124
-    X0, X1 = 236, 556                     # chart area
     LO, HI = -0.55, 0.70
     UNIT = (X1 - X0) / (HI - LO)
     ZX = X0 + (-LO) * UNIT
@@ -459,7 +490,7 @@ def draw_audit():
     P = 13.0
     A0, A1 = 0.42, 0.48                   # registered -> authors'
     B0, B1 = 0.90, 0.96                   # authors' -> registered
-    H = TOP + ROW * len(AUDIT) + 74
+    H = TOP + ROW * len(AUDIT) + (148 if phone else 74)
     frames = []
     body = []
 
@@ -469,9 +500,10 @@ def draw_audit():
     # header
     body.append(text_el(PAD, 38, "▌", "ac", f' font-size="{FS + 1}"'))
     body.append(text_el(PAD + 2 * CW, 38, "the field audit", "ac b", f' font-size="{FS + 1}"'))
-    body.append(text_el(PAD + 20 * CW, 38,
-                        "GSE106474 · zebrafish · 12 stages · 39,505 cells",
-                        "d", f' font-size="{FS}"'))
+    hx, hy = (PAD, 60) if phone else (PAD + 20 * CW, 38)
+    body.append(text_el(hx, hy, "GSE106474 · zebrafish · 12 stages · 39,505 cells",
+                        "d", f' font-size="{FS * (0.9 if phone else 1):.2f}"'))
+    ry, sx, sy = (88, PAD, 106) if phone else (64, None, 64)
     # the reading, switching
     frames.append(
         # out, then in: the two readings never overlap on screen
@@ -481,38 +513,59 @@ def draw_audit():
         f"{pct(B0 + .02)},100%{{opacity:0}}}}\n"
         f".rd1{{animation:rd1 {P}s infinite ease-in-out}}"
         f".rd2{{animation:rd2 {P}s infinite ease-in-out}}\n")
+    sub_r = ("signed by its own correlation with stage" if phone
+             else "each score signed by its own correlation with stage")
     body.append(f'<g class="rd1">'
-                + text_el(PAD, 64, "reading", "d", f' font-size="{FS}"')
-                + text_el(PAD + 9 * CW, 64, "registered", "vo b", f' font-size="{FS}"')
-                + text_el(PAD + 21 * CW, 64, "each score signed by its own correlation with stage",
-                          "d", f' font-size="{FS}"') + "</g>")
+                + text_el(PAD, ry, "reading", "d", f' font-size="{FS}"')
+                + text_el(PAD + 9 * CW, ry, "registered", "vo b", f' font-size="{FS}"')
+                + text_el(sx if phone else PAD + 21 * CW, sy, sub_r, "d", f' font-size="{FS}"')
+                + "</g>")
     body.append(f'<g class="rd2" opacity="0">'
-                + text_el(PAD, 64, "reading", "d", f' font-size="{FS}"')
-                + text_el(PAD + 9 * CW, 64, "authors' direction", "vo b", f' font-size="{FS}"')
-                + text_el(PAD + 29 * CW, 64, "post hoc, the polarity each paper gives",
-                          "d", f' font-size="{FS}"') + "</g>")
+                + text_el(PAD, ry, "reading", "d", f' font-size="{FS}"')
+                + text_el(PAD + 9 * CW, ry, "authors' direction", "vo b", f' font-size="{FS}"')
+                + text_el(sx if phone else PAD + 29 * CW, sy,
+                          "post hoc, the polarity each paper gives", "d", f' font-size="{FS}"')
+                + "</g>")
 
     # axis
     y_axis_top = TOP - 16
-    y_axis_bot = TOP + ROW * len(AUDIT) - 10
+    y_axis_bot = TOP + ROW * len(AUDIT) - (4 if phone else 10)
     for v in (-0.4, -0.2, 0.0, 0.2, 0.4, 0.6):
         x = ZX + v * UNIT
         op = ".22" if v == 0 else ".07"
-        body.append(f'<line x1="{x:.2f}" y1="{y_axis_top}" x2="{x:.2f}" y2="{y_axis_bot}" '
-                    f'stroke="#FFFFFF" stroke-opacity="{op}"/>')
+        if phone:
+            # gridlines only under the bars, never through a name or a value
+            for i in range(len(AUDIT)):
+                yc = TOP + i * ROW + 29
+                body.append(f'<line x1="{x:.2f}" y1="{yc - 10}" x2="{x:.2f}" y2="{yc + 10}" '
+                            f'stroke="#FFFFFF" stroke-opacity="{op}"/>')
+        else:
+            body.append(f'<line x1="{x:.2f}" y1="{y_axis_top}" x2="{x:.2f}" y2="{y_axis_bot}" '
+                        f'stroke="#FFFFFF" stroke-opacity="{op}"/>')
         lab = _num(v, 1) if v else "0"
         body.append(text_el(x - len(lab) * CW * 0.85 / 2, y_axis_bot + 16, lab, "d",
                             f' font-size="{FS * 0.85:.2f}"'))
-    body.append(text_el(X0, y_axis_top - 8, "Kendall τ_b after removing the score's own primitive",
-                        "d", f' font-size="{FS * 0.85:.2f}"'))
-    body.append(text_el(LX, y_axis_top - 8, "τ_b vs its own floor", "d",
-                        f' font-size="{FS * 0.85:.2f}"'))
+    if phone:
+        body.append(text_el(PAD, TOP - 26, "Kendall τ_b, own primitive removed", "d",
+                            f' font-size="{FS * 0.85:.2f}"'))
+        cap_r = "vs its own floor"
+        body.append(text_el(W - PAD - len(cap_r) * CW * 0.85, TOP - 26, cap_r, "d",
+                            f' font-size="{FS * 0.85:.2f}"'))
+    else:
+        body.append(text_el(X0, y_axis_top - 8,
+                            "Kendall τ_b after removing the score's own primitive",
+                            "d", f' font-size="{FS * 0.85:.2f}"'))
+        body.append(text_el(LX, y_axis_top - 8, "τ_b vs its own floor", "d",
+                            f' font-size="{FS * 0.85:.2f}"'))
 
     for i, (name, prim, r, rf, a, af) in enumerate(AUDIT):
-        yc = TOP + i * ROW + 6
+        yc = TOP + i * ROW + (29 if phone else 6)
+        ny = TOP + i * ROW if phone else yc + 4
         clr_r, clr_a = r > rf, a > af
-        body.append(text_el(PAD, yc + 4, name, "b", f' font-size="{FS}"'))
-        body.append(text_el(PAD + 13 * CW, yc + 4, prim, "d", f' font-size="{FS * 0.9:.2f}"'))
+        body.append(text_el(PAD, ny, name, "b", f' font-size="{FS}"'))
+        # on a phone the primitive goes under the name, clear of the value
+        px, py = (PAD, ny + 14) if phone else (PAD + 13 * CW, ny)
+        body.append(text_el(px, py, prim, "d", f' font-size="{FS * 0.9:.2f}"'))
 
         # bar: a unit-wide rect at the zero line, scaled to the value
         k = f"r{i}"
@@ -548,15 +601,33 @@ def draw_audit():
 
         # labels, crossfading with the reading
         def label(v, f, ok):
-            return (text_el(LX, yc + 4, f"{_num(v)} vs {f:.4f}", "" if ok else "d",
-                            f' font-size="{FS}"') +
-                    text_el(LX + 18 * CW, yc + 4, "clears" if ok else "below",
+            num = f"{_num(v)} vs {f:.4f}"
+            lx = W - PAD - (len(num) + 8) * CW if phone else LX
+            mx = lx + (len(num) + 2) * CW if phone else LX + 18 * CW
+            return (text_el(lx, ny, num, "" if ok else "d", f' font-size="{FS}"') +
+                    text_el(mx, ny, "clears" if ok else "below",
                             "vo b" if ok else "d", f' font-size="{FS}"'))
         body.append(f'<g class="rd1">{label(r, rf, clr_r)}</g>')
         body.append(f'<g class="rd2" opacity="0">{label(a, af, clr_a)}</g>')
 
     # footer
     fy = TOP + ROW * len(AUDIT) + 26
+    if phone:
+        fs = f' font-size="{FS * 0.95:.2f}"'
+        fy += 6
+        body.append(f'<rect x="{PAD}" y="{fy - 9}" width="14" height="8" fill="{ACCENT}"/>')
+        body.append(text_el(PAD + 20, fy - 1, "clears its floor", "d", fs))
+        body.append(f'<rect x="{PAD + 170}" y="{fy - 9}" width="14" height="8" fill="{MUTED}"/>')
+        body.append(text_el(PAD + 190, fy - 1, "does not", "d", fs))
+        body.append(f'<rect x="{PAD + 6}" y="{fy + 9}" width="2" height="12" fill="{VOLT}"/>')
+        body.append(text_el(PAD + 20, fy + 19, "the floor: 97.5th pct of the null", "d", fs))
+        body.append(text_el(PAD + 20, fy + 36, "at that n and rho", "d", fs))
+        body.append(text_el(PAD, fy + 62, "six clear under each reading, four", "d", fs))
+        body.append(text_el(PAD, fy + 79, "under both.  † 3,000-cell subsample", "d", fs))
+        body.append(text_el(PAD, fy + 102, URL, "ch", fs))
+        body.append('<g class="nudge">' + text_el(PAD + (len(URL) + 1) * CW * 0.95, fy + 102,
+                                                  "↗", "vo", fs) + "</g>")
+        return _finish_audit(W, H, body, frames)
     body.append(f'<rect x="{PAD}" y="{fy - 10}" width="14" height="8" rx="1.5" fill="{ACCENT}"/>')
     body.append(text_el(PAD + 20, fy - 2, "clears its floor", "d", f' font-size="{FS * 0.9:.2f}"'))
     body.append(f'<rect x="{PAD + 160}" y="{fy - 10}" width="14" height="8" rx="1.5" fill="{MUTED}"/>')
@@ -571,9 +642,12 @@ def draw_audit():
     body.append(f'<g class="nudge">' + text_el(W - PAD - CW * 0.9, fy + 20, "↗", "vo",
                                                f' font-size="{FS * 0.9:.2f}"') + "</g>")
 
-    all_text = "".join(b for b in body)  # superset is fine for a subset
+    return _finish_audit(W, H, body, frames)
+
+
+def _finish_audit(W, H, body, frames):
     import re
-    visible = "".join(re.findall(r">([^<]+)<", all_text))
+    visible = "".join(re.findall(r">([^<]+)<", "".join(body)))
     css = font_css(visible + "0123456789.−") + COMMON_CSS + "".join(frames)
     label = ("The field audit on GSE106474: nine potency scores, Kendall tau-b after "
              "removing each score's own primitive, against its own null floor, "
@@ -613,13 +687,16 @@ def main():
         "splash.svg": draw_splash(cap),
         "check.svg": draw_check(cap),
         "audit.svg": draw_audit(),
+        "splash-phone.svg": draw_splash(cap, phone=True),
+        "check-phone.svg": draw_check(cap, phone=True),
+        "audit-phone.svg": draw_audit(phone=True),
         "link-site.svg": draw_link("iskakov.dev/ownbaseline"),
         "link-paper.svg": draw_link("the paper", "pdf, 45 pages"),
         "link-pypi.svg": draw_link("pip install own-baseline"),
     }
     for name, svg in outputs.items():
         (OUT / name).write_text(svg)
-        print(f"{name:16s} {len(svg) / 1024:6.1f} KB")
+        print(f"{name:18s} {len(svg) / 1024:6.1f} KB")
 
 
 if __name__ == "__main__":

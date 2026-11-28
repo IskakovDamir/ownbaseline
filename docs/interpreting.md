@@ -141,9 +141,10 @@ guard is on the residual's size instead.
 
 `ownbaseline check` refuses to print a value in that regime. What separates a real
 residual from debris is magnitude: `own_baseline.cli.residual_scale` returns
-`max|resid| / (eps * n)`, real residuals sit at 1e14 to 1e15 on that ratio and
-debris sits at 1. If you are calling the library directly rather than the CLI,
-check that ratio yourself before reading any number near rho = 1.
+`max|resid| / (eps * n)` together with the residual; real residuals sit at 1e14
+to 1e15 on that ratio and debris sits at 1. If you are calling the library
+directly rather than the CLI, check that ratio yourself before reading any
+number near rho = 1.
 
 ## The scaffold-randomization control
 

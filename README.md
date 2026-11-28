@@ -78,8 +78,8 @@ ownbaseline check cells.h5ad \
 `DOES NOT CLEAR`, or `NO VERDICT` where no floor is available for that value.
 `ownbaseline floors --n 39505 --rho 0.4844` prints a single
 floor, +0.0247, the one CytoTRACE is read against on the zebrafish ordinal; from
-Python, `own_baseline.floors.floor(39505, 0.4844)["floor"]` returns the same
-number.
+Python, after `import own_baseline.floors`,
+`own_baseline.floors.floor(39505, 0.4844)["floor"]` returns the same number.
 
 **Retired: the interval rule.** `conditional_skill_report` and the run record
 still print the labels of an earlier rule, which asked for a bootstrap interval
@@ -284,6 +284,11 @@ pip install own-baseline            # the diagnostic, the command and the null g
 Or in the browser, nothing installed: [`notebooks/quickstart.ipynb`](https://github.com/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb)
 builds a seeded fixture with a known answer and runs `check` on it,
 [open in Colab](https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb).
+
+Reading a `.h5ad` needs `anndata`, which comes with
+`pip install "own-baseline[full]"`. With the base install, pass `--score`,
+`--ordinal` and at least one primitive, for example `--gene-count`, as
+single-column `.csv` or `.npy` files.
 
 For the audit, the figures and the reproduction chain, work from the
 repository:
@@ -519,11 +524,13 @@ from outside the repository directory.
 The core diagnostic needs only numpy, scipy and scikit-learn: with just those
 three installed, 35 of the 38 tests pass and the 3 that do not are the ones
 constructing an `AnnData`. `pandas`, `anndata` and `matplotlib` come with the
-`[full]` extra and are needed by the score implementations, `reproduce.py` and
-the figures. `requirements.txt` pins the exact versions the audit ran on.
+`[full]` extra and are needed by `.h5ad` input, the score implementations,
+`reproduce.py` and the figures. `requirements.txt` pins the exact versions the
+audit ran on.
 
 The test suite needs no test runner: `python3 tests/run_tests.py` uses only the
-runtime dependencies. `pytest tests/` collects the same functions if you prefer.
+runtime dependencies. `pytest tests/` runs the same functions together with
+`tests/test_cli.py` and `tests/test_mce.py`.
 
 Two environment variables control where anything is read or written; both
 default inside the repository and both defaults are git-ignored:
@@ -656,10 +663,10 @@ detail in the commit messages and in `tests/test_estimator.py`.
   sixteen measured cells between 0.71 and 0.87, x86_64 with numpy 2.4 puts
   fourteen there and collapses two toward zero. The sham score in the Quick
   start above is this: its τ_b of −0.6385 is the rounding pattern.
-  `own_baseline.cli.residual_scale` returns `max|resid| / (eps * n)`, real
-  residuals sit at 1e14 to 1e15 on that ratio, and `ownbaseline check` refuses
-  to report a value below 1e6. Both residual implementations in this repository
-  have the defect. Pinned by
+  `own_baseline.cli.residual_scale` returns `max|resid| / (eps * n)` together
+  with the residual; real residuals sit at 1e14 to 1e15 on that ratio, and
+  `ownbaseline check` refuses to report a value below 1e6. Both residual
+  implementations in this repository have the defect. Pinned by
   `tests/test_estimator.py::test_exact_monotone_function_of_primitive_has_zero_conditional_skill`
   (expected failure) and by four tests in `tests/test_cli.py`.
 - **`figures/make_paper_a_figures.py` contained no data, fixed 2026-08-29.**

@@ -10,13 +10,13 @@
   <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white" alt="Python versions"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 <br>
-  <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white&style=flat-square&labelColor=141418" alt="the paper, PDF, 45 pages"></a>
-  <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00&style=flat-square&labelColor=141418" alt="Open in Colab"></a>
-  <a href="experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C?style=flat-square&labelColor=141418" alt="preregistered: 7 plans"></a>
-  <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C?style=flat-square&labelColor=141418" alt="reproduce.py self-test runs in CI"></a>
-  <a href="data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-3B3946?style=flat-square&labelColor=141418" alt="data: public GEO accessions"></a>
-  <a href="#known-defects"><img src="https://img.shields.io/badge/known%20defects-recorded%2C%20not%20patched-3B3946?style=flat-square&labelColor=141418" alt="known defects: recorded, not patched"></a>
-  <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-3B3946?style=flat-square&labelColor=141418" alt="cite: CITATION.cff"></a>
+  <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white" alt="the paper, PDF, 45 pages"></a>
+  <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00" alt="Open in Colab"></a>
+  <a href="experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C" alt="preregistered: 7 plans"></a>
+  <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C" alt="reproduce.py self-test runs in CI"></a>
+  <a href="data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-blue" alt="data: public GEO accessions"></a>
+  <a href="#known-defects"><img src="https://img.shields.io/badge/known%20defects-recorded%2C%20not%20patched-orange" alt="known defects: recorded, not patched"></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-blue" alt="cite: CITATION.cff"></a>
 </p>
 
 # own-baseline

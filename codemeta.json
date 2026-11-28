@@ -3,8 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "own-baseline",
   "description": "Tests whether a single-cell potency or stemness score, such as CytoTRACE, SCENT signalling entropy or CCAT, orders cells beyond its own low-order primitive, against a measured null floor.",
-  "version": "0.2.2",
-  "dateModified": "2026-09-05",
+  "version": "0.2.3",
+  "dateModified": "2026-11-29",
   "author": [
     {
       "@type": "Person",

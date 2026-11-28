@@ -5,10 +5,10 @@
 <p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
 
 <p align="center">
-  <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/IskakovDamir/ownbaseline/ci.yml?branch=main&label=tests&logo=githubactions&logoColor=white&style=flat-square&labelColor=141418" alt="tests"></a>
-  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?label=pypi&logo=pypi&logoColor=white&color=A855F7&style=flat-square&labelColor=141418" alt="PyPI"></a>
-  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white&color=3776AB&style=flat-square&labelColor=141418" alt="Python versions"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C7F23C?style=flat-square&labelColor=141418" alt="License: MIT"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg?branch=main" alt="tests"></a>
+  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?label=pypi&logo=pypi&logoColor=white&color=A855F7" alt="PyPI"></a>
+  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white" alt="Python versions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 <br>
   <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white&style=flat-square&labelColor=141418" alt="the paper, PDF, 45 pages"></a>
   <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00&style=flat-square&labelColor=141418" alt="Open in Colab"></a>

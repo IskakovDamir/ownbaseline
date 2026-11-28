@@ -1,5 +1,13 @@
 # Reading an own-baseline result
 
+own-baseline tests whether a single-cell potency or stemness score orders cells
+beyond its primitive, the low-order statistic it is built on. It reads Kendall
+τ_b between the score's rank residual and the ordinal against a measured null
+floor. The package and the field audit are in the
+[README](https://github.com/IskakovDamir/ownbaseline/blob/main/README.md), and
+the paper is at
+[iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
+
 What a passing verdict means, what it does not, and the four ways a run can be
 wrong that the tool cannot detect for you.
 

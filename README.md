@@ -1,25 +1,34 @@
 <p align="center">
-  <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/splash-phone.svg"><img src="docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
+  <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
 </p>
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
 
 <p align="center">
   <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg?branch=main" alt="tests"></a>
   <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?label=pypi&logo=pypi&logoColor=white&color=A855F7" alt="PyPI"></a>
   <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white" alt="Python versions"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 <br>
   <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white" alt="the paper, PDF, 45 pages"></a>
   <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00" alt="Open in Colab"></a>
-  <a href="experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C" alt="preregistered: 7 plans"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C" alt="preregistered: 7 plans"></a>
   <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C" alt="reproduce.py self-test runs in CI"></a>
-  <a href="data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-blue" alt="data: public GEO accessions"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-blue" alt="data: public GEO accessions"></a>
   <a href="#known-defects"><img src="https://img.shields.io/badge/known%20defects-recorded%2C%20not%20patched-orange" alt="known defects: recorded, not patched"></a>
-  <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-blue" alt="cite: CITATION.cff"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-blue" alt="cite: CITATION.cff"></a>
 </p>
 
 # own-baseline
+
+own-baseline is a Python package and command-line tool for single-cell RNA-seq
+(`pip install own-baseline`, command `ownbaseline`). It tests whether a potency
+or stemness score orders cells beyond its primitive, the low-order statistic the
+score is built on. For CytoTRACE that is the number of genes detected, and for
+SCENT signalling entropy and CCAT the correlation of a cell's expression with
+interaction-network node degree. The score's ranks are residualized on the
+primitive's ranks, and Kendall τ_b between the residual and an ordinal fixed
+before sequencing is read against a measured null floor.
 
 A single-cell potency or stemness score is usually validated by correlating it
 against a pseudotime, a marker panel, or a known hierarchy. A score that
@@ -38,7 +47,7 @@ read.
 
 ## One run
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/check-phone.svg"><img src="docs/readme/check.svg" width="820" alt="A real run of ownbaseline check: a score built as 0.93 times its primitive plus noise. Conditional skill +0.0187 against its own floor +0.0479, DOES NOT CLEAR."></picture></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/check-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/check.svg" width="820" alt="A real run of ownbaseline check: a score built as 0.93 times its primitive plus noise. Conditional skill +0.0187 against its own floor +0.0479, DOES NOT CLEAR."></picture></a></p>
 
 A score built as 0.93 times its primitive plus noise. It tracks the ordinal at
 AUC 0.800 and still fails: the residual is +0.0187 against a floor of +0.0479.
@@ -83,9 +92,31 @@ slowly, from 0.0741 at n = 500 to 0.0228 at n = 127,607 for τ_b at rho = 0.5,
 so at n = 39,505 the τ_b floors sit two to seven interval half-widths above
 zero.
 
+## Terms
+
+**Primitive.** The low-order statistic a score is built on, as its own authors
+declare it. The command computes four: gene count, `PCC(x, degree)` (the Pearson
+correlation between a cell's expression and interaction-network node degree),
+Shannon entropy of the expression vector, and log library size.
+
+**Ordinal.** The ordering a score is judged against, fixed before sequencing,
+such as the stage an embryo was collected at.
+
+**Conditional skill.** Kendall τ_b between the ordinal and the residual left
+after the score's ranks are fitted on the primitive's ranks.
+
+**Null floor.** The 97.5th percentile of conditional skill on simulated cells
+whose score carries nothing beyond its primitive. Each value has its own floor:
+0.0247 for CytoTRACE on GSE106474 and 0.0311 for SR.
+
+**joint-4.** Conditional skill with the four primitives removed at once.
+
+What a verdict does not mean is in
+[docs/interpreting.md](https://github.com/IskakovDamir/ownbaseline/blob/main/docs/interpreting.md).
+
 ## What the audit found
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/audit-phone.svg"><img src="docs/readme/audit.svg" width="820" alt="The field audit on GSE106474: nine scores, Kendall tau-b after removing each score's own primitive, against its own null floor, switching between the registered reading and the authors' direction. Six clear under each reading, four under both."></picture></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/audit-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/audit.svg" width="820" alt="The field audit on GSE106474: nine scores, Kendall tau-b after removing each score's own primitive, against its own null floor, switching between the registered reading and the authors' direction. Six clear under each reading, four under both."></picture></a></p>
 
 On a 12-stage visually staged zebrafish ordinal (GSE106474, 39,505
 whole-embryo cells), nine scores could be placed on the ordinal. The value is
@@ -121,9 +152,14 @@ series, two of them zebrafish, plus two sorted atlases with four and three tiers
 
 | series | what it is | rows run |
 |---|---|---|
-| GSE106474 | zebrafish, Drop-seq, 12 stages, 39,505 cells | nine, the audit above |
-| GSE112294 | zebrafish, inDrops, 7 times, 36,749 cells, another laboratory | four, pre-registered before any score met a stage |
-| GSE113074 | *Xenopus*, inDrops, 10 stages, 127,607 cells | six |
+| [GSE106474](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106474) | zebrafish, Drop-seq, 12 stages, 39,505 cells | nine, the audit above |
+| [GSE112294](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE112294) | zebrafish, inDrops, 7 times, 36,749 cells, another laboratory | four, pre-registered before any score met a stage |
+| [GSE113074](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE113074) | *Xenopus*, inDrops, 10 stages, 127,607 cells | six |
+
+The series are those of
+[Farrell et al. 2018](https://doi.org/10.1126/science.aar3131) (GSE106474),
+[Wagner et al. 2018](https://doi.org/10.1126/science.aar4362) (GSE112294) and
+[Briggs et al. 2018](https://doi.org/10.1126/science.aar5780) (GSE113074).
 
 **What held on real cells and on another series** (`experiments/conditional_null/PREREG.md`,
 pushed as `f8808f6` before the run):
@@ -159,9 +195,32 @@ of is open: a staged timecourse traces a developmental manifold, and a score
 tracking that manifold keeps skill whether or not it measures potency in any
 deeper sense.
 
+### CytoTRACE keeps stage ordering beyond gene count, and depth sets its sign
+
+On GSE106474 (zebrafish, 12 stages, 39,505 cells) CytoTRACE v1 keeps a Kendall
+τ_b of 0.653 after rank residualization on gene count, against a floor of
+0.0247, and 0.288 after four primitives are removed at once. The verdict
+replicates on GSE112294, at 0.823. Most random gene sets pass the same test. Of
+1,000 sets of 200 genes, 78.5 percent clear the registered floor once gene count
+is removed. With four primitives removed the 97.5th percentile of those sets is
+0.118, and CytoTRACE sits above it. Depth sets its sign. CytoTRACE runs at
+Spearman −0.933 with stage on GSE106474 and +0.939 on GSE112294, and at −0.912
+and −0.920 once every cell is drawn down to 1,000 counts.
+
+### SCENT signalling entropy and CCAT each clear under one reading only
+
+SCENT's signalling entropy rate (SR) and CCAT share one primitive,
+`PCC(x, degree)`, computed here on STRING v12. On GSE106474 SR clears its floor
+under the registered reading, at 0.430 against 0.0311, and falls below it in its
+authors' direction, at −0.430 against 0.0326. CCAT is the reverse, at −0.221
+against 0.0115 and 0.221 against 0.0120. The signs repeat on GSE112294 and
+GSE113074, where SR reads 0.214 and 0.208 and CCAT −0.190 and −0.200. They
+reverse on the later zebrafish stages of GSE223922: SR's residual is −0.141 and
+CCAT's is 0.044.
+
 ## Random gene sets pass the same test
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/random-sets-phone.svg"><img src="docs/readme/random-sets.svg" width="820" alt="Nine potency scores against 1,000 random 200-gene sets on GSE106474 with four primitives removed: six sit above the sets' 97.5th percentile of +0.118, and of those CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. The same percentile is 0.090 to 0.136 on five staged series."></picture></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets.svg" width="820" alt="Nine potency scores against 1,000 random 200-gene sets on GSE106474 with four primitives removed: six sit above the sets' 97.5th percentile of +0.118, and of those CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. The same percentile is 0.090 to 0.136 on five staged series."></picture></a></p>
 
 78.5 percent of 1,000 random 200-gene sets keep stage ordering once gene count
 is removed, and 52.6 percent once four primitives are removed at once. On four
@@ -182,19 +241,26 @@ no score beats the random sets once four primitives are removed.
 | series | what it is | 97.5th percentile, four primitives removed |
 |---|---|---|
 | GSE113074 | *Xenopus*, 10 stages, 127,607 cells | +0.090 |
-| GSE169210 | mouse, an embryo-resolved series timed by its authors from transcription and size, 33,700 cells | +0.105 |
-| GSE223922 | zebrafish, 14 to 120 hpf, 40,108 cells in the first draw | +0.115 (second draw +0.118) |
+| [GSE169210](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE169210) | mouse, an embryo-resolved series timed by its authors from transcription and size, 33,700 cells | +0.105 |
+| [GSE223922](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE223922) | zebrafish, 14 to 120 hpf, 40,108 cells in the first draw | +0.115 (second draw +0.118) |
 | GSE106474 | zebrafish, 12 stages, 39,505 cells | +0.118 |
 | GSE112294 | zebrafish, 7 times, 36,749 cells | +0.136 |
 
-Registered before the run in `experiments/specificity/PREREG.md` and its
-dated amendments; results in `experiments/specificity/results/REPORT.md`,
-`REPORT_breadth.md` and `SCORECARD.md`.
+The two further series are those of
+[Sur et al. 2023](https://doi.org/10.1016/j.devcel.2023.11.001) (GSE223922) and
+[Mittnenzweig et al. 2021](https://doi.org/10.1016/j.cell.2021.04.004) (GSE169210).
+
+Registered before the run in
+[`experiments/specificity/PREREG.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/PREREG.md) and its
+dated amendments; results in
+[`REPORT.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/REPORT.md),
+[`REPORT_breadth.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/REPORT_breadth.md) and
+[`SCORECARD.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/SCORECARD.md).
 
 ## Paper
 
-*Pairwise correlation cannot tell you if a single-cell potency score adds
-biology: an own-baseline test and a field audit.* The PDF, 45 pages:
+*Random gene sets pass the test single-cell potency scores pass: five staged
+embryo series set the bar.* The PDF, 45 pages:
 [iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
 
 Its numbers are those of tag `preprint-2026-11-05`: commit `e44b9d8`, the
@@ -215,7 +281,7 @@ here and what does not.
 pip install own-baseline            # the diagnostic, the command and the null grid
 ```
 
-Or in the browser, nothing installed: [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb)
+Or in the browser, nothing installed: [`notebooks/quickstart.ipynb`](https://github.com/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb)
 builds a seeded fixture with a known answer and runs `check` on it,
 [open in Colab](https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb).
 
@@ -371,6 +437,9 @@ pip install own-baseline
 ownbaseline                         # the splash, and the four verbs
 ```
 
+`own-baseline` is the canonical name on PyPI. The alias package `iskakov`
+depends on it and installs the same command line under a second name, `iskakov`.
+
 For an isolated install that brings its own interpreter and puts the command on
 your PATH without touching a project environment:
 
@@ -437,7 +506,7 @@ From a checkout:
 
 ```bash
 pip install -e ".[full]"            # or: pip install -r requirements.txt
-python3 tests/run_tests.py          # 25 pass, 1 known defect (F-2), 0 fail
+python3 tests/run_tests.py          # 38 pass, 1 known defect (F-2), 0 fail
 python3 reproduce.py --self-test    # the whole reproduction chain, synthetic data
 ```
 
@@ -448,7 +517,7 @@ Both commands above pass in that environment, and `import own_baseline` works
 from outside the repository directory.
 
 The core diagnostic needs only numpy, scipy and scikit-learn: with just those
-three installed, 22 of the 25 tests pass and the 3 that do not are the ones
+three installed, 35 of the 38 tests pass and the 3 that do not are the ones
 constructing an `AnnData`. `pandas`, `anndata` and `matplotlib` come with the
 `[full]` extra and are needed by the score implementations, `reproduce.py` and
 the figures. `requirements.txt` pins the exact versions the audit ran on.
@@ -609,8 +678,8 @@ detail in the commit messages and in `tests/test_estimator.py`.
   column, with a side table set in 6.6pt type. Nothing about it survived
   reduction to a 3.18 in column. Figure 2 is now two variants built from the
   same rows: `fig2_body.pdf` at 3.18 in (`\begin{figure}`) carrying only the
-  seven scores measured on the ordinal, and `fig2_appendix.pdf` at 6.50 in
-  (`\begin{figure*}`) carrying all fourteen rows, the n / floor / verdict table
+  nine scores measured on the ordinal, and `fig2_appendix.pdf` at 6.50 in
+  (`\begin{figure*}`) carrying all seventeen rows, the n / floor / verdict table
   and the by-construction band. Figure 3 is 6.50 in for a reason the script
   measures and prints on every run: side by side in one column each panel gets
   1.03 in of plotting width, against 2.06 in for its own title and 1.38 in for
@@ -649,8 +718,8 @@ experiments/           every run script, verbatim, organized as it was run
   stage_gap/           Table A2 and Appendix B of the paper, checked against them
 figures/               the manuscript's figures, each value read from a run artefact
   make_paper_a_figures.py  reads data/run_record/ + the null-calibration grid
-  fig2_body.pdf        3.18 in, figure  - the 7 rows measured on the ordinal
-  fig2_appendix.pdf    6.50 in, figure* - all 14 rows, side table, band
+  fig2_body.pdf        3.18 in, figure  - the 9 rows measured on the ordinal
+  fig2_appendix.pdf    6.50 in, figure* - all 17 rows, side table, band
   fig3.pdf             6.50 in, figure* - the depth confound, two panels
   fig2_*_caption.txt   the caption generated for each variant
   deprecated/          the pre-2026-08-29 literal-only script, kept for tracing
@@ -667,33 +736,66 @@ machine.
 
 </details>
 
-## Scores (R packages)
+## Scores and their sources
 
 The audit ran published implementations wherever one existed: SCENT
-(`aet21/SCENT`, SR + CCAT), SLICE (`xu-lab/SLICE`), dpath (`gongx030/dpath`),
-ORIGINS (`danielasenraoka/ORIGINS`), NCG (`Xinzhe-Ni/NCG`). CytoTRACE v1 is a
+([`aet21/SCENT`](https://github.com/aet21/SCENT), SR + CCAT), SLICE ([`xu-lab/SLICE`](https://github.com/xu-lab/SLICE)), dpath ([`gongx030/dpath`](https://github.com/gongx030/dpath)),
+ORIGINS ([`danielasenraoka/ORIGINS`](https://github.com/danielasenraoka/ORIGINS)), NCG ([`Xinzhe-Ni/NCG`](https://github.com/Xinzhe-Ni/NCG)). CytoTRACE v1 is a
 port of the Gulati 2020 R algorithm. The SR, CCAT and ORIGINS **Python**
 implementations were checked against the R packages on a 500-cell subsample
 before use at scale, SR and CCAT to machine precision (Spearman 1.000,
 max |Δ| < 1e-13), ORIGINS to rank agreement only (Spearman 1.000).
 
+The fourteen unsupervised scores, and three rows outside that class, as the
+paper's audit table places them:
+
+| score | primitive | placement | source |
+|---|---|---|---|
+| CytoTRACE v1 | gene count | ordinal | [Gulati et al. 2020](https://doi.org/10.1126/science.aax0249) |
+| ORIGINS | `PCC(x, degree)` | ordinal | [Senra et al. 2022](https://doi.org/10.1016/j.mex.2022.101778) |
+| NCG | `PCC(x, degree)` | ordinal † | [Ni et al. 2022](https://doi.org/10.1109/TCBB.2021.3112951) |
+| SR, signalling entropy (SCENT) | `PCC(x, degree)` | ordinal | [Teschendorff and Enver 2017](https://doi.org/10.1038/ncomms15599) |
+| MCE | `PCC(x, degree)` | ordinal | [Shi et al. 2020](https://doi.org/10.1093/bib/bby093) |
+| SPIDE | - | no measurement | [Zheng et al. 2023](https://doi.org/10.1016/j.ymeth.2023.11.006) |
+| dpath | Shannon entropy | ordinal † | [Gong et al. 2017](https://doi.org/10.1038/ncomms14362) |
+| SLICE | Shannon entropy | ordinal † | [Guo et al. 2017](https://doi.org/10.1093/nar/gkw1278) |
+| scEnergy | - | no measurement | [Jin et al. 2018](https://doi.org/10.1093/bioinformatics/bty058) |
+| StemID | Shannon entropy | equal by construction | [Grün et al. 2016](https://doi.org/10.1016/j.stem.2016.05.010) |
+| cmEntropy | Shannon entropy, top 1,000 genes | equal by construction | [Kannan et al. 2021](https://doi.org/10.1371/journal.pcbi.1009305) |
+| CCAT | `PCC(x, degree)` | ordinal | [Teschendorff et al. 2021](https://doi.org/10.1093/bioinformatics/btaa987) |
+| StemFinder | cell-cycle score | ordinal | [Noller and Cahan 2024](https://doi.org/10.1093/bib/bbae536) |
+| StemSC | gene-pair order fraction | sorted atlases only | [Zheng et al. 2022](https://doi.org/10.1186/s13287-022-02803-5) |
+| mRNAsi | joint set | boundary row, trained | [Malta et al. 2018](https://doi.org/10.1016/j.cell.2018.03.034) |
+| FitDevo | joint set | boundary row, trained | [Zhang et al. 2022](https://doi.org/10.1093/bib/bbac293) |
+| CytoTRACE 2 | - | outside the class, supervised | [Kang et al. 2025](https://doi.org/10.1038/s41592-025-02857-2) |
+
+† on a fixed 3,000-cell subsample. The interaction scaffold is
+[STRING](https://string-db.org) v12.
+
 ## Citation
+
+Iskakov, D. (2026). Random gene sets pass the test single-cell potency scores
+pass: five staged embryo series set the bar. Preprint.
+https://iskakov.dev/papers/ownbaseline.pdf
 
 ```bibtex
 @misc{iskakov2026ownbaseline,
   author = {Iskakov, Damir},
-  title  = {Pairwise correlation cannot tell you if a single-cell potency score
-            adds biology: an own-baseline test and a field audit},
+  title  = {Random gene sets pass the test single-cell potency scores pass:
+            five staged embryo series set the bar},
   year   = {2026},
-  note   = {Preprint. Code and run records at tag preprint-2026-11-05},
-  url    = {https://github.com/IskakovDamir/ownbaseline}
+  note   = {Preprint. Code and run records at tag preprint-2026-11-05,
+            https://github.com/IskakovDamir/ownbaseline},
+  url    = {https://iskakov.dev/papers/ownbaseline.pdf}
 }
 ```
 
-`CITATION.cff` describes the software.
+[`CITATION.cff`](https://github.com/IskakovDamir/ownbaseline/blob/main/CITATION.cff) describes the software and names the paper as
+the preferred citation; [`codemeta.json`](https://github.com/IskakovDamir/ownbaseline/blob/main/codemeta.json) carries the same
+record for software archives.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](https://github.com/IskakovDamir/ownbaseline/blob/main/LICENSE).
 
 <p align="center"><sub>the terminals and the charts are drawn by <code>docs/readme/make_readme_art.py</code> · <a href="https://iskakov.dev/ownbaseline">iskakov.dev/ownbaseline</a></sub></p>

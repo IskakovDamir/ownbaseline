@@ -5,10 +5,18 @@
 <p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
 
 <p align="center">
-  <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
-  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?color=A855F7&label=pypi" alt="PyPI"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="Python 3.9+"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/IskakovDamir/ownbaseline/ci.yml?branch=main&label=tests&logo=githubactions&logoColor=white&style=flat-square&labelColor=141418" alt="tests"></a>
+  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/v/own-baseline?label=pypi&logo=pypi&logoColor=white&color=A855F7&style=flat-square&labelColor=141418" alt="PyPI"></a>
+  <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white&color=3776AB&style=flat-square&labelColor=141418" alt="Python versions"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-C7F23C?style=flat-square&labelColor=141418" alt="License: MIT"></a>
+<br>
+  <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white&style=flat-square&labelColor=141418" alt="the paper, PDF, 45 pages"></a>
+  <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00&style=flat-square&labelColor=141418" alt="Open in Colab"></a>
+  <a href="experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C?style=flat-square&labelColor=141418" alt="preregistered: 7 plans"></a>
+  <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C?style=flat-square&labelColor=141418" alt="reproduce.py self-test runs in CI"></a>
+  <a href="data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-3B3946?style=flat-square&labelColor=141418" alt="data: public GEO accessions"></a>
+  <a href="#known-defects"><img src="https://img.shields.io/badge/known%20defects-recorded%2C%20not%20patched-3B3946?style=flat-square&labelColor=141418" alt="known defects: recorded, not patched"></a>
+  <a href="CITATION.cff"><img src="https://img.shields.io/badge/cite-CITATION.cff-3B3946?style=flat-square&labelColor=141418" alt="cite: CITATION.cff"></a>
 </p>
 
 # own-baseline
@@ -151,6 +159,38 @@ of is open: a staged timecourse traces a developmental manifold, and a score
 tracking that manifold keeps skill whether or not it measures potency in any
 deeper sense.
 
+## Random gene sets pass the same test
+
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="docs/readme/random-sets-phone.svg"><img src="docs/readme/random-sets.svg" width="820" alt="Nine potency scores against 1,000 random 200-gene sets on GSE106474 with four primitives removed: six sit above the sets' 97.5th percentile of +0.118, and of those CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. The same percentile is 0.090 to 0.136 on five staged series."></picture></a></p>
+
+78.5 percent of 1,000 random 200-gene sets keep stage ordering once gene count
+is removed, and 52.6 percent once four primitives are removed at once. On four
+more series, in zebrafish, *Xenopus* and mouse, most random sets clear the floor
+on every primitive. Clearing the floor says that a score is not its primitive,
+and nothing more.
+
+With four primitives removed, the 97.5th percentile of the random sets sits at a
+Kendall τ_b of 0.09 to 0.14 on all five series. A score adds something to
+arbitrary genes only above that line.
+
+The evidence shrinks again when stage is tested over the embryo samples it was
+assigned to. Of the six scores that pass on cells, three hold over the 28
+samples of the first series, and CytoTRACE alone repeats on all three zebrafish
+series. On mouse embryos, which their authors timed in part from transcription,
+no score beats the random sets once four primitives are removed.
+
+| series | what it is | 97.5th percentile, four primitives removed |
+|---|---|---|
+| GSE113074 | *Xenopus*, 10 stages, 127,607 cells | +0.090 |
+| GSE169210 | mouse, an embryo-resolved series timed by its authors from transcription and size, 33,700 cells | +0.105 |
+| GSE223922 | zebrafish, 14 to 120 hpf, 40,108 cells in the first draw | +0.115 (second draw +0.118) |
+| GSE106474 | zebrafish, 12 stages, 39,505 cells | +0.118 |
+| GSE112294 | zebrafish, 7 times, 36,749 cells | +0.136 |
+
+Registered before the run in `experiments/specificity/PREREG.md` and its
+dated amendments; results in `experiments/specificity/results/REPORT.md`,
+`REPORT_breadth.md` and `SCORECARD.md`.
+
 ## Paper
 
 *Pairwise correlation cannot tell you if a single-cell potency score adds
@@ -174,6 +214,10 @@ here and what does not.
 ```bash
 pip install own-baseline            # the diagnostic, the command and the null grid
 ```
+
+Or in the browser, nothing installed: [`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb)
+builds a seeded fixture with a known answer and runs `check` on it,
+[open in Colab](https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb).
 
 For the audit, the figures and the reproduction chain, work from the
 repository:
@@ -512,6 +556,11 @@ anything. The two agree where both can run; `make_paper_a_figures.py
 - **It needs a score-independent ordinal.** A pseudotime derived from the same
   expression matrix is not one.
 - **It is calibrated on development and the scores are deployed on patients.**
+- **Most random gene sets clear the same floor.** A claim that a score carries
+  biology needs three things that correlation with labels does not supply:
+  random gene sets as negative controls, the sample as the unit of inference,
+  and equal sequencing depth. See
+  [Random gene sets pass the same test](#random-gene-sets-pass-the-same-test).
 
 ## Known defects
 
@@ -647,4 +696,4 @@ max |Δ| < 1e-13), ORIGINS to rank agreement only (Spearman 1.000).
 
 MIT, see [LICENSE](LICENSE).
 
-<p align="center"><sub>the terminals and the chart at the top are drawn by <code>docs/readme/make_readme_art.py</code> · <a href="https://iskakov.dev/ownbaseline">iskakov.dev/ownbaseline</a></sub></p>
+<p align="center"><sub>the terminals and the charts are drawn by <code>docs/readme/make_readme_art.py</code> · <a href="https://iskakov.dev/ownbaseline">iskakov.dev/ownbaseline</a></sub></p>

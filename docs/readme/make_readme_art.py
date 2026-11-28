@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import io
 import json
+import sys
 from html import escape
 from pathlib import Path
 
@@ -659,6 +660,269 @@ def _finish_audit(W, H, body, frames):
     return frame(W, H, label, css, body)
 
 
+# ------------------------------------------------------ random gene sets
+
+# experiments/specificity/results/SCORECARD.md and specificity_GSE106474.json:
+# conditional skill with all four primitives removed at once ("joint CS"),
+# against 1,000 random 200-gene sets residualised the same way on the same
+# cells. (score, joint CS, exceeds the sets' 97.5th, clears its own floor on
+# cells, holds over the 28 samples)
+RANDOM_ROWS = [
+    ("CytoTRACE v1",  0.288, True,  True,  True),
+    ("SCENT SR",      0.183, True,  True,  False),
+    ("StemFinder",    0.167, True,  True,  False),
+    ("ORIGINS",       0.156, True,  True,  True),
+    ("NCG †",         0.148, True,  True,  True),
+    ("dpath †",       0.134, True,  True,  False),
+    ("SLICE †",       0.105, False, False, None),
+    ("CCAT",         -0.029, False, False, None),
+    ("MCE",          -0.131, False, False, None),
+]
+# quantiles of the 1,000 sets' joint CS on GSE106474
+RANDOM_Q = {"0.025": -0.054, "0.25": -0.002, "0.5": 0.026, "0.75": 0.057, "0.975": 0.118}
+# the same 97.5th percentile on the five staged series
+RANDOM_975 = [("Xenopus", "GSE113074", 0.090), ("mouse", "GSE169210", 0.105),
+              ("zebrafish", "GSE223922", 0.115), ("zebrafish", "GSE106474", 0.118),
+              ("zebrafish", "GSE112294", 0.136)]
+
+
+def draw_random_sets(phone=False):
+    if phone:
+        W, PAD, FS, ROW, TOP = 400, 18, 12.0, 52, 178
+        X0, X1 = 18, 382
+    else:
+        W, PAD, FS, ROW, TOP = 820, 24, 12.5, 30, 132
+        X0, X1 = 170, 520
+    CW = FS * 0.6
+    LO, HI = -0.20, 0.32
+    UNIT = (X1 - X0) / (HI - LO)
+
+    def X(v):
+        return X0 + (v - LO) * UNIT
+
+    tl = Timeline(period=13.0, fade=0.3, rise=3.0)
+    body = []
+    fs = f' font-size="{FS}"'
+    fss = f' font-size="{FS * 0.88:.2f}"'
+
+    def grow(name, t0, t1, axis, ox, oy):
+        tl.frames[name] = (
+            f"@keyframes {name}{{0%,{tl.pct(t0)}{{transform:scale{axis}(0)}}"
+            f"{tl.pct(t1)},100%{{transform:scale{axis}(1)}}}}\n"
+            f".{name}{{transform-box:view-box;transform-origin:{ox:.2f}px {oy:.2f}px;"
+            f"animation:{name} {tl.period}s infinite cubic-bezier(.2,.7,.2,1)}}\n")
+        return name
+
+    # header
+    body.append(text_el(PAD, 38, "▌", "ac", f' font-size="{FS + 1}"'))
+    body.append(text_el(PAD + 2 * CW, 38, "against random gene sets", "ac b",
+                        f' font-size="{FS + 1}"'))
+    if phone:
+        body.append(text_el(PAD, 60, "GSE106474 · four primitives removed at once", "d", fss))
+        body.append(text_el(PAD, 86, "band: 1,000 random 200-gene sets on the", "d", fss))
+        body.append(text_el(PAD, 102, "same cells, 2.5th to 97.5th percentile", "d", fss))
+    else:
+        body.append(text_el(PAD + 29 * CW, 38, "GSE106474 · four primitives removed at once",
+                            "d", fs))
+        body.append(text_el(PAD, 64, "Kendall τ_b of what is left. The band: 1,000 random "
+                            "200-gene sets on the same cells, 2.5th to 97.5th percentile.",
+                            "d", fss))
+
+    n = len(RANDOM_ROWS)
+    if phone:
+        band_top, band_bot = TOP - 6, TOP + n * ROW - 6
+    else:
+        band_top, band_bot = TOP - 14, TOP + n * ROW - 10
+
+    # the band of random sets, sweeping open from its 2.5th percentile. On a
+    # phone the rows interleave with text, so band and line are drawn per row.
+    q = RANDOM_Q
+    if phone:
+        spans = [(TOP + i * ROW + 4 - 11, TOP + i * ROW + 4 + 11) for i in range(n)]
+    else:
+        spans = [(band_top, band_bot)]
+    g_band = grow("band", 0.3, 1.2, "X", X(q["0.025"]), band_top)
+    x975 = X(q["0.975"])
+    g_line = grow("l975", 1.1, 1.8, "Y", x975, band_top)
+    for y0, y1 in spans:
+        h = y1 - y0
+        body.append(f'<g class="{g_band}">'
+                    f'<rect x="{X(q["0.025"]):.2f}" y="{y0}" width="{X(q["0.975"]) - X(q["0.025"]):.2f}" '
+                    f'height="{h}" fill="#FFFFFF" fill-opacity=".045"/>'
+                    f'<rect x="{X(q["0.25"]):.2f}" y="{y0}" width="{X(q["0.75"]) - X(q["0.25"]):.2f}" '
+                    f'height="{h}" fill="#FFFFFF" fill-opacity=".06"/>'
+                    f'<line x1="{X(q["0.5"]):.2f}" y1="{y0}" x2="{X(q["0.5"]):.2f}" y2="{y1}" '
+                    f'stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 3"/></g>')
+        body.append(f'<line x1="{X(0):.2f}" y1="{y0}" x2="{X(0):.2f}" y2="{y1}" '
+                    f'stroke="#FFFFFF" stroke-opacity=".16"/>')
+        body.append(f'<rect class="{g_line}" x="{x975 - 1:.2f}" y="{y0}" width="2" '
+                    f'height="{h}" fill="{VOLT}"/>')
+    lab = "97.5th +0.118"
+    ly = band_top - 8
+    if phone:
+        # a legend line instead of a label over the rows
+        body.append(f'<g class="{tl.appear(1.6)}">'
+                    f'<rect x="{PAD + 5}" y="{128 - 10}" width="2" height="12" fill="{VOLT}"/>' +
+                    text_el(PAD + 18, 128, "97.5th percentile of the sets, +0.118", "", fss) +
+                    "</g>")
+    else:
+        body.append(f'<g class="{tl.appear(1.6)}">' +
+                    text_el(x975 - len(lab) * CW * 0.88 / 2, ly, lab, "vo b", fss) + "</g>")
+
+    # column heads
+    if not phone:
+        hx1, hx2 = X1 + 34, X1 + 34 + 15 * CW
+        body.append(text_el(hx1, ly, "beats random", "d", fss))
+        body.append(text_el(hx2, ly, "holds over 28 samples", "d", fss))
+    for i, (name, v, beats, clears, holds) in enumerate(RANDOM_ROWS):
+        if phone:
+            ny = TOP + i * ROW - 22
+            yc = TOP + i * ROW + 4
+        else:
+            ny = yc = TOP + i * ROW
+        t = 1.9 + 0.09 * i
+        col = ACCENT if beats else MUTED
+        body.append(text_el(PAD, ny + (0 if phone else 4), name, "b" if beats else "b d", fs))
+        # lollipop from zero to the value
+        x = X(v)
+        stem = grow(f"st{i}", t, t + 0.55, "X", X(0), yc)
+        body.append(f'<rect class="{stem}" x="{min(X(0), x):.2f}" y="{yc - 1:.2f}" '
+                    f'width="{abs(x - X(0)):.2f}" height="2" fill="{col}" fill-opacity=".7"/>')
+        tl_dot = tl.appear(t + 0.45, rise=0)
+        body.append(f'<circle class="{tl_dot}" cx="{x:.2f}" cy="{yc:.2f}" r="5" fill="{col}"/>')
+        val = f"{_num(v)}"
+        cls_r = tl.appear(t + 0.55)
+        if phone:
+            hold = ("holds over 28 samples" if holds else "not over 28 samples") if clears \
+                else "below its own floor"
+            right = f"{val}  " + ("beats random" if beats else "within random")
+            body.append(f'<g class="{cls_r}">' +
+                        text_el(W - PAD - len(right) * CW, ny, val, "" if beats else "d", fs) +
+                        text_el(W - PAD - (len(right) - len(val) - 2) * CW, ny,
+                                right[len(val) + 2:], "vo b" if beats else "d", fs) +
+                        text_el(PAD, ny + 14, hold, "d", fss) + "</g>")
+        else:
+            body.append(f'<g class="{cls_r}">' +
+                        # right of the dot above the line, left of it below
+                        text_el(x + (10 if v >= q["0.975"] else -10 - len(val) * CW * 0.88),
+                                yc + 4,
+                                val, "" if beats else "d", fss) +
+                        text_el(hx1, yc + 4, "yes" if beats else "no",
+                                "vo b" if beats else "d", fs) +
+                        text_el(hx2, yc + 4,
+                                ("yes" if holds else "no") if clears else "– below floor",
+                                "vo b" if holds else "d", fs) + "</g>")
+
+    # axis
+    ay = band_bot + 16
+    for v in (-0.2, -0.1, 0.0, 0.1, 0.2, 0.3):
+        lab = _num(v, 1) if v else "0"
+        body.append(text_el(X(v) - len(lab) * CW * 0.8 / 2, ay, lab, "d",
+                            f' font-size="{FS * 0.8:.2f}"'))
+
+    # the same line on five series
+    sy = ay + (34 if phone else 30)
+    t5 = 3.2
+    body.append(f'<g class="{tl.appear(t5)}">' +
+                text_el(PAD, sy, "the same 97.5th line on five staged series", "d", fss) +
+                "</g>")
+    ty = sy + 16
+    body.append(f'<line x1="{X(0.08):.2f}" y1="{ty}" x2="{X(0.15):.2f}" y2="{ty}" '
+                f'stroke="#FFFFFF" stroke-opacity=".18" class="{tl.appear(t5)}"/>')
+    for k, (sp, acc, v) in enumerate(RANDOM_975):
+        body.append(f'<rect class="{tl.appear(t5 + 0.12 * (k + 1), rise=-4)}" '
+                    f'x="{X(v) - 1:.2f}" y="{ty - 7}" width="2" height="14" fill="{VOLT}"/>')
+    rng = "0.090 to 0.136: Xenopus, mouse, three zebrafish"
+    if phone:
+        body.append(f'<g class="{tl.appear(t5 + 0.8)}">' +
+                    text_el(PAD, ty + 26, rng, "", fss) + "</g>")
+        fy = ty + 56
+    else:
+        body.append(f'<g class="{tl.appear(t5 + 0.8)}">' +
+                    text_el(X(0.15) + 14, ty + 4, rng, "", fss) + "</g>")
+        fy = ty + 36
+    note = "† 3,000-cell subsample · experiments/specificity/results/SCORECARD.md"
+    if phone:
+        body.append(text_el(PAD, fy, "† 3,000-cell subsample", "d", fss))
+        body.append(text_el(PAD, fy + 17, "experiments/specificity/results", "d", fss))
+        fy += 40
+        body.append(text_el(PAD, fy, URL, "ch", fss))
+        body.append('<g class="nudge">' + text_el(PAD + (len(URL) + 1) * CW * 0.88, fy, "↗",
+                                                  "vo", fss) + "</g>")
+    else:
+        body.append(text_el(PAD, fy, note, "d", fss))
+        body.append(text_el(W - PAD - len(URL + " ↗") * CW * 0.88, fy, URL, "ch", fss))
+        body.append('<g class="nudge">' + text_el(W - PAD - CW * 0.88, fy, "↗", "vo", fss) +
+                    "</g>")
+    H = int(fy + 24)
+
+    import re
+    visible = "".join(re.findall(r">([^<]+)<", "".join(body)))
+    css = (font_css(visible + "0123456789.−") + COMMON_CSS + tl.css(hold_until=tl.period - 1.0)
+           )
+    label = ("Nine potency scores against 1,000 random 200-gene sets on GSE106474, with all "
+             "four primitives removed: six sit above the sets' 97.5th percentile (+0.118); "
+             "of those, CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. "
+             "The same percentile is 0.090 to 0.136 on five staged series.")
+    return frame(W, H, label, css, ['<g class="cyc">'] + body + ["</g>"])
+
+
+# ------------------------------------------------------- social preview
+
+def draw_social(cap):
+    """
+    1280 x 640, still. GitHub shows it when the repository link is shared.
+    Rasterise with: python3 docs/readme/make_readme_art.py --png
+    """
+    W, H, PAD = 1280, 640, 88
+    rows = [l for l in cap["splash"] if any("█" in s for s, _ in runs(l))]
+    CELL = 15.0
+    RH = 30.0
+    body = [f'<rect width="{W}" height="{H}" fill="{BG}"/>']
+    y0 = 92
+    for r, line in enumerate(rows):
+        col = 0
+        for s, st in runs(line):
+            color = VOLT if "v" in st else ACCENT
+            for c in s:
+                if c == "█":
+                    body.append(f'<rect x="{PAD + (col - 2) * CELL:.1f}" y="{y0 + r * RH:.1f}" '
+                                f'width="{CELL + 0.4:.1f}" height="{RH * 0.86:.1f}" fill="{color}"/>')
+                col += 1
+    ty = y0 + len(rows) * RH + 70
+    body.append(text_el(PAD, ty, "does your score beat its own baseline?", "b",
+                        ' font-size="40"'))
+    body.append(text_el(PAD, ty + 50, "a residualization test for single-cell potency scores, "
+                        "and an audit of fourteen", "d", ' font-size="22"'))
+    fy = H - 56
+    body.append(text_el(PAD, fy, URL, "vo b", ' font-size="24"'))
+    body.append(text_el(PAD + (len(URL) + 1) * 14.4, fy, "↗", "vo", ' font-size="24"'))
+    right = "pip install own-baseline"
+    body.append(text_el(W - PAD - len(right) * 14.4, fy, right, "d", ' font-size="24"'))
+    import re
+    visible = "".join(re.findall(r">([^<]+)<", "".join(body)))
+    css = font_css(visible) + COMMON_CSS
+    label = "own-baseline: does your score beat its own baseline?"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+            f'viewBox="0 0 {W} {H}" role="img" aria-label="{label}"><title>{label}</title>'
+            f"<style>{css}</style>" + "".join(body) + "</svg>\n")
+
+
+def rasterise(svg_path: Path, png_path: Path, w: int, h: int):
+    """Headless Chrome, the one renderer that handles the embedded font and CSS."""
+    import subprocess
+    import tempfile
+    chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    with tempfile.TemporaryDirectory() as d:
+        page = Path(d) / "p.html"
+        page.write_text(f'<html><body style="margin:0"><img src="{svg_path.as_uri()}" '
+                        f'width="{w}" height="{h}"></body></html>')
+        subprocess.run([chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                        "--force-device-scale-factor=1", f"--window-size={w},{h}",
+                        f"--screenshot={png_path}", page.as_uri()],
+                       check=True, capture_output=True)
+
+
 # ------------------------------------------------------------------ links
 
 def draw_link(label, sub=None):
@@ -692,6 +956,9 @@ def main():
         "splash-phone.svg": draw_splash(cap, phone=True),
         "check-phone.svg": draw_check(cap, phone=True),
         "audit-phone.svg": draw_audit(phone=True),
+        "random-sets.svg": draw_random_sets(),
+        "random-sets-phone.svg": draw_random_sets(phone=True),
+        "social.svg": draw_social(cap),
         "link-site.svg": draw_link("iskakov.dev/ownbaseline"),
         "link-paper.svg": draw_link("the paper", "pdf, 45 pages"),
         "link-pypi.svg": draw_link("pip install own-baseline"),
@@ -699,6 +966,9 @@ def main():
     for name, svg in outputs.items():
         (OUT / name).write_text(svg)
         print(f"{name:18s} {len(svg) / 1024:6.1f} KB")
+    if "--png" in sys.argv:
+        rasterise(OUT / "social.svg", OUT / "social-preview.png", 1280, 640)
+        print("social-preview.png, upload it in Settings > General > Social preview")
 
 
 if __name__ == "__main__":

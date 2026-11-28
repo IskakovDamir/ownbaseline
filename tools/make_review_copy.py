@@ -41,7 +41,9 @@ TEXT_SUFFIXES = {".py", ".md", ".txt", ".toml", ".cfg", ".yml", ".yaml", ".R",
 # a description of the author. CITATION.cff is left out because it is nothing
 # else: name, handle, personal domain. Scrubbing it would leave valid YAML
 # claiming the software has no author, which is worse than not shipping it.
-SKIP_PREFIXES = (".github/", "tools/make_review_copy.py", "CITATION.cff")
+# codemeta.json is the same record in JSON-LD and is left out with it.
+SKIP_PREFIXES = (".github/", "tools/make_review_copy.py", "CITATION.cff",
+                 "codemeta.json")
 
 WITHHELD = "[repository URL withheld for review]"
 

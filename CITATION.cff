@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using these metadata."
+message: "If you use this software, please cite the paper named under preferred-citation."
 title: own-baseline
 abstract: >-
   A single-cell potency or stemness score is usually validated by correlating it
@@ -14,10 +14,12 @@ type: software
 authors:
   - family-names: Iskakov
     given-names: Damir
+    affiliation: Independent Researcher
 version: 0.2.2
 date-released: "2026-09-05"
 license: MIT
 repository-code: "https://github.com/IskakovDamir/ownbaseline"
+repository-artifact: "https://pypi.org/project/own-baseline/"
 url: "https://iskakov.dev/ownbaseline"
 keywords:
   - single-cell
@@ -29,3 +31,93 @@ keywords:
   - null-calibration
   - CytoTRACE
   - SCENT
+  - CCAT
+  - signalling-entropy
+  - random-gene-sets
+  - negative-control
+preferred-citation:
+  type: unpublished
+  title: "Random gene sets pass the test single-cell potency scores pass: five staged embryo series set the bar"
+  authors:
+    - family-names: Iskakov
+      given-names: Damir
+      affiliation: Independent Researcher
+  year: 2026
+  month: 11
+  status: preprint
+  notes: "Preprint"
+  url: "https://iskakov.dev/papers/ownbaseline.pdf"
+references:
+  - type: article
+    authors:
+      - family-names: "Gulati"
+        given-names: "Gunsagar S."
+      - family-names: "Sikandar"
+        given-names: "Shaheen S."
+      - family-names: "Wesche"
+        given-names: "Daniel J."
+      - family-names: "Manjunath"
+        given-names: "Anoop"
+      - family-names: "Bharadwaj"
+        given-names: "Anjan"
+      - family-names: "Berger"
+        given-names: "Mark J."
+      - family-names: "Ilagan"
+        given-names: "Francisco"
+      - family-names: "Kuo"
+        given-names: "Angera H."
+      - family-names: "Hsieh"
+        given-names: "Robert W."
+      - family-names: "Cai"
+        given-names: "Shang"
+      - family-names: "Zabala"
+        given-names: "Maider"
+      - family-names: "Scheeren"
+        given-names: "Ferenc A."
+      - family-names: "Lobo"
+        given-names: "Neethan A."
+      - family-names: "Qian"
+        given-names: "Dalong"
+      - family-names: "Yu"
+        given-names: "Feiqiao B."
+      - family-names: "Dirbas"
+        given-names: "Frederick M."
+      - family-names: "Clarke"
+        given-names: "Michael F."
+      - family-names: "Newman"
+        given-names: "Aaron M."
+    title: "Single-cell transcriptional diversity is a hallmark of developmental potential"
+    journal: "Science"
+    year: 2020
+    volume: 367
+    issue: "6476"
+    doi: "10.1126/science.aax0249"
+  - type: article
+    authors:
+      - family-names: "Teschendorff"
+        given-names: "Andrew E."
+      - family-names: "Enver"
+        given-names: "Tariq"
+    title: "Single-cell entropy for accurate estimation of differentiation potency from a cell's transcriptome"
+    journal: "Nature Communications"
+    year: 2017
+    volume: 8
+    doi: "10.1038/ncomms15599"
+  - type: article
+    authors:
+      - family-names: "Teschendorff"
+        given-names: "Andrew E."
+      - family-names: "Maity"
+        given-names: "Alok K."
+      - family-names: "Hu"
+        given-names: "Xue"
+      - family-names: "Chen"
+        given-names: "Weiyan"
+      - family-names: "Lechner"
+        given-names: "Matthias"
+    title: "Ultra-fast scalable estimation of single-cell differentiation potency from scRNA-Seq data"
+    journal: "Bioinformatics"
+    year: 2021
+    volume: 37
+    issue: "11"
+    doi: "10.1093/bioinformatics/btaa987"

@@ -642,6 +642,15 @@ def test_the_declared_version_matches_the_one_pip_resolves():
         assert c.group(1) == m.group(1), (
             f"CITATION.cff says {c.group(1)}, pyproject.toml says {m.group(1)}")
 
+    # A fourth: codemeta.json, which software archives read. It leaves the
+    # review copy together with CITATION.cff, so its absence is a skip too.
+    cm = pj.parent / "codemeta.json"
+    if cm.is_file():
+        import json
+        v = json.loads(cm.read_text()).get("version")
+        assert v == m.group(1), (
+            f"codemeta.json says {v}, pyproject.toml says {m.group(1)}")
+
 
 def test_the_author_line_lives_in_exactly_one_place():
     """

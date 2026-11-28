@@ -5,12 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "own-baseline"
 version = "0.2.2"
-description = "Does a single-cell potency score add anything beyond its own low-order primitive?"
+description = "Tests whether a single-cell potency or stemness score, such as CytoTRACE, SCENT signalling entropy or CCAT, orders cells beyond its own low-order primitive, against a measured null floor."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
 keywords = ["single-cell", "scRNA-seq", "potency", "stemness", "benchmarking",
-            "incremental-validity", "null-calibration", "CytoTRACE", "SCENT"]
+            "incremental-validity", "null-calibration", "CytoTRACE", "SCENT",
+            "CCAT", "signalling-entropy", "random-gene-sets", "negative-control"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
@@ -35,7 +36,9 @@ full = ["pandas>=2.0", "anndata>=0.10", "matplotlib>=3.7"]
 ownbaseline = "own_baseline.cli:main"
 
 [project.urls]
-Documentation = "https://iskakov.dev/ownbaseline"
+Homepage = "https://iskakov.dev/ownbaseline"
+Documentation = "https://github.com/IskakovDamir/ownbaseline/blob/main/docs/interpreting.md"
+Paper = "https://iskakov.dev/papers/ownbaseline.pdf"
 Repository = "https://github.com/IskakovDamir/ownbaseline"
 Issues = "https://github.com/IskakovDamir/ownbaseline/issues"
 

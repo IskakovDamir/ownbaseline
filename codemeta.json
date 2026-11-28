@@ -1,0 +1,70 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "own-baseline",
+  "description": "Tests whether a single-cell potency or stemness score, such as CytoTRACE, SCENT signalling entropy or CCAT, orders cells beyond its own low-order primitive, against a measured null floor.",
+  "version": "0.2.2",
+  "dateModified": "2026-09-05",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Damir",
+      "familyName": "Iskakov"
+    }
+  ],
+  "codeRepository": "https://github.com/IskakovDamir/ownbaseline",
+  "url": "https://iskakov.dev/ownbaseline",
+  "downloadUrl": "https://pypi.org/project/own-baseline/",
+  "issueTracker": "https://github.com/IskakovDamir/ownbaseline/issues",
+  "readme": "https://github.com/IskakovDamir/ownbaseline/blob/main/README.md",
+  "continuousIntegration": "https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml",
+  "license": "https://spdx.org/licenses/MIT",
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >= 3.9",
+  "softwareRequirements": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "numpy",
+      "version": ">=1.24"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "scipy",
+      "version": ">=1.10"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "scikit-learn",
+      "version": ">=1.2"
+    }
+  ],
+  "keywords": [
+    "single-cell",
+    "scRNA-seq",
+    "potency",
+    "stemness",
+    "benchmarking",
+    "incremental-validity",
+    "null-calibration",
+    "CytoTRACE",
+    "SCENT",
+    "CCAT",
+    "signalling-entropy",
+    "random-gene-sets",
+    "negative-control"
+  ],
+  "developmentStatus": "https://www.repostatus.org/#active",
+  "referencePublication": {
+    "@type": "schema:ScholarlyArticle",
+    "name": "Random gene sets pass the test single-cell potency scores pass: five staged embryo series set the bar",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Damir",
+        "familyName": "Iskakov"
+      }
+    ],
+    "datePublished": "2026-11",
+    "url": "https://iskakov.dev/papers/ownbaseline.pdf"
+  }
+}

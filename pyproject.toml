@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "own-baseline"
-version = "0.2.3"
+version = "0.2.4"
 description = "Tests whether a single-cell potency or stemness score, such as CytoTRACE, SCENT signalling entropy or CCAT, orders cells beyond its own low-order primitive, against a measured null floor."
 readme = "README.md"
 license = { file = "LICENSE" }

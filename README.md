@@ -670,10 +670,11 @@ detail in the commit messages and in `tests/test_estimator.py`.
   `tests/test_estimator.py::test_exact_monotone_function_of_primitive_has_zero_conditional_skill`
   (expected failure) and by four tests in `tests/test_cli.py`.
 - **`conditional_null` answered on inputs it could not read, fixed 2026-11-29.**
-  The five cases are in 0.2.3 on PyPI. One NaN in a covariate gave every rank
-  of that vector NaN, the boosted fit read the column as missing, and `gcm()`
-  returned the T of no covariate: on a score that is its primitive plus noise,
-  0.17 became 7.49 and cleared (scikit-learn 1.7.2; 1.9.1 raises by accident).
+  The five cases are in 0.2.3 on PyPI and are fixed in 0.2.4. One NaN in a
+  covariate gave every rank of that vector NaN, the boosted fit read the column
+  as missing, and `gcm()` returned the T of no covariate: on a score that is
+  its primitive plus noise, 0.17 became 7.49 and cleared (scikit-learn 1.7.2;
+  1.9.1 raises by accident).
   `permutation_floor()` had no guard for F-2: for `exp(p / 2)` it returned
   −0.568 under the least-squares residual and cleared its floor under the
   stratum mean, 0.063 against 0.032. A misspelt `residual` was computed as

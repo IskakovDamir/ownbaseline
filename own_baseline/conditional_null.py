@@ -30,7 +30,6 @@ from scipy.stats import rankdata, spearmanr
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.isotonic import IsotonicRegression
 
-from .cli import DEBRIS_RATIO, residual_scale
 from .conditional_skill import align, kang_taub, rank_resid_multi
 
 SEED = 42
@@ -48,15 +47,15 @@ def m_for(n):
 
 def as_vector(x, name):
     a = np.asarray(x, dtype=float)
-    if a.ndim == 2 and a.shape[1] == 1:
-        a = a[:, 0]
+    if a.ndim == 2 and 1 in a.shape:
+        a = a.ravel()
     if a.ndim != 1:
         raise ValueError(f"{name} must hold one value per cell, got shape {a.shape}")
     return a
 
 
-def as_covariates(primitives):
-    """One vector, a sequence of vectors, the columns of an (n, k) array or the values of a dict, as vectors."""
+def as_covariates(primitives, n):
+    """One vector, a sequence of vectors, a 2-D array or the values of a dict, as vectors of n cells."""
     if isinstance(primitives, dict):
         primitives = list(primitives.values())
     if isinstance(primitives, (list, tuple)) and len(primitives) and np.ndim(primitives[0]) == 0:
@@ -64,34 +63,41 @@ def as_covariates(primitives):
     if isinstance(primitives, (list, tuple)):
         return [as_vector(c, "each primitive") for c in primitives]
     a = np.asarray(primitives, dtype=float)
-    if a.ndim == 2:
+    if a.ndim != 2:
+        return [as_vector(a, "primitives")]
+    if a.shape[1] == n:             # one row per primitive, as conditional_skill reads a 2-D array
+        return list(a)
+    if a.shape[0] == n:
         return [a[:, j] for j in range(a.shape[1])]
-    return [as_vector(a, "primitives")]
+    raise ValueError(f"primitives has shape {a.shape} for {n} cells; give one row or one column per primitive")
 
 
 def checked(score, ordinal, primitives):
     """
-    Score, ordinal and covariates as finite vectors of one length, or a ValueError.
+    Score, ordinal and covariates as vectors of one length holding no NaN, or a ValueError.
 
-    A non-finite value is refused and not dropped. rankdata hands one NaN to every rank of
-    its vector, the boosted fit reads a column of NaN as missing, and gcm() then returned
-    the T of no covariate at all: a score that was its primitive plus noise cleared.
+    A NaN is refused and not dropped. rankdata hands one NaN to every rank of its vector,
+    the boosted fit reads a column of NaN as missing, and gcm() then returned the T of no
+    covariate at all: a score that was its primitive plus noise cleared. An infinity is
+    read as before, as the extreme rank.
     """
-    s, o, covs = as_vector(score, "score"), as_vector(ordinal, "ordinal"), as_covariates(primitives)
+    s, o = as_vector(score, "score"), as_vector(ordinal, "ordinal")
+    covs = as_covariates(primitives, len(s))
     if not covs:
         raise ValueError("no primitive given")
-    lengths = [len(s), len(o), *(len(c) for c in covs)]
-    if len(set(lengths)) > 1:
-        raise ValueError(f"score, ordinal and primitives must hold one value per cell, got lengths {lengths}")
-    bad = ~np.isfinite(np.column_stack([s, o, *covs])).all(axis=1)
+    lengths = sorted({len(c) for c in covs})
+    if len(o) != len(s) or lengths != [len(s)]:
+        raise ValueError("score, ordinal and primitives must hold one value per cell: "
+                         f"score {len(s)}, ordinal {len(o)}, {len(covs)} primitives of length {lengths}")
+    bad = np.isnan(np.column_stack([s, o, *covs])).any(axis=1)
     if bad.any():
-        raise ValueError(f"{int(bad.sum())} of {len(s)} cells hold a non-finite score, ordinal or primitive; "
+        raise ValueError(f"{int(bad.sum())} of {len(s)} cells hold a NaN in the score, the ordinal or a primitive; "
                          "drop them first, as `ownbaseline check` does")
     return s, o, covs
 
 
 def as_key(key):
-    return (key,) if np.ndim(key) == 0 else tuple(key)
+    return (key,) if isinstance(key, (int, np.integer)) else tuple(key)
 
 
 def strata_1d(p, m, rng):
@@ -124,11 +130,11 @@ def gcm(score, ordinal, primitives, *, key=(0,), polarity=None):
     threshold is 3.5 and not 1.96: at k = 4 and large n the boosted fits leave a little of a
     curve behind and T drifts upward, to a mean of 1.45 in the worst calibration case.
 
-    primitives is one (n,) vector, a sequence of them, the columns of an (n, k) array or the
-    values of a dict. Every input must be finite. The calibration ran at n = 3,000 and
-    39,505 (experiments/conditional_null/PREREG.md); nothing smaller was measured. A
-    ValueError is raised where a training fold is too small for the boosted fit to split
-    at all, since T would then test the unconditional association.
+    primitives is one (n,) vector, a sequence of them, a 2-D array with one row or one
+    column per primitive, or the values of a dict. A NaN in any input raises a ValueError.
+    So does a training fold too small for the boosted fit to split, since that fold would
+    be predicted by its mean. The calibration ran at n = 3,000 and 39,505
+    (experiments/conditional_null/PREREG.md); nothing smaller was measured.
     """
     s, o, covs = checked(score, ordinal, primitives)
     X = np.column_stack([rankdata(c) for c in covs])
@@ -189,7 +195,8 @@ def permutation_floor(score, ordinal, primitives, *, residual="linear", m=None, 
     Parameters
     ----------
     score, ordinal : (n,) arrays, finite
-    primitives : (n,) array, or a one-element sequence, an (n, 1) array or a one-entry dict
+    primitives : (n,) array, or a one-element sequence, a one-column or one-row array, or
+        a one-entry dict
     residual : "linear", the registered fit; "stratum_mean", which also removes a
         non-monotone trace; "isotonic"
     m : cells per stratum, default m_for(n)
@@ -199,24 +206,27 @@ def permutation_floor(score, ordinal, primitives, *, residual="linear", m=None, 
     Returns a dict with value, floor (the 97.5th percentile of the draws), clears,
     null_mean, m and strata.
 
-    Where the score is a rank-preserving function of the primitive, its conditional skill
+    Where the score's ranks are the primitive's, in either direction, its conditional skill
     is zero by construction and the least-squares residual is rounding debris (defect F-2).
     No value is reported then, under any residual: value and floor are None, clears is
     False, and refused says why, as `ownbaseline check` does. The test is the one check
-    applies, own_baseline.cli.residual_scale below DEBRIS_RATIO.
+    applies, own_baseline.cli.residual_scale below DEBRIS_RATIO, and it catches exact rank
+    agreement only. One tie is enough to pass it: the residual is then no longer debris,
+    the score is read, and a monotone function of the primitive can clear.
 
-    A ValueError is raised for a non-finite input, an unknown residual, and cells that make
-    a single stratum, where a draw would permute the score across all cells and condition
-    on nothing. The calibration ran at n = 3,000 and 39,505 and at rank correlations of 0.5
-    and 0.9 between score and primitive (experiments/conditional_null/PREREG.md).
+    A ValueError is raised for a NaN, an unknown residual, and cells that make a single
+    stratum, where a draw would permute the score across all cells and condition on
+    nothing. The calibration ran at n = 3,000 and 39,505 with the rho parameter at 0.5 and
+    0.9 (experiments/conditional_null/PREREG.md).
     """
+    from .cli import DEBRIS_RATIO, residual_scale    # not at the top: cli reads the terminal on import
     s, o, covs = checked(score, ordinal, primitives)
     if len(covs) > 1:
         raise ValueError("strata were calibrated for one primitive; use gcm() for several")
     if residual not in RESIDUALS:
         raise ValueError(f"residual must be one of {RESIDUALS}, got {residual!r}")
-    if n_draws < 1 or (m is not None and m < 1):
-        raise ValueError("n_draws and m must be at least 1")
+    if n_draws < 1 or (m is not None and m < 0):
+        raise ValueError("n_draws must be at least 1 and m positive")
     key = as_key(key)
     m = m or m_for(len(s))
     labels = strata_1d(covs[0], m, rng_for(2, *key))
@@ -227,7 +237,7 @@ def permutation_floor(score, ordinal, primitives, *, residual="linear", m=None, 
     ratio, _ = residual_scale(align(s, o), covs)
     if ratio < DEBRIS_RATIO:
         return {"value": None, "floor": None, "clears": False, "null_mean": None, "m": m, "strata": strata,
-                "n_draws": n_draws, "residual": residual, "residual_scale": ratio,
+                "n_draws": 0, "residual": residual, "residual_scale": ratio,
                 "refused": ("the score is a rank-preserving function of this primitive: its largest rank "
                             "residual is {:.1f} times the arithmetic noise floor, where a real residual is "
                             "around 1e14. Its conditional skill is zero by construction.").format(ratio)}

@@ -674,19 +674,26 @@ detail in the commit messages and in `tests/test_estimator.py`.
   covariate gave every rank of that vector NaN, the boosted fit read the column
   as missing, and `gcm()` returned the T of no covariate: on a score that is
   its primitive plus noise, 0.17 became 7.49 and cleared (scikit-learn 1.7.2;
-  1.9.1 raises by accident).
-  `permutation_floor()` had no guard for F-2: for `exp(p / 2)` it returned
-  −0.568 under the least-squares residual and cleared its floor under the
-  stratum mean, 0.063 against 0.032. A misspelt `residual` was computed as
-  `stratum_mean` and returned under the name asked for. With 45 cells `gcm()`
-  makes no split and cleared at T = 4.02, and one stratum permutes the score
-  across all cells. A list of numbers, an `(n, k)` array, a dict and an integer
-  `key` failed inside numpy. The first four now raise `ValueError`, except the
-  rank-preserving score, where `permutation_floor()` reports no value as
-  `ownbaseline check` does; the shapes are read. On valid input every number is
-  unchanged: 250 results from 0.2.3 and from the fixed module agree to the
-  last digit. Below 3,000 cells `gcm()` was never calibrated. Pinned by five
-  tests in `tests/test_estimator.py`.
+  1.9.1 raises by accident). `permutation_floor()` had no guard for F-2: for
+  `exp(p / 2)` it returned the rounding debris under the least-squares
+  residual, −0.568 on aarch64, and cleared its floor under the stratum mean,
+  0.063 against 0.041. A misspelt `residual` was computed as `stratum_mean` and
+  returned under the name asked for. With 45 cells four of the five
+  cross-fitted fits make no split, and `gcm()` cleared at T = 4.02; one stratum
+  permutes the score across all cells. A list of numbers, an `(n, k)` array, a
+  dict and an integer `key` raised errors that did not name the cause. A NaN,
+  an unknown `residual`, a training fold under 40 cells and a single stratum
+  now raise `ValueError`, and an infinity is still read as the extreme rank.
+  For a score in exact rank agreement with its primitive `permutation_floor()`
+  reports no value, as `ownbaseline check` does, and the shapes are read. The
+  guard catches exact agreement only: with one cell of `exp(p / 2)` set equal
+  to its neighbour the score is read and clears, 0.530 against 0.001 on 600
+  cells. On valid input every number is unchanged: 898 results from 0.2.3 and
+  from the fixed module agree to the last digit at an equal thread count, on
+  Python 3.9 with the minimum dependencies and on 3.13 with the newest. With
+  scikit-learn 1.2.2 one `gcm()` value moves in its fourteenth decimal with the
+  number of threads, in both versions. Below 3,000 cells `gcm()` was never
+  calibrated. Pinned by five tests in `tests/test_estimator.py`.
 - **`figures/make_paper_a_figures.py` contained no data, fixed 2026-08-29.**
   Every number in it was a hard-coded literal; it had no `errorbar` call despite
   the caption promising bootstrap intervals; it plotted StemID and cmEntropy at

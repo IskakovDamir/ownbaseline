@@ -511,7 +511,7 @@ From a checkout:
 
 ```bash
 pip install -e ".[full]"            # or: pip install -r requirements.txt
-python3 tests/run_tests.py          # 38 pass, 1 known defect (F-2), 0 fail
+python3 tests/run_tests.py          # 43 pass, 1 known defect (F-2), 0 fail
 python3 reproduce.py --self-test    # the whole reproduction chain, synthetic data
 ```
 
@@ -522,7 +522,7 @@ Both commands above pass in that environment, and `import own_baseline` works
 from outside the repository directory.
 
 The core diagnostic needs only numpy, scipy and scikit-learn: with just those
-three installed, 35 of the 38 tests pass and the 3 that do not are the ones
+three installed, 40 of the 43 tests pass and the 3 that do not are the ones
 constructing an `AnnData`. `pandas`, `anndata` and `matplotlib` come with the
 `[full]` extra and are needed by `.h5ad` input, the score implementations,
 `reproduce.py` and the figures. `requirements.txt` pins the exact versions the
@@ -641,7 +641,7 @@ anything. The two agree where both can run; `make_paper_a_figures.py
 ## Known defects
 
 <details>
-<summary>F-2 in the estimator, the figure provenance fix, two residual implementations</summary>
+<summary>F-2 in the estimator, input checks in conditional_null, the figure provenance fix, two residual implementations</summary>
 
 Recorded rather than patched, because fixing them changes what the estimator
 computes and the manuscript's numbers were traced to specific runs of it. Full
@@ -669,6 +669,23 @@ detail in the commit messages and in `tests/test_estimator.py`.
   implementations in this repository have the defect. Pinned by
   `tests/test_estimator.py::test_exact_monotone_function_of_primitive_has_zero_conditional_skill`
   (expected failure) and by four tests in `tests/test_cli.py`.
+- **`conditional_null` answered on inputs it could not read, fixed 2026-11-29.**
+  The five cases are in 0.2.3 on PyPI. One NaN in a covariate gave every rank
+  of that vector NaN, the boosted fit read the column as missing, and `gcm()`
+  returned the T of no covariate: on a score that is its primitive plus noise,
+  0.17 became 7.49 and cleared (scikit-learn 1.7.2; 1.9.1 raises by accident).
+  `permutation_floor()` had no guard for F-2: for `exp(p / 2)` it returned
+  −0.568 under the least-squares residual and cleared its floor under the
+  stratum mean, 0.063 against 0.032. A misspelt `residual` was computed as
+  `stratum_mean` and returned under the name asked for. With 45 cells `gcm()`
+  makes no split and cleared at T = 4.02, and one stratum permutes the score
+  across all cells. A list of numbers, an `(n, k)` array, a dict and an integer
+  `key` failed inside numpy. The first four now raise `ValueError`, except the
+  rank-preserving score, where `permutation_floor()` reports no value as
+  `ownbaseline check` does; the shapes are read. On valid input every number is
+  unchanged: 250 results from 0.2.3 and from the fixed module agree to the
+  last digit. Below 3,000 cells `gcm()` was never calibrated. Pinned by five
+  tests in `tests/test_estimator.py`.
 - **`figures/make_paper_a_figures.py` contained no data, fixed 2026-08-29.**
   Every number in it was a hard-coded literal; it had no `errorbar` call despite
   the caption promising bootstrap intervals; it plotted StemID and cmEntropy at

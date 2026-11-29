@@ -530,3 +530,83 @@ def test_permutation_floor_passes_a_score_with_ordering_beyond_its_primitive():
     o = (rankdata(0.6 * p + 0.8 * b, method="ordinal") - 1) * 12 // n + 1.0
     s = p + 0.5 * b + rng.standard_normal(n)
     assert permutation_floor(s, o, p, n_draws=100)["clears"]
+
+
+def _refuses(fn, *args, **kwargs):
+    """True when the call raises ValueError. The suite also runs without pytest, so no pytest.raises."""
+    try:
+        fn(*args, **kwargs)
+    except ValueError:
+        return True
+    return False
+
+
+def _staged(seed, n=600):
+    """A primitive, a five-level ordinal the primitive predicts, and a score that is the primitive plus noise."""
+    from scipy.stats import rankdata
+    rng = np.random.default_rng(seed)
+    p = rng.standard_normal(n)
+    o = (rankdata(0.7 * p + 0.7 * rng.standard_normal(n), method="ordinal") - 1) * 5 // n + 1.0
+    return p + rng.standard_normal(n), o, p
+
+
+def test_conditional_null_refuses_a_non_finite_input():
+    """One NaN in the covariate switched the conditioning off: gcm returned the T of no covariate and cleared."""
+    from own_baseline.conditional_null import gcm, permutation_floor
+    s, o, p = _staged(5, n=300)
+    assert not gcm(s, o, p)["clears"]
+    for hole in (np.nan, np.inf):
+        for i in range(3):
+            holed = [v.copy() for v in (s, o, p)]
+            holed[i][0] = hole
+            assert _refuses(gcm, *holed)
+            assert _refuses(permutation_floor, *holed, n_draws=20)
+
+
+def test_permutation_floor_reports_no_value_for_a_rank_preserving_function_of_the_primitive():
+    """F-2 in this function: exp(p / 2) has zero conditional skill by construction and returned about 0.6 either way."""
+    from own_baseline.conditional_null import permutation_floor
+    _, o, p = _staged(6)
+    for s in (np.exp(p / 2), 1.0 - 3.0 * p):          # rank-preserving, rank-reversing
+        for residual in ("linear", "stratum_mean", "isotonic"):
+            r = permutation_floor(s, o, p, residual=residual, n_draws=20)
+            assert r["value"] is None and r["floor"] is None and not r["clears"]
+            assert r["residual_scale"] < 1e6 and "rank-preserving" in r["refused"]
+    # a score at rank correlation 0.998 with its primitive is not debris and is still read
+    near = p + 0.05 * np.random.default_rng(7).standard_normal(len(p))
+    r = permutation_floor(near, o, p, n_draws=20)
+    assert "refused" not in r and isinstance(r["value"], float) and isinstance(r["floor"], float)
+
+
+def test_permutation_floor_rejects_an_unknown_residual():
+    """A misspelt name was computed as stratum_mean and returned under the name asked for."""
+    from own_baseline.conditional_null import permutation_floor
+    s, o, p = _staged(8)
+    for name in ("isotnic", "Linear", "stratum"):
+        assert _refuses(permutation_floor, s, o, p, residual=name, n_draws=20)
+
+
+def test_conditional_null_refuses_cells_too_few_to_condition_on():
+    """Under 40 training cells the boosted fit makes no split; one stratum permutes the score across all cells."""
+    from own_baseline.conditional_null import gcm, permutation_floor
+    assert _refuses(gcm, *_staged(9, n=45))
+    s, o, p = _staged(9)
+    assert _refuses(permutation_floor, s, o, p, m=400, n_draws=20)      # 600 cells, one stratum
+    assert permutation_floor(s, o, p, m=300, n_draws=20)["strata"] == 2
+
+
+def test_conditional_null_reads_primitives_in_every_shape():
+    """A list of numbers, a column, a matrix and a dict failed inside numpy; each is now read as the same vectors."""
+    from own_baseline.conditional_null import gcm, permutation_floor
+    s, o, p = _staged(10, n=300)
+    q = 0.3 * p + np.random.default_rng(11).standard_normal(len(p))
+    one = permutation_floor(s, o, p, n_draws=20)
+    for form in ([p], (p,), list(p), p.reshape(-1, 1), {"gene_count": p}):
+        assert permutation_floor(s, o, form, n_draws=20) == one
+    assert permutation_floor(s, o, p, n_draws=20, key=0) == one
+    two = gcm(s, o, [p, q])
+    for form in (np.column_stack([p, q]), {"gene_count": p, "entropy": q}):
+        assert gcm(s, o, form) == two
+    assert gcm(s, o, list(p), key=3) == gcm(s, o, p, key=(3,))
+    assert _refuses(permutation_floor, s, o, [p, q], n_draws=20)        # two primitives: gcm() answers there
+    assert _refuses(gcm, s, o, p[:-1])                                  # one value per cell

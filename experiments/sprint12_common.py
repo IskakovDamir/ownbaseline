@@ -38,6 +38,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from multiprocessing import TimeoutError as NothingYet
 from pathlib import Path
 
 import numpy as np
@@ -63,6 +64,7 @@ PRIMITIVE_KEYS = {"detected_genes": "gene_count", "pcc_x_degree": "pcc_string_v1
 RULES = "PREREG_common_rules_2026_12.md"
 STOP = datetime(2026, 12, 21, 12, 0, tzinfo=timezone(timedelta(hours=5)))       # the stopping time of the shared rules
 DRY_CELLS = 1500
+POLL = 10                                                       # seconds between looks at the clock and the workers while a block runs
 
 
 # ---------------------------------------------------------------------------------------
@@ -205,7 +207,7 @@ class Run:
         self.work = scratch_root() / "sprint12" / self.name / ("dryrun" if self.dry else "")
         self.out = self.dir / "results" / ("dryrun" if self.dry else "")
         self.manifest = (self.out if self.dry else self.dir) / "blind_manifest.json"
-        self.t0, self.locked = time.time(), {}
+        self.t0, self.locked, self.own = time.time(), {}, {}
         self.extra = []                       # code of another folder that this plan runs through; locked with it
 
     def series(self, order):
@@ -220,6 +222,7 @@ class Run:
             if not p.is_file():
                 raise SystemExit(f"{key_of(p)} does not exist")
         self.code = hashlib.sha256(b"".join(p.read_bytes() for p in own)).hexdigest()[:12]
+        self.own = {key_of(p): sha256(p) for p in own}
         if self.dry:
             return
         when = ratification(own[0].read_text())
@@ -242,6 +245,11 @@ class Run:
                     raise SystemExit(f"{name} is not the file hashed in {self.manifest.name}")
         self.locked = {"ratified": when, "locked_at_commit": git("log", "-1", "--format=%H", "--", *rel).strip(),
                        "head": git("rev-parse", "HEAD").strip()}
+        if with_manifest:           # a correction between the stages is allowed and is never silent: the result names the files
+            changed = [k for k, sha in m.get("plan_and_code", {}).items() if self.own.get(k) != sha]
+            self.locked["blind_stage"] = m.get("locked", {}) | {"plan_or_code_changed_since": changed}
+            if changed:
+                print("WARNING: changed and committed after the blind stage: " + ", ".join(changed), flush=True)
         print(json.dumps(self.locked), flush=True)
 
     # ---- blind stage
@@ -264,7 +272,8 @@ class Run:
         """
         Hash the blind files (`files`) and whatever else the analysis reads (`reads`); the lock checks both again.
         What this stage itself read is under `blind_inputs`. A file that November recorded must still be that
-        file. Labels are hashed as bytes; a dry run hashes its own outputs only.
+        file; the files it did not record are listed, so that their plan can prove them another way. Labels are
+        hashed as bytes; a dry run hashes its own outputs only.
         """
         if self.manifest.is_file() and not self.dry:
             raise SystemExit(f"{self.manifest} exists and is not overwritten")
@@ -278,11 +287,14 @@ class Run:
             return out
 
         files = {p.name: {"path": key_of(p), "sha256": sha256(p), "shapes": {k: list(v.shape) for k, v in np.load(p).items()}} for p in outputs}
-        out = {"plan": self.name, "code": self.code, "files": files, "reads": {} if self.dry else hashes(reads),
-               "blind_inputs": {} if self.dry else hashes(inputs), "checks": checks, "seconds": round(time.time() - self.t0, 1)}
+        out = {"plan": self.name, "code": self.code, "locked": self.locked, "plan_and_code": self.own, "files": files,
+               "reads": {} if self.dry else hashes(reads), "blind_inputs": {} if self.dry else hashes(inputs)}
+        out["not_recorded_in_november"] = [k for k in out["reads"] | out["blind_inputs"] if k not in known]
+        out |= {"checks": checks, "seconds": round(time.time() - self.t0, 1)}
         self.out.mkdir(parents=True, exist_ok=True)
         self.manifest.write_text(json.dumps(out, indent=1) + "\n")
         print(f"{len(files)} blind files and {len(out['reads'])} others hashed in {self.manifest}", flush=True)
+        print("no hash of November to compare with: " + (", ".join(out["not_recorded_in_november"]) or "none"), flush=True)
 
     # ---- analysis
     def stage(self, geo):
@@ -353,23 +365,48 @@ class Checkpoint:
 
 
 def fill(pool, func, ckpt, todo, jobs, tag, every=30):
-    """Run func on one job per block of todo and keep what returns, on disk every 30 s. OutOfTime at the checkpoint's deadline."""
+    """
+    Run func on one job per block of todo and keep what returns, on disk every 30 s. OutOfTime at the checkpoint's deadline.
+    A pool replaces a worker that the system killed and never returns its block, so the workers are looked at while nothing comes.
+    """
     late = lambda: ckpt.deadline is not None and datetime.now(timezone.utc) >= ckpt.deadline  # noqa: E731
-    t0 = shown = ckpt.t = time.time()
-    if todo and late():
+    if not todo:
+        return ckpt.v
+    if late():
         raise OutOfTime(tag)
-    for k, (sl, out) in enumerate(zip(todo, pool.imap(func, jobs, chunksize=1)), 1):
-        ckpt.v[..., sl] = out[0] if isinstance(out, tuple) else out
-        now = time.time()
-        if now - ckpt.t > every or k == len(todo):
-            ckpt.save()
-        if now - shown > 60 or k == len(todo):
-            shown = now
-            print(f"  {tag}: block {k}/{len(todo)}, {now - t0:.0f} s, {(now - t0) / k * (len(todo) - k) / 60:.1f} min left here", flush=True)
-        if k < len(todo) and late():
-            ckpt.save()
-            raise OutOfTime(tag)
+    t0 = shown = ckpt.t = time.time()
+    now_at_work = lambda: {w.pid for w in pool._pool}  # noqa: E731
+    workers = vars(pool).setdefault("first_workers", now_at_work())
+    results, done = pool.imap(func, jobs, chunksize=1), 0
+    try:
+        while done < len(todo):
+            if late():
+                raise OutOfTime(tag)
+            try:
+                out = results.next(timeout=POLL)
+            except NothingYet:
+                if now_at_work() != workers:
+                    ckpt.save()
+                    leave(pool, f"{tag}: a worker was killed, perhaps for want of memory. The finished blocks are saved; run the same line again, with fewer --procs")
+                continue
+            ckpt.v[..., todo[done]] = out[0] if isinstance(out, tuple) else out
+            done, now = done + 1, time.time()
+            if now - ckpt.t > every:
+                ckpt.save()
+            if now - shown > 60 or done == len(todo):
+                shown = now
+                print(f"  {tag}: block {done}/{len(todo)}, {now - t0:.0f} s, {(now - t0) / done * (len(todo) - done) / 60:.1f} min left here", flush=True)
+    finally:
+        ckpt.save()
     return ckpt.v
+
+
+def leave(pool, why):
+    """End the process at once. Closing a pool can wait for ever on a lock that its killed worker held."""
+    print(why, flush=True)
+    for w in list(pool._pool):
+        w.kill()
+    os._exit(1)
 
 
 def perm_floors(pool, ckpt, sets, p, o, labels, key, n_draws, tag, first=0, last=None):
@@ -385,6 +422,15 @@ def skills(pool, ckpt, sets, covs, o, tag):
     """Conditional skill of every set on the covariates."""
     todo = ckpt.todo(25)
     return fill(pool, cs_block, ckpt, todo, ((sets[:, sl], covs, o, False) for sl in todo), tag)
+
+
+def november_floors(run, geo):
+    """The permutation floors of November: share and floor quantiles of the first sets, and the count above the floor over all it did."""
+    d = run.november(geo)["controls_permutation_floor"]
+    ext = json.loads((NOVEMBER / "floor_extended.json").read_text()).get(geo, {})
+    return {q: {"sets": d["controls"], "share": v["fraction_above"], "quantiles": v["floor_quantiles"],
+                "above": ext[q]["above"] if q in ext else round(v["fraction_above"] * d["controls"]),
+                "of": ext[q]["sets"] if q in ext else d["controls"]} for q, v in d["by_primitive"].items()}
 
 
 # ---------------------------------------------------------------------------------------

@@ -34,3 +34,10 @@ From the judge's exploratory checks, which were not registered and change no ver
 1. **Correction to the section on all six plans.** It says that the code tests before the ratification used the first 1,500 real cells of each data set. One of them, the dry run of this plan, used all cells of its five series, with stages and units drawn at random, 40 random gene sets and a made-up score. No real label was read, and no real cell had been scored by CytoTRACE 2 when this was written.
 2. **`batch_size`.** The plan calls 10,000 the default. Version 1.1.0.4 ships 20,000. The run uses 10,000, as the plan says. With chunks of at most 5,250 cells either value gives the same scores.
 3. **Original symbols of the mouse series.** 2,163 rows of the plate table list several aliases. The alias the November preparation chose is taken, in its original spelling.
+
+## `equal_depth_controls` and `matched_controls`, 2026-12-19 02:56, before their runs
+
+1. **The raw arm of `equal_depth_controls`.** The section on statistics places the floors, the trend over units and the unit comparison in the thinned arm, while the section on the paper wants the raw arm beside every row. Both arms get them. The predictions are scored on the thinned arm only, and the raw floors run last.
+2. **Limits the plans do not give.** Where the raw arm must return the November values, the limit is 1e-6. SR and CCAT are used on GSE169210 and GSE223922 only if the port returns the November scores at a Spearman correlation of 0.999 on 2,000 cells. In `matched_controls` the rerun of the signature and of CytoTRACE must agree with the stored scores to 1e-6.
+3. **Scale of SR, CCAT and MCE in the raw arm.** They are the November values, scaled to the median library size of all cells, while the gene sets are scaled to that of the kept cells. This can matter on GSE113074, which loses 30 percent of its cells.
+4. **`matched_controls`.** The 150 sets that pass through the CytoTRACE pipeline are the first 150 of the 1,000. On a poorly matched data set K4 and K5 are void as well.

@@ -5,13 +5,16 @@ Every script here used to hard-code an absolute path under the author's home
 directory (and, for the R handoff scripts, an ephemeral scratch
 directory). Nothing outside that one machine could import them. This module
 replaces those constants with two roots, each an environment variable with a
-repository-relative default.
+repository-relative default, and a third for the data deposit.
 
     OWNBASELINE_DATA_ROOT   run inputs and outputs   default <repo>/data/runs
     OWNBASELINE_SCRATCH     R <-> Python handoff     default <repo>/data/scratch
+    OWNBASELINE_DEPOSIT     the data deposit         default <repo>/data/deposit/ownbaseline-data-v1
 
-Both defaults are inside the repository and both are git-ignored, so a clone
-works out of the box and nothing large is ever committed by accident.
+All defaults are inside the repository and all are git-ignored, so a clone
+works out of the box and nothing large is ever committed by accident. The
+registered scripts of experiments/specificity and experiments/conditional_null
+read the deposit at its default place and do not know the third variable.
 
 The directory layout under OWNBASELINE_DATA_ROOT is the one the experiment
 scripts already assumed, unchanged:
@@ -29,7 +32,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-__all__ = ["repo_root", "data_root", "scratch_root", "ensure"]
+__all__ = ["repo_root", "data_root", "scratch_root", "deposit_root", "ensure"]
 
 _MARKER = Path("own_baseline") / "paths.py"
 
@@ -76,6 +79,15 @@ def scratch_root() -> Path:
     the same environment variable, so setting it once lines both halves up.
     """
     return _root("OWNBASELINE_SCRATCH", "data/scratch")
+
+
+def deposit_root() -> Path:
+    """
+    The data deposit: per-cell tables, scores, the scaffold and the counts.
+
+    $OWNBASELINE_DEPOSIT if set, else <repo>/data/deposit/ownbaseline-data-v1.
+    """
+    return _root("OWNBASELINE_DEPOSIT", "data/deposit/ownbaseline-data-v1")
 
 
 def ensure(*paths: Path) -> None:

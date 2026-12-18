@@ -729,6 +729,42 @@ def signed_directions():
             yield f"dir{tag}Thin", lambda *ds: sgn(directions(ds[i])[1])
 
 
+@results(*SPEC, "breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def cytotrace_margins():
+    """margin: CytoTRACE's conditional skill with four primitives removed (Ct), the random sets' 97.5th percentile
+    (Bar), both to four decimals, and their difference, taken before rounding."""
+    row = lambda d: d["rows"]["CytoTRACE"]  # noqa: E731
+    bar = lambda d: row(d)["vs_controls"]["a1_g200"]["joint_control_p975"]  # noqa: E731
+    for i, tag in enumerate(TAGS.values()):
+        yield f"margin{tag}Ct", lambda *ds: txt(row(ds[i])["conditional_skill_joint"], 4)
+        yield f"margin{tag}Bar", lambda *ds: txt(bar(ds[i]), 4)
+        yield f"margin{tag}", lambda *ds: txt(row(ds[i])["conditional_skill_joint"] - bar(ds[i]))
+
+
+@results("breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def breadth_bars_on_the_own_primitive():
+    for i, pre in enumerate(("sur", "surb", "mou")):
+        for n in ("CytoTRACE", "SR", "CCAT", "MCE"):
+            yield f"{pre}{n}Hi", lambda *ds: txt(ds[i]["rows"][n]["vs_controls"]["a1_g200"]["control_p975"])
+
+
+@results("specificity_GSE106474.json", "specificity_GSE112294.json")
+def sample_test_on_four_primitives():
+    """The p of the sample test on the boosted residual of the four primitives, as in the last column of sampletable."""
+    for i, (s, names) in enumerate((("F", ORDER), ("W", ("CytoTRACE", "SR", "CCAT", "MCE")))):
+        for n in names:
+            yield f"row{s}{n}SampleJointP", lambda *ds: pval(ds[i]["rows"][n]["sample_test_joint_boosted"]["p_two_sided"]).replace("$<$", "below ")
+
+
+@results("depth_2.json")
+def blood_marginal_gap():
+    """tau_b of CytoTRACE's gene-count signature minus that of the gene count, sorted blood atlas, raw depth."""
+    def gap(d):
+        blood = d["atlases"]["GSE117498h"]
+        return blood["raw"]["gene_count_signature"]["tau_b_all_ranked"] - blood["deposit_detected_genes"]["tau_b_all_ranked"]
+    yield "dtwoBloodTauGap", lambda d: txt(gap(d))
+
+
 def stage_values(d):
     return sorted(map(float, d["depth"]["per_stage"]))
 
@@ -797,11 +833,16 @@ def breadth_prediction_words():
 
 @results("predictions.json", "predictions_breadth.json", "predictions_breadth_3.json")
 def all_predictions_of_november():
-    """Every prediction registered on 22 November 2026: S, T and V, then M, Z and R, then F."""
-    held = lambda p, b, f: [r["held"] for r in p.values()] + [r["outcome"] == "held" for rs in (*b.values(), f) for r in rs]  # noqa: E731
-    yield "predAll", lambda *a: str(len(held(*a)))
-    yield "predHeld", lambda *a: str(sum(held(*a)))
-    yield "predFailed", lambda *a: str(len(held(*a)) - sum(held(*a)))
+    """Every prediction registered on 22 November 2026, in all and by the letter its plan gives it: S the controls,
+    samples and depth, T the sorted atlases, V the network scores, M mouse, Z later zebrafish, R its second draw, F the
+    floor on 200 sets."""
+    def held(p, b, f):
+        return {**{k: r["held"] for k, r in p.items()}, **{r["id"]: r["outcome"] == "held" for rs in (*b.values(), f) for r in rs}}
+    for plan in ("", "S", "T", "V", "M", "Z", "R", "F"):
+        of = lambda a: [ok for k, ok in held(*a).items() if k.startswith(plan)]  # noqa: E731
+        yield f"pred{plan}All", lambda *a: str(len(of(a)))
+        yield f"pred{plan}Held", lambda *a: str(sum(of(a)))
+        yield f"pred{plan}Failed", lambda *a: str(len(of(a)) - sum(of(a)))
 
 
 # Organism, stage range and the noun for a unit describe the data sets and are typed here; make_figure_breadth.py

@@ -1235,6 +1235,397 @@
    "breadth_GSE169210.json"
   ]
  },
+ "marginFCt": {
+  "value": "0.2881",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginFBar": {
+  "value": "0.1178",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginF": {
+  "value": "0.170",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginWCt": {
+  "value": "0.4143",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginWBar": {
+  "value": "0.1364",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginW": {
+  "value": "0.278",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginXCt": {
+  "value": "0.1088",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginXBar": {
+  "value": "0.0904",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginX": {
+  "value": "0.018",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSurCt": {
+  "value": "0.1174",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSurBar": {
+  "value": "0.1153",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSur": {
+  "value": "0.002",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSurbCt": {
+  "value": "0.1281",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSurbBar": {
+  "value": "0.1182",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginSurb": {
+  "value": "0.010",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginMouCt": {
+  "value": "0.0320",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginMouBar": {
+  "value": "0.1049",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "marginMou": {
+  "value": "$-$0.073",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surCytoTRACEHi": {
+  "value": "0.160",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surSRHi": {
+  "value": "0.114",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surCCATHi": {
+  "value": "0.114",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surMCEHi": {
+  "value": "0.114",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbCytoTRACEHi": {
+  "value": "0.159",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbSRHi": {
+  "value": "0.107",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbCCATHi": {
+  "value": "0.107",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbMCEHi": {
+  "value": "0.107",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouCytoTRACEHi": {
+  "value": "0.147",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouSRHi": {
+  "value": "0.186",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouCCATHi": {
+  "value": "0.186",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouMCEHi": {
+  "value": "0.186",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "rowFCytoTRACESampleJointP": {
+  "value": "0.0075",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFSRSampleJointP": {
+  "value": "0.0884",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFORIGINSSampleJointP": {
+  "value": "0.0163",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFNCGSampleJointP": {
+  "value": "0.4335",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFdpathSampleJointP": {
+  "value": "0.1726",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFStemFinderSampleJointP": {
+  "value": "0.1898",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFSLICESampleJointP": {
+  "value": "0.9428",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFCCATSampleJointP": {
+  "value": "0.2949",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowFMCESampleJointP": {
+  "value": "0.0873",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowWCytoTRACESampleJointP": {
+  "value": "0.0068",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowWSRSampleJointP": {
+  "value": "0.0176",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowWCCATSampleJointP": {
+  "value": "0.0004",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "rowWMCESampleJointP": {
+  "value": "0.0024",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json"
+  ]
+ },
+ "dtwoBloodTauGap": {
+  "value": "0.181",
+  "files": [
+   "depth_2.json"
+  ]
+ },
  "surPermN": {
   "value": "50",
   "files": [
@@ -1487,6 +1878,174 @@
  },
  "predFailed": {
   "value": "25",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predSAll": {
+  "value": "9",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predSHeld": {
+  "value": "6",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predSFailed": {
+  "value": "3",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predTAll": {
+  "value": "3",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predTHeld": {
+  "value": "1",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predTFailed": {
+  "value": "2",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predVAll": {
+  "value": "4",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predVHeld": {
+  "value": "4",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predVFailed": {
+  "value": "0",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predMAll": {
+  "value": "13",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predMHeld": {
+  "value": "4",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predMFailed": {
+  "value": "9",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predZAll": {
+  "value": "13",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predZHeld": {
+  "value": "5",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predZFailed": {
+  "value": "8",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predRAll": {
+  "value": "13",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predRHeld": {
+  "value": "11",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predRFailed": {
+  "value": "2",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predFAll": {
+  "value": "2",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predFHeld": {
+  "value": "1",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predFFailed": {
+  "value": "1",
   "files": [
    "predictions.json",
    "predictions_breadth.json",

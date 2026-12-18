@@ -32,7 +32,7 @@ def known_defect(finding_id: str, reason: str):
 
 
 def run(modules) -> int:
-    passed, failed, xfailed, xpassed = [], [], [], []
+    passed, failed, xfailed, xpassed, skipped = [], [], [], [], []
     for mod in modules:
         for name in sorted(vars(mod)):
             if not name.startswith("test_"):
@@ -44,8 +44,12 @@ def run(modules) -> int:
             defect = getattr(fn, "_known_defect", None)
             try:
                 fn()
-            except Exception:  # noqa: BLE001
-                if defect:
+            except BaseException as e:  # noqa: BLE001
+                if type(e).__name__ == "Skipped":      # pytest.skip raises outside Exception
+                    skipped.append((label, str(e)))
+                elif not isinstance(e, Exception):
+                    raise
+                elif defect:
                     xfailed.append((label, defect, traceback.format_exc()))
                 else:
                     failed.append((label, traceback.format_exc()))
@@ -56,6 +60,11 @@ def run(modules) -> int:
     print(f"\npassed  {len(passed)}")
     for label in passed:
         print(f"  .  {label}")
+
+    if skipped:
+        print(f"\nskipped  {len(skipped)}")
+        for label, why in skipped:
+            print(f"  s  {label}: {why}")
 
     if xfailed:
         print(f"\nknown defects, still failing  {len(xfailed)}")
@@ -79,5 +88,5 @@ def run(modules) -> int:
                 print(f"       {line}")
 
     print(f"\n{len(passed)} passed, {len(failed)} failed, "
-          f"{len(xfailed)} known defects, {len(xpassed)} xpassed")
+          f"{len(xfailed)} known defects, {len(xpassed)} xpassed, {len(skipped)} skipped")
     return 1 if (failed or xpassed) else 0

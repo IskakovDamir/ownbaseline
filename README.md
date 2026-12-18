@@ -606,7 +606,7 @@ From a checkout:
 
 ```bash
 pip install -e ".[full]"            # or: pip install -r requirements.txt
-python3 tests/run_tests.py          # 43 pass, 1 known defect (F-2), 0 fail
+python3 tests/run_tests.py          # 59 pass, 1 known defect (F-2), 0 fail
 python3 reproduce.py --self-test    # the whole reproduction chain, synthetic data
 ```
 
@@ -617,7 +617,7 @@ Both commands above pass in that environment, and `import own_baseline` works
 from outside the repository directory.
 
 The core diagnostic needs only numpy, scipy and scikit-learn: with just those
-three installed, 40 of the 43 tests pass and the 3 that do not are the ones
+three installed, 56 of the 59 tests pass and the 3 that do not are the ones
 constructing an `AnnData`. `pandas`, `anndata` and `matplotlib` come with the
 `[full]` extra and are needed by `.h5ad` input, the score implementations,
 `reproduce.py` and the figures. `requirements.txt` pins the exact versions the

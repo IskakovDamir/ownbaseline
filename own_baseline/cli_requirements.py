@@ -34,6 +34,7 @@ from . import style as _s
 __all__ = ["add_parser", "cmd_requirements", "read_counts_table"]
 
 TABLE_SUFFIXES = (".csv", ".tsv", ".txt", ".csv.gz", ".tsv.gz", ".txt.gz")
+NO_LABEL = ("", "nan", "NaN", "NA", "<NA>", "None")
 
 
 # ------------------------------------------------------------------ the input
@@ -121,7 +122,12 @@ def _read_cells_table(path, ids):
 
 
 def _load(args):
-    """The input as an object with X (raw counts, CSR), var_names, obs_names and obs."""
+    """
+    The input as an object with var_names, obs_names, obs and the raw counts in X, and the counts.
+
+    X holds the counts even where a .h5ad keeps them in a layer, because a callable score is
+    called twice, on these cells and on the thinned ones, and has to find the same thing there.
+    """
     if not _is_table(args.data):
         from .cli import _load_adata
         if args.cells or args.genes_in_rows:
@@ -136,17 +142,18 @@ def _load(args):
         ad = SimpleNamespace(X=x, var_names=genes, obs_names=ids, obs=obs, n_obs=len(ids))
         raw = x
     try:
-        return ad, rq.as_counts(raw)
+        ad.X = rq.as_counts(raw)
+        return ad, ad.X
     except ValueError as e:
         _die(f"{args.data}: {e}" + ("" if _is_table(args.data) else ". Pass --layer NAME if the counts are in a layer"))
 
 
-def _subset(ad, x, rows, genes=None):
-    """The same kind of object on some of the cells, with x as its matrix."""
+def _subset(ad, x, rows, layer=None):
+    """The same kind of object on some of the cells, with x as its matrix and as its counts layer."""
     if hasattr(ad, "obs_keys"):                                     # an AnnData
         import anndata
-        out = anndata.AnnData(X=x.copy(), obs=ad.obs.iloc[rows].copy(), var=ad.var.copy())
-        return out
+        return anndata.AnnData(X=x.copy(), obs=ad.obs.iloc[rows].copy(), var=ad.var.copy(),
+                               layers={layer: x.copy()} if layer else None)
     obs = _Columns({k: dict.__getitem__(ad.obs, k)[rows] for k in ad.obs.columns})
     return SimpleNamespace(X=x, var_names=ad.var_names, obs_names=ad.obs_names[rows], obs=obs, n_obs=len(rows))
 
@@ -259,18 +266,23 @@ def cmd_requirements(args):
     mask = np.isfinite(score) & np.isfinite(ordinal)
     for v in prims.values():
         mask &= np.isfinite(v)
+    for v in (sample, batch):
+        if v is not None:
+            mask &= ~np.isin(v, NO_LABEL)                           # cells without a label are not one more sample
     rows = np.flatnonzero(mask)
     if len(rows) < n:
         score, ordinal, x = score[rows], ordinal[rows], x[rows]
         prims = {k: v[rows] for k, v in prims.items()}
         sample = None if sample is None else sample[rows]
         batch = None if batch is None else batch[rows]
-        ad = _subset(ad, x, rows)
+        ad = _subset(ad, x, rows, args.layer)
     levels = np.unique(ordinal)
     if len(levels) < 3:
         _die(f"the ordinal has {len(levels)} distinct levels. Three is the minimum this tool will run on.", 3)
 
     callable_score = ":" in args.score and not args.score.startswith("obs:") and not Path(args.score).is_file()
+
+    written = []
 
     def rescore(keep, thinned):
         if not (callable_score or args.write_thinned or args.score_at_depth):
@@ -281,9 +293,10 @@ def cmd_requirements(args):
                 _die(f"--score-at-depth holds {len(v):,} values; {len(keep):,} cells reach {args.depth:,} counts, in the "
                      f"row order of the file --write-thinned writes with the same --seed and --depth")
             return v
-        thin = _subset(ad, thinned, keep)
+        thin = _subset(ad, thinned, keep, args.layer)
         if args.write_thinned:
             _write_thinned(args.write_thinned, thin)
+            written.append(args.write_thinned)
         return _numbers(args.score, thin, "score") if callable_score else None
 
     prog = _s.Progress(enabled=not args.quiet)
@@ -302,9 +315,9 @@ def cmd_requirements(args):
     prog.done()
     report = {"command": "requirements", "score_name": args.score, "ordinal_spec": args.ordinal,
               "ordinal_source_declared": args.ordinal_source, "ordinal_levels": int(len(levels)),
-              "n_input": n, "n_used": int(len(rows)), "n_dropped_nonfinite": n - int(len(rows)),
+              "n_input": n, "n_used": int(len(rows)), "n_dropped": n - int(len(rows)),
               "primitives_not_computed": [{"primitive": k, "reason": w} for k, w in missing],
-              "thinned_counts_written_to": args.write_thinned, **res}
+              "thinned_counts_written_to": written[0] if written else None, **res}
     args.kernel = "taub"
     report["receipt"] = _receipt(args, {
         "n": int(len(rows)), "ordinal_levels": int(len(levels)),
@@ -334,7 +347,7 @@ def _print(r, args, out):
         for seg in textwrap.wrap(text, 74, break_on_hyphens=False):
             put("    " + seg, context)
 
-    drop = f", dropped {r['n_dropped_nonfinite']} non-finite" if r["n_dropped_nonfinite"] else ""
+    drop = f", dropped {r['n_dropped']:,} with a missing value or label" if r["n_dropped"] else ""
     put(f"  score    {r['score_name']}", True)
     put(f"  ordinal  {r['ordinal_spec']}  " + _s.dim(f"{r['ordinal_levels']} levels"), True)
     put(f"  n        {r['n_used']:,} cells, {r['genes']:,} genes{_s.dim(drop)}   {_s.dim('seed ' + str(args.seed))}   "

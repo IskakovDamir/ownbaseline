@@ -104,19 +104,33 @@ def test_an_h5ad_gives_the_table_s_answer_and_the_layer_is_read(series, tmp_path
     _, from_table = _run(_table(series, *UNITS), tmp_path)
     for k in ("random_gene_sets", "sample_level", "equal_depth"):
         assert from_h5ad[k] == from_table[k]
+    # a callable finds the raw counts in .X at both depths, though .X of the file is normalised
+    called = ["--score", "own_baseline.example:potency", *STAGED, *FAST, *UNITS]
+    _, from_h5ad = _run([path, "--layer", "counts", *called], tmp_path)
+    _, from_table = _run(_table(series, *UNITS, score="own_baseline.example:potency"), tmp_path)
+    for k in ("random_gene_sets", "sample_level", "equal_depth"):
+        assert from_h5ad[k] == from_table[k]
 
 
-def test_cells_with_a_missing_score_are_dropped_and_counted(series, tmp_path):
+def test_cells_with_a_missing_score_or_label_are_dropped_and_counted(series, tmp_path):
     with open(series[1], newline="") as fh:
         rows = list(csv.reader(fh))
-    at = rows[0].index("potency")
-    for i in (1, 50, 400):
-        rows[i][at] = "nan"
+    for i, col, gap in ((1, "potency", "nan"), (50, "embryo", ""), (400, "embryo", "NA")):
+        rows[i][rows[0].index(col)] = gap
     cells = tmp_path / "cells.csv"
     with open(cells, "w", newline="") as fh:
         csv.writer(fh).writerows(rows)
     _, r = _run([series[0], "--cells", cells, "--score", "obs:potency", *STAGED, *FAST, *UNITS], tmp_path)
-    assert (r["n_input"], r["n_used"], r["n_dropped_nonfinite"]) == (1080, 1077, 3)
+    assert (r["n_input"], r["n_used"], r["n_dropped"]) == (1080, 1077, 3)
+    assert r["sample_level"]["by_primitive"]["gene_count"]["samples"] == 18, "a gap became a sample"
+
+
+def test_a_thinned_file_is_named_only_when_it_was_written(series, tmp_path):
+    thin = tmp_path / "thin.csv"
+    _, r = _run(_table(series, "--write-thinned", thin, "--depth", "100000"), tmp_path)
+    assert r["thinned_counts_written_to"] is None and not thin.exists()
+    _, r = _run(_table(series, "--write-thinned", thin), tmp_path)
+    assert r["thinned_counts_written_to"] == str(thin) and thin.is_file()
 
 
 @pytest.mark.parametrize("change,code,says", [

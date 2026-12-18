@@ -288,7 +288,8 @@ ownbaseline requirements counts.csv.gz --cells cells.csv \
 ```
 
 A stored score keeps the depth it was computed at. Given as `module:callable`, the score is
-recomputed on the thinned counts. Given as a column, the third requirement stays open for it:
+recomputed on the thinned counts; the callable gets an object with the raw counts in `.X` and
+the gene names in `.var_names`, and returns one value per cell. Given as a column, the third requirement stays open for it:
 `--write-thinned thin.h5ad` writes the thinned counts, and `--score-at-depth scores.csv` reads
 the score you computed on them. The exit code is 1 when one of the three did not run, and the
 output says what it needs.

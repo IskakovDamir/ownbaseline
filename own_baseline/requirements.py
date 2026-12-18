@@ -429,6 +429,8 @@ def run_requirements(counts: Any, score: Sequence[float], ordinal: Sequence[floa
             raise ValueError(f"{name} holds a value that is not finite; drop those cells first")
     if not prims:
         raise ValueError("no primitive given")
+    if s.min() == s.max():
+        raise ValueError("the score is the same in every cell, so it has no order to test")
     for name, labels in (("sample", sample), ("batch", batch)):
         if labels is not None and len(labels) != n:
             raise ValueError(f"{name} holds {len(labels)} labels for {n} cells")
@@ -515,6 +517,7 @@ def run_requirements(counts: Any, score: Sequence[float], ordinal: Sequence[floa
         gt, ok = detected_genes(xt), o[keep]
         dep["detected_genes"] = {"raw": _rho(genes, o), "raw_on_kept_cells": _rho(genes[keep], ok), "equal_depth": _rho(gt, ok)}
         new = None if rescore is None else rescore(keep, xt)
+        dep["score_recomputed"] = new is not None
         if new is None:
             dep.update(ran=False, reason="the score was not recomputed on the thinned counts, and a stored score keeps the depth "
                                          "it was computed at")
@@ -523,6 +526,12 @@ def run_requirements(counts: Any, score: Sequence[float], ordinal: Sequence[floa
             if st.shape != (len(keep),) or not np.all(np.isfinite(st)):
                 raise ValueError(f"the recomputed score must hold one finite value for each of the {len(keep):,} cells that "
                                  f"reach {depth:,} counts; it holds {st.shape}")
+            flat = [what for what, v in (("score", s[keep]), ("recomputed score", st)) if v.min() == v.max()]
+            if flat:
+                dep.update(ran=False, reason=f"the {flat[0]} is the same in every cell that reaches {depth:,} counts, so it has no "
+                                             "direction there")
+                out["equal_depth"] = dep
+                return out
             dep["score"] = {"raw": _rho(s, o), "raw_on_kept_cells": _rho(s[keep], ok), "equal_depth": _rho(st, ok)}
             dep["ran"] = True
             full, kept, thin = (np.sign(dep["score"][k]) for k in ("raw", "raw_on_kept_cells", "equal_depth"))

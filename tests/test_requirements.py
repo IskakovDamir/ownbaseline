@@ -252,6 +252,13 @@ def test_a_score_in_rank_agreement_with_a_primitive_gets_no_value():
     assert "refused" in r["equal_depth"]
 
 
+def test_a_score_without_an_order_gets_no_direction():
+    r = _run(example.potency, rescore=lambda keep, xt: np.zeros(len(keep)))["equal_depth"]
+    assert not r["ran"] and "the recomputed score is the same in every cell" in r["reason"]
+    assert r["score_recomputed"] and "score" not in r and "score_changes_direction" not in r
+    _refuses(lambda: _run(lambda d: np.ones(d.X.shape[0])), "the score is the same in every cell")
+
+
 def test_a_value_that_is_not_finite_is_refused():
     d = example.make_series()
     x = rq.as_counts(d["counts"])

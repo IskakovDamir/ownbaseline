@@ -421,7 +421,7 @@ def _print(r, args, out):
                          f"CHANGES SIGN compares the last two columns, the same cells at two depths.")
     if not three["ran"]:
         note("NOT DECIDED for the score: " + three["reason"] + ".")
-        if "detected_genes" in three:
+        if three.get("score_recomputed") is False:
             if r["thinned_counts_written_to"]:
                 note(f"The thinned counts are in {r['thinned_counts_written_to']}. Compute the score on them and pass the values "
                      f"back with --score-at-depth, one per row of that file, with the same --seed and --depth.", True)

@@ -71,6 +71,15 @@ def test_a_score_computed_on_the_thinned_file_gives_the_callable_s_answer(series
     assert code == 2                                        # another depth keeps other cells
 
 
+def test_a_score_that_is_constant_at_depth_is_not_decided_and_gets_no_advice_to_rescore(series, tmp_path, capsys):
+    np.save(tmp_path / "s.npy", np.zeros(1068))
+    code, r = _run(_table(series, "--score-at-depth", tmp_path / "s.npy"), tmp_path)
+    assert code == 1 and "NaN" not in (tmp_path / "r.json").read_text()
+    text = _words(capsys)
+    assert "NOT DECIDED for the score: the recomputed score is the same in every cell" in text
+    assert "3 not decided for the score" in text and "Give the score as" not in text
+
+
 def test_a_table_with_genes_in_rows_and_cells_in_another_order_reads_the_same(series, tmp_path):
     x, ids, genes = read_counts_table(series[0])
     turned = tmp_path / "genes_in_rows.tsv"

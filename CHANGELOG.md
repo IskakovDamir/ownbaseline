@@ -13,7 +13,8 @@ Added
   floor of one score or of many (`permutation_floors`), the sample as the unit of inference
   (`stratum_residual`, `sample_trend_test`) and equal depth (`thin_counts`).
   `run_requirements` runs the three. Given the registered keys the functions return the
-  registered numbers; `experiments/specificity/library_check.py` compares them on GSE106474.
+  registered numbers wherever they were compared: `experiments/specificity/library_check.py`
+  does so for GSE106474, and the README lists what that check leaves out.
 - `ownbaseline requirements`: the same from the command line, on a `.h5ad` or on a plain
   counts table with a cells table. `--example DIR` writes a synthetic series to try it on.
 - `reproduce.py --paper`: every generated table and macro of the paper from the committed
@@ -33,8 +34,9 @@ Changed
 Removed
 
 - `scores/mce.py`, a port of the authors' `MCE.m`, and its tests. The authors' file carries
-  no licence. `scores/mce/README.md` says where they publish it. No wheel ever held the port,
-  and the stored MCE scores are unchanged.
+  no licence. `scores/mce/README.md` says where they publish it. The stored MCE scores are
+  unchanged. No wheel held the port or its tests. The source archives of 0.2.3 and 0.2.4 did
+  hold `tests/test_mce.py`, and with it a line-by-line transcription of `MCE.m`.
 
 ## 0.2.4, 2026-11-29
 

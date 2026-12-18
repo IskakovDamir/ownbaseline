@@ -17,7 +17,8 @@ It runs in MATLAB and, unmodified, in GNU Octave 11.3.0.
 Until version 0.2.4 this folder's place was taken by `scores/mce.py`, a line-by-line port of
 `MCE.m` to Python. `MCE.m` carries no licence, so this repository has no right to pass on a
 port of it under the MIT licence, and the port was removed in 0.3.0 together with its tests.
-No replacement was written.
+The tests held a second copy, a literal transcription of `MCE.m`, and went out in the source
+archives of 0.2.3 and 0.2.4. No replacement was written.
 
 ## What still runs, and what does not
 
@@ -31,6 +32,10 @@ scores run as before. Three scripts compute MCE and stop with a pointer to this 
 | `experiments/w5_new_rows/score_mce.py` | at start |
 | `experiments/w5_new_rows/validate_mce.py` | at start |
 | `experiments/specificity/equal_depth_scores.py blind` | when it reaches MCE; `analyse` reads stored scores and runs |
+
+The records of those runs are kept as they were written. `experiments/w5_new_rows/REPORT.md` and
+`DISCOVERY.md`, and the scripts beside them, name `tests/test_mce.py` and give the command
+`python3 tests/test_mce.py`. That file went with the port, so the command no longer runs.
 
 To run MCE on your own data, give `MCE.m` a genes x cells matrix and the 0/1 network. The audit
 gave it log2(x + 1.1) of counts scaled to the median library size, over the genes of SCENT's

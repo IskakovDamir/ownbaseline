@@ -56,7 +56,7 @@ Unpack the zip and install from it. Python 3.9 or newer:
 
 ```bash
 pip install .
-ownbaseline                         # the splash, and the four verbs
+ownbaseline                         # the splash, and the five verbs
 ```
 
 """

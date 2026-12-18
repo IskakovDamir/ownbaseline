@@ -273,8 +273,9 @@ things more, and `ownbaseline requirements` runs them on raw counts:
    skill.
 3. **Equal depth.** Every cell with at least 1,000 counts is drawn down to exactly 1,000
    without replacement, and the gene count and the score are computed again. The command
-   prints their correlation with stage at both depths and whether the sign changes. No
-   threshold was registered for this one, so none is applied.
+   prints their correlation with stage on all cells, and on those cells before and after
+   thinning, and marks a sign that thinning changes. No threshold was registered for this
+   one, so none is applied.
 
 ```bash
 ownbaseline requirements cells.h5ad \
@@ -343,11 +344,16 @@ were sequenced deeper, and the score follows it.
 From Python, `own_baseline.requirements.run_requirements` returns the same as a dict, and its
 parts can be used one at a time: `draw_gene_sets`, `score_gene_sets`, `control_skill`,
 `place_among_controls`, `permutation_floors`, `stratum_residual`, `sample_trend_test`,
-`thin_counts`. They are the functions behind the paper's numbers: given the registered random
-keys they return the registered values. `experiments/specificity/library_check.py` compares
-them on GSE106474 with the stored files, and
+`thin_counts`. They are the arithmetic of the paper's registered scripts.
+`experiments/specificity/library_check.py` gives them the registered random keys on GSE106474
+and compares the result with the stored files: the 1,000 random sets of 200 genes and their
+scores, the conditional skill of those sets, the seven rows scored on all cells, the test over
+28 samples, the thinning at three depths, and the permutation floor of the first 50 sets.
 [`library_check_GSE106474.json`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/library_check_GSE106474.json)
-records the outcome: no difference in any value.
+records no difference in any value it compared. Outside that check are NCG, dpath and SLICE
+(scored on 3,000 cells), the sets of 20 and 2,000 genes, the degree permutations, the reruns of
+CytoTRACE, the other variants of the sample test, the stratified concordance, the shared window
+of hours, and every other series.
 
 ## Paper
 

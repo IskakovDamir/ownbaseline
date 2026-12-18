@@ -1,6 +1,8 @@
-"""The fast half of reproduce.py, and what stands where the MCE port was."""
+"""The fast half of reproduce.py, the guards of the slow half, and what stands where the MCE port was."""
 import json
+import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,8 +20,10 @@ RESULTS = REPO / rp.SPEC / "results"
 def test_every_generated_number_comes_back_from_the_committed_results(tmp_path, capsys):
     before = {f: f.read_bytes() for f in RESULTS.iterdir() if f.is_file()}
     assert rp.paper(out=tmp_path) == 0
-    macros = (tmp_path / "generated_numbers.tex").read_text().splitlines()
-    assert len(macros) == len(json.loads((RESULTS / "numbers.json").read_text()))
+    macros = re.findall(r"^\\newcommand\{\\(\w+)\}", (tmp_path / "generated_numbers.tex").read_text(), re.M)
+    assert len(macros) == len(set(macros))
+    # numbers.json holds the numbers of 22 November; a later registry adds macros of its own
+    assert set(json.loads((RESULTS / "numbers.json").read_text())) <= set(macros)
     assert "\\scorecardtable" in (tmp_path / "generated_tables.tex").read_text()
     assert before == {f: f.read_bytes() for f in RESULTS.iterdir() if f.is_file()}, "a committed result was written"
     assert "DIFFERS" not in capsys.readouterr().out
@@ -74,6 +78,75 @@ def test_the_comparison_sees_a_value_a_verdict_and_a_missing_key():
     assert (n, worst) == (3, 0.25)
     assert len(other) == 2 and any("only" in o for o in other) and any("True" in o for o in other)
     assert rp._differences(a, a) == (4, 0.0, [])
+    nan, inf = float("nan"), float("inf")
+    for old, new in ((0.5, nan), (nan, 0.5), (0.5, inf), (inf, -inf)):      # a difference no number can express
+        n, worst, other = rp._differences({"x": old, "y": 1.0}, {"x": new, "y": 1.0})
+        assert (n, worst, len(other)) == (2, 0.0, 1)
+    assert rp._differences([nan, inf], [nan, inf]) == (2, 0.0, [])
+
+
+# --recompute on a repository of two scripts: one writes a label-blind file, the other reads it
+WRITER = """import os, pathlib
+p = pathlib.Path(os.environ["OWNBASELINE_SCRATCH"]) / "specificity" / "toy.npz"
+with open(p, "wb") as fh:                      # as numpy.savez opens it
+    fh.write(b"computed here")
+pathlib.Path("experiments/specificity/results/blind.json").write_text('{"value": 0.5}')
+"""
+READER = """import json, os, pathlib
+p = pathlib.Path(os.environ["OWNBASELINE_SCRATCH"]) / "specificity" / "toy.npz"
+pathlib.Path("experiments/specificity/results/read.json").write_text(json.dumps({"value": SHIFT + 0.5, "bytes": len(p.read_bytes())}))
+"""
+STORED = b"stored in November"
+
+
+@pytest.fixture
+def toy(tmp_path, monkeypatch):
+    """A git repository, a store with one label-blind file, and run(step) -> exit code, all in tmp_path."""
+    repo, store, work = tmp_path / "repo", tmp_path / "store", tmp_path / "work"
+    (repo / rp.SPEC / "results").mkdir(parents=True)
+    (store / "specificity").mkdir(parents=True)
+    (store / "specificity" / "toy.npz").write_bytes(STORED)
+    (repo / rp.SPEC / "results" / "blind.json").write_text('{"value": 0.5}')
+    (repo / rp.SPEC / "results" / "read.json").write_text(json.dumps({"value": 0.5, "bytes": len(STORED)}))
+
+    def commit(shift=0.0):
+        (repo / rp.SPEC / "writer.py").write_text(WRITER)
+        (repo / rp.SPEC / "reader.py").write_text(READER.replace("SHIFT", repr(shift)))
+        git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false"]
+        for more in (["init", "-q"], ["add", "-A"], ["commit", "-q", "--allow-empty", "-m", "toy"]):
+            subprocess.run([*git, *more], check=True)
+
+    commit()
+    monkeypatch.setattr(rp, "REPO", repo)
+    monkeypatch.setattr(rp, "STEPS", [
+        rp.Step("read", "reads", ["reader.py"], result="read.json", reads=["toy.npz"]),
+        rp.Step("write", "writes", ["writer.py"], result="blind.json", blind=["toy.npz"])])
+    monkeypatch.setattr(rp, "paper", lambda **kw: 0)
+    for name, at in (("SCRATCH", store), ("DEPOSIT", tmp_path / "none"), ("DATA_ROOT", tmp_path / "none")):
+        monkeypatch.setenv(f"OWNBASELINE_{name}", str(at))
+    return type("Toy", (), {"stored": store / "specificity" / "toy.npz", "here": work / "scratch/specificity/toy.npz",
+                            "commit": staticmethod(commit), "run": staticmethod(lambda *only: rp.recompute(only=list(only) or None, work=work))})
+
+
+def test_a_step_that_writes_never_writes_through_a_link_into_the_store(toy):
+    assert toy.run("read") == 0 and toy.here.is_symlink()
+    assert toy.run("write") == 0                             # the next run, in the same work folder
+    assert toy.stored.read_bytes() == STORED
+    assert not toy.here.is_symlink() and toy.here.read_bytes() == b"computed here"
+
+
+def test_nor_within_one_run(toy):
+    assert toy.run() == 0                                    # reads first, then writes the same name
+    assert toy.stored.read_bytes() == STORED and toy.here.read_bytes() == b"computed here"
+
+
+def test_a_value_that_did_not_come_back_gives_a_non_zero_exit_code(toy, capsys):
+    assert toy.run("read") == 0
+    assert "every recomputed value equals the committed one" in capsys.readouterr().out
+    toy.commit(shift=0.3)
+    assert toy.run("read") == 1
+    text = capsys.readouterr().out
+    assert "largest difference 0.3" in text and "did not come back: read" in text
 
 
 def test_the_ledger_uses_known_statuses_and_says_mce_is_blocked():

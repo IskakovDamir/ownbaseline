@@ -25,8 +25,11 @@ named by a variable of own_baseline/paths.py:
     OWNBASELINE_DATA_ROOT    breadth/<series>: the prepared files of GSE169210 and GSE223922
     OWNBASELINE_SCRATCH      specificity/: the label-blind files, where they are to be reused
 
-A step reads the label-blind files the same run computed. Where the run computed none it links
-the stored ones and says so. A step whose input is missing is reported as not run.
+A step reads the label-blind files computed in the same work folder. Where there are none it
+links the stored ones and says so. The links are removed when a run starts, and before a step
+writes a file of that name, so a stored file is read and never written. A step whose input is
+missing is reported as not run. The exit code is 0 only when every chosen step ran and every
+value equals the committed one.
 """
 from __future__ import annotations
 
@@ -222,9 +225,10 @@ def _differences(a, b, at=""):
         parts = [_differences(x, y, f"{at}[{i}]") for i, (x, y) in enumerate(zip(a, b))]
         return sum(p[0] for p in parts), max((p[1] for p in parts), default=0.0), [o for p in parts for o in p[2]]
     if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (a, b)):
-        if math.isnan(a) and math.isnan(b):
+        if a == b or (math.isnan(a) and math.isnan(b)):
             return 1, 0.0, []
-        return 1, abs(a - b), []
+        if math.isfinite(a) and math.isfinite(b):
+            return 1, abs(a - b), []
     return 1, 0.0, [] if a == b else [f"{at}: committed {a!r}, recomputed {b!r}"]
 
 
@@ -254,6 +258,14 @@ def _missing(step, geo, clone):
     return out
 
 
+def _drop_links(scratch, names=None):
+    """Remove links to stored files, all or the named ones: a script that saves to such a name would write into the store."""
+    folder = scratch / "specificity"
+    for f in list(folder.iterdir()) if names is None else [folder / name for name in names]:
+        if f.is_symlink():
+            f.unlink()
+
+
 def _link_stored(names, scratch):
     """Stored label-blind files for the ones this run did not compute. Returns (linked, absent)."""
     from own_baseline.paths import scratch_root
@@ -278,6 +290,7 @@ def recompute(only=None, series=None, procs=6, work=None):
         raise SystemExit(f"unknown step {', '.join(unknown)}; see --recompute --list")
     work = Path(work) if work else REPO / "reproduction" / "recompute"
     clone, scratch = _prepare(work)
+    _drop_links(scratch)                                     # those of an earlier run in this folder
     results = clone / SPEC / "results"
     env = {**os.environ, "OWNBASELINE_SCRATCH": str(scratch), "PYTHONDONTWRITEBYTECODE": "1"}
     say(f"clone at {clone}, its own scratch at {scratch}")
@@ -290,6 +303,7 @@ def recompute(only=None, series=None, procs=6, work=None):
                 continue
             label = f"{st.name} {geo}" if geo else st.name
             gone = _missing(st, geo, clone)
+            _drop_links(scratch, [b.format(geo=geo) for b in st.blind])
             caches = [f"{g}_counts_csr.npz" for g in ((geo,) if geo in EARLY else EARLY)] if st.blind else []
             _link_stored(caches, scratch)                    # a faster copy of the deposit's matrix, rebuilt when absent
             reads = [r.format(geo=geo) for r in st.reads if not (geo == "GSE113074" and ("cytotrace" in r or "window" in r))]
@@ -305,14 +319,14 @@ def recompute(only=None, series=None, procs=6, work=None):
                         gone.append(f"{name}, written by {'breadth' if kind == 'breadth' else 'analyse'}")
             if gone:
                 say(f"\n===== {label}: NOT RUN, missing {'; '.join(gone)}")
-                summary.append((label, "not run"))
+                summary.append((label, "not run", False))
                 continue
             argv = [sys.executable, f"{SPEC}/{st.argv[0]}", *(a.format(geo=geo, procs=procs) for a in st.argv[1:])]
             say(f"\n===== {label}: {' '.join(argv[1:])}" + (f"\n      stored label-blind files: {', '.join(linked)}" if linked else ""))
             t0 = time.time()
             r = subprocess.run(argv, cwd=clone, env=env, stdout=subprocess.DEVNULL)
             if r.returncode != 0:
-                summary.append((label, f"FAILED with exit code {r.returncode}"))
+                summary.append((label, f"FAILED with exit code {r.returncode}", False))
                 continue
             took = time.time() - t0
             name = st.result.format(geo=geo)
@@ -324,11 +338,15 @@ def recompute(only=None, series=None, procs=6, work=None):
             say(f"      {took:,.0f} s, {name}: {verdict}")
             for o in other[:5]:
                 say(f"      {o}")
-            summary.append((label, verdict))
-    say("\n===== summary")
-    for label, verdict in summary:
-        say(f"  {label:26s} {verdict}")
-    ok = bool(summary) and all("largest difference 0" in v and "differ" not in v.split("largest difference 0", 1)[1] for _, v in summary)
+            summary.append((label, verdict, n > 0 and worst == 0 and not other))
     say("\n===== the generated files from what was computed here")
-    ok &= paper(out=work / "paper", source=clone) == 0
-    return 0 if ok else 1
+    same = paper(out=work / "paper", source=clone) == 0
+    say("\n===== summary")
+    for label, verdict, _ in summary:
+        say(f"  {label:26s} {verdict}")
+    bad = [label for label, _, back in summary if not back] + ([] if same else ["the generated files"])
+    if not summary:
+        say("  no step was chosen")
+    else:
+        say(f"did not come back: {', '.join(bad)}" if bad else "every recomputed value equals the committed one")
+    return 0 if summary and not bad else 1

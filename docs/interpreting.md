@@ -141,16 +141,20 @@ with stage in every batch is supported too, and the command then says that it ru
 score's own direction: beyond that primitive the score orders samples the wrong way.
 
 **Few samples cannot return a small p.** The test permutes stages between the samples of a
-batch. With two samples per batch and two batches there are four assignments, two of them as
-extreme as a perfect trend, so p cannot fall below one half. The command counts the assignments and says so when they are few.
-It takes your word for what a sample is: two libraries of one embryo are one sample.
+batch, and the reverse of an assignment is as extreme as the assignment, so p cannot fall below
+two divided by their number. With two samples per batch and two batches there are four
+assignments and p is at least one half. The command counts the assignments and prints the bound
+where it is 0.05 or more. It takes your word for what a sample is: two libraries of one embryo
+are one sample.
 
 **Equal depth answers one question.** It says whether the direction of the gene count, and of
 the score, came from the number of counts per cell. Cells below the chosen depth are left out,
-so compare the middle column, the same cells at raw depth, before you put a change down to the
-thinning. The command marks a change of sign and nothing finer. A change from +0.01 to -0.01
-says little, so read the two numbers. Equal depth does not correct a score, and one thinning
-draw is one draw: change `--seed` to see how far it moves.
+so the command compares the last two columns: the cells that reach the depth, before and after
+thinning. It marks a change of sign between them and nothing finer. A change from +0.01 to
+-0.01 says little, so read the two numbers. Where the sign differs between the first two
+columns, leaving out the shallow cells changed it at raw depth, and the command says so on a
+line of its own. Equal depth does not correct a score, and one thinning draw is one draw:
+change `--seed` to see how far it moves.
 
 ## Near rank identity, read the residual and not the value
 

@@ -125,6 +125,48 @@ def test_cells_with_a_missing_score_or_label_are_dropped_and_counted(series, tmp
     assert r["sample_level"]["by_primitive"]["gene_count"]["samples"] == 18, "a gap became a sample"
 
 
+def _words(capsys):
+    """What was printed, without the frame and on one line."""
+    return " ".join(capsys.readouterr().out.translate({ord(c): " " for c in "│▌"}).split())
+
+
+def _write(path, rows):
+    with open(path, "w", newline="") as fh:
+        csv.writer(fh).writerows(rows)
+    return path
+
+
+def test_a_design_that_cannot_reach_the_level_is_told_its_bound(series, tmp_path, capsys):
+    with open(series[1], newline="") as fh:
+        head, *cells = csv.reader(fh)
+    with gzip.open(series[0], "rt", newline="") as fh:
+        genes, *counts = csv.reader(fh)
+    four = [i for i, c in enumerate(cells) if c[head.index("embryo")] in ("embryo01", "embryo02", "embryo03", "embryo04")]
+    _, r = _run([_write(tmp_path / "x.csv", [genes, *(counts[i] for i in four)]), "--cells",
+                 _write(tmp_path / "c.csv", [head, *(cells[i] for i in four)]), "--score", "obs:potency", *STAGED, *FAST,
+                 "--sample", "obs:embryo"], tmp_path)
+    tests = r["sample_level"]["by_primitive"].values()
+    assert all(t["arrangements"] == 24 and t["p_two_sided"] > 0.06 for t in tests)
+    assert "cannot fall below 2/24 = 0.083" in _words(capsys)
+    _run(_table(series, *UNITS), tmp_path)
+    assert "cannot fall below" not in _words(capsys)
+
+
+def test_a_sign_changed_by_the_cells_left_out_gets_a_line_of_its_own(tmp_path, capsys):
+    from test_requirements import shallow_cells_against_the_trend
+    x, stage, score, deep = shallow_cells_against_the_trend()
+    ids = [f"c{i}" for i in range(len(stage))]
+    counts = _write(tmp_path / "x.csv", [["cell", *(f"g{j}" for j in range(x.shape[1]))], *([i, *row] for i, row in zip(ids, x.tolist()))])
+    cells = _write(tmp_path / "c.csv", [["cell", "stage", "score"], *zip(ids, stage, score)])
+    np.save(tmp_path / "s.npy", score[deep])
+    _, r = _run([counts, "--cells", cells, "--score", "obs:score", "--score-at-depth", tmp_path / "s.npy", *STAGED, *FAST], tmp_path)
+    assert not r["equal_depth"]["score_changes_direction"] and r["equal_depth"]["dropped_cells_change_direction"]
+    out = _words(capsys)
+    assert "leaving out the 240 cells below 1,000 counts changes the sign of the score at raw depth" in out
+    assert "3 the score keeps its direction at equal depth, on the cells that reach it" in out
+    assert "CHANGES SIGN" not in out.split("the score -")[1].split("NOTE")[0], "the row itself is marked"
+
+
 def test_a_thinned_file_is_named_only_when_it_was_written(series, tmp_path):
     thin = tmp_path / "thin.csv"
     _, r = _run(_table(series, "--write-thinned", thin, "--depth", "100000"), tmp_path)

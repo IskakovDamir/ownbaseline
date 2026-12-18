@@ -305,8 +305,9 @@ def sample_trend_test(residual: np.ndarray, sample: Sequence[Any], ordinal: np.n
     no trend. The p-value is two-sided Monte Carlo with the +1 correction.
 
     Returns S, tau (S over the pairs whose stages differ), p_two_sided, the sample and batch
-    counts, and arrangements, the number of distinct stage assignments the design allows. A
-    design with few arrangements cannot return a small p.
+    counts, and arrangements, the number of distinct stage assignments the design allows. The
+    reverse of an assignment is as extreme as the assignment, so the exact p is at least
+    2 / arrangements, and a design with few of them cannot return a small p.
     """
     residual = np.asarray(residual, dtype=np.float64)
     ordinal = np.asarray(ordinal, dtype=np.float64)
@@ -411,7 +412,10 @@ def run_requirements(counts: Any, score: Sequence[float], ordinal: Sequence[floa
     where it did not, `reason`. The decisions are the registered ones: a conditional skill
     above the 97.5th percentile of the random sets; a two-sided p below 0.05 over the samples
     with the sign of the conditional skill. No threshold was registered for depth, so the
-    third entry reports correlations and whether their sign changes.
+    third entry reports correlations and signs. score_changes_direction compares the cells that
+    reach the depth with themselves, before and after thinning. A sign that differs between all
+    cells and those cells, at raw depth, comes from the cells left out and is
+    reported as dropped_cells_change_direction.
     """
     from .cli import DEBRIS_RATIO, residual_scale    # not at the top: cli reads the terminal on import
     x = as_counts(counts)
@@ -521,7 +525,9 @@ def run_requirements(counts: Any, score: Sequence[float], ordinal: Sequence[floa
                                  f"reach {depth:,} counts; it holds {st.shape}")
             dep["score"] = {"raw": _rho(s, o), "raw_on_kept_cells": _rho(s[keep], ok), "equal_depth": _rho(st, ok)}
             dep["ran"] = True
-            dep["score_changes_direction"] = bool(np.sign(dep["score"]["raw"]) != np.sign(dep["score"]["equal_depth"]))
+            full, kept, thin = (np.sign(dep["score"][k]) for k in ("raw", "raw_on_kept_cells", "equal_depth"))
+            dep["score_changes_direction"] = bool(kept != thin)
+            dep["dropped_cells_change_direction"] = bool(full != kept)
             ratio = float(residual_scale(align(st, ok), [gt])[0])
             if ratio < DEBRIS_RATIO:
                 dep["refused"] = "the recomputed score is a rank-preserving function of the gene count at this depth"

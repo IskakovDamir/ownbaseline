@@ -397,9 +397,11 @@ def _print(r, args, out):
                  f"{t['n_perm']:,} permutations of the stage between samples" + (" of a batch." if two["batches_given"] else "."), True)
             if t["samples_dropped"]:
                 note(f"{t['samples_dropped']} samples with fewer than {rq.MIN_CELLS_PER_SAMPLE} cells were left out.", True)
-            if t["arrangements"] < 2 / rq.ALPHA:
-                note(f"NOTE: the design allows {t['arrangements']} distinct stage assignments, so the two-sided p cannot fall "
-                     f"below {1 / t['arrangements']:.2g}.")
+            least = 2 / t["arrangements"]
+            if least >= rq.ALPHA:
+                note(f"NOTE: the design allows {t['arrangements']} distinct stage assignments, and the reverse of one is as extreme "
+                     f"as the one itself. The exact two-sided p cannot fall below 2/{t['arrangements']} = {least:.2g}, and this "
+                     f"test asks for a p below {rq.ALPHA}.")
 
     three = r["equal_depth"]
     put("", True)
@@ -410,9 +412,13 @@ def _print(r, args, out):
         for label, key in (("gene count", "detected_genes"), ("the score", "score")):
             v = three.get(key)
             if v:
-                flips = np.sign(v["raw"]) != np.sign(v["equal_depth"])
+                flips = np.sign(v["raw_on_kept_cells"]) != np.sign(v["equal_depth"])
                 put(f"    {label:26s} {v['raw']:>+10.3f} {v['raw_on_kept_cells']:>+12.3f} {v['equal_depth']:>+12.3f}"
                     + ("   " + _s.warn("CHANGES SIGN") if flips else ""))
+                if np.sign(v["raw"]) != np.sign(v["raw_on_kept_cells"]):
+                    note(f"NOTE: leaving out the {r['n_used'] - three['cells_at_depth']:,} cells below {three['depth']:,} counts "
+                         f"changes the sign of {label} at raw depth. That change comes from which cells are read. The mark "
+                         f"CHANGES SIGN compares the last two columns, the same cells at two depths.")
     if not three["ran"]:
         note("NOT DECIDED for the score: " + three["reason"] + ".")
         if "detected_genes" in three:
@@ -443,8 +449,9 @@ def _print(r, args, out):
                          (("supported on", sup), ("against the score on", against), ("not on", unsup)) if on)
     put(f"           2  {line}")
     put("           3  " + ("not decided for the score" if not three["ran"] else
-                              "the score changes direction at equal depth" if three["score_changes_direction"] else
-                              "the score keeps its direction at equal depth"))
+                              ("the score changes direction at equal depth" if three["score_changes_direction"] else
+                               "the score keeps its direction at equal depth")
+                              + (", on the cells that reach it" if three["dropped_cells_change_direction"] else "")))
     put("  Scope: the three ask whether a score orders cells beyond arbitrary genes, whether", True)
     put("  the order holds over samples, and whether sequencing depth sets its direction. None", True)
     put("  of them asks whether the score measures potency.", True)

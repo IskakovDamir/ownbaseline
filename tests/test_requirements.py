@@ -196,6 +196,37 @@ def test_the_example_separates_its_two_scores():
     assert genes["raw"] > 0.1 and genes["equal_depth"] < -0.5
 
 
+def test_the_smallest_exact_p_is_two_over_the_arrangements():
+    for stages in ([1, 2, 3, 4], [1, 1, 2, 2, 3], [1, 1, 1, 2, 2, 2]):          # 24, 30 and 20 assignments, a perfect trend in each
+        sample = np.repeat(np.arange(len(stages)), 10)
+        t = rq.sample_trend_test(sample.astype(float), sample, np.array(stages, dtype=float)[sample], n_perm=20_000)
+        assert t["tau"] == 1.0
+        assert abs(t["p_two_sided"] - 2 / t["arrangements"]) < 0.01
+        assert t["p_two_sided"] > 1.5 / t["arrangements"]
+
+
+def shallow_cells_against_the_trend():
+    """Counts, stage and a score that thinning leaves alone; its trend on all cells is made by the cells below 1,000 counts."""
+    rng = np.random.default_rng(SEED + 3)
+    stage = np.repeat(np.arange(1.0, 7.0), 60)
+    deep = np.tile([True, False, False], 120)
+    x = np.stack([rng.multinomial(3000 if d else 600, q) for d, q in zip(deep, rng.dirichlet(np.full(300, 0.6), 360))])
+    return x, stage, np.where(deep, stage, -12 * stage) + rng.normal(0, 0.3, 360), deep
+
+
+def test_a_sign_changed_by_the_cells_left_out_is_not_put_down_to_depth():
+    x, stage, score, deep = shallow_cells_against_the_trend()
+    prims = {"gene_count": rq.detected_genes(x)}
+    r = rq.run_requirements(x, score, stage, prims, rescore=lambda keep, xt: score[keep], n_sets=10, genes_per_set=20, n_draws=10)
+    d = r["equal_depth"]
+    assert d["cells_at_depth"] == deep.sum() == 120
+    assert d["score"]["raw"] < -0.1 and d["score"]["raw_on_kept_cells"] == d["score"]["equal_depth"] > 0.9
+    assert not d["score_changes_direction"] and d["dropped_cells_change_direction"]
+    # and a score that thinning turns round is reported as changed, with the cells left out playing no part
+    r = rq.run_requirements(x, stage + score / 100, stage, prims, rescore=lambda keep, xt: -stage[keep], n_sets=10, genes_per_set=20, n_draws=10)
+    assert r["equal_depth"]["score_changes_direction"] and not r["equal_depth"]["dropped_cells_change_direction"]
+
+
 def test_one_seed_gives_one_answer_and_another_seed_other_sets():
     a, b, c = _run(example.potency, floor_sets=3), _run(example.potency, floor_sets=3), _run(example.potency, seed=43)
     assert a == b

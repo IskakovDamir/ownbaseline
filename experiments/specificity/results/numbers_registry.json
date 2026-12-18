@@ -3287,5 +3287,38 @@
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
+ },
+ "ctlFJointAboveLo": {
+  "value": "49.5",
+  "files": [
+   "specificity_GSE106474.json"
+  ]
+ },
+ "ctlFJointAboveHi": {
+  "value": "55.7",
+  "files": [
+   "specificity_GSE106474.json"
+  ]
+ },
+ "secondsXenopus": {
+  "value": "4,862",
+  "files": [
+   "specificity_GSE113074.json",
+   "blind_cytotrace.json"
+  ]
+ },
+ "secondsSmoothF": {
+  "value": "2,403",
+  "files": [
+   "specificity_GSE113074.json",
+   "blind_cytotrace.json"
+  ]
+ },
+ "secondsSmoothW": {
+  "value": "1,374",
+  "files": [
+   "specificity_GSE113074.json",
+   "blind_cytotrace.json"
+  ]
  }
 }

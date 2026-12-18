@@ -942,6 +942,24 @@ def unit_level_permutations():
     yield "unitPerm", lambda d: f"{d['permutations']:,}"
 
 
+@results("specificity_GSE106474.json")
+def joint_share_interval():
+    """Wilson interval of the share of random sets above the registered floor on four primitives, GSE106474."""
+    def bounds(d):
+        j = d["controls"]["a1_g200"]["joint"]
+        n = j["conditional_skill"]["n"] - j["controls_without_a_grid_floor"]
+        return wilson(round(j["fraction_above_registered_floor_bracketed"] * n), n)
+    yield "ctlFJointAboveLo", lambda d: pc(bounds(d)[0])
+    yield "ctlFJointAboveHi", lambda d: pc(bounds(d)[1])
+
+
+@results("specificity_GSE113074.json", "blind_cytotrace.json")
+def november_run_times():
+    yield "secondsXenopus", lambda x, b: f"{round(x['seconds']):,}"
+    yield "secondsSmoothF", lambda x, b: f"{round(b['GSE106474']['seconds']):,}"
+    yield "secondsSmoothW", lambda x, b: f"{round(b['GSE112294']['seconds']):,}"
+
+
 @results(UNIT_LEVEL, into="tables")
 def unit_level_table():
     """Appendix O: random sets and scores over units, per data set and primitive."""

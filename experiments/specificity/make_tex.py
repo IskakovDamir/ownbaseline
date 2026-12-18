@@ -881,6 +881,32 @@ def at_a_glance_table():
     yield "atglancetable", at_a_glance
 
 
+UNIT_LEVEL = "../../unit_level_controls/results/unit_level_controls.json"
+UNIT_SERIES = ("GSE106474", "GSE112294", "GSE223922", "GSE223922b", "GSE169210")
+
+
+@results(UNIT_LEVEL)
+def random_sets_over_units():
+    """PREREG_unit_level_controls.md: how many random sets pass over units, and how many reach each score there."""
+    for g in UNIT_SERIES:
+        for q in ("detected_genes", "pcc_x_degree"):
+            key = f"unit{TAGS[g]}{COVARIATES[q]}"
+            row = lambda d, g=g, q=q: d["data_sets"][g]["by_primitive"][q]  # noqa: E731
+            yield key + "Pass", lambda d, r=row: str(r(d)["sets"]["pass_over_units"]["count"])
+            yield key + "PassPct", lambda d, r=row: pc(r(d)["sets"]["pass_over_units"]["share"])
+            yield key + "PassLo", lambda d, r=row: pc(r(d)["sets"]["pass_over_units"]["wilson95"][0])
+            yield key + "PassHi", lambda d, r=row: pc(r(d)["sets"]["pass_over_units"]["wilson95"][1])
+            yield key + "Either", lambda d, r=row: str(r(d)["sets"]["supported_in_either_direction"]["count"])
+            yield key + "TauHi", lambda d, r=row: txt(r(d)["sets"]["tau"]["0.975"])
+            for s in ("CytoTRACE", "SR", "CCAT", "MCE") + (("ORIGINS",) if g == "GSE106474" else ()):
+                yield key + s + "Tau", lambda d, r=row, s=s: txt(r(d)["scores"][s]["tau"])
+                yield key + s + "P", lambda d, r=row, s=s: pval(r(d)["scores"][s]["p"]).replace("$<$", "below ")
+                yield key + s + "Above", lambda d, r=row, s=s: str(r(d)["scores"][s]["at_or_above_the_score"])
+    for pid in ("U1", "U2", "U3"):
+        for o in ("held", "failed", "void"):
+            yield f"unit{pid}{o.capitalize()}", lambda d, pid=pid, o=o: str(d["verdicts"][pid][o])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)

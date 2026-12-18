@@ -199,7 +199,7 @@ verdict.
 
 Kendall tau_b is the default and the one to report. The weighted kernel is
 available and it should be read with its own floor, never against zero: its null
-mean is not zero and it rises with sample size, from 0.188 at n = 500 to 0.309
+mean is not zero and it rises with sample size, from 0.188 at n = 500 to 0.308
 at n = 127,607, and it returned a positive verdict on 720 of 720 null replicates
 in our calibration. A kernel pinned at one answer cannot disagree with anything,
 so a rule requiring the two kernels to agree does not do the work it looks like

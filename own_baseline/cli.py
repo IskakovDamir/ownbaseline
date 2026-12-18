@@ -26,7 +26,7 @@ Three defaults exist to make the correct usage the easy one.
     required word prevents the most common way it would be misused.
   * Kendall tau_b is the kernel. The weighted kernel is available behind a flag,
     with a warning: its null mean is not zero, it rises with sample size from
-    0.188 at n = 500 to 0.309 at n = 127,607, and it returned a positive verdict
+    0.188 at n = 500 to 0.308 at n = 127,607, and it returned a positive verdict
     on 720 of 720 null replicates.
 """
 from __future__ import annotations
@@ -754,7 +754,7 @@ def _print_check(r, args, out=None):
 
     if args.kernel == "weighted":
         print("\n  WARNING on the weighted kernel: its null mean is not zero and it")
-        print("  rises with sample size, from 0.188 at n = 500 to 0.309 at n = 127,607.")
+        print("  rises with sample size, from 0.188 at n = 500 to 0.308 at n = 127,607.")
         print("  It returned a positive verdict on 720 of 720 null replicates. The")
         print("  floor above is its own measured floor, so the comparison is still")
         print("  valid, but the kernel cannot disagree with anything.")

@@ -1,0 +1,1496 @@
+{
+ "pshareFGcCount": {
+  "value": "153",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFGcPct": {
+  "value": "76.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFGcLo": {
+  "value": "70.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFGcHi": {
+  "value": "81.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFPccCount": {
+  "value": "192",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFPccPct": {
+  "value": "96.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFPccLo": {
+  "value": "92.3",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFPccHi": {
+  "value": "98.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFShCount": {
+  "value": "101",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFShPct": {
+  "value": "50.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFShLo": {
+  "value": "43.6",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFShHi": {
+  "value": "57.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFLibCount": {
+  "value": "180",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFLibPct": {
+  "value": "90.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFLibLo": {
+  "value": "85.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFLibHi": {
+  "value": "93.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFMin": {
+  "value": "50.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareFMax": {
+  "value": "96.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWGcCount": {
+  "value": "176",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWGcPct": {
+  "value": "88.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWGcLo": {
+  "value": "82.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWGcHi": {
+  "value": "91.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWPccCount": {
+  "value": "162",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWPccPct": {
+  "value": "81.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWPccLo": {
+  "value": "75.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWPccHi": {
+  "value": "85.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWShCount": {
+  "value": "134",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWShPct": {
+  "value": "67.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWShLo": {
+  "value": "60.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWShHi": {
+  "value": "73.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWLibCount": {
+  "value": "168",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWLibPct": {
+  "value": "84.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWLibLo": {
+  "value": "78.3",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWLibHi": {
+  "value": "88.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWMin": {
+  "value": "67.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareWMax": {
+  "value": "88.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXGcCount": {
+  "value": "19",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXGcPct": {
+  "value": "95.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXGcLo": {
+  "value": "76.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXGcHi": {
+  "value": "99.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXPccCount": {
+  "value": "15",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXPccPct": {
+  "value": "75.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXPccLo": {
+  "value": "53.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXPccHi": {
+  "value": "88.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXShCount": {
+  "value": "17",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXShPct": {
+  "value": "85.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXShLo": {
+  "value": "64.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXShHi": {
+  "value": "94.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXLibCount": {
+  "value": "19",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXLibPct": {
+  "value": "95.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXLibLo": {
+  "value": "76.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXLibHi": {
+  "value": "99.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXSets": {
+  "value": "20",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXMin": {
+  "value": "75.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareXMax": {
+  "value": "95.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurGcCount": {
+  "value": "181",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurGcPct": {
+  "value": "90.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurGcLo": {
+  "value": "85.6",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurGcHi": {
+  "value": "93.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurPccCount": {
+  "value": "115",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurPccPct": {
+  "value": "57.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurPccLo": {
+  "value": "50.6",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurPccHi": {
+  "value": "64.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurShCount": {
+  "value": "153",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurShPct": {
+  "value": "76.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurShLo": {
+  "value": "70.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurShHi": {
+  "value": "81.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurLibCount": {
+  "value": "159",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurLibPct": {
+  "value": "79.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurLibLo": {
+  "value": "73.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurLibHi": {
+  "value": "84.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurMin": {
+  "value": "57.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurMax": {
+  "value": "90.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbGcCount": {
+  "value": "177",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbGcPct": {
+  "value": "88.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbGcLo": {
+  "value": "83.3",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbGcHi": {
+  "value": "92.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbPccCount": {
+  "value": "117",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbPccPct": {
+  "value": "58.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbPccLo": {
+  "value": "51.6",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbPccHi": {
+  "value": "65.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbShCount": {
+  "value": "146",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbShPct": {
+  "value": "73.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbShLo": {
+  "value": "66.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbShHi": {
+  "value": "78.7",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbLibCount": {
+  "value": "162",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbLibPct": {
+  "value": "81.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbLibLo": {
+  "value": "75.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbLibHi": {
+  "value": "85.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbMin": {
+  "value": "58.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSurbMax": {
+  "value": "88.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouGcCount": {
+  "value": "175",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouGcPct": {
+  "value": "87.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouGcLo": {
+  "value": "82.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouGcHi": {
+  "value": "91.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouPccCount": {
+  "value": "132",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouPccPct": {
+  "value": "66.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouPccLo": {
+  "value": "59.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouPccHi": {
+  "value": "72.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouShCount": {
+  "value": "106",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouShPct": {
+  "value": "53.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouShLo": {
+  "value": "46.1",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouShHi": {
+  "value": "59.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouLibCount": {
+  "value": "153",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouLibPct": {
+  "value": "76.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouLibLo": {
+  "value": "70.2",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouLibHi": {
+  "value": "81.8",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouMin": {
+  "value": "53.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMouMax": {
+  "value": "87.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareSets": {
+  "value": "200",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinCount": {
+  "value": "101",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinPct": {
+  "value": "50.5",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinProp": {
+  "value": "0.505",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinLo": {
+  "value": "43.6",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinHi": {
+  "value": "57.4",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinSeries": {
+  "value": "GSE106474",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMinCovariate": {
+  "value": "Shannon entropy",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxCount": {
+  "value": "192",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxPct": {
+  "value": "96.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxProp": {
+  "value": "0.960",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxLo": {
+  "value": "92.3",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxHi": {
+  "value": "98.0",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxSeries": {
+  "value": "GSE106474",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareMaxCovariate": {
+  "value": "PCC(x, degree)",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareN": {
+  "value": "20",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareNWord": {
+  "value": "twenty",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareNAboveHalf": {
+  "value": "20",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareNAboveHalfWord": {
+  "value": "twenty",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareNIntervalAboveHalf": {
+  "value": "18",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareNIntervalAboveHalfWord": {
+  "value": "eighteen",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllN": {
+  "value": "24",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllNWord": {
+  "value": "twenty-four",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllNAboveHalf": {
+  "value": "24",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllNAboveHalfWord": {
+  "value": "twenty-four",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllNIntervalAboveHalf": {
+  "value": "22",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllNIntervalAboveHalfWord": {
+  "value": "twenty-two",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllMinProp": {
+  "value": "0.505",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "pshareAllMaxProp": {
+  "value": "0.960",
+  "files": [
+   "floor_extended.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "barMin": {
+  "value": "0.09",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "barMax": {
+  "value": "0.14",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "barRound": {
+  "value": "0.1",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "unitsMin": {
+  "value": "28",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "unitsMax": {
+  "value": "152",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "ctlSets": {
+  "value": "1,000",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "ctlDegreeSets": {
+  "value": "1,000",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "ctlPermDraws": {
+  "value": "200",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "samplePermN": {
+  "value": "100,000",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "ctlSetsOtherSize": {
+  "value": "200",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "ablSets": {
+  "value": "100",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "concDraws": {
+  "value": "200",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json"
+  ]
+ },
+ "dirFRaw": {
+  "value": "$-$0.933",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirFThin": {
+  "value": "$-$0.912",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirWRaw": {
+  "value": "+0.939",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirWThin": {
+  "value": "$-$0.920",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirXRaw": {
+  "value": "$-$0.255",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirSurRaw": {
+  "value": "$-$0.364",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirSurThin": {
+  "value": "$-$0.096",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirSurbRaw": {
+  "value": "$-$0.385",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirSurbThin": {
+  "value": "$-$0.092",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirMouRaw": {
+  "value": "$-$0.208",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "dirMouThin": {
+  "value": "+0.563",
+  "files": [
+   "specificity_GSE106474.json",
+   "specificity_GSE112294.json",
+   "specificity_GSE113074.json",
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surPermN": {
+  "value": "50",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbPermN": {
+  "value": "50",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouPermN": {
+  "value": "50",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surLanes": {
+  "value": "58",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surLanesSingle": {
+  "value": "32",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surTimes": {
+  "value": "53",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surTimeFirst": {
+  "value": "14",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surTimeLast": {
+  "value": "120",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surbPoolsLostWord": {
+  "value": "two",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouSessions": {
+  "value": "18",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouTimeFirst": {
+  "value": "6.42",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "mouTimeLast": {
+  "value": "8.13",
+  "files": [
+   "breadth_GSE223922.json",
+   "breadth_GSE223922b.json",
+   "breadth_GSE169210.json"
+  ]
+ },
+ "surAtlasCells": {
+  "value": "450,955",
+  "files": [
+   "breadth_blind_GSE223922.stdout"
+  ]
+ },
+ "surPerPool": {
+  "value": "220",
+  "files": [
+   "breadth_blind_GSE223922.stdout"
+  ]
+ },
+ "calTrendLow": {
+  "value": "0.05",
+  "files": [
+   "calibration_cluster.json"
+  ]
+ },
+ "calTrendMid": {
+  "value": "0.1",
+  "files": [
+   "calibration_cluster.json"
+  ]
+ },
+ "calTrendHigh": {
+  "value": "0.2",
+  "files": [
+   "calibration_cluster.json"
+  ]
+ },
+ "calPermReps": {
+  "value": "40",
+  "files": [
+   "calibration_cluster.json"
+  ]
+ },
+ "dthreeFSRStageRaw": {
+  "value": "0.692",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeFCCATStageRaw": {
+  "value": "0.496",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeFMCEStageRaw": {
+  "value": "0.035",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeWSRStageRaw": {
+  "value": "0.813",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeWCCATStageRaw": {
+  "value": "0.725",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeWMCEStageRaw": {
+  "value": "0.496",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeXSRStageRaw": {
+  "value": "0.718",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "dthreeXCCATStageRaw": {
+  "value": "0.659",
+  "files": [
+   "depth_3.json"
+  ]
+ },
+ "ctlPccGapBound": {
+  "value": "$10^{-14}$",
+  "files": [
+   "blind_signatures.json"
+  ]
+ },
+ "predFone": {
+  "value": "held",
+  "files": [
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predFtwo": {
+  "value": "failed",
+  "files": [
+   "predictions_breadth_3.json"
+  ]
+ },
+ "mouPredAllWord": {
+  "value": "thirteen",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "mouPredHeldWord": {
+  "value": "four",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "surPredAllWord": {
+  "value": "thirteen",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "surPredHeldWord": {
+  "value": "five",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "surbPredAllWord": {
+  "value": "thirteen",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "surbPredHeldWord": {
+  "value": "eleven",
+  "files": [
+   "predictions_breadth.json"
+  ]
+ },
+ "predAll": {
+  "value": "57",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predHeld": {
+  "value": "32",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ },
+ "predFailed": {
+  "value": "25",
+  "files": [
+   "predictions.json",
+   "predictions_breadth.json",
+   "predictions_breadth_3.json"
+  ]
+ }
+}

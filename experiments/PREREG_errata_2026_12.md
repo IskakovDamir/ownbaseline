@@ -28,3 +28,9 @@ From the judge's exploratory checks, which were not registered and change no ver
 2. **Wilson intervals** treat the sets as independent. With one permutation applied to all sets at once, the share with p below 0.05 reaches 17 to 62 percent by chance in 2.5 percent of draws, depending on the data set. The shares on GSE106474 and GSE112294 are far above that, those on GSE223922 barely.
 3. **GSE112294** has one library per stage and no batches, so its share may include batch effects that follow stage.
 4. **GSE169210** depends on one sort session: without session 190527 about 220 sets pass on gene count in place of 359.
+
+## `cytotrace2_staged`, 2026-12-19 02:54, before its run
+
+1. **Correction to the section on all six plans.** It says that the code tests before the ratification used the first 1,500 real cells of each data set. One of them, the dry run of this plan, used all cells of its five series, with stages and units drawn at random, 40 random gene sets and a made-up score. No real label was read, and no real cell had been scored by CytoTRACE 2 when this was written.
+2. **`batch_size`.** The plan calls 10,000 the default. Version 1.1.0.4 ships 20,000. The run uses 10,000, as the plan says. With chunks of at most 5,250 cells either value gives the same scores.
+3. **Original symbols of the mouse series.** 2,163 rows of the plate table list several aliases. The alias the November preparation chose is taken, in its original spelling.

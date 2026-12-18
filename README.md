@@ -181,10 +181,12 @@ pushed as `f8808f6` before the run):
 unsupervised potency score is a reparametrization of a fixed low-order
 statistic, so that agreement between such scores across contexts is guaranteed
 by construction rather than by biology. That holds for CCAT, its primitive by
-definition, and for StemID and cmEntropy, which equal a transcriptome entropy
-by construction; SLICE leaves a negative residual against its own under either
-reading. It is false for CytoTRACE and NCG; dpath and StemFinder clear under both readings
-and fail inside one batch, so the claim is withdrawn for them. CytoTRACE keeps τ_b
+definition, for cmEntropy, which equals a transcriptome entropy by construction,
+and for the per-cell entropy inside StemID, whose published score multiplies it
+by a count of links between clusters; SLICE leaves a negative residual against
+its own under either reading. It is false for CytoTRACE and NCG; dpath and
+StemFinder clear under both readings and fail inside one batch, so the claim is
+withdrawn for them. CytoTRACE keeps τ_b
 0.288 after four primitives are removed at once. The two
 entropy-rate scores split: signalling entropy's residual beyond the degree
 correlation runs toward the later stages and MCE's toward the earlier ones, so
@@ -714,7 +716,7 @@ also the signature of the F-2 artefact.
 | mRNAsi, FitDevo | trained, outside the unsupervised count; boundary results in `experiments/w5_new_rows/REPORT.md` |
 | SPIDE | source paper paywalled; a first-party implementation is public and was not run here |
 | scEnergy | requires MATLAB |
-| StemID, cmEntropy | never measured. They equal a transcriptome-entropy primitive by construction, and the manuscript declines to report a number for them. |
+| StemID, cmEntropy | never measured. cmEntropy and the per-cell entropy inside StemID equal a transcriptome-entropy primitive by construction. StemID's published score multiplies that entropy by a count of links between clusters and is defined on clusters. The manuscript reports no number for either. |
 
 The R cross-check of the Python SR/CCAT implementations is a separate matter
 from computing them. The published check, Spearman 1.000, max |Δ| < 1e-13 on a
@@ -923,7 +925,7 @@ paper's audit table places them:
 | dpath | Shannon entropy | ordinal † | [Gong et al. 2017](https://doi.org/10.1038/ncomms14362) |
 | SLICE | Shannon entropy | ordinal † | [Guo et al. 2017](https://doi.org/10.1093/nar/gkw1278) |
 | scEnergy | - | no measurement | [Jin et al. 2018](https://doi.org/10.1093/bioinformatics/bty058) |
-| StemID | Shannon entropy | equal by construction | [Grün et al. 2016](https://doi.org/10.1016/j.stem.2016.05.010) |
+| StemID | Shannon entropy | its per-cell entropy equal by construction, its published score not | [Grün et al. 2016](https://doi.org/10.1016/j.stem.2016.05.010) |
 | cmEntropy | Shannon entropy, top 1,000 genes | equal by construction | [Kannan et al. 2021](https://doi.org/10.1371/journal.pcbi.1009305) |
 | CCAT | `PCC(x, degree)` | ordinal | [Teschendorff et al. 2021](https://doi.org/10.1093/bioinformatics/btaa987) |
 | StemFinder | cell-cycle score | ordinal | [Noller and Cahan 2024](https://doi.org/10.1093/bib/bbae536) |

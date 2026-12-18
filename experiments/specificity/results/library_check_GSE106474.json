@@ -1,0 +1,160 @@
+{
+ "parts": {
+  "sets": {
+   "seconds": 16.1,
+   "comparisons": [
+    {
+     "check": "gene universe",
+     "values": 19044,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "genes of the 1,000 random sets",
+     "values": 200000,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "per-cell scores of the 1,000 random sets",
+     "values": 39505000,
+     "largest_difference": 0.0
+    }
+   ]
+  },
+  "thin": {
+   "seconds": 35.8,
+   "comparisons": [
+    {
+     "check": "cells kept at 1,000 counts",
+     "values": 39315,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "detected genes at 1,000 counts",
+     "values": 39315,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "gene count with stage at 1,000 counts",
+     "values": 1,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "cells kept at 500 counts",
+     "values": 39505,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "detected genes at 500 counts",
+     "values": 39505,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "gene count with stage at 500 counts",
+     "values": 1,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "cells kept at 2,000 counts",
+     "values": 33186,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "detected genes at 2,000 counts",
+     "values": 33186,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "gene count with stage at 2,000 counts",
+     "values": 1,
+     "largest_difference": 0.0
+    }
+   ]
+  },
+  "samples": {
+   "seconds": 4.8,
+   "comparisons": [
+    {
+     "check": "seven rows over 28 samples, within batches",
+     "values": 49,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "seven rows over 28 samples, no batch strata",
+     "values": 49,
+     "largest_difference": 0.0
+    }
+   ]
+  },
+  "skill": {
+   "seconds": 145.3,
+   "comparisons": [
+    {
+     "check": "random sets, quantiles of conditional skill, detected_genes",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "random sets, quantiles of conditional skill, pcc_x_degree",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "random sets, quantiles of conditional skill, shannon_entropy",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "random sets, quantiles of conditional skill, log10_library_size",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "random sets, quantiles of conditional skill, stemfinder_cell_cycle_score",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "random sets, quantiles of conditional skill, joint",
+     "values": 5,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "seven rows: value, percentile, 97.5th, verdict, own and joint",
+     "values": 56,
+     "largest_difference": 0.0
+    }
+   ]
+  },
+  "floors": {
+   "seconds": 588.7,
+   "comparisons": [
+    {
+     "check": "permutation floor of the first 50 sets, detected_genes",
+     "values": 4,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "permutation floor of the first 50 sets, pcc_x_degree",
+     "values": 4,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "permutation floor of the first 50 sets, shannon_entropy",
+     "values": 4,
+     "largest_difference": 0.0
+    },
+    {
+     "check": "permutation floor of the first 50 sets, log10_library_size",
+     "values": 4,
+     "largest_difference": 0.0
+    }
+   ]
+  }
+ },
+ "series": "GSE106474",
+ "against": "results/specificity_GSE106474.json, locked at 833acba",
+ "own_baseline": "0.3.0",
+ "python": "3.14.3",
+ "numpy": "2.4.3",
+ "scipy": "1.18.0"
+}

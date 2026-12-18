@@ -34,6 +34,7 @@ import gzip
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -65,9 +66,11 @@ GENERATORS = [
 ]
 
 
-def _content(path):
+def _content(path, rerun=False):
     if path.suffix == ".gz":
         return gzip.decompress(path.read_bytes())
+    if rerun and path.suffix == ".md":        # a report prints the commit its run was locked at, another one in a rerun
+        return re.sub(rb"([Ll]ocked at commit) `[0-9a-f]+`", rb"\1 `...`", path.read_bytes())
     return json.dumps(json.loads(path.read_text()), sort_keys=True).encode() if path.suffix == ".json" else path.read_bytes()
 
 
@@ -107,7 +110,7 @@ def paper(out=None, manuscript=None, source=REPO):
                     say(f"  NOT WRITTEN {rel} by {script}")
                     bad += 1
                     continue
-                old, new = _content(REPO / rel), _content(tree / rel)
+                old, new = (_content(root / rel, rerun=Path(source) != REPO) for root in (REPO, tree))
                 say(f"  {'identical ' if old == new else 'DIFFERS   '} {rel}")
                 if old != new:
                     bad += 1

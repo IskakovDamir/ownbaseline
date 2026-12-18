@@ -1,0 +1,153 @@
+"""`ownbaseline requirements` from the command line: the two inputs, the guards, the exit codes."""
+import csv
+import gzip
+import json
+
+import numpy as np
+import pytest
+
+from own_baseline import example
+from own_baseline.cli import main
+from own_baseline.cli_requirements import read_counts_table
+
+FAST = ["--sets", "60", "--draws", "40", "--permutations", "2000", "--primitive", "gene-count", "--primitive", "entropy"]
+STAGED = ["--ordinal", "obs:stage", "--ordinal-source", "experimental"]
+UNITS = ["--sample", "obs:embryo", "--batch", "obs:batch"]
+
+
+@pytest.fixture(scope="module")
+def series(tmp_path_factory):
+    return example.write_series(tmp_path_factory.mktemp("series"))
+
+
+def _run(args, tmp):
+    out = tmp / "r.json"
+    if out.exists():
+        out.unlink()
+    try:
+        code = main(["requirements", *map(str, args), "--json", str(out), "-q"])
+    except SystemExit as e:
+        code = int(e.code or 0)
+    return code, (json.loads(out.read_text()) if out.is_file() else None)
+
+
+def _table(series, *more, score="obs:potency"):
+    return [series[0], "--cells", series[1], "--score", score, *STAGED, *FAST, *more]
+
+
+def test_the_example_is_written_and_its_commands_are_printed(tmp_path, capsys):
+    assert main(["requirements", "--example", str(tmp_path / "d")]) == 0
+    text = capsys.readouterr().out
+    assert (tmp_path / "d" / "counts.csv.gz").is_file() and (tmp_path / "d" / "cells.csv").is_file()
+    assert "--score own_baseline.example:potency" in text and "--sample obs:embryo" in text
+
+
+def test_a_callable_score_runs_all_three_and_exits_zero(series, tmp_path):
+    code, r = _run(_table(series, *UNITS, score="own_baseline.example:potency"), tmp_path)
+    assert code == 0
+    assert all(r[k]["ran"] for k in ("random_gene_sets", "sample_level", "equal_depth"))
+    assert r["receipt"]["own_baseline_version"] and set(r["receipt"]["sha256"]) >= {"score", "ordinal", "counts"}
+    assert r["sample_level"]["by_primitive"]["gene_count"]["samples"] == 18
+
+
+def test_a_column_runs_the_first_and_the_exit_code_says_what_is_missing(series, tmp_path, capsys):
+    code, r = _run(_table(series), tmp_path)
+    assert code == 1 and r["random_gene_sets"]["ran"]
+    assert not r["sample_level"]["ran"] and not r["equal_depth"]["ran"]
+    text = capsys.readouterr().out
+    assert "NOT RUN" in text and "NOT DECIDED" in text
+
+
+def test_a_score_computed_on_the_thinned_file_gives_the_callable_s_answer(series, tmp_path):
+    thin = tmp_path / "thin.csv.gz"
+    _run(_table(series, "--write-thinned", thin), tmp_path)
+    x, ids, genes = read_counts_table(thin)
+    assert np.all(np.asarray(x.sum(axis=1)).ravel() == 1000)
+    np.save(tmp_path / "s.npy", example.potency(type("D", (), {"X": x, "var_names": genes})))
+    _, by_hand = _run(_table(series, "--score-at-depth", tmp_path / "s.npy"), tmp_path)
+    _, by_call = _run(_table(series, score="own_baseline.example:potency"), tmp_path)
+    assert by_hand["equal_depth"] == by_call["equal_depth"]
+    code, _ = _run(_table(series, "--depth", "900", "--score-at-depth", tmp_path / "s.npy"), tmp_path)
+    assert code == 2                                        # another depth keeps other cells
+
+
+def test_a_table_with_genes_in_rows_and_cells_in_another_order_reads_the_same(series, tmp_path):
+    x, ids, genes = read_counts_table(series[0])
+    turned = tmp_path / "genes_in_rows.tsv"
+    with open(turned, "w", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t")
+        w.writerow(ids)                                     # as R writes it, no name over the row names
+        w.writerows([g, *col] for g, col in zip(genes, x.T.toarray().astype(int).tolist()))
+    with open(series[1], newline="") as fh:
+        rows = list(csv.reader(fh))
+    shuffled = tmp_path / "cells.csv"
+    with open(shuffled, "w", newline="") as fh:
+        csv.writer(fh).writerows([rows[0], *rows[:0:-1]])
+    _, a = _run(_table(series, *UNITS), tmp_path)
+    _, b = _run([turned, "--genes-in-rows", "--cells", shuffled, "--score", "obs:potency", *STAGED, *FAST, *UNITS], tmp_path)
+    for k in ("random_gene_sets", "sample_level", "equal_depth"):
+        assert a[k] == b[k]
+
+
+def test_an_h5ad_gives_the_table_s_answer_and_the_layer_is_read(series, tmp_path):
+    ad = pytest.importorskip("anndata")
+    import pandas as pd
+    x, ids, genes = read_counts_table(series[0])
+    obs = pd.read_csv(series[1], index_col=0)
+    a = ad.AnnData(X=np.log1p(x.toarray()), obs=obs, var=pd.DataFrame(index=genes))
+    a.layers["counts"] = x
+    path = tmp_path / "cells.h5ad"
+    a.write_h5ad(path)
+    args = ["--score", "obs:potency", *STAGED, *FAST, *UNITS]
+    assert _run([path, *args], tmp_path)[0] == 2            # .X is not counts
+    _, from_h5ad = _run([path, "--layer", "counts", *args], tmp_path)
+    _, from_table = _run(_table(series, *UNITS), tmp_path)
+    for k in ("random_gene_sets", "sample_level", "equal_depth"):
+        assert from_h5ad[k] == from_table[k]
+
+
+def test_cells_with_a_missing_score_are_dropped_and_counted(series, tmp_path):
+    with open(series[1], newline="") as fh:
+        rows = list(csv.reader(fh))
+    at = rows[0].index("potency")
+    for i in (1, 50, 400):
+        rows[i][at] = "nan"
+    cells = tmp_path / "cells.csv"
+    with open(cells, "w", newline="") as fh:
+        csv.writer(fh).writerows(rows)
+    _, r = _run([series[0], "--cells", cells, "--score", "obs:potency", *STAGED, *FAST, *UNITS], tmp_path)
+    assert (r["n_input"], r["n_used"], r["n_dropped_nonfinite"]) == (1080, 1077, 3)
+
+
+@pytest.mark.parametrize("change,code,says", [
+    (lambda a: [x if x != "experimental" else "derived" for x in a], 3, "not a valid ground truth"),
+    (lambda a: [x if x != "obs:potency" else "obs:embryo" for x in a], 2, "not a column of numbers"),
+    (lambda a: [x if x != "obs:potency" else "obs:nothere" for x in a], 2, "no .obs column"),
+    (lambda a: a[1:], 2, "counts table"),
+    (lambda a: [x for x in a if x not in ("--ordinal-source", "experimental")], 2, "--ordinal-source"),
+    (lambda a: [*a, "--genes-in-rows"], 2, "--genes-in-rows"),
+    (lambda a: [*a, "--batch", "obs:batch"], 2, "needs --sample"),
+    (lambda a: [*a, "--genes-per-set", "5000"], 2, "5000 genes cannot be drawn"),
+    (lambda a: [*a, "--depth", "0"], 2, "must be positive"),
+])
+def test_the_guards_refuse_and_say_why(series, tmp_path, capsys, change, code, says):
+    got, report = _run(change([str(x) for x in _table(series)]), tmp_path)
+    assert got == code and report is None
+    assert says in capsys.readouterr().err
+
+
+def test_a_table_that_is_not_one_names_the_line(tmp_path, capsys):
+    bad = tmp_path / "bad.csv.gz"
+    with gzip.open(bad, "wt") as fh:
+        fh.write("cell,a,b\nc1,1,2\nc2,1\n")
+    with pytest.raises(SystemExit):
+        read_counts_table(bad)
+    assert "line 3" in capsys.readouterr().err
+
+
+def test_verify_lists_the_hashes_of_a_requirements_receipt_and_does_not_rerun_it(series, tmp_path, capsys):
+    _run(_table(series), tmp_path)
+    assert main(["verify", str(tmp_path / "r.json")]) == 0
+    assert "counts" in capsys.readouterr().out
+    with pytest.raises(SystemExit):
+        main(["verify", str(tmp_path / "r.json"), "--rerun"])

@@ -2,12 +2,13 @@
 ownbaseline: does this potency score order cells beyond the statistic it is
 closest to?
 
-Four verbs.
+Five verbs.
 
-    ownbaseline check       run the test on your data
-    ownbaseline floors      the measured null floor at a given n, rho, kernel
-    ownbaseline primitives  compute the low-order statistics from a matrix
-    ownbaseline verify      re-run a receipt and report whether it reproduces
+    ownbaseline check         run the test on your data
+    ownbaseline requirements  random gene sets, the sample as the unit, equal depth
+    ownbaseline floors        the measured null floor at a given n, rho, kernel
+    ownbaseline primitives    compute the low-order statistics from a matrix
+    ownbaseline verify        re-run a receipt and report whether it reproduces
 
 `check` wraps the conditional-skill estimator, not the marginal gap. The marginal
 gap is `run_own_baseline` in the library: it compares two correlations without
@@ -371,13 +372,11 @@ def scaffold_null(adata, ordinal, scaffold, kernel, n_perm, seed):
 
 # ------------------------------------------------------------------- check
 
-def _resolve_primitives(args, adata, n):
-    """Returns (dict name -> vector, list of (name, why it is absent))."""
-    have, missing = {}, []
-    wanted = args.primitive or list(PRIMITIVE_NAMES)
-
-    # a file written by `ownbaseline primitives` supplies whatever it holds,
-    # so the two verbs compose and nothing is recomputed twice
+def primitives_from_file(args):
+    """
+    The vectors of --primitives, a file written by `ownbaseline primitives`. It
+    supplies whatever it holds, so the verbs compose and nothing is recomputed twice.
+    """
     from_file = {}
     if getattr(args, "primitives", None):
         z = np.load(args.primitives, allow_pickle=False)
@@ -393,6 +392,14 @@ def _resolve_primitives(args, adata, n):
             from_file[KEY_NPZ[k]] = np.asarray(z[k], dtype=float)
         if not from_file:
             _die(f"--primitives {args.primitives} holds no primitive arrays")
+    return from_file
+
+
+def _resolve_primitives(args, adata, n):
+    """Returns (dict name -> vector, list of (name, why it is absent))."""
+    have, missing = {}, []
+    wanted = args.primitive or list(PRIMITIVE_NAMES)
+    from_file = primitives_from_file(args)
 
     for w in wanted:
         label = PRIMITIVE_NAMES[w]
@@ -440,7 +447,8 @@ def _resolve_primitives(args, adata, n):
     return have, missing
 
 
-def cmd_check(args):
+def refuse_ordinal(args):
+    """The two guards on the ordinal, shared by `check` and `requirements`."""
     if args.ordinal_source == "derived":
         _die("--ordinal-source derived: a pseudotime, a trajectory position or "
              "any ordinal computed from the same expression matrix is not a "
@@ -449,19 +457,21 @@ def cmd_check(args):
              "dependence rather than the score. There is no flag to override "
              "this. Use an ordinal fixed before dissociation: a staged embryo, "
              "a sorted population, a timepoint.", 3)
-
-    adata = _load_adata(args.data)
-    score, score_src = _read_vector(args.score, adata, "score")
-    ordinal, ord_src = _read_vector(args.ordinal, adata, "ordinal")
-    if len(score) != len(ordinal):
-        _die(f"score has {len(score)} rows, ordinal has {len(ordinal)}")
-
     low = args.score.lower()
     if any(h in low for h in PSEUDOTIME_HINTS) and not args.i_checked:
         _die(f"--score {args.score!r} names something that is usually computed "
              f"from expression. If this ordinal was fixed independently of the "
              f"score, pass --i-checked-this-is-not-derived. If it was not, the "
              f"test does not apply.", 3)
+
+
+def cmd_check(args):
+    refuse_ordinal(args)
+    adata = _load_adata(args.data)
+    score, score_src = _read_vector(args.score, adata, "score")
+    ordinal, ord_src = _read_vector(args.ordinal, adata, "ordinal")
+    if len(score) != len(ordinal):
+        _die(f"score has {len(score)} rows, ordinal has {len(ordinal)}")
 
     prims, missing = _resolve_primitives(args, adata, len(score))
     if not prims:
@@ -847,6 +857,9 @@ def cmd_verify(args):
         print("\n  pass --rerun with the same inputs to recompute and compare.")
         return 0 if not drift else 1
 
+    if rep.get("command") == "requirements":
+        _die("--rerun recomputes a `check` report. Run the command in this receipt's argv "
+             "again; with the same seed it returns the same numbers.")
     if not (args.score and args.ordinal):
         _die("--rerun needs --score and --ordinal (and the same primitives) so "
              "the numbers can be recomputed from the inputs the receipt hashed")
@@ -917,6 +930,8 @@ examples
                     --ordinal-source experimental
   ownbaseline check cells.h5ad --score obs:ccat --ordinal obs:stage \\
                     --ordinal-source experimental --scaffold prepared.npz --json -
+  ownbaseline requirements cells.h5ad --score obs:cytotrace --ordinal obs:stage \\
+                    --ordinal-source experimental --sample obs:embryo
   ownbaseline floors --n 39505 --rho 0.4844
   ownbaseline primitives cells.h5ad --scaffold prepared.npz --out prim.npz
   ownbaseline verify report.json --rerun --score obs:cytotrace --ordinal obs:stage
@@ -972,6 +987,9 @@ def build_parser():
     _add_global_flags(c, suppress=True)
     c.set_defaults(func=cmd_check)
 
+    from .cli_requirements import add_parser as _add_requirements
+    _add_requirements(sub, _add_input_args, _add_global_flags)
+
     f = sub.add_parser("floors", help="the measured null floor at n, rho, kernel")
     f.add_argument("--n", type=int, default=0)
     f.add_argument("--rho", type=float, default=0.0)
@@ -1010,13 +1028,15 @@ def _splash():
     print()
     print(_s.splash(__version__, __author__))
     print()
-    print("  " + _s.head("check") + "        does this score order cells beyond "
+    print("  " + _s.head("check") + "         does this score order cells beyond "
           "the statistic it is closest to?")
-    print("  " + _s.head("floors") + "       the estimator's measured null floor "
+    print("  " + _s.head("requirements") + "  does it beat random gene sets, hold "
+          "over samples and at equal depth?")
+    print("  " + _s.head("floors") + "        the estimator's measured null floor "
           "at a given n, rho and kernel")
-    print("  " + _s.head("primitives") + "   compute the low-order statistics "
+    print("  " + _s.head("primitives") + "    compute the low-order statistics "
           "from an expression matrix")
-    print("  " + _s.head("verify") + "       re-run a receipt and report whether "
+    print("  " + _s.head("verify") + "        re-run a receipt and report whether "
           "it still reproduces")
     print()
     print("  " + _s.dim("ownbaseline check cells.h5ad --score obs:cytotrace "
@@ -1031,7 +1051,7 @@ def _splash():
 def _suggest(argv):
     """A mistyped verb should name the nearest real one, not just fail."""
     import difflib
-    verbs = ["check", "floors", "primitives", "verify"]
+    verbs = ["check", "requirements", "floors", "primitives", "verify"]
     for a in argv or []:
         if a.startswith("-"):
             continue

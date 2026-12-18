@@ -8,8 +8,9 @@ floor. The package and the field audit are in the
 the paper is at
 [iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
 
-What a passing verdict means, what it does not, and the four ways a run can be
-wrong that the tool cannot detect for you.
+What a passing verdict means, what it does not, the four ways a run can be
+wrong that the tool cannot detect for you, and how to read the three
+requirements.
 
 ---
 
@@ -123,6 +124,32 @@ tool labels which case you are in and warns on the second. The floor is not
 monotone in the covariate count, so an unmeasured count takes the larger of the
 two measured values bracketing it, and it is not monotone in rho either, so a
 large rho offset can run in either direction and the tool says how large it is.
+
+## Reading `ownbaseline requirements`
+
+**A percentile among random gene sets is no p-value.** Genes are correlated, so 1,000 random
+sets describe this transcriptome on this ordinal, and they share genes with one another and
+with the score. Read the row as: an arbitrary set of genes does this well here. If random sets
+already sit far above zero on your data, a floor alone says little about your score.
+
+**A percentile holds for the primitives you removed.** A score can be above the random sets on
+one primitive and below them on another, because each primitive takes a different part out of
+both. The JOINT row removes all of them at once and is the one to report first.
+
+**SUPPORTED can point against the score.** The sample test is two-sided. A residual that falls
+with stage in every batch is supported too, and the command then says that it runs against the
+score's own direction: beyond that primitive the score orders samples the wrong way.
+
+**Few samples cannot return a small p.** The test permutes stages between the samples of a
+batch. With two samples per batch and two batches there are four assignments, two of them as
+extreme as a perfect trend, so p cannot fall below one half. The command counts the assignments and says so when they are few.
+It takes your word for what a sample is: two libraries of one embryo are one sample.
+
+**Equal depth answers one question.** It says whether the direction of the gene count, and of
+the score, came from the number of counts per cell. Cells below the chosen depth are left out,
+so compare the middle column, the same cells at raw depth, before you put a change down to the
+thinning. It does not correct a score, and one thinning draw is one draw: change `--seed` to
+see how far it moves.
 
 ## Near rank identity, read the residual and not the value
 

@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.pyo
 .DS_Store
+._*
 .ipynb_checkpoints/
 
 # data + large outputs — not tracked (fetch via data/README.md)
@@ -54,8 +55,8 @@ reproduction/
 !experiments/conditional_null/results/*.tex
 !experiments/conditional_null/results/*.log
 
-# third-party reference code (MCE.m and its supplement): fetched by URL, see
-# experiments/w5_new_rows/DISCOVERY.md
+# third-party reference code (MCE.m and its supplement): placed by hand, see
+# scores/mce/README.md
 /reference/
 
 # packaging build artefacts, not evidence

@@ -15,8 +15,8 @@ authors:
   - family-names: Iskakov
     given-names: Damir
     affiliation: Independent Researcher
-version: 0.2.4
-date-released: "2026-11-29"
+version: 0.3.0
+date-released: "DAY-OF-TAG"  # set by tools/release_date.py on the day 0.3.0 is tagged
 license: MIT
 repository-code: "https://github.com/IskakovDamir/ownbaseline"
 repository-artifact: "https://pypi.org/project/own-baseline/"

@@ -39,6 +39,16 @@ jobs:
           ownbaseline floors --n 39505 --rho 0.4844 | grep -- '+0.0247'
       - name: published floors come back out of the shipped grid
         run: pytest tests/test_cli.py -q -k floor
+      - name: the paper's generated tables and macros come back from the committed results
+        run: |
+          set -o pipefail
+          python reproduce.py --paper 2>&1 | tee /tmp/selftest.txt
+      - name: the three requirements run on a plain counts table
+        run: |
+          ownbaseline requirements --example /tmp/demo
+          ownbaseline requirements /tmp/demo/counts.csv.gz --cells /tmp/demo/cells.csv \
+            --score own_baseline.example:potency --ordinal obs:stage --ordinal-source experimental \
+            --sample obs:embryo --batch obs:batch --sets 200 | grep -- 'the score keeps its direction'
       - name: self-test
         run: |
           set -o pipefail
@@ -71,3 +81,7 @@ jobs:
           python -m venv /tmp/v
           /tmp/v/bin/pip install --quiet dist/*.whl
           /tmp/v/bin/ownbaseline floors --n 39505 --rho 0.4844 | grep -- '+0.0247'
+          /tmp/v/bin/ownbaseline requirements --example /tmp/demo
+          /tmp/v/bin/ownbaseline requirements /tmp/demo/counts.csv.gz --cells /tmp/demo/cells.csv \
+            --score own_baseline.example:potency --ordinal obs:stage --ordinal-source experimental \
+            --sample obs:embryo --batch obs:batch --sets 200 | grep -- 'the score keeps its direction'

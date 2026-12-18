@@ -17,17 +17,22 @@ Two tests, in increasing strength:
         next to the stronger one.
 
 Both are documented in own_baseline/own_baseline.py and
-own_baseline/conditional_skill.py.
+own_baseline/conditional_skill.py. What a score has to meet beyond that test
+is in own_baseline/requirements.py: random gene sets as negative controls, the
+sample as the unit of inference, equal sequencing depth.
 
 Layout:
     own_baseline.py       marginal gap + the Test-A error-model flavour
     conditional_skill.py  the track-2 conditional-skill estimator
+    conditional_null.py   a floor measured on the user's own cells
+    requirements.py       random gene sets, the sample test, equal depth
+    example.py            a small synthetic series for `ownbaseline requirements`
     potency_metrics.py    the primitives, plus SR / CCAT / CytoTRACE reimpls
     atlas_run/wdm_tau.py  Kang wdm weighted-Kendall kernel (== R wdm::wdm)
     paths.py              where this repo reads and writes
     synthetic.py          synthetic generators for the self-tests
 """
-__version__ = "0.2.4"
+__version__ = "0.3.0"
 # One place. The anonymised review copy blanks this line and nothing else.
 __author__ = "Damir Iskakov"
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Four verbs: check, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
+  <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Five verbs: check, requirements, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
 </p>
 
 <p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-paper.svg" alt="the paper, pdf, 45 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
@@ -257,16 +257,109 @@ dated amendments; results in
 [`REPORT_breadth.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/REPORT_breadth.md) and
 [`SCORECARD.md`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/SCORECARD.md).
 
+## The three requirements
+
+Clearing the floor says that a score is not its primitive. The paper asks for three
+things more, and `ownbaseline requirements` runs them on raw counts:
+
+1. **Random gene sets.** 1,000 sets of 200 genes are scored on the same cells, the mean
+   log-normalised expression of each set, and put through the same estimator. The score
+   holds where its conditional skill is above their 97.5th percentile, on each primitive
+   and on all of them at once.
+2. **The sample as the unit.** Stages are assigned to embryos, pools or donors, and the
+   cells of one sample are not independent. The score's residual is averaged per sample,
+   and its trend over stage is tested by permuting stages between the samples of a batch.
+   The trend is supported at a two-sided p below 0.05 with the sign of the conditional
+   skill.
+3. **Equal depth.** Every cell with at least 1,000 counts is drawn down to exactly 1,000
+   without replacement, and the gene count and the score are computed again. The command
+   prints their correlation with stage at both depths and whether the sign changes. No
+   threshold was registered for this one, so none is applied.
+
+```bash
+ownbaseline requirements cells.h5ad \
+    --score mymodule:myscore --ordinal obs:stage --ordinal-source experimental \
+    --sample obs:embryo --batch obs:lane
+
+# or a plain table, one line per cell, with the labels in a second table
+ownbaseline requirements counts.csv.gz --cells cells.csv \
+    --score obs:myscore --ordinal obs:stage --ordinal-source experimental \
+    --sample obs:embryo --batch obs:lane
+```
+
+A stored score keeps the depth it was computed at. Given as `module:callable`, the score is
+recomputed on the thinned counts. Given as a column, the third requirement stays open for it:
+`--write-thinned thin.h5ad` writes the thinned counts, and `--score-at-depth scores.csv` reads
+the score you computed on them. The exit code is 1 when one of the three did not run, and the
+output says what it needs.
+
+To try it without data, `ownbaseline requirements --example demo` writes a synthetic series of
+1,080 cells from 18 embryos and prints two commands. One scores a planted programme of 50
+genes. The other scores the number of detected genes among every second gene, which restates
+the gene count. With `-q`, the second prints
+
+```
+▌ 1  RANDOM GENE SETS   1,000 sets of 200 genes out of 800
+    vs gene_count
+      conditional skill +0.0306   own floor +0.0389
+      random sets       +0.6369 median, +0.6838 at the 97.5th percentile
+      -> NOT ABOVE the random sets   percentile 0.0
+    vs Shannon_H
+      conditional skill +0.3765   own floor +0.0214
+      random sets       -0.1014 median, +0.0241 at the 97.5th percentile
+      -> ABOVE the random sets   percentile 100.0
+    vs log10_library_size
+      conditional skill -0.1646   own floor +0.0351
+      random sets       +0.1941 median, +0.2170 at the 97.5th percentile
+      -> NOT ABOVE the random sets   percentile 0.0
+    vs JOINT
+      conditional skill -0.0199
+      random sets       +0.0110 median, +0.0677 at the 97.5th percentile
+      -> NOT ABOVE the random sets   percentile 14.8
+▌ 2  THE SAMPLE AS THE UNIT
+    vs gene_count             tau +0.156   p 0.51978   -> NOT SUPPORTED
+    vs Shannon_H              tau +0.956   p 0.00001   -> SUPPORTED
+    vs log10_library_size     tau -0.778   p 0.00009   -> SUPPORTED, against the score's own direction
+▌ 3  EQUAL DEPTH   1,068 of 1,080 cells hold 1,000 counts
+    library size against the ordinal, Spearman +0.866
+    Spearman with the ordinal   all cells  those cells  equal depth
+    gene count                     +0.202       +0.180       -0.804   CHANGES SIGN
+    the score                      +0.203       +0.182       -0.790   CHANGES SIGN
+    conditional skill on the gene count at equal depth +0.0312, floor +0.0399
+    -> DOES NOT CLEAR its floor at equal depth
+  SUMMARY  1  above the random sets on Shannon_H; not on gene_count, log10_library_size, JOINT
+           2  supported on Shannon_H; against the score on log10_library_size; not on gene_count
+           3  the score changes direction at equal depth
+▌ NOT COMPUTED, and therefore not controlled for
+    PCC(x,degree): needs an interaction scaffold: --scaffold, or
+    --string-links with --string-info, or the vector itself with --pcc-degree
+```
+
+Its gene count rises with stage at raw depth and falls at equal depth, because later cells
+were sequenced deeper, and the score follows it.
+
+From Python, `own_baseline.requirements.run_requirements` returns the same as a dict, and its
+parts can be used one at a time: `draw_gene_sets`, `score_gene_sets`, `control_skill`,
+`place_among_controls`, `permutation_floors`, `stratum_residual`, `sample_trend_test`,
+`thin_counts`. They are the functions behind the paper's numbers: given the registered random
+keys they return the registered values. `experiments/specificity/library_check.py` compares
+them on GSE106474 with the stored files, and
+[`library_check_GSE106474.json`](https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/results/library_check_GSE106474.json)
+records the outcome: no difference in any value.
+
 ## Paper
 
 *Random gene sets pass the test single-cell potency scores pass: five staged
 embryo series set the bar.* The PDF, 45 pages:
 [iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
 
-Its numbers are those of tag `preprint-2026-11-05`: commit `e44b9d8`, the
+The audit's numbers are those of tag `preprint-2026-11-05`: commit `e44b9d8`, the
 stage-gap and per-transition concordances of the paper's Appendix B
 (`experiments/stage_gap/`), and the checks on real cells and the third staged
 series of Appendix J (`experiments/conditional_null/`, `experiments/wagner2018/`).
+The random gene sets, the test over samples and the depth analyses came on 22
+November (`experiments/specificity/`), and `python3 reproduce.py --paper` writes
+every table and macro the paper generates from their committed results.
 No registered number changed. The cross-cancer transfer
 test of Appendix H was run in a notebook from inputs prepared from GSE150949 and
 GSE223003 and is
@@ -310,6 +403,7 @@ valid ground truth for this test, because the primitive predicts such an ordinal
 too.
 
 ```
+ownbaseline requirements cells.h5ad ...        # random gene sets, samples, equal depth
 ownbaseline floors --n 39505 --rho 0.4844      # the floor at that cell
 ownbaseline floors --list-grid                 # the design points that exist
 ownbaseline primitives cells.h5ad --out prim.npz
@@ -413,7 +507,7 @@ because the interval is wide enough to contain zero anyway. It is a real defect
 in the estimator, documented below as **F-2**, recorded by a failing test, and
 deliberately not patched.
 
-Two entry points, in increasing strength:
+The entry points, in increasing strength:
 
 | function | what it computes | when to use it |
 |---|---|---|
@@ -421,6 +515,7 @@ Two entry points, in increasing strength:
 | `conditional_skill_report(score, ordinal, primitives)` | rank residual on the primitive(s), scored under two kernels with a bootstrap interval, plus a direction check | the test the paper reports, **prefer this** |
 | `conditional_null.permutation_floor(score, ordinal, primitive)` | conditional skill against a floor measured on your own cells, no simulator | when the curve of a score on its primitive could be shared with the ordinal |
 | `conditional_null.gcm(score, ordinal, primitives)` | the generalised covariance measure, for several primitives at once | where strata are too wide; read at T > 3.5 |
+| `requirements.run_requirements(counts, score, ordinal, primitives, sample=, batch=, rescore=)` | [the three requirements](#the-three-requirements) | before a score is said to carry biology |
 
 The marginal gap reports `REDUCES-TO-PRIMITIVE`, `INCONCLUSIVE` or
 `ADDS-BEYOND-PRIMITIVE`. The conditional-skill labels `TAUTOLOG`,
@@ -439,7 +534,7 @@ shows it. `conditional_skill_report` flags this; `run_own_baseline` does not.
 
 ```bash
 pip install own-baseline
-ownbaseline                         # the splash, and the four verbs
+ownbaseline                         # the splash, and the five verbs
 ```
 
 `own-baseline` is the canonical name on PyPI. The alias package `iskakov`
@@ -530,17 +625,18 @@ audit ran on.
 
 The test suite needs no test runner: `python3 tests/run_tests.py` uses only the
 runtime dependencies. `pytest tests/` runs the same functions together with
-`tests/test_cli.py` and `tests/test_mce.py`.
+`tests/test_cli.py`, `tests/test_cli_requirements.py` and `tests/test_reproduce.py`.
 
-Two environment variables control where anything is read or written; both
-default inside the repository and both defaults are git-ignored:
+Three environment variables control where anything is read or written; all
+default inside the repository and all defaults are git-ignored:
 
 | variable | default | what lives there |
 |---|---|---|
 | `OWNBASELINE_DATA_ROOT` | `<repo>/data/runs` | downloads, prepared matrices, results |
 | `OWNBASELINE_SCRATCH` | `<repo>/data/scratch` | the R ↔ Python handoff |
+| `OWNBASELINE_DEPOSIT` | `<repo>/data/deposit/ownbaseline-data-v1` | the data deposit, read by `reproduce.py --recompute` |
 
-The R score wrappers read the same two variables, so setting them once lines
+The R score wrappers read the first two, so setting them once lines
 both halves up.
 
 ## Reproduction
@@ -548,8 +644,24 @@ both halves up.
 ```bash
 python3 reproduce.py --ledger        # what can and cannot be regenerated
 python3 reproduce.py --self-test     # whole chain on synthetic data, ~1 min
-python3 reproduce.py                 # download ~135 MB and run
+python3 reproduce.py --paper         # the paper's generated tables and macros, seconds
+python3 reproduce.py --recompute     # the results behind them, from the data, hours
+python3 reproduce.py                 # download ~135 MB and run the GSE106474 chain
 ```
+
+**The generated numbers of the paper.** `--paper` needs no data. It reruns the
+generators on the committed result files in a temporary copy, writes
+`generated_numbers.tex` and `generated_tables.tex` into `reproduction/paper/`, and
+fails if a committed report, scorecard or number does not come back. CI runs it.
+`--recompute` goes one step further back: the registered scripts of
+`experiments/specificity/` run again in a clone, from the data deposit named by
+`OWNBASELINE_DEPOSIT`, and every result is compared with the committed one.
+`--recompute --list` prints the steps with the times the runs of 22 November logged,
+5.3 hours in total, and `--only` and `--series` pick from them. Two things stay out of
+reach: the MCE scores, whose solver is not shipped, and numbers typed into the text
+before 22 November, which no generator writes.
+
+**The audit of GSE106474** is the older chain, and the rest of this section is about it.
 
 **Reproducible end to end**, from public accessions with `pip` and no R: the
 three primitives (gene count, `PCC(x, degree)` on STRING v12, Shannon entropy),
@@ -589,7 +701,7 @@ also the signature of the F-2 artefact.
 | SLICE (ρ 0.932) | needs the SLICE R package and its bundled `hs_kappasim.rda`; nothing here fetches it |
 | dpath (τ_b 0.120) | GitHub-only R package with a documented R ≥ 4.2 incompatibility |
 | NCG (τ_b 0.402) | needs the NCG repo cloned **with Git-LFS**; a plain clone yields pointer files |
-| MCE (τ_b −0.490) | runs separately: `experiments/w5_new_rows`, a Python port (`scores/mce.py`) of the authors' MCE.m, checked against MCE.m in GNU Octave; MCE.m itself is not redistributed |
+| MCE (τ_b −0.490) | needs the authors' `MCE.m`, published in the supplementary data of [Shi et al. 2020](https://doi.org/10.1093/bib/bby093) without a licence. The Python port that computed the stored scores was removed in 0.3.0; [`scores/mce/`](https://github.com/IskakovDamir/ownbaseline/blob/main/scores/mce/README.md) says where to get the file. Its check against `MCE.m` in GNU Octave stays on record in `experiments/w5_new_rows` |
 | StemFinder (τ_b 0.098) | runs separately: `experiments/w5_new_rows`, the authors' R functions with Seurat 5 |
 | mRNAsi, FitDevo | trained, outside the unsupervised count; boundary results in `experiments/w5_new_rows/REPORT.md` |
 | SPIDE | source paper paywalled; a first-party implementation is public and was not run here |
@@ -635,8 +747,8 @@ anything. The two agree where both can run; `make_paper_a_figures.py
 - **Most random gene sets clear the same floor.** A claim that a score carries
   biology needs three things that correlation with labels does not supply:
   random gene sets as negative controls, the sample as the unit of inference,
-  and equal sequencing depth. See
-  [Random gene sets pass the same test](#random-gene-sets-pass-the-same-test).
+  and equal sequencing depth. `ownbaseline requirements` tests them, see
+  [The three requirements](#the-three-requirements).
 
 ## Known defects
 
@@ -669,6 +781,12 @@ detail in the commit messages and in `tests/test_estimator.py`.
   implementations in this repository have the defect. Pinned by
   `tests/test_estimator.py::test_exact_monotone_function_of_primitive_has_zero_conditional_skill`
   (expected failure) and by four tests in `tests/test_cli.py`.
+- **`check --kernel weighted` read the floor of another kernel, fixed in 0.3.0.** It
+  computes `weightedtau` with scipy's default `rank=True` and read the floor measured for
+  `rank=False`, which is lower: 0.0998 against 0.2238 at n = 39,505 and rho = 0.5. A score
+  could clear a threshold that was not its own. No number here or in the paper came from
+  that combination: both decide on Kendall τ_b. Pinned by
+  `tests/test_cli.py::test_the_floor_is_read_from_the_column_of_the_kernel_computed`.
 - **`conditional_null` answered on inputs it could not read, fixed 2026-11-29.**
   The five cases are in 0.2.3 on PyPI and are fixed in 0.2.4. One NaN in a
   covariate gave every rank of that vector NaN, the boosted fit read the column
@@ -739,6 +857,9 @@ detail in the commit messages and in `tests/test_estimator.py`.
 own_baseline/          the diagnostic
   own_baseline.py      marginal gap + the Test-A error-model flavour
   conditional_skill.py the track-2 conditional-skill estimator + the report API
+  conditional_null.py  a floor measured on the user's own cells
+  requirements.py      random gene sets, the sample test, equal depth
+  example.py           the synthetic series of `ownbaseline requirements --example`
   potency_metrics.py   the primitives, and SR / CCAT / CytoTRACE reimplementations
   atlas_run/wdm_tau.py Kang wdm weighted-Kendall kernel (== R wdm::wdm)
   paths.py / paths.R   where this repository reads and writes
@@ -746,8 +867,10 @@ own_baseline/          the diagnostic
 scores/                score implementations used in the audit
   cytotrace_full.py    R-faithful CytoTRACE v1 port
   run_*.R              wrappers calling the real R packages
+  mce/                 no code: where the authors publish MCE.m, and why it is not here
 experiments/           every run script, verbatim, organized as it was run
   stage_gap/           Table A2 and Appendix B of the paper, checked against them
+  specificity/         random gene sets, the sample test, depth: plans, scripts, results
 figures/               the manuscript's figures, each value read from a run artefact
   make_paper_a_figures.py  reads data/run_record/ + the null-calibration grid
   fig2_body.pdf        3.18 in, figure  - the 9 rows measured on the ordinal
@@ -757,7 +880,7 @@ figures/               the manuscript's figures, each value read from a run arte
   deprecated/          the pre-2026-08-29 literal-only script, kept for tracing
 tests/                 known-answer tests
 docs/media/            the overview video (MP4) and its GIF
-reproduce.py           the reproduction entry point
+reproduce.py           the reproduction entry point; --paper and --recompute are in reproduce_paper.py
 data/README.md         accessions and how to fetch them; no data is stored here
 data/run_record/       the run JSONs the figures read, committed verbatim
 ```

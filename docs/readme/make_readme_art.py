@@ -319,8 +319,8 @@ def draw_splash(cap, phone=False):
     all_text = "".join(plain(l) for l in lines) + cmd + pre + "~%" + URL + "↗"
     css = font_css(all_text) + COMMON_CSS + tl.css(hold_until=tl.period - 1.0)
     label = ("own-baseline, the command-line splash from iskakov.dev/ownbaseline: "
-             "does your score beat its own baseline? Four verbs: check, floors, "
-             "primitives, verify. Click to open the page.")
+             "does your score beat its own baseline? Five verbs: check, requirements, "
+             "floors, primitives, verify. Click to open the page.")
     return frame(W, H, label, css, body)
 
 

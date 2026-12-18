@@ -45,6 +45,9 @@ jobs:
           echo "tag $TAG, pyproject $VER"
           test "$TAG" = "$VER"
 
+      - name: the release date must be set, and the same in the three files that carry it
+        run: python tools/release_date.py --check
+
       - name: build
         run: |
           python -m pip install --upgrade pip build twine

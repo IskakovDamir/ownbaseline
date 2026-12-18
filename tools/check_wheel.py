@@ -18,7 +18,9 @@ import zipfile
 REQUIRED = ("own_baseline/data/null_floors.csv.gz",
             "own_baseline/cli.py",
             "own_baseline/floors.py",
-            "own_baseline/conditional_skill.py")
+            "own_baseline/conditional_skill.py",
+            "own_baseline/requirements.py",
+            "own_baseline/example.py")
 
 
 def main(argv):

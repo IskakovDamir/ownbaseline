@@ -815,9 +815,10 @@ DESCRIBED = (("GSE106474", lambda d: "zebrafish, 3 to 12 h", "samples"),
 
 def at_a_glance(extended, f, w, x, sur, mou):
     share = floor_shares(extended, x)
-    T = ["%", r"\begin{tabular}{llllllll}", r"\toprule",
+    T = ["%", r"\begin{tabular}{@{}llllllll@{}}", r"\toprule",
          r" & & & random sets & \multicolumn{2}{l}{CytoTRACE} & \multicolumn{2}{l}{direction} \\",
-         r"series & organism, stages & units & above floor & vs random sets & over units & raw & 1,000 counts \\", r"\midrule"]
+         r"series & organism, stages & units & above floor & \shortstack[l]{vs random\\sets} & over units & raw & \shortstack[l]{1,000\\counts} \\",
+         r"\midrule"]
     for (g, stages, noun), d in zip(DESCRIBED, (f, w, x, sur, mou)):
         ct = d["rows"]["CytoTRACE"]
         a, t = ct["vs_controls"]["a1_g200"], ct.get("sample_test")

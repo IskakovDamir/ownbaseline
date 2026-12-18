@@ -905,6 +905,32 @@ def random_sets_over_units():
     for pid in ("U1", "U2", "U3"):
         for o in ("held", "failed", "void"):
             yield f"unit{pid}{o.capitalize()}", lambda d, pid=pid, o=o: str(d["verdicts"][pid][o])
+    for o in ("held", "failed"):
+        yield f"unitPred{o.capitalize()}", lambda d, o=o: str(sum(v["verdict"] == o for v in d["verdicts"].values()))
+
+
+@results(UNIT_LEVEL, into="tables")
+def unit_level_table():
+    """Appendix O: random sets and scores over units, per data set and primitive."""
+    names = {"GSE106474": "28 samples", "GSE112294": "32 libraries", "GSE223922": "pools", "GSE223922b": "second draw", "GSE169210": "embryos"}
+
+    def table(d):
+        out = []
+        for g in UNIT_SERIES:
+            for q in ("detected_genes", "pcc_x_degree"):
+                r = d["data_sets"][g]["by_primitive"][q]
+                s = r["sets"]
+                cells = [f"{g.rstrip('b')}, {names[g]}" if q == "detected_genes" else "", PRIM[q], str(s["pass_over_units"]["count"]),
+                         str(s["supported_in_either_direction"]["count"]), txt(s["tau"]["0.5"]), txt(s["tau"]["0.975"])]
+                for n in ("CytoTRACE", "SR", "CCAT", "MCE"):
+                    x = r["scores"][n]
+                    cells.append(f"{txt(x['tau'])} ({x['at_or_above_the_score']})")
+                out.append(" & ".join(cells) + r" \\")
+            out.append(r"\addlinespace")
+        return "\n".join([r"\begin{tabular}{llrrrrrrrr}", r"\toprule",
+                          r"series and units & primitive & pass & either & \multicolumn{2}{c}{$\tau$ of the sets} & CytoTRACE & SR & CCAT & MCE \\",
+                          r" & & & direction & median & 97.5th & \multicolumn{4}{c}{$\tau$ (sets at or above it)} \\", r"\midrule", *out[:-1], r"\bottomrule", r"\end{tabular}"])
+    yield "unitleveltable", table
 
 
 def main():

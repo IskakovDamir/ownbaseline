@@ -88,9 +88,10 @@ def paper(out=None, manuscript=None, source=REPO):
     bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         tree = Path(tmp) / "repo"
-        for part in (SPEC, NULL, "experiments/conditional_null", "own_baseline", "scores"):
+        for part in ("experiments", "own_baseline", "scores"):
             shutil.copytree(Path(source) / part, tree / part, ignore=shutil.ignore_patterns("__pycache__", "*.log", "dryrun", "._*"))
         (tree / "tex").mkdir()
+        before = {f.relative_to(tree): f.read_bytes() for f in (tree / "experiments").rglob("*") if f.is_file()}
         for script, args, written in GENERATORS:
             if script != f"{NULL}/consolidate.py":           # the later generators import the package, which reads the table
                 for rel in written:
@@ -111,6 +112,12 @@ def paper(out=None, manuscript=None, source=REPO):
                 if old != new:
                     bad += 1
                     say(f"             {_first_difference(old, new)}")
+        declared = {Path(rel) for _, _, written in GENERATORS for rel in written}
+        for f in sorted((tree / "experiments").rglob("*")):           # a file a generator wrote and the table above does not name
+            rel = f.relative_to(tree)
+            if f.is_file() and "__pycache__" not in rel.parts and rel not in declared and f.read_bytes() != before.get(rel):
+                say(f"  {'DIFFERS   ' if rel in before else 'NOT COMMITTED'} {rel}")
+                bad += 1
         for name in TEX:
             if not (tree / "tex" / name).is_file():
                 bad += 1

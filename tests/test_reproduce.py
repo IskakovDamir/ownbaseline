@@ -27,17 +27,24 @@ def test_every_generated_number_comes_back_from_the_committed_results(tmp_path, 
 
 def test_a_changed_result_file_is_caught(tmp_path, capsys):
     src = tmp_path / "src"
-    for part in (rp.SPEC, rp.NULL, "experiments/conditional_null", "own_baseline", "scores"):
-        shutil.copytree(REPO / part, src / part, ignore=shutil.ignore_patterns("__pycache__", "*.npz"))
-    if not list((src / rp.NULL / "results").glob("*.npz")):
-        for f in (REPO / rp.NULL / "results").glob("*.npz"):
-            shutil.copy(f, src / rp.NULL / "results")
+    for part in ("experiments", "own_baseline", "scores"):
+        shutil.copytree(REPO / part, src / part, ignore=shutil.ignore_patterns("__pycache__"))
     f = src / rp.SPEC / "results" / "specificity_GSE106474.json"
     d = json.loads(f.read_text())
     d["rows"]["CytoTRACE"]["conditional_skill"] -= 0.1
     f.write_text(json.dumps(d))
     assert rp.paper(out=tmp_path / "out", source=src) == 1
     assert "DIFFERS    experiments/specificity/results/numbers.json" in capsys.readouterr().out
+
+
+def test_a_file_a_generator_writes_without_being_declared_is_caught(tmp_path, capsys):
+    src = tmp_path / "src"
+    for part in ("experiments", "own_baseline", "scores"):
+        shutil.copytree(REPO / part, src / part, ignore=shutil.ignore_patterns("__pycache__"))
+    with open(src / rp.SPEC / "make_tex.py", "a") as fh:
+        fh.write('\nif __name__ == "__main__":\n    (HERE / "results" / "extra.json").write_text("{}")\n')
+    assert rp.paper(out=tmp_path / "out", source=src) == 1
+    assert "NOT COMMITTED experiments/specificity/results/extra.json" in capsys.readouterr().out
 
 
 def test_a_manuscript_is_compared_and_not_written(tmp_path):

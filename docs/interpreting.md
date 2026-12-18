@@ -148,8 +148,9 @@ It takes your word for what a sample is: two libraries of one embryo are one sam
 **Equal depth answers one question.** It says whether the direction of the gene count, and of
 the score, came from the number of counts per cell. Cells below the chosen depth are left out,
 so compare the middle column, the same cells at raw depth, before you put a change down to the
-thinning. It does not correct a score, and one thinning draw is one draw: change `--seed` to
-see how far it moves.
+thinning. The command marks a change of sign and nothing finer. A change from +0.01 to -0.01
+says little, so read the two numbers. Equal depth does not correct a score, and one thinning
+draw is one draw: change `--seed` to see how far it moves.
 
 ## Near rank identity, read the residual and not the value
 

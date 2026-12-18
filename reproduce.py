@@ -6,7 +6,11 @@ what it cannot.
     python3 reproduce.py --list          what each stage does and what it needs
     python3 reproduce.py --ledger        the honest coverage table, no work done
     python3 reproduce.py --self-test     run every stage on synthetic data (~1 min)
-    python3 reproduce.py                 the real thing: download and run
+    python3 reproduce.py --paper         every generated table and macro of the paper,
+                                         from the committed result files (seconds, no data)
+    python3 reproduce.py --recompute     those result files again, from the data deposit
+                                         (hours; --recompute --list names steps and times)
+    python3 reproduce.py                 the GSE106474 chain: download from GEO and run
 
 Everything is written under $OWNBASELINE_DATA_ROOT (default <repo>/data/runs).
 Set it to a disk with ~2 GB free. Nothing is written outside it except the
@@ -14,6 +18,11 @@ figures and table, which land in reproduction/.
 
 WHAT THIS REPRODUCES, AND WHAT IT DOES NOT
 ------------------------------------------
+The random gene sets, the sample test and the depth analyses of 22 November 2026
+are covered by --paper and --recompute, both in reproduce_paper.py. The rest of
+this file is the older chain, which starts from GEO and covers the audit of one
+series.
+
 Of the paper's audited scores, four are computable from this repository plus a
 public download and nothing else: the three primitives (gene count,
 Pearson(x, PPI degree), Shannon entropy), CytoTRACE v1, and SCENT's SR and
@@ -36,6 +45,7 @@ import json
 import ssl
 import subprocess
 import sys
+import textwrap
 import time
 import urllib.request
 from pathlib import Path
@@ -67,9 +77,29 @@ DOWNLOADS = {
 
 # --------------------------------------------------------------------------
 # The coverage ledger. One row per headline claim in the paper.
-# status: RUNS | RUNS-SEPARATELY | BLOCKED | NOT-A-MEASUREMENT | NOT-IN-REPOSITORY
+# status: RUNS | RUNS-SEPARATELY | BLOCKED | NOT-A-MEASUREMENT | NOT-IN-REPOSITORY | TYPED
 # --------------------------------------------------------------------------
 LEDGER = [
+    ("Generated tables and macros (random gene sets, sample test, depth)", "RUNS",
+     "reproduce.py --paper, from the committed result files under experiments/specificity/results and "
+     "experiments/conditional_null/results. Needs no data; CI runs it on every push and fails if a "
+     "committed report or number does not come back."),
+    ("The result files behind them, GSE106474, GSE112294, GSE113074", "RUNS-SEPARATELY",
+     "reproduce.py --recompute, the registered scripts in a clone, from the counts, cell tables and scores of "
+     "the data deposit; hours. The equal-depth SR, CCAT and MCE step reads stored scores, see the MCE row. "
+     "experiments/specificity/library_check.py returns the GSE106474 values through the installed library."),
+    ("The result files behind them, GSE169210, GSE223922", "RUNS-SEPARATELY",
+     "reproduce.py --recompute --only breadth floors, from the prepared and label-blind files. Those come from "
+     "experiments/mittnenzweig2021/prep_mittnenzweig.py, experiments/sur2023/prep_sur.py, wagner2018/score_scent.py "
+     "and breadth_blind.py on GEO downloads, which no stage here fetches; their MCE column cannot be recomputed."),
+    ("Figures of the five series and of the floor sweep", "BLOCKED",
+     "make_figure_breadth.py and make_figure_breadth2.py read one value per random set from "
+     "*_control_values.npz, which the analysis steps write and git does not hold; after --recompute they run"),
+    ("Numbers written before 22 November 2026 (most of the text, Appendices A to J)", "TYPED",
+     "typed in the manuscript and not generated, so --paper says nothing about them. The run records they were "
+     "read from are under data/run_record, experiments/null_calibration/results, "
+     "experiments/conditional_null/results, experiments/stage_gap/results and experiments/w5_new_rows; the "
+     "paper's claim ledger traces them by hand."),
     ("gene count / PCC(x,degree) / Shannon primitives", "RUNS",
      "pure Python in own_baseline/potency_metrics.py; needs GSE106474 + STRING v12"),
     ("CytoTRACE v1  (tau_b 0.653 | gene count)", "RUNS",
@@ -100,13 +130,12 @@ LEDGER = [
      "two rows give, and no output JSON of this step ships. The four values in "
      "the paper, one of them in the abstract, therefore rest on a run record "
      "and not on anything this script can recompute."),
-    ("MCE           (entropy rate + H(pi), unsupervised)", "RUNS-SEPARATELY",
-     "experiments/w5_new_rows: scores/mce.py, a port of the authors' MCE.m (public, in "
-     "the supplement of Shi et al. 2020, bby093_supp.zip, located by Qingyang Wang, "
-     "9 Oct 2026) that matches it in GNU Octave to 1.8e-13; the port runs in Python. "
-     "OUP serves the supplement only through a browser past a human check, so MCE.m "
-     "is placed by hand in reference/ (git-ignored) and is needed only to repeat the "
-     "validation; result in experiments/w5_new_rows/REPORT.md"),
+    ("MCE           (entropy rate + H(pi), unsupervised)", "BLOCKED",
+     "needs MCE.m, which its authors publish in the supplementary data of Shi et al. 2020 (bby093_supp.zip, "
+     "located by Qingyang Wang, 9 Oct 2026). The file carries no licence, so the Python port that computed the "
+     "stored scores was removed in 0.3.0. The scores are in the data deposit, every analysis that reads them "
+     "runs, and the port's check against MCE.m in GNU Octave is recorded in "
+     "experiments/w5_new_rows/discovery/mce_validation.json. See scores/mce/README.md"),
     ("StemFinder    (unsupervised; cell-cycle score)", "RUNS-SEPARATELY",
      "experiments/w5_new_rows: the authors' R code (CahanLab/stemfinder db8ef0e) "
      "on Seurat 5 in a project-local library, on GSE106474; result and verdict in "
@@ -441,8 +470,8 @@ def print_ledger():
     print("\nWhat this repository can and cannot regenerate\n")
     for name, status, note in LEDGER:
         print(f"  {name:<{width}}  {status}")
-        for i in range(0, len(note), 88):
-            print(f"  {'':<{width}}    {note[i:i+88]}")
+        for line in textwrap.wrap(note, 88, break_on_hyphens=False):
+            print(f"  {'':<{width}}    {line}")
     print()
 
 
@@ -457,8 +486,29 @@ def main():
                     help="print the coverage table and exit")
     ap.add_argument("--self-test", action="store_true",
                     help="run the full chain on synthetic data (no download)")
+    ap.add_argument("--paper", action="store_true",
+                    help="regenerate every generated table and macro of the paper from the committed "
+                         "result files and compare; writes reproduction/paper")
+    ap.add_argument("--manuscript", metavar="DIR",
+                    help="with --paper: compare with the generated_*.tex files DIR holds; nothing is written there")
+    ap.add_argument("--recompute", action="store_true",
+                    help="recompute those result files from the data deposit, in a clone; hours. "
+                         "With --list: the steps, their inputs and the times they took")
+    ap.add_argument("--only", nargs="+", metavar="STEP", help="with --recompute: these steps only")
+    ap.add_argument("--series", nargs="+", metavar="GSE", help="with --recompute: these series only")
+    ap.add_argument("--procs", type=int, default=6, help="with --recompute: worker processes (default 6)")
+    ap.add_argument("--work", metavar="DIR",
+                    help="with --recompute: where the clone and its scratch go (default reproduction/recompute)")
     args = ap.parse_args()
 
+    if args.paper or args.recompute:
+        import reproduce_paper as rp
+        if args.recompute and args.list:
+            rp.list_steps()
+            return 0
+        if args.recompute:
+            return rp.recompute(args.only, args.series, args.procs, args.work)
+        return rp.paper(manuscript=args.manuscript)
     if args.list:
         for name, _, doc in STAGES:
             print(f"  {name:16s} {doc}")

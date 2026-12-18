@@ -41,3 +41,9 @@ From the judge's exploratory checks, which were not registered and change no ver
 2. **Limits the plans do not give.** Where the raw arm must return the November values, the limit is 1e-6. SR and CCAT are used on GSE169210 and GSE223922 only if the port returns the November scores at a Spearman correlation of 0.999 on 2,000 cells. In `matched_controls` the rerun of the signature and of CytoTRACE must agree with the stored scores to 1e-6.
 3. **Scale of SR, CCAT and MCE in the raw arm.** They are the November values, scaled to the median library size of all cells, while the gene sets are scaled to that of the kept cells. This can matter on GSE113074, which loses 30 percent of its cells.
 4. **`matched_controls`.** The 150 sets that pass through the CytoTRACE pipeline are the first 150 of the 1,000. On a poorly matched data set K4 and K5 are void as well.
+
+## `cytotrace2_staged`, 2026-12-19 03:00, second section, before its run
+
+Found by the agent that reviewed the code, on made-up rows. No real cell had been scored by CytoTRACE 2 when this was written.
+
+1. **C3 holds and C1 fails.** For this case the plan has the paper say that the score runs against its authors' direction. C1 also fails for a Spearman correlation between -0.1 and 0, where the score falls with embryo time, as its authors define it, by less than the registered 0.1. In that range the paper says this and makes no claim that the score adds. From 0 upward the sentence of the plan stands. No verdict changes.

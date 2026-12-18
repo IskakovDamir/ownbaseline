@@ -15,3 +15,16 @@ Found by the agent that wrote the code, on synthetic units.
 
 1. **What had run before the ratification.** The plans say they were ratified "before anything below ran". The code was written and tested while they awaited ratification. Those tests ran on synthetic cells and on the first 1,500 real cells of each data set, with stage labels drawn at random; some of them scored those cells, at raw depth and at 1,000 counts. No real stage label was read, and no score was compared with the deposit. The first analysis to read a real label started at 02:12, after the ratification at 02:02 and the commit `37320a7`.
 2. **`equal_depth_scores_2`.** In such a test StemFinder used 79 of its 82 markers on 1,500 cells at 1,000 counts. The limit of 41 markers was in the plan before that. Fidelity at raw depth is judged per score and series: a series that fails voids its own rows only.
+
+## Correction of this file
+
+The clock times in the two headings above were written from memory and are wrong. The first section was committed at 02:11:57 (`37320a7`), 55 seconds before the run of `unit_level_controls` started at 02:12:52. The second was committed at 02:20:40 (`08aafe6`), after that run and before the runs of the other five plans. An independent judge of the results found this. The commit times are the ones to use.
+
+## `unit_level_controls`, after its run: how the result may be read
+
+From the judge's exploratory checks, which were not registered and change no verdict.
+
+1. **GSE223922.** Stages are compared only inside lanes, and a lane spans at most 10 of the 106 hours. For a trend of the size the random sets show over the whole series the test finds 11 to 14 percent of sets of typical skill. The 122 of 1,000 sets that pass on each draw do not show that the other sets carry no trend, and the paper does not say that averaging over samples removes them.
+2. **Wilson intervals** treat the sets as independent. With one permutation applied to all sets at once, the share with p below 0.05 reaches 17 to 62 percent by chance in 2.5 percent of draws, depending on the data set. The shares on GSE106474 and GSE112294 are far above that, those on GSE223922 barely.
+3. **GSE112294** has one library per stage and no batches, so its share may include batch effects that follow stage.
+4. **GSE169210** depends on one sort session: without session 190527 about 220 sets pass on gene count in place of 359.

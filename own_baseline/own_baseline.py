@@ -78,8 +78,10 @@ kernels: CytoTRACE 0.653 -> 0.288, SR 0.430 -> 0.183, ORIGINS 0.402 -> 0.156,
 dpath 0.120 -> 0.134.
 
 So the reduction is real for the identity and entropy constructions (CCAT is
-its primitive by definition; StemID and cmEntropy equal a transcriptome
-entropy by construction; SLICE tracks one it does not improve on) and FALSE
+its primitive by definition; cmEntropy and the per-cell entropy inside StemID
+equal a transcriptome entropy by construction, while StemID's published score
+multiplies that entropy by a link count per cluster; SLICE tracks one it does
+not improve on) and FALSE
 for the entropy-rate and diffusion constructions (signalling entropy,
 CytoTRACE) at single-cell resolution on this ordinal.
 

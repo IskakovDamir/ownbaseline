@@ -152,7 +152,7 @@ LEDGER = [
     ("SPIDE", "BLOCKED", "the source paper is paywalled (Zheng 2023); a first-party\n     Python implementation is public and was not run here"),
     ("scEnergy", "BLOCKED", "requires MATLAB; its network step uses the Statistics\n     toolbox and graph objects GNU Octave does not provide"),
     ("StemID, cmEntropy", "NOT-A-MEASUREMENT",
-     "equal to a transcriptome-entropy primitive by construction. The paper "
+     "cmEntropy and the per-cell entropy inside StemID equal a transcriptome-entropy\n     primitive by construction; StemID's published score multiplies it by a link count\n     and is defined on clusters. The paper "
      "declines to report a number for them and so does this script. "
      "figures/make_paper_a_figures.py used to plot them at rho 0.990 / 1.000 and "
      "skill 0.000 as though measured; since 2026-08-29 it reads its data and "

@@ -1,0 +1,18 @@
+[
+ {
+  "id": "F1",
+  "prediction": "the share of the first 200 random gene sets above the permutation floor is above one half on gene count, Shannon entropy and library size, on each of the five data sets",
+  "outcome": "held",
+  "observed": "GSE106474 gene count 76.5% (70.2 to 81.8), Shannon entropy 50.5% (43.6 to 57.4), log library size 90.0% (85.1 to 93.4); GSE112294 gene count 88.0% (82.8 to 91.8), Shannon entropy 67.0% (60.2 to 73.1), log library size 84.0% (78.3 to 88.4); GSE169210 gene count 87.5% (82.2 to 91.4), Shannon entropy 53.0% (46.1 to 59.8), log library size 76.5% (70.2 to 81.8); GSE223922 gene count 90.5% (85.6 to 93.8), Shannon entropy 76.5% (70.2 to 81.8), log library size 79.5% (73.4 to 84.5); GSE223922b gene count 88.5% (83.3 to 92.2), Shannon entropy 73.0% (66.5 to 78.7), log library size 81.0% (75.0 to 85.8)"
+ },
+ {
+  "id": "F2",
+  "prediction": "on PCC(x, degree) the share is above one half on GSE106474, GSE112294 and GSE169210, and its Wilson 95% interval includes one half on both draws of GSE223922",
+  "outcome": "failed",
+  "clauses": {
+   "shares above one half": "held",
+   "intervals include one half": "failed"
+  },
+  "observed": "GSE106474 96.0% (92.3 to 98.0); GSE112294 81.0% (75.0 to 85.8); GSE169210 66.0% (59.2 to 72.2); GSE223922 57.5% (50.6 to 64.1); GSE223922b 58.5% (51.6 to 65.1)"
+ }
+]

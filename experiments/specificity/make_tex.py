@@ -11,14 +11,38 @@ of the earlier plan), results/calibration_*.json and the shipped floor table. Wr
     <out>/generated_tables.tex     the tables of the new appendix and the main-text scorecard
     <out>/generated_numbers.tex    one macro per number quoted in the text
     results/SCORECARD.md           the scorecard as markdown
-    results/numbers.json           the same numbers, keyed as the macros are
+    results/numbers.json           the numbers of 22 November 2026, keyed as the macros are
+    results/numbers_registry.json  the numbers of the registry below, each with the files it was read from
 
 No number is typed in: each one is read from a results file and formatted here.
+
+Adding a results file
+---------------------
+tables() and numbers() write the output of 22 November 2026 and stay as they are: their text is the first
+part of each generated file, byte for byte. Everything later goes through the registry. One results file,
+one function, placed beside the others under "the registry":
+
+    @results("equal_depth_controls.json")
+    def equal_depth_controls():
+        for g, tag in TAGS.items():
+            yield f"eqd{tag}Share", lambda d: pc(d[g]["share"])
+
+The function yields pairs of a macro name and a callable. The callable receives the parsed file, or several
+in the order they were named, and returns the LaTeX text. It is called before the generator moves on, so it
+may use the loop variables; do not collect the pairs in a list first. The loops must not read the file, so
+that the names are known without it. Digits in a name are spelled out, since a macro name is letters only.
+@results(..., into="tables") puts the text in generated_tables.tex, and read= replaces the JSON parser.
+
+A named file that does not exist leaves its macros defined, with a LaTeX error as their body: a build that
+uses one stops at "Macro <name> needs results/<file>", and a build that uses none is not affected. The
+script lists such files on stderr. It stops if a file is a dry run or if two macros share a name.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -31,6 +55,8 @@ SERIES = ("GSE106474", "GSE112294", "GSE113074")
 ORDER = ("CytoTRACE", "SR", "ORIGINS", "NCG", "dpath", "StemFinder", "SLICE", "CCAT", "MCE")
 PRIM = {"detected_genes": "gene count", "pcc_x_degree": "PCC", "shannon_entropy": "Shannon", "stemfinder_cell_cycle_score": "cell cycle"}
 LETTERS = {"GSE106474": "F", "GSE112294": "W", "GSE113074": "X"}
+TAGS = {**LETTERS, "GSE223922": "Sur", "GSE223922b": "Surb", "GSE169210": "Mou"}
+COVARIATES = {"detected_genes": "Gc", "pcc_x_degree": "Pcc", "shannon_entropy": "Sh", "log10_library_size": "Lib"}
 
 
 def sgn(x, d=3):
@@ -61,6 +87,22 @@ def holm(ps):
 
 def pval(p):
     return "$<$0.0001" if p < 0.0001 else f"{p:.4f}"
+
+
+def macro_name(key):
+    """Letters only: digits are spelled out, everything else that is no letter is dropped."""
+    return "".join(ONES[int(ch)] if ch.isdigit() else ch for ch in key if ch.isalnum())
+
+
+ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+        "seventeen eighteen nineteen").split()
+TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def word(n):
+    if not 0 <= n < 100:
+        raise ValueError(f"no word for {n}")
+    return ONES[n] if n < 20 else TENS[n // 10] + (f"-{ONES[n % 10]}" if n % 10 else "")
 
 
 def load():
@@ -516,14 +558,327 @@ def numbers(d, rows, cal):
                 N[f"dthree{sl}{n}Cs"] = txt(r["conditional_skill_at_1000"])
                 N[f"dthree{sl}{n}Floor"] = f"{r['permutation_floor']:.3f}"
                 N[f"dthree{sl}{n}Agree"] = f"{r['spearman_raw_score_with_score_at_1000']:.2f}"
-    digits = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine"}
     safe = {}
     for k, v in N.items():
-        name = "".join(digits.get(ch, ch) for ch in k if ch.isalnum())
+        name = macro_name(k)
         if name in safe:
             raise SystemExit(f"macro name collision: {name}")
         safe[name] = v
     return "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(safe.items())) + "\n", safe
+
+
+# ======== the registry: results files read after 22 November 2026, see the docstring ========
+
+REGISTRY = []
+SPEC = tuple(f"specificity_{g}.json" for g in SERIES)
+BREADTH = ("breadth_GSE223922.json", "breadth_GSE169210.json")
+
+
+def results(*files, into="numbers", read=json.loads):
+    def register(fn):
+        REGISTRY.append((fn, files, into, read))
+        return fn
+    return register
+
+
+def registered(into, taken, folder=HERE / "results"):
+    """The LaTeX text of every registered macro of one output file, their record, and the files that are missing."""
+    tex, record, missing = [], {}, []
+    for fn, files, kind, read in REGISTRY:
+        if kind != into:
+            continue
+        absent = [f for f in files if not (folder / f).is_file()]
+        data = [] if absent else [read((folder / f).read_text()) for f in files]
+        for f, d in zip(files, data):
+            if isinstance(d, dict) and d.get("dry_run"):
+                raise SystemExit(f"{f} is a dry run")
+        for key, text in fn():
+            name = macro_name(key)
+            if name in taken or name in record:
+                raise SystemExit(f"macro name collision: {name}, from {fn.__name__}")
+            value = None if absent else text(*data)
+            record[name] = {"value": value, "files": list(files)}
+            tex.append(f"\\newcommand{{\\{name}}}{{{value if not absent else MISSING % (name, ', '.join(absent))}}}")
+        missing += [f for f in absent if f not in missing]
+    return "".join(line + "\n" for line in tex), record, missing
+
+
+MISSING = (r"\PackageError{make_tex}{Macro %s needs results/%s, which does not exist}"
+           r"{Run the analysis that writes the file, then make_tex.py.}\textbf{[missing result]}")
+
+
+def wilson(k, n, z=1.959964):
+    p, d = k / n, 1 + z * z / n
+    c, h = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (c - h) / d, (c + h) / d
+
+
+def floor_shares(extended, xenopus):
+    """{(series, covariate): (sets above their permutation floor, sets, Wilson low, Wilson high)}.
+
+    200 sets per data set from floor_extended.json, 20 on Xenopus from its series file. The recorded shares
+    and intervals are recomputed from the counts, and a file that disagrees with itself stops the script."""
+    out = {}
+    for g, by in extended.items():
+        for q in COVARIATES:
+            e = by[q]
+            lo, hi = wilson(e["above"], e["sets"])
+            if max(abs(e["share"] - e["above"] / e["sets"]), abs(lo - e["wilson95"][0]), abs(hi - e["wilson95"][1])) > 1e-9:
+                raise SystemExit(f"floor_extended.json: share or interval of {g}, {q} does not follow from its counts")
+            out[g, q] = (e["above"], e["sets"], lo, hi)
+    n = xenopus["controls_permutation_floor"]["controls"]
+    for q in COVARIATES:
+        share = xenopus["controls_permutation_floor"]["by_primitive"][q]["fraction_above"]
+        k = round(share * n)
+        if abs(k / n - share) > 1e-9:
+            raise SystemExit(f"specificity_GSE113074.json: {share} is no share of {n} sets")
+        out["GSE113074", q] = (k, n, *wilson(k, n))
+    return out
+
+
+@results("floor_extended.json", "specificity_GSE113074.json")
+def permutation_floor_shares():
+    """pshare: the share of random 200-gene sets above the permutation floor, the pi of Eq. (1)."""
+    ratio = lambda e: e[0] / e[1]  # noqa: E731
+    for g, tag in TAGS.items():
+        for q, c in COVARIATES.items():
+            yield f"pshare{tag}{c}Count", lambda fx, xen: str(floor_shares(fx, xen)[g, q][0])
+            yield f"pshare{tag}{c}Pct", lambda fx, xen: pc(ratio(floor_shares(fx, xen)[g, q]))
+            yield f"pshare{tag}{c}Lo", lambda fx, xen: pc(floor_shares(fx, xen)[g, q][2])
+            yield f"pshare{tag}{c}Hi", lambda fx, xen: pc(floor_shares(fx, xen)[g, q][3])
+        yield f"pshare{tag}Sets", lambda fx, xen: str(floor_shares(fx, xen)[g, "detected_genes"][1])
+        for end, pick in (("Min", min), ("Max", max)):
+            yield f"pshare{tag}{end}", lambda fx, xen: pc(pick(ratio(e) for k, e in floor_shares(fx, xen).items() if k[0] == g))
+    # over the five data sets on 200 sets each, Xenopus left out
+    names = {"detected_genes": "gene count", "pcc_x_degree": "PCC(x, degree)", "shannon_entropy": "Shannon entropy",
+             "log10_library_size": "library size"}
+    extended = lambda fx, xen: {k: e for k, e in floor_shares(fx, xen).items() if k[0] in fx}  # noqa: E731
+    yield "pshareSets", lambda fx, xen: str(one({e[1] for e in extended(fx, xen).values()}))
+    for end, pick in (("Min", min), ("Max", max)):
+        at = lambda fx, xen: pick(extended(fx, xen).items(), key=lambda kv: ratio(kv[1]))  # noqa: E731
+        yield f"pshare{end}Count", lambda fx, xen: str(at(fx, xen)[1][0])
+        yield f"pshare{end}Pct", lambda fx, xen: pc(ratio(at(fx, xen)[1]))
+        yield f"pshare{end}Prop", lambda fx, xen: f"{ratio(at(fx, xen)[1]):.3f}"
+        yield f"pshare{end}Lo", lambda fx, xen: pc(at(fx, xen)[1][2])
+        yield f"pshare{end}Hi", lambda fx, xen: pc(at(fx, xen)[1][3])
+        yield f"pshare{end}Series", lambda fx, xen: at(fx, xen)[0][0]
+        yield f"pshare{end}Covariate", lambda fx, xen: names[at(fx, xen)[0][1]]
+    # N: the 20 shares on 200 sets. AllN: those and the four of Xenopus on 20 sets
+    for tag, pool in (("N", extended), ("AllN", floor_shares)):
+        for key, count in (("", lambda es: len(es)), ("AboveHalf", lambda es: sum(ratio(e) > 0.5 for e in es)),
+                           ("IntervalAboveHalf", lambda es: sum(e[2] > 0.5 for e in es))):
+            yield f"pshare{tag}{key}", lambda fx, xen: str(count(pool(fx, xen).values()))
+            yield f"pshare{tag}{key}Word", lambda fx, xen: word(count(pool(fx, xen).values()))
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"pshareAll{end}Prop", lambda fx, xen: f"{pick(ratio(e) for e in floor_shares(fx, xen).values()):.3f}"
+
+
+def one(values):
+    """The single value a sentence quotes for several series; stops when the files disagree."""
+    values = set(values)
+    if len(values) != 1:
+        raise SystemExit(f"one value expected, the files hold {sorted(values)}")
+    return values.pop()
+
+
+def joint_bar(d):
+    return d["controls"]["a1_g200"]["joint"]["conditional_skill"]["quantiles"]["0.975"]
+
+
+@results(*SPEC, *BREADTH)
+def across_the_five_series():
+    """bar: the 97.5th percentile of the random sets once four primitives are removed. units: the replicated
+    units that enter the sample test, over the series that name one."""
+    yield "barMin", lambda *ds: f"{min(map(joint_bar, ds)):.2f}"
+    yield "barMax", lambda *ds: f"{max(map(joint_bar, ds)):.2f}"
+    yield "barRound", lambda *ds: one(f"{joint_bar(d):.1f}" for d in ds)
+    units = lambda ds: [tested_units(d) for d in ds if tested_units(d)]  # noqa: E731
+    yield "unitsMin", lambda *ds: str(min(units(ds)))
+    yield "unitsMax", lambda *ds: str(max(units(ds)))
+    yield "ctlSets", lambda *ds: f"{one(d['controls']['a1_g200']['joint']['conditional_skill']['n'] for d in ds):,}"
+    yield "ctlDegreeSets", lambda *ds: f"{one(d['controls']['a2']['joint']['conditional_skill']['n'] for d in ds):,}"
+    yield "ctlPermDraws", lambda *ds: str(one(d["controls_permutation_floor"]["n_draws"] for d in ds))
+    yield "samplePermN", lambda *ds: f"{one(r['sample_test']['n_perm'] for d in ds for r in d['rows'].values() if 'sample_test' in r):,}"
+
+
+@results(*SPEC)
+def first_three_series():
+    """Set counts of the families that only the first plan computed."""
+    yield "ctlSetsOtherSize", lambda *ds: str(one(d["controls"][f]["joint"]["conditional_skill"]["n"] for d in ds for f in ("a1_g20", "a1_g2000")))
+    yield "ablSets", lambda *ds: str(one(d["cytotrace_ablation"][k]["detected_genes"]["n"] for d in ds if "cytotrace_ablation" in d
+                                         for k in ("a3", "a3_unsmoothed")))
+    yield "concDraws", lambda *ds: str(one(r["concordance"]["n_draws"] for d in ds for r in d["rows"].values()))
+
+
+def tested_units(d):
+    t = d["rows"]["CytoTRACE"].get("sample_test")
+    return t and t.get("samples_in_tested_batches", t["samples"])
+
+
+def directions(d):
+    """CytoTRACE's Spearman correlation with stage at raw depth and, where it was rerun, at 1,000 counts."""
+    return d["rows"]["CytoTRACE"]["spearman_with_stage"], d["depth"]["thinned"]["1000"].get("spearman_cytotrace_with_stage")
+
+
+@results(*SPEC, "breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def signed_directions():
+    """dir: the two directions with their sign printed, plus included. Xenopus was not rerun at 1,000 counts."""
+    for i, (g, tag) in enumerate(TAGS.items()):
+        yield f"dir{tag}Raw", lambda *ds: sgn(directions(ds[i])[0])
+        if g != "GSE113074":
+            yield f"dir{tag}Thin", lambda *ds: sgn(directions(ds[i])[1])
+
+
+@results(*SPEC, "breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def cytotrace_margins():
+    """margin: CytoTRACE's conditional skill with four primitives removed (Ct), the random sets' 97.5th percentile
+    (Bar), both to four decimals, and their difference, taken before rounding."""
+    row = lambda d: d["rows"]["CytoTRACE"]  # noqa: E731
+    bar = lambda d: row(d)["vs_controls"]["a1_g200"]["joint_control_p975"]  # noqa: E731
+    for i, tag in enumerate(TAGS.values()):
+        yield f"margin{tag}Ct", lambda *ds: txt(row(ds[i])["conditional_skill_joint"], 4)
+        yield f"margin{tag}Bar", lambda *ds: txt(bar(ds[i]), 4)
+        yield f"margin{tag}", lambda *ds: txt(row(ds[i])["conditional_skill_joint"] - bar(ds[i]))
+
+
+@results("breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def breadth_bars_on_the_own_primitive():
+    for i, pre in enumerate(("sur", "surb", "mou")):
+        for n in ("CytoTRACE", "SR", "CCAT", "MCE"):
+            yield f"{pre}{n}Hi", lambda *ds: txt(ds[i]["rows"][n]["vs_controls"]["a1_g200"]["control_p975"])
+
+
+@results("specificity_GSE106474.json", "specificity_GSE112294.json")
+def sample_test_on_four_primitives():
+    """The p of the sample test on the boosted residual of the four primitives, as in the last column of sampletable."""
+    for i, (s, names) in enumerate((("F", ORDER), ("W", ("CytoTRACE", "SR", "CCAT", "MCE")))):
+        for n in names:
+            yield f"row{s}{n}SampleJointP", lambda *ds: pval(ds[i]["rows"][n]["sample_test_joint_boosted"]["p_two_sided"]).replace("$<$", "below ")
+
+
+@results("depth_2.json")
+def blood_marginal_gap():
+    """tau_b of CytoTRACE's gene-count signature minus that of the gene count, sorted blood atlas, raw depth."""
+    def gap(d):
+        blood = d["atlases"]["GSE117498h"]
+        return blood["raw"]["gene_count_signature"]["tau_b_all_ranked"] - blood["deposit_detected_genes"]["tau_b_all_ranked"]
+    yield "dtwoBloodTauGap", lambda d: txt(gap(d))
+
+
+def stage_values(d):
+    return sorted(map(float, d["depth"]["per_stage"]))
+
+
+@results("breadth_GSE223922.json", "breadth_GSE223922b.json", "breadth_GSE169210.json")
+def breadth_design():
+    yield "surPermN", lambda sur, surb, mou: str(sur["controls_permutation_floor"]["controls"])
+    yield "surbPermN", lambda sur, surb, mou: str(surb["controls_permutation_floor"]["controls"])
+    yield "mouPermN", lambda sur, surb, mou: str(mou["controls_permutation_floor"]["controls"])
+    yield "surLanes", lambda sur, surb, mou: str(sur["batches"])
+    yield "surLanesSingle", lambda sur, surb, mou: str(sur["batches"] - sur["rows"]["CytoTRACE"]["sample_test"]["batches"])
+    yield "surTimes", lambda sur, surb, mou: str(sur["levels"])
+    yield "surTimeFirst", lambda sur, surb, mou: f"{stage_values(sur)[0]:g}"
+    yield "surTimeLast", lambda sur, surb, mou: f"{stage_values(sur)[-1]:g}"
+    yield "surbPoolsLostWord", lambda sur, surb, mou: word(sur["samples"] - surb["samples"])
+    yield "mouSessions", lambda sur, surb, mou: str(mou["batches"])
+    yield "mouTimeFirst", lambda sur, surb, mou: f"{stage_values(mou)[0]:g}"
+    yield "mouTimeLast", lambda sur, surb, mou: f"{stage_values(mou)[-1]:g}"
+
+
+def draw_log(text):
+    """The first line of the log of prep_sur.py and the record it prints."""
+    eligible = re.match(r"\d+ units, \d+ of (\d+) eligible cells drawn", text)
+    return {"eligible": int(eligible.group(1)), **json.loads(text[text.index("{\n"):text.index("\n}") + 2])}
+
+
+@results("breadth_blind_GSE223922.stdout", read=draw_log)
+def later_zebrafish_draw():
+    yield "surAtlasCells", lambda log: f"{log['eligible']:,}"
+    yield "surPerPool", lambda log: str(log["cells_per_unit"])
+
+
+@results("calibration_cluster.json")
+def calibration_design():
+    for tag, i in (("Low", 1), ("Mid", 2), ("High", 3)):      # 0 is the case with no planted trend
+        yield f"calTrend{tag}", lambda c: f"{sorted({r['planted_trend'] for r in c['rows']})[i]:g}"
+    yield "calPermReps", lambda c: str(one(r["perm_reps"] for r in c["rows"] if r["perm_reps"]))
+
+
+@results("depth_3.json")
+def network_scores_at_raw_depth():
+    for g, s in LETTERS.items():
+        for n in ("SR", "CCAT", "MCE"):
+            if (g, n) != ("GSE113074", "MCE"):                # not scored there
+                yield f"dthree{s}{n}StageRaw", lambda d: txt(d["series"][g][n]["spearman_with_stage_raw"])
+
+
+@results("blind_signatures.json")
+def degree_correlation_check():
+    """The power of ten that bounds the gap between the recomputed degree correlation and the audit's."""
+    yield "ctlPccGapBound", lambda b: "$10^{%d}$" % math.ceil(math.log10(max(v["max_abs_diff_pcc_vs_deposit"] for v in b.values())))
+
+
+@results("predictions_breadth_3.json")
+def floor_prediction_outcomes():
+    for i, pid in enumerate(("F1", "F2")):
+        yield f"pred{pid}", lambda p: {r["id"]: r["outcome"] for r in p}[pid]
+
+
+@results("predictions_breadth.json")
+def breadth_prediction_words():
+    for g in ("GSE169210", "GSE223922", "GSE223922b"):
+        yield f"{TAGS[g].lower()}PredAllWord", lambda p: word(len(p[g]))
+        yield f"{TAGS[g].lower()}PredHeldWord", lambda p: word(sum(r["outcome"] == "held" for r in p[g]))
+
+
+@results("predictions.json", "predictions_breadth.json", "predictions_breadth_3.json")
+def all_predictions_of_november():
+    """Every prediction registered on 22 November 2026, in all and by the letter its plan gives it: S the controls,
+    samples and depth, T the sorted atlases, V the network scores, M mouse, Z later zebrafish, R its second draw, F the
+    floor on 200 sets."""
+    def held(p, b, f):
+        return {**{k: r["held"] for k, r in p.items()}, **{r["id"]: r["outcome"] == "held" for rs in (*b.values(), f) for r in rs}}
+    for plan in ("", "S", "T", "V", "M", "Z", "R", "F"):
+        of = lambda a: [ok for k, ok in held(*a).items() if k.startswith(plan)]  # noqa: E731
+        yield f"pred{plan}All", lambda *a: str(len(of(a)))
+        yield f"pred{plan}Held", lambda *a: str(sum(of(a)))
+        yield f"pred{plan}Failed", lambda *a: str(len(of(a)) - sum(of(a)))
+
+
+# Organism, stage range and the noun for a unit describe the data sets and are typed here; make_figure_breadth.py
+# prints the same descriptions. Stage counts and hours that a results file holds are read from it.
+DESCRIBED = (("GSE106474", lambda d: "zebrafish, 3 to 12 h", "samples"),
+             ("GSE112294", lambda d: "zebrafish, 4 to 24 h", "libraries"),
+             ("GSE113074", lambda d: f"Xenopus, {word(d['levels'])} stages", None),
+             ("GSE223922", lambda d: f"zebrafish, {stage_values(d)[0]:g} to {stage_values(d)[-1]:g} h", "pools"),
+             ("GSE169210", lambda d: "mouse, E6.5 to E8.1", "embryos"))
+
+
+def at_a_glance(extended, f, w, x, sur, mou):
+    share = floor_shares(extended, x)
+    T = ["%", r"\begin{tabular}{@{}llllllll@{}}", r"\toprule",
+         r" & & & random sets & \multicolumn{2}{l}{CytoTRACE} & \multicolumn{2}{l}{direction} \\",
+         r"series & organism, stages & units & above floor & \shortstack[l]{vs random\\sets} & over units & raw & \shortstack[l]{1,000\\counts} \\",
+         r"\midrule"]
+    for (g, stages, noun), d in zip(DESCRIBED, (f, w, x, sur, mou)):
+        ct = d["rows"]["CytoTRACE"]
+        a, t = ct["vs_controls"]["a1_g200"], ct.get("sample_test")
+        if t and tested_units(d) != t["samples"]:
+            units = f"{tested_units(d)} of {t['samples']} {noun}"
+        else:
+            units = f"{t['samples']} {noun}" if t else "none named"
+        pi = [share[g, q][0] / share[g, q][1] for q in COVARIATES]
+        against = "above" if a["joint_exceeds_p975"] else "inside" if a["joint_percentile"] >= 0.025 else "below"
+        over = ("supported" if supported(ct) else "not supported") if t else "no unit"
+        raw, thin = directions(d)
+        T.append(f"{g} & {stages(d)} & {units} & "
+                 f"{pc(min(pi))} to {pc(max(pi))}\\% & {against} & {over} & {sgn(raw)} & {'not run' if thin is None else sgn(thin)} \\\\")
+    return "\n".join(T + [r"\bottomrule", r"\end{tabular}"])
+
+
+@results("floor_extended.json", *SPEC, *BREADTH, into="tables")
+def at_a_glance_table():
+    yield "atglancetable", at_a_glance
 
 
 def main():
@@ -534,11 +889,18 @@ def main():
     rows = scorecard(d, perm, batch)
     write_scorecard_md(rows)
     out = Path(a.out)
-    (out / "generated_tables.tex").write_text(tables(d, rows, cal))
+    tab = tables(d, rows, cal)
     tex, raw = numbers(d, rows, cal)
-    (out / "generated_numbers.tex").write_text(tex)
     (HERE / "results" / "numbers.json").write_text(json.dumps(raw, indent=1, sort_keys=True))
+    more_tex, record, missing = registered("numbers", set(raw))
+    more_tab, _, missing_tab = registered("tables", set(raw) | set(record) | set(re.findall(r"\\newcommand\{\\(\w+)\}", tab)))
+    (out / "generated_numbers.tex").write_text(tex + more_tex)
+    (out / "generated_tables.tex").write_text(tab + more_tab)
+    (HERE / "results" / "numbers_registry.json").write_text(json.dumps(record, indent=1) + "\n")
     print((HERE / "results" / "SCORECARD.md").read_text())
+    print(f"{len(raw)} macros of 22 November 2026, {len(record)} from the registry")
+    for f in dict.fromkeys(missing + missing_tab):
+        print(f"missing: results/{f}; a build that uses one of its macros stops with an error", file=sys.stderr)
 
 
 if __name__ == "__main__":

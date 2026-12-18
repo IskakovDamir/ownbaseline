@@ -909,6 +909,39 @@ def random_sets_over_units():
         yield f"unitPred{o.capitalize()}", lambda d, o=o: str(sum(v["verdict"] == o for v in d["verdicts"].values()))
 
 
+@results("../../w5_new_rows/results/summary.json", "../../conditional_null/results/summary.json")
+def predictions_before_22_november():
+    """P1 of 9 October (w5_new_rows/PREREG.md) and W1 to W7 of 5 November (conditional_null/PREREG.md), scored from the results."""
+    def october(w5, _):
+        m = w5["rows"]["MCE_GSE106474"]
+        return [m["conditional_taub"] > m["floor_taub"]]
+
+    def wagner(_, cn):
+        r = {x["row"]: x for x in cn["rows"] if x["series"] == "GSE112294"}
+        rho = cn["marginals"]["GSE112294"]
+        clears = {k: x["cs"] > x["floor"] for k, x in r.items()}
+        joint = [r[k]["joint"]["cs"] > r[k]["joint"]["floor"] and r[k]["joint"]["T"] > 3.5 for k in ("CytoTRACE", "SR")]
+        return [clears["CytoTRACE"], clears["SR"], not clears["CCAT"], not clears["MCE"],
+                rho["PCC(x, degree)"] > 0 > rho["gene count"],        # W5
+                rho["SR"] > 0 > rho["CytoTRACE"],                     # W6: both scores call a higher value more potent
+                all(joint)]                                           # W7
+    for name, of in (("Oct", october), ("Wag", wagner)):
+        yield f"pred{name}Held", lambda a, b, of=of: str(sum(of(a, b)))
+        yield f"pred{name}Failed", lambda a, b, of=of: str(sum(not x for x in of(a, b)))
+    yield "predEarlierAll", lambda a, b: word(len(october(a, b) + wagner(a, b)))
+    yield "predEarlierHeld", lambda a, b: word(sum(october(a, b) + wagner(a, b)))
+
+
+@results("lane_design_GSE223922.json")
+def lane_span():
+    yield "surLaneSpan", lambda d: word(int(max(v["longest_span_hours"] for v in d.values())))
+
+
+@results(UNIT_LEVEL)
+def unit_level_permutations():
+    yield "unitPerm", lambda d: f"{d['permutations']:,}"
+
+
 @results(UNIT_LEVEL, into="tables")
 def unit_level_table():
     """Appendix O: random sets and scores over units, per data set and primitive."""

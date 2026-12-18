@@ -1,0 +1,18 @@
+{
+ "GSE223922": {
+  "lanes": 58,
+  "lanes_with_several_times": 26,
+  "shortest_span_hours": 7.0,
+  "longest_span_hours": 10.0,
+  "first_time": 14.0,
+  "last_time": 120.0
+ },
+ "GSE223922b": {
+  "lanes": 58,
+  "lanes_with_several_times": 26,
+  "shortest_span_hours": 7.0,
+  "longest_span_hours": 10.0,
+  "first_time": 14.0,
+  "last_time": 120.0
+ }
+}

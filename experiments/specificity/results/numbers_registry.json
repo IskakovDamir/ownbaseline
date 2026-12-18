@@ -3233,5 +3233,59 @@
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
+ },
+ "predOctHeld": {
+  "value": "0",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "predOctFailed": {
+  "value": "1",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "predWagHeld": {
+  "value": "5",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "predWagFailed": {
+  "value": "2",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "predEarlierAll": {
+  "value": "eight",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "predEarlierHeld": {
+  "value": "five",
+  "files": [
+   "../../w5_new_rows/results/summary.json",
+   "../../conditional_null/results/summary.json"
+  ]
+ },
+ "surLaneSpan": {
+  "value": "ten",
+  "files": [
+   "lane_design_GSE223922.json"
+  ]
+ },
+ "unitPerm": {
+  "value": "10,000",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json"
+  ]
  }
 }

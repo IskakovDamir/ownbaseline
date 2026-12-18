@@ -1,8 +1,8 @@
 # The share of random gene sets above the permutation floor, on all 1,000 sets: pre-registration
 
-Written on 2026-12-19. Drafted by an AI agent (Claude Code) under the author's instruction. Status: awaiting the author's ratification. Nothing below runs before the ratification time is entered here and this file is committed.
+Written on 2026-12-19. Drafted by an AI agent (Claude Code) under the author's instruction. Status: ratified by the author before anything below ran.
 
-Ratified by the author: PENDING
+Ratified by the author: 2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.
 
 The rules of `../PREREG_common_rules_2026_12.md` are part of this plan.
 

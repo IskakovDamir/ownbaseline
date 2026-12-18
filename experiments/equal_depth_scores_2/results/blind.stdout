@@ -1,0 +1,28 @@
+== 2026-12-19 03:57:02 blind, commit f838378, 4 workers
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392", "head": "f8383780fc2200ed0dbe7ba15b1c892cc6973bf2"}
+  origins GSE106474 at raw depth: {"cells": 39505, "registered_minimum": 0.999, "spearman_vs_deposit": 0.9999999999980534, "reached": true, "max_abs_diff": 5.551115123125783e-16}
+GSE106474 origins: {"void": null, "fidelity": {"cells": 39505, "registered_minimum": 0.999, "spearman_vs_deposit": 0.9999999999980534, "reached": true, "max_abs_diff": 5.551115123125783e-16}, "network_genes": 1844, "network_edges": 31885}
+GSE106474_origins.npz written, 21 s since the start
+  origins GSE113074 at raw depth: {"cells": 127607, "registered_minimum": 0.999, "spearman_vs_deposit": 0.9999999999952182, "reached": true, "max_abs_diff": 7.771561172376096e-16}
+GSE113074 origins: {"void": null, "fidelity": {"cells": 127607, "registered_minimum": 0.999, "spearman_vs_deposit": 0.9999999999952182, "reached": true, "max_abs_diff": 7.771561172376096e-16}, "network_genes": 2230, "network_edges": 53122}
+GSE113074_origins.npz written, 58 s since the start
+  StemFinder GSE106474_raw: R started, about 23 min by the audit's log
+Warning: Feature names cannot have underscores ('_'), replacing with dashes ('-')
+Warning: Feature names cannot have underscores ('_'), replacing with dashes ('-')
+wrote /Users/damir/potency-ownbaseline/data/scratch/sprint12/equal_depth_scores_2/w5root/w5_new_rows/scores/GSE106474_raw/stemfinder.csv (39505 cells)
+[1] "/Users/damir/potency-ownbaseline/data/scratch/sprint12/equal_depth_scores_2/w5root/w5_new_rows/scores/GSE106474_raw/stemfinder.csv"
+stemFinder GSE106474_raw: 39505 cells, 82 markers, pcs 7, k 199, 1027 s
+  stemfinder GSE106474 at raw depth: {"cells": 39505, "registered_minimum": 0.99, "spearman_vs_deposit": 1.0, "reached": true, "max_abs_diff": 0.0}
+GSE106474 stemfinder_raw: {"fidelity": {"cells": 39505, "registered_minimum": 0.99, "spearman_vs_deposit": 1.0, "reached": true, "max_abs_diff": 0.0}, "run": {"seconds": "1027.5", "n_cells": "39505", "n_genes_after_gene_steps": "20576", "n_markers": "82", "n_markers_unique": "81", "n_markers_listed": "98", "n_variable_features_used_for_pca": "2487", "pcs": "7", "k": "199", "seurat": "5.6.0", "seuratobject": "5.4.0", "r": "R version 4.6.1 (2026-06-24)"}}
+GSE106474_stemfinder_raw.npz written, 1103 s since the start
+  StemFinder GSE106474_thin: R started, about 23 min by the audit's log
+Warning: Feature names cannot have underscores ('_'), replacing with dashes ('-')
+Warning: Feature names cannot have underscores ('_'), replacing with dashes ('-')
+wrote /Users/damir/potency-ownbaseline/data/scratch/sprint12/equal_depth_scores_2/w5root/w5_new_rows/scores/GSE106474_thin/stemfinder.csv (39315 cells)
+[1] "/Users/damir/potency-ownbaseline/data/scratch/sprint12/equal_depth_scores_2/w5root/w5_new_rows/scores/GSE106474_thin/stemfinder.csv"
+stemFinder GSE106474_thin: 39315 cells, 82 markers, pcs 10, k 198, 1008 s
+GSE106474 stemfinder: {"void": null, "fidelity": {"cells": 39505, "registered_minimum": 0.99, "spearman_vs_deposit": 1.0, "reached": true, "max_abs_diff": 0.0}, "run": {"seconds": "1008.4", "n_cells": "39315", "n_genes_after_gene_steps": "17272", "n_markers": "82", "n_markers_unique": "81", "n_markers_listed": "98", "n_variable_features_used_for_pca": "2488", "pcs": "10", "k": "198", "seurat": "5.6.0", "seuratobject": "5.4.0", "r": "R version 4.6.1 (2026-06-24)"}}
+GSE106474_stemfinder.npz written, 2132 s since the start
+4 blind files and 2 others hashed in /Users/damir/potency-ownbaseline/experiments/equal_depth_scores_2/blind_manifest.json
+no hash of November to compare with: data/runs/w5_new_rows/src/stemfinder/R/gene_set_score.R, data/runs/w5_new_rows/src/stemfinder/R/run_stemFinder.R, data/runs/w5_new_rows/src/stemfinder/data/g2m_genes_human.rda, data/runs/w5_new_rows/src/stemfinder/data/s_genes_human.rda, data/scratch/specificity/GSE106474_counts_csr.npz, data/scratch/specificity/GSE113074_counts_csr.npz, data/scratch/sprint12/origins/differentiation_edges.rda
+== 2026-12-19 04:32:51 exit 0

@@ -1120,6 +1120,295 @@ def december_scores_among_the_sets():
     yield "depthscorestable", table
 
 
+CONTROLS_AT_DEPTH = "../../equal_depth_controls/results/equal_depth_controls.json"
+MATCHED = "../../matched_controls/results/matched_controls.json"
+MATCHED_BLIND = "../../matched_controls/blind_manifest.json"
+ROW_ORDER = ("GSE106474", "GSE112294", "GSE223922", "GSE223922b", "GSE113074", "GSE169210")
+NOVEMBER = tuple(f"{'specificity' if g in SERIES else 'breadth'}_{g}.json" for g in ROW_ORDER)
+DRAW = {"GSE223922b": "second draw"}                           # the name of a data set in a table, where it is not its accession
+# macro ending -> (reading, value), for a score among the random sets
+AMONG = {"Cs": ("on_primitive", "conditional_skill"), "Hi": ("on_primitive", "controls_p975"), "NotBelow": ("on_primitive", "at_or_above_the_score"),
+         "Joint": ("jointly", "conditional_skill"), "JointHi": ("jointly", "controls_p975"), "JointNotBelow": ("jointly", "at_or_above_the_score")}
+
+
+def below(p):
+    return pval(p).replace("$<$", "below ")
+
+
+def prediction_outcomes(d):
+    """{id: held}. A plan scores a prediction once per data set, and one with a failed row counts as failed, so these are not the rows of `tally`."""
+    if {r["verdict"] for r in d["predictions"]} - {"held", "failed"}:
+        raise SystemExit(f"{d['plan']}: a void row, and no rule here for the prediction it belongs to")
+    return {r["id"]: all(s["verdict"] == "held" for s in d["predictions"] if s["id"] == r["id"]) for r in d["predictions"]}
+
+
+def prediction_counts(pre):
+    """Pred: predictions, by id. Rows: their rows, one per prediction and data set."""
+    yield f"{pre}PredAllWord", lambda d, *_: word(len(prediction_outcomes(d)))
+    for o in (True, False):
+        name = f"{pre}Pred{'Held' if o else 'Failed'}"
+        yield name, lambda d, *_: str(list(prediction_outcomes(d).values()).count(o))
+        yield f"{name}Word", lambda d, *_: word(list(prediction_outcomes(d).values()).count(o))
+    yield f"{pre}Rows", lambda d, *_: str(len(d["predictions"]))
+    yield f"{pre}RowsHeld", lambda d, *_: str(d["tally"]["held"])
+    yield f"{pre}Commit", lambda d, *_: d["locked_at_commit"][:7]
+
+
+@results(CONTROLS_AT_DEPTH)
+def random_sets_at_equal_depth():
+    """eqd: PREREG_equal_depth_controls.md. After the series: nothing for 1,000 counts, Raw for the same cells at raw depth. Then Cs, Hi
+    and NotBelow as in eqs, on the declared primitive, and Joint for the three primitives. Rel: split-half Spearman at 1,000 counts, the
+    sets' median or a score's. UnitAbove: sets whose trend over units is at or above the score's, with gene count removed."""
+    yield from prediction_counts("eqd")
+    series = {tag: g for g, tag in TAGS.items()}
+    arm = {"": "thinned", "Raw": "raw"}
+    every = lambda d: d["data_sets"].values()  # noqa: E731
+    staged = lambda d: [e["share"] for g, x in d["data_sets"].items() if g != "GSE169210" for e in x["thinned"]["above_floor"].values()]  # noqa: E731
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"eqdShareStaged{end}", lambda d: pc(pick(staged(d)))          # the mouse label is timed in part from transcription
+        yield f"eqdBar{end}", lambda d: f"{pick(x['thinned']['controls']['joint']['0.975'] for x in every(d)):.2f}"
+        yield f"eqdCountsKept{end}", lambda d: pc(pick(x["fraction_of_counts_kept"]["of_the_kept_cells"] for x in every(d)), 0)
+        yield f"eqdRel{end}", lambda d: f"{pick(x['split_half_reliability']['random_sets']['0.5'] for x in every(d)):.2f}"
+    for q in ("detected_genes", "pcc_x_degree"):
+        yield f"eqdMou{COVARIATES[q]}Pct", lambda d: pc(d["data_sets"]["GSE169210"]["thinned"]["above_floor"][q]["share"])
+    for tag in ("F", "W", "Mou"):
+        yield f"eqd{tag}Rel", lambda d: f"{d['data_sets'][series[tag]]['split_half_reliability']['random_sets']['0.5']:.2f}"
+    for tag in ("F", "W", "Mou", "Sur"):
+        yield f"eqd{tag}CytoTRACERel", lambda d: f"{d['data_sets'][series[tag]]['split_half_reliability']['CytoTRACE']:.2f}"
+    kept = lambda d, tag: d["data_sets"][series[tag]]["raw"]["cells_kept_per_stage"].values()  # noqa: E731
+    yield "eqdXCells", lambda d: f"{d['data_sets']['GSE113074']['thinned']['cells']:,}"
+    for tag in ("F", "X", "Sur", "Surb"):
+        yield f"eqd{tag}LostPct", lambda d: pc(lost(kept(d, tag)))
+    yield "eqdXStagesHalvedWord", lambda d: word(sum(k / n < 0.5 for k, n in kept(d, "X")))
+    row = lambda d, tag, a, s: d["data_sets"][series[tag]][arm[a]]["rows"][s]  # noqa: E731
+    for tag, a in (("X", ""), ("X", "Raw"), ("Mou", "")):
+        yield f"eqd{tag}{a}Dir", lambda d: sgn(row(d, tag, a, "CytoTRACE")["spearman_with_stage"])
+    for tag, a, s, ends in (("X", "", "CytoTRACE", "Cs Hi"), ("Mou", "", "CytoTRACE", "Joint JointHi"), ("F", "", "SR", "Cs Hi"), ("F", "", "GCS", "Cs"),
+                            ("W", "", "GCS", "Cs"), ("X", "Raw", "SR", "JointNotBelow"), ("Sur", "", "CytoTRACE", "NotBelow"),
+                            ("Surb", "", "CytoTRACE", "NotBelow"), ("Sur", "Raw", "CytoTRACE", "NotBelow JointNotBelow"),
+                            ("Surb", "Raw", "CytoTRACE", "NotBelow JointNotBelow")):
+        for end in ends.split():
+            reading, value = AMONG[end]
+            yield f"eqd{tag}{a}{s}{end}", lambda d: (str if end.endswith("NotBelow") else txt)(row(d, tag, a, s)[reading][value])
+    for tag in ("F", "W"):
+        yield f"eqd{tag}CytoTRACESampleTau", lambda d: txt(row(d, tag, "", "CytoTRACE")["trend_over_units"]["tau"])
+    for tag, a in (("F", ""), ("W", ""), ("Sur", ""), ("Surb", ""), ("Mou", ""), ("Sur", "Raw"), ("Surb", "Raw")):
+        yield f"eqd{tag}{a}CytoTRACESampleP", lambda d: below(row(d, tag, a, "CytoTRACE")["trend_over_units"]["p_two_sided"])
+    units = lambda d, tag, a: d["data_sets"][series[tag]][arm[a]]["over_units"]  # noqa: E731
+    for tag, a in (("F", ""), ("W", ""), ("Mou", ""), ("F", "Raw"), ("W", "Raw")):
+        yield f"eqd{tag}{a}CytoTRACEUnitAbove", lambda d: str(units(d, tag, a)["scores"]["CytoTRACE"]["at_or_above_the_score"])
+    for tag in ("F", "W"):
+        yield f"eqd{tag}UnitPass", lambda d: str(units(d, tag, "")["sets"]["pass_over_units"]["count"])
+
+
+def lost(kept):
+    """The share of cells the cut at 1,000 counts drops, from the pairs (kept, all) of the stages."""
+    k, n = map(sum, zip(*kept))
+    return 1 - k / n
+
+
+def november_row(d, november, g, s, reading):
+    """A November score among its random sets, with the label of the December rules. The December file holds no number of sets
+    at or above a November score, so the number is taken from the percentile in the November file, after a check that both hold the same sets."""
+    r = d["data_sets"][g]["november"]["rows"][s][reading]
+    joint = "joint_" if reading == "jointly" else ""
+    a = november[g]["rows"][s]["vs_controls"]["a1_g200"]
+    if a[f"{joint}control_p975"] != r["controls_p975"]:
+        raise SystemExit(f"{g}, {s}, {reading}: the November file and equal_depth_controls.json hold different random sets")
+    sets = november[g]["controls"]["a1_g200"]["joint"]["conditional_skill"]["n"]
+    lo, hi = wilson(round((1 - a[f"{joint}percentile"]) * sets), sets)
+    return {**r, "label": "at the boundary" if lo <= 0.025 <= hi else None}
+
+
+def among_sets(r, count=True):
+    """CS / 97.5th percentile of the sets (sets at or above). Bold where the score exceeds, a double dagger where the row is at the boundary."""
+    cs = txt(r["conditional_skill"])
+    return (f"\\textbf{{{cs}}}" if r["exceeds"] else cs) + f"\\,/\\,{txt(r['controls_p975'])}" + (f" ({r['at_or_above_the_score']:,})" if count else "") + boundary(r)
+
+
+def boundary(r):
+    return r"\rlap{$^\ddagger$}" if r["label"] else ""          # no width: the decimals stay in line
+
+
+def tabular(columns, head, rows):
+    return "\n".join([f"\\begin{{tabular}}{{{columns}}}", r"\toprule", *head, r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"])
+
+
+def equal_depth_main(d, *november):
+    """CytoTRACE on gene count and jointly: November, the same cells at raw depth, 1,000 counts."""
+    november, rows = dict(zip(ROW_ORDER, november)), []
+    for g in ROW_ORDER:
+        x = d["data_sets"][g]
+        arms = [x[a]["rows"]["CytoTRACE"] for a in ("raw", "thinned")]
+        skills = [among_sets(r, count=False) for reading in ("on_primitive", "jointly")
+                  for r in (november_row(d, november, g, "CytoTRACE", reading), *(a[reading] for a in arms))]
+        trend = [pval(a["trend_over_units"]["p_two_sided"]) if "trend_over_units" in a else "n/a" for a in arms]
+        rows.append(" & ".join([DRAW.get(g, g), *skills, *trend, sgn(arms[1]["spearman_with_stage"]),
+                                f"{x['split_half_reliability']['random_sets']['0.5']:.2f}"]) + r" \\")
+    return tabular("@{}lcccccccccc@{}", [
+        r" & \multicolumn{3}{c}{gene count removed, CS / 97.5th} & \multicolumn{3}{c}{jointly, CS / 97.5th} & \multicolumn{2}{c}{trend over units, $p$} & & \\",
+        r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}",
+        r"series & \shortstack{November,\\all cells} & \shortstack{same cells,\\raw depth} & \shortstack{1,000\\counts} & \shortstack{November,\\all cells} & "
+        r"\shortstack{same cells,\\raw depth} & \shortstack{1,000\\counts} & raw & \shortstack{1,000\\counts} & \shortstack{$\rho$ with\\stage} & "
+        r"\shortstack{split-\\half} \\"], rows)
+
+
+def equal_depth_cells(d):
+    """What the cut at 1,000 counts costs and what a value is worth there. One column per data set: 16 columns would not fit the page."""
+    sets = [d["data_sets"][g] for g in ROW_ORDER]
+    stages = [list(x["raw"]["cells_kept_per_stage"].values()) for x in sets]
+    two = lambda v: "n/a" if v is None else f"{v:.2f}"  # noqa: E731
+    half = [x["split_half_reliability"] for x in sets]
+    pair = lambda x, a, b: f"{txt(x['raw']['spearman_among_primitives'][f'{a}|{b}'], 2)} / {txt(x['thinned']['spearman_among_primitives'][f'{a}|{b}'], 2)}"  # noqa: E731
+    line = lambda label, cells: " & ".join([label, *cells]) + r" \\"  # noqa: E731
+    title = lambda text: [r"\addlinespace", f"\\multicolumn{{7}}{{@{{}}l@{{}}}}{{{text}}} \\\\"]  # noqa: E731
+    x_stages = ", ".join(pc(k / n) for k, n in stages[ROW_ORDER.index("GSE113074")])
+    names = (("CytoTRACE", "CytoTRACE"), ("GCS", "its signature (GCS)"), ("SR", "SR"), ("CCAT", "CCAT"), ("MCE", "MCE"),
+             ("detected_genes", "gene count"), ("pcc_x_degree", "PCC"), ("shannon_entropy", "Shannon"))
+    return tabular("@{}lrrrrrr@{}", [line("", [DRAW.get(g, g) for g in ROW_ORDER])], [
+        line("cells kept", [f"{x['thinned']['cells']:,}" for x in sets]),
+        line(r"cells lost, \%", [pc(lost(s)) for s in stages]),
+        line(r"smallest share of a stage kept, \%", [pc(min(k / n for k, n in s)) for s in stages]),
+        line(r"counts kept, \%", [pc(x["fraction_of_counts_kept"]["of_the_kept_cells"]) for x in sets]),
+        *title("split-half reliability at 1,000 counts"),
+        line("random sets, median", [two(h["random_sets"]["0.5"]) for h in half]),
+        line("random sets, quartiles", [f"{two(h['random_sets']['0.25'])} to {two(h['random_sets']['0.75'])}" for h in half]),
+        *(line(label, [two(h.get(k)) for h in half]) for k, label in names),
+        *title("Spearman correlation of two primitives on the cells kept, raw depth / 1,000 counts"),
+        *(line(label, [pair(x, a, b) for x in sets]) for a, b, label in (
+            ("detected_genes", "pcc_x_degree", "gene count, PCC"), ("detected_genes", "shannon_entropy", "gene count, Shannon"),
+            ("pcc_x_degree", "shannon_entropy", "PCC, Shannon"))),
+        *title(f"GSE113074, cells kept at each of its {word(len(stages[ROW_ORDER.index('GSE113074')]))} stages, \\%: {x_stages}")])
+
+
+def equal_depth_shares(d):
+    """The share of 200 random sets above the permutation floor. The double dagger marks a share whose interval contains one half."""
+    def cell(e):
+        lo, hi = e["wilson95"]
+        return f"{pc(e['share'])} ({pc(lo)} to {pc(hi)})" + (r"\rlap{$^\ddagger$}" if e["reading"] == "undecided" else "")
+    return tabular("@{}lcccccc@{}", [
+        r" & \multicolumn{2}{c}{gene count} & \multicolumn{2}{c}{PCC(x, degree)} & \multicolumn{2}{c}{Shannon entropy} \\",
+        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}",
+        "series" + r" & same cells, raw & 1,000 counts" * 3 + r" \\"],
+        [" & ".join([DRAW.get(g, g), *(cell(d["data_sets"][g][a]["above_floor"][q]) for q in ("detected_genes", "pcc_x_degree", "shannon_entropy")
+                                       for a in ("raw", "thinned"))]) + r" \\" for g in ROW_ORDER])
+
+
+# The raw arm differs from November in the cells and, jointly, in library size, which is no covariate there. On one primitive only the cells are left.
+CAUSES = {"on_primitive": {"none": "none", "depth": "depth", "the cell filter or the missing fourth primitive": "cells"},
+          "jointly": {"none": "none", "depth": "depth", "the cell filter or the missing fourth primitive": "cells or 4th"}}
+
+
+def equal_depth_scores(d, *november):
+    """Every score of the plan among the random sets, on its declared primitive and jointly."""
+    november, rows = dict(zip(ROW_ORDER, november)), []
+    for g in ROW_ORDER:
+        x = d["data_sets"][g]
+        for i, (s, thin) in enumerate(x["thinned"]["rows"].items()):
+            way = "$<$0.1" if abs(thin["spearman_with_stage"]) < 0.1 else "with" if thin["direction"]["an_exceedance_is_support"] else "against"
+            for reading, removed in (("on_primitive", PRIM[thin["primitive"]]), ("jointly", "jointly")):
+                first = reading == "on_primitive"
+                rows.append(" & ".join([DRAW.get(g, g) if first and i == 0 else "", *((s, way) if first else ("", "")), removed,
+                                        among_sets(november_row(d, november, g, s, reading), count=False),
+                                        among_sets(x["raw"]["rows"][s][reading]), among_sets(thin[reading]),
+                                        CAUSES[reading][x["changes"][f"{s}|{reading}"]], f"{x['split_half_reliability'][s]:.2f}" if first else ""]) + r" \\")
+        rows.append(r"\addlinespace")
+    return tabular("@{}llllllllr@{}", [
+        r" & & & & \multicolumn{3}{c}{CS / 97.5th (sets at or above)} & & \\", r"\cmidrule(lr){5-7}",
+        r"series & score & direction & removed & November & same cells, raw & 1,000 counts & change & \shortstack[r]{split-\\half} \\"], rows[:-1])
+
+
+def equal_depth_units(d):
+    """Random sets and scores over the units with gene count removed, at both depths. p is that of CytoTRACE's registered test on 100,000
+    permutations; its tau is the one in the CytoTRACE column, since both count the same pairs of units."""
+    noun, rows = {g: n for g, _, n in DESCRIBED}, []
+    for g in UNIT_SERIES:
+        for a, depth in (("raw", "raw"), ("thinned", "1,000")):
+            x = d["data_sets"][g][a]
+            s, t = x["over_units"]["sets"], x["rows"]["CytoTRACE"]["trend_over_units"]
+            scores = [x["over_units"]["scores"].get(n) for n in ("CytoTRACE", "GCS", "SR", "CCAT", "MCE")]
+            rows.append(" & ".join([DRAW.get(g, g) if a == "raw" else f"{t['samples_in_tested_batches']} {noun[g.rstrip('b')]}", depth,
+                                    str(s["pass_over_units"]["count"]), str(s["supported_in_either_direction"]["count"]), txt(s["tau"]["0.975"]),
+                                    *("n/a" if r is None else f"{txt(r['tau'])} ({r['at_or_above_the_score']}){boundary(r)}" for r in scores),
+                                    pval(t["p_two_sided"])]) + r" \\")
+        rows.append(r"\addlinespace")
+    return tabular("@{}llrrrrrrrrr@{}", [
+        r" & & \multicolumn{3}{c}{random sets} & \multicolumn{5}{c}{$\tau$ (sets at or above it)} & \\", r"\cmidrule(lr){3-5}\cmidrule(lr){6-10}",
+        r"series, units & counts & pass & \shortstack[r]{either\\sign} & \shortstack[r]{$\tau$,\\97.5th} & CytoTRACE & GCS & SR & CCAT & MCE & \shortstack[r]{CytoTRACE,\\$p$} \\"], rows[:-1])
+
+
+@results(CONTROLS_AT_DEPTH, *NOVEMBER, into="tables")
+def equal_depth_control_tables():
+    yield "eqdmaintable", equal_depth_main
+    yield "eqdcellstable", lambda d, *_: equal_depth_cells(d)
+    yield "eqdsharestable", lambda d, *_: equal_depth_shares(d)
+    yield "eqdrowstable", equal_depth_scores
+    yield "eqdunitstable", lambda d, *_: equal_depth_units(d)
+
+
+PIPELINE_SERIES = ("GSE106474", "GSE112294", "GSE223922")
+
+
+@results(MATCHED, MATCHED_BLIND)
+def sets_matched_to_the_signature():
+    """mtc: PREREG_matched_controls.md. Sig: CytoTRACE's gene-count signature among 1,000 sets of equally expressed and detected genes. Ct:
+    CytoTRACE among 150 of them in its own pipeline. Cs, Hi, Med and NotBelow on gene count, after Joint on four primitives: the skill, the
+    sets' 97.5th percentile and median, the number at or above. Share: matched sets above the permutation floor on gene count."""
+    for tag, row, among in (("Sig", "signature", tuple(TAGS)), ("Ct", "CytoTRACE", PIPELINE_SERIES)):
+        for g in among:
+            for joint, cond in (("", "gene_count"), ("Joint", "joint")):
+                key, of = f"mtc{TAGS[g]}{tag}{joint}", lambda d: d["data_sets"][g]["rows"][row][cond]
+                yield key + "Cs", lambda d, m: txt(of(d)["conditional_skill"])
+                yield key + "Hi", lambda d, m: txt(of(d)["controls_p975"])
+                yield key + "Med", lambda d, m: txt(of(d)["controls_median"])
+                yield key + "NotBelow", lambda d, m: f"{of(d)['at_or_above_the_score']:,}"
+    for g, tag in TAGS.items():
+        yield f"mtc{tag}SharePct", lambda d, m: pc(d["data_sets"][g]["above_floor"]["share"])
+        yield f"mtc{tag}ShareLo", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][0])
+        yield f"mtc{tag}ShareHi", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][1])
+    balance = lambda m: [c["balance"] for c in m["checks"].values()]  # noqa: E731
+    yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.1f}"
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"mtcShare{end}", lambda d, m: pc(pick(x["above_floor"]["share"] for x in d["data_sets"].values()))
+        # 59 and 91 of 200 genes, stored in single precision: 29.4999987 percent is 29.5 and rounds up
+        yield f"mtcCommon{end}", lambda d, m: f"{round(100 * pick(b['median_share_of_genes_two_sets_have_in_common'] for b in balance(m)), 4):.0f}"
+    sets = lambda d, row: one(v["controls"] for x in d["data_sets"].values() for v in x["rows"][row].values())  # noqa: E731
+    yield "mtcSets", lambda d, m: f"{sets(d, 'signature'):,}"
+    yield "mtcPipelineSets", lambda d, m: str(sets(d, "CytoTRACE"))
+    yield from prediction_counts("mtc")
+
+
+def matched_sets(d, *november):
+    """The signature and CytoTRACE among matched sets. `all genes` is the 97.5th percentile of November's unmatched sets on the same cells: for
+    CytoTRACE the sets that passed through its pipeline, which November ran on two series."""
+    rows = []
+    for g, nov in zip(ROW_ORDER, november):
+        x = d["data_sets"][g]
+        cells = []
+        for row, plain, smoothed in (("signature", "GCS", None), ("CytoTRACE", "CytoTRACE", "a3")):
+            for cond, cs, p975, cov in (("gene_count", "conditional_skill", "control_p975", "detected_genes"),
+                                        ("joint", "conditional_skill_joint", "joint_control_p975", "joint")):
+                r = x["rows"][row].get(cond)
+                if r and r["conditional_skill"] != nov["rows"][plain][cs]:
+                    raise SystemExit(f"{g}, {row}, {cond}: matched_controls.json and the November file score different cells")
+                if smoothed:
+                    sets = nov.get("cytotrace_ablation", {}).get(smoothed)
+                    bar = sets and sets[cov]["quantiles"]["0.975"]
+                else:
+                    bar = nov["rows"][plain]["vs_controls"]["a1_g200"][p975]
+                cells += [among_sets(r) if r else "n/a", txt(bar) if bar else "n/a"]
+        rows.append(" & ".join([DRAW.get(g, g), *cells, pc(x["above_floor"]["share"])]) + r" \\")
+    pair = r" & \shortstack[l]{gene count,\\matched} & \shortstack[l]{all\\genes} & \shortstack[l]{jointly,\\matched} & \shortstack[l]{all\\genes}"
+    return tabular("@{}lllllllllr@{}", [
+        r" & \multicolumn{4}{c}{signature, CS / 97.5th (sets at or above)} & \multicolumn{4}{c}{CytoTRACE in its pipeline, the same} & \\",
+        r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}", "series" + pair * 2 + r" & \shortstack[r]{above\\floor, \%} \\"], rows)
+
+
+@results(MATCHED, *NOVEMBER, into="tables")
+def matched_control_table():
+    yield "mtctable", matched_sets
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)

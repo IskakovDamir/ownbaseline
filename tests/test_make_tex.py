@@ -126,5 +126,101 @@ def test_the_recorded_outcomes_of_f1_and_f2_are_the_computed_ones():
     assert floor_predictions.outcomes(fx)[1]["outcome"] == "held"
 
 
+def plan(name):
+    return json.loads((SPECIFICITY / "results" / name).read_text())
+
+
+def new_tables():
+    """{macro: its lines between the rules, as lists of cells} for the tables of equal_depth_controls and matched_controls."""
+    text = make_tex.registered("tables", set())[0]
+    out = {}
+    for name in ("eqdmaintable", "eqdcellstable", "eqdsharestable", "eqdrowstable", "eqdunitstable", "mtctable"):
+        body = text.split(r"\newcommand{\%s}{" % name)[1].split(r"\midrule")[1].split(r"\bottomrule")[0]
+        out[name] = [line.removesuffix(r" \\").split(" & ") for line in body.strip().splitlines() if not line.startswith(r"\addlinespace")]
+    return out
+
+
+def test_a_prediction_with_one_failed_row_counts_as_failed():
+    """The tally of a plan counts rows, one per data set. The text counts predictions."""
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    for pre, file, failed, rows in (("eqd", make_tex.CONTROLS_AT_DEPTH, {"E2", "E3", "E7", "E8"}, ("42", "34")), ("mtc", make_tex.MATCHED, {"K2", "K4"}, ("24", "22"))):
+        d = plan(file)
+        assert {r["id"] for r in d["predictions"] if r["verdict"] == "failed"} == failed
+        every = {r["id"] for r in d["predictions"]}
+        assert (record[f"{pre}PredFailed"], record[f"{pre}PredHeld"]) == (str(len(failed)), str(len(every - failed)))
+        assert record[f"{pre}PredAllWord"] == make_tex.word(len(every))
+        assert (record[f"{pre}Rows"], record[f"{pre}RowsHeld"]) == rows
+        d["predictions"][0]["verdict"] = "void"
+        assert "void" in raises(lambda: make_tex.prediction_outcomes(d))
+
+
+def test_a_number_of_the_two_plans_sits_where_its_name_says():
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    d, m = plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"], plan(make_tex.MATCHED)["data_sets"]
+    ct = lambda g, a: d[g][a]["rows"]["CytoTRACE"]  # noqa: E731
+    assert record["eqdSurRawCytoTRACEJointNotBelow"] == str(ct("GSE223922", "raw")["jointly"]["at_or_above_the_score"]) == "144"
+    assert record["eqdSurbCytoTRACENotBelow"] == str(ct("GSE223922b", "thinned")["on_primitive"]["at_or_above_the_score"]) == "121"
+    assert record["eqdMouCytoTRACESampleP"] == "below 0.0001" and ct("GSE169210", "thinned")["trend_over_units"]["p_two_sided"] < 1e-4
+    assert record["eqdXLostPct"] == "29.7" and 1 - d["GSE113074"]["thinned"]["cells"] / 127607 == make_tex.lost(d["GSE113074"]["raw"]["cells_kept_per_stage"].values())
+    assert record["mtcSurCtNotBelow"] == str(m["GSE223922"]["rows"]["CytoTRACE"]["gene_count"]["at_or_above_the_score"]) == "105"
+    assert record["mtcSurSigJointNotBelow"] == "1,000" and record["mtcXSigJointMed"] == "$-$0.041"
+    assert (record["mtcCommonMin"], record["mtcCommonMax"]) == ("30", "46")          # 59 and 91 of 200 genes: 29.5 and 45.5 percent
+
+
+def test_the_new_tables_have_every_row_and_no_ragged_line():
+    tables = new_tables()
+    assert {k: len(v) for k, v in tables.items()} == {"eqdmaintable": 6, "eqdcellstable": 20, "eqdsharestable": 6, "eqdrowstable": 52, "eqdunitstable": 10, "mtctable": 6}
+    assert {k: {len(line) for line in v} for k, v in tables.items()} == {"eqdmaintable": {11}, "eqdcellstable": {1, 7}, "eqdsharestable": {7}, "eqdrowstable": {9},
+                                                                        "eqdunitstable": {11}, "mtctable": {10}}
+
+
+def test_bold_and_the_double_dagger_follow_the_counts():
+    """Bold where the file says a score exceeds its sets, a double dagger where the Wilson interval of the share of sets at or above it
+    contains 2.5 percent. Both are worked out here again, from the numbers that are printed."""
+    tables, d = new_tables(), plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"]
+    scores = [(g, s, reading) for g in make_tex.ROW_ORDER for s in d[g]["thinned"]["rows"] for reading in ("on_primitive", "jointly")]
+    marked = set()
+    for (g, s, reading), line in zip(scores, tables["eqdrowstable"]):
+        for arm, cell in zip(("november", "raw", "thinned"), line[4:7]):
+            assert cell.startswith(r"\textbf") == d[g][arm]["rows"][s][reading]["exceeds"], (g, s, reading, arm)
+            count = re.search(r"\(([\d,]+)\)", cell)
+            assert bool(count) == (arm != "november")
+            if count:
+                lo, hi = make_tex.wilson(int(count[1].replace(",", "")), 1000)
+                assert (r"\ddagger" in cell) == (lo <= 0.025 <= hi)
+            if r"\ddagger" in cell:
+                marked.add((make_tex.TAGS[g], s, reading, arm))
+    own = {(tag, "SR", "on_primitive", arm) for tag in "FWX" for arm in ("november", "raw")} | {
+        ("Mou", s, "on_primitive", arm) for s in ("CytoTRACE", "GCS") for arm in ("november", "raw")}
+    assert marked == own | {("Sur", "CytoTRACE", "jointly", "november"), ("Surb", "CytoTRACE", "jointly", "november")}
+    assert [r"\ddagger" in cell for line in tables["eqdunitstable"] for cell in line].count(True) == 1         # CCAT on the second draw, raw
+    assert [line[0] for line in tables["eqdsharestable"] if r"\ddagger" in " ".join(line)] == ["GSE106474", "GSE169210"]
+    assert r"\ddagger" not in str(tables["mtctable"])
+    # the main table is CytoTRACE's part of the long one
+    for i, g in enumerate(make_tex.ROW_ORDER):
+        at = scores.index((g, "CytoTRACE", "on_primitive"))
+        long = [re.sub(r" \([\d,]+\)", "", cell) for line in tables["eqdrowstable"][at:at + 2] for cell in line[4:7]]
+        assert tables["eqdmaintable"][i][1:7] == long
+
+
+def test_the_number_of_sets_above_a_november_score_agrees_with_the_raw_arm():
+    """Two series lose no cell to the cut, so their raw arm is November again on one primitive, and it does hold the number."""
+    d = plan(make_tex.CONTROLS_AT_DEPTH)
+    november = {g: plan(f) for g, f in zip(make_tex.ROW_ORDER, make_tex.NOVEMBER)}
+    for g in ("GSE112294", "GSE169210"):
+        for s, r in d["data_sets"][g]["raw"]["rows"].items():
+            assert round((1 - november[g]["rows"][s]["vs_controls"]["a1_g200"]["percentile"]) * 1000) == r["on_primitive"]["at_or_above_the_score"]
+            assert make_tex.november_row(d, november, g, s, "on_primitive")["label"] == r["on_primitive"]["label"]
+    november["GSE112294"]["rows"]["SR"]["vs_controls"]["a1_g200"]["control_p975"] += 1e-9
+    assert "different random sets" in raises(lambda: make_tex.november_row(d, november, "GSE112294", "SR", "on_primitive"))
+
+
+def test_the_unit_table_may_print_one_tau_for_both_tests_of_cytotrace():
+    for x in plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"].values():
+        for a in ("raw", "thinned"):
+            if "over_units" in x[a]:
+                assert x[a]["over_units"]["scores"]["CytoTRACE"]["tau"] == x[a]["rows"]["CytoTRACE"]["trend_over_units"]["tau"]
+
+
 def test_words():
     assert [make_tex.word(n) for n in (0, 11, 20, 24, 99)] == ["zero", "eleven", "twenty", "twenty-four", "ninety-nine"]

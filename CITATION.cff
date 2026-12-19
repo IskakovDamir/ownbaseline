@@ -37,13 +37,13 @@ keywords:
   - negative-control
 preferred-citation:
   type: unpublished
-  title: "Most random gene sets order embryo cells by stage once gene count is removed: what a single-cell potency score has to beat"
+  title: "Random gene sets pass the test single-cell potency scores pass: five staged embryo series set the bar"
   authors:
     - family-names: Iskakov
       given-names: Damir
       affiliation: Independent Researcher
   year: 2026
-  month: 12
+  month: 11
   status: preprint
   notes: "Preprint"
   url: "https://iskakov.dev/papers/ownbaseline.pdf"

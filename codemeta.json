@@ -56,7 +56,7 @@
   "developmentStatus": "https://www.repostatus.org/#active",
   "referencePublication": {
     "@type": "schema:ScholarlyArticle",
-    "name": "Most random gene sets order embryo cells by stage once gene count is removed: what a single-cell potency score has to beat",
+    "name": "Random gene sets pass the test single-cell potency scores pass: five staged embryo series set the bar",
     "author": [
       {
         "@type": "Person",

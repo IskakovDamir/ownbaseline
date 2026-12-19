@@ -1,0 +1,953 @@
+{
+ "plan": "cytotrace2_staged",
+ "dry_run": false,
+ "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+ "locked_at_commit": "e0e067328a98fdbdadb5a0406390204c21e0038a",
+ "head": "e0e067328a98fdbdadb5a0406390204c21e0038a",
+ "blind_stage": {
+  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+  "locked_at_commit": "5969b2e24afdf1b43bf1ea7c2f28752465ea5069",
+  "head": "2f7a0916944bf748428f6ced53e063a79f0c2c01",
+  "plan_or_code_changed_since": []
+ },
+ "written": "2026-12-19T09:00:43+05:00",
+ "versions": {
+  "python": "3.14.3",
+  "numpy": "2.4.3",
+  "scipy": "1.18.0"
+ },
+ "procs": 4,
+ "seconds_this_call": 301.4,
+ "seconds_in_blocks": 194.7,
+ "tally": {
+  "held": 4,
+  "failed": 0,
+  "void": 0
+ },
+ "predictions": [
+  {
+   "id": "C1",
+   "data_set": "GSE169210",
+   "statement": "the score falls with embryo time, Spearman -0.1 or below",
+   "verdict": "held",
+   "observed": {
+    "spearman_with_stage": -0.5307388064618644
+   }
+  },
+  {
+   "id": "C2",
+   "data_set": "GSE169210",
+   "statement": "conditional skill on gene count above its permutation floor",
+   "verdict": "held",
+   "observed": {
+    "conditional_skill": 0.37113206564497114,
+    "permutation_floor": 0.00919499558843327
+   }
+  },
+  {
+   "id": "C3",
+   "data_set": "GSE169210",
+   "statement": "above the 97.5th percentile of the random sets on the four primitives jointly",
+   "verdict": "held",
+   "observed": {
+    "joint": {
+     "conditional_skill": 0.3209116969185848,
+     "controls_p975": 0.10489446529821285,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.028652839958788666,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    }
+   }
+  },
+  {
+   "id": "C4",
+   "data_set": "GSE169210",
+   "statement": "residual trend supported over embryos",
+   "verdict": "held",
+   "observed": {
+    "trend": {
+     "S": 631.0,
+     "tau": 0.5924882629107981,
+     "p_two_sided": 9.99990000099999e-06,
+     "samples": 153,
+     "samples_dropped": 0,
+     "batches": 17,
+     "samples_in_tested_batches": 152,
+     "pairs": 1065.0,
+     "n_perm": 100000,
+     "supported": true
+    }
+   }
+  }
+ ],
+ "for_the_paper": "C1 and C3 hold: it exceeds unsmoothed random gene sets at raw depth; the increment is supported over embryos (C4)",
+ "controls": "unsmoothed random gene sets",
+ "data_sets": {
+  "GSE169210": {
+   "family": "in species",
+   "void": null,
+   "blind": {
+    "species": "mouse",
+    "matched_genes": 13275,
+    "settings": {
+     "seed": 14,
+     "batch_size": 10000,
+     "smooth_batch_size": 1000
+    },
+    "versions": {
+     "cytotrace2-py": "1.1.0.4",
+     "torch": "2.16.0",
+     "numpy": "1.26.4",
+     "pandas": "2.3.3",
+     "scipy": "1.17.1",
+     "scikit-learn": "1.10.0"
+    },
+    "symbols_dropped": 0,
+    "share_of_model_genes": 0.9302081143577885,
+    "below_9000": false,
+    "share_of_counts_reaching_the_model": 0.8082303651112932,
+    "chunks": [
+     4815,
+     4815,
+     4814,
+     4814,
+     4814,
+     4814,
+     4814
+    ],
+    "tool_seconds": 420.1,
+    "peak_gb": 5.15,
+    "warnings": [
+     "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+    ],
+    "finished": "2026-12-19T07:55:18+05:00",
+    "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+   },
+   "cells": 33700,
+   "units": 153,
+   "score": {
+    "spearman_with_stage": -0.5307388064618644,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.15269495751097864,
+    "conditional_skill": 0.37113206564497114,
+    "permutation_floor": 0.00919499558843327,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.37113206564497114,
+     "controls_p975": 0.14713835081062313,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.04913533160812121,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.3209116969185848,
+     "controls_p975": 0.10489446529821285,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.028652839958788666,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": 631.0,
+     "tau": 0.5924882629107981,
+     "p_two_sided": 9.99990000099999e-06,
+     "samples": 153,
+     "samples_dropped": 0,
+     "batches": 17,
+     "samples_in_tested_batches": 152,
+     "pairs": 1065.0,
+     "n_perm": 100000,
+     "supported": true
+    },
+    "trend_linear": {
+     "S": 643.0,
+     "tau": 0.603755868544601,
+     "p_two_sided": 9.99990000099999e-06,
+     "samples": 153,
+     "samples_dropped": 0,
+     "batches": 17,
+     "samples_in_tested_batches": 152,
+     "pairs": 1065.0,
+     "n_perm": 100000,
+     "supported": true
+    }
+   },
+   "pre_knn": {
+    "spearman_with_stage": -0.4153748627937909,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.14811063504879182,
+    "conditional_skill": 0.2842319776298098,
+    "permutation_floor": 0.008368872113753633,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.2842319776298098,
+     "controls_p975": 0.14713835081062313,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.04913533160812121,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.24826756811681633,
+     "controls_p975": 0.10489446529821285,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.028652839958788666,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": 555.0,
+     "tau": 0.5211267605633803,
+     "p_two_sided": 9.99990000099999e-06,
+     "samples": 153,
+     "samples_dropped": 0,
+     "batches": 17,
+     "samples_in_tested_batches": 152,
+     "pairs": 1065.0,
+     "n_perm": 100000,
+     "supported": true
+    },
+    "trend_linear": {
+     "S": 559.0,
+     "tau": 0.5248826291079812,
+     "p_two_sided": 9.99990000099999e-06,
+     "samples": 153,
+     "samples_dropped": 0,
+     "batches": 17,
+     "samples_in_tested_batches": 152,
+     "pairs": 1065.0,
+     "n_perm": 100000,
+     "supported": true
+    }
+   },
+   "max_difference_from_november_sets": 0.0
+  },
+  "GSE106474": {
+   "family": "out of species: descriptive, no prediction",
+   "void": null,
+   "blind": {
+    "species": "human",
+    "matched_genes": 9279,
+    "settings": {
+     "seed": 14,
+     "batch_size": 10000,
+     "smooth_batch_size": 1000
+    },
+    "versions": {
+     "cytotrace2-py": "1.1.0.4",
+     "torch": "2.16.0",
+     "numpy": "1.26.4",
+     "pandas": "2.3.3",
+     "scipy": "1.17.1",
+     "scikit-learn": "1.10.0"
+    },
+    "symbols_dropped": 3,
+    "share_of_model_genes": 0.6501997056968678,
+    "below_9000": false,
+    "share_of_counts_reaching_the_model": 0.5668027526689334,
+    "chunks": [
+     4939,
+     4938,
+     4938,
+     4938,
+     4938,
+     4938,
+     4938,
+     4938
+    ],
+    "tool_seconds": 572.8,
+    "peak_gb": 5.48,
+    "warnings": [
+     "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+    ],
+    "finished": "2026-12-19T08:05:32+05:00",
+    "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+   },
+   "cells": 39505,
+   "units": 28,
+   "score": {
+    "spearman_with_stage": -0.3807487464205508,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.8559378534482379,
+    "conditional_skill": 0.0064038850681447405,
+    "permutation_floor": 0.0288217505779258,
+    "clears_floor": false,
+    "gene_count": {
+     "conditional_skill": 0.0064038850681447405,
+     "controls_p975": 0.349788547444876,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.1389480043082051,
+     "at_or_above_the_score": 837,
+     "wilson95": [
+      0.8128247622391338,
+      0.8585960025010683
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.10183879792408057,
+     "controls_p975": 0.11778668783902946,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.026322092524784943,
+     "at_or_above_the_score": 66,
+     "wilson95": [
+      0.05221235036279397,
+      0.08310927605486848
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": 31.0,
+     "tau": 0.34831460674157305,
+     "p_two_sided": 0.04718952810471895,
+     "samples": 28,
+     "samples_dropped": 0,
+     "batches": 4,
+     "samples_in_tested_batches": 28,
+     "pairs": 89.0,
+     "n_perm": 100000,
+     "supported": true
+    },
+    "trend_linear": {
+     "S": 23.0,
+     "tau": 0.25842696629213485,
+     "p_two_sided": 0.14918850811491885,
+     "samples": 28,
+     "samples_dropped": 0,
+     "batches": 4,
+     "samples_in_tested_batches": 28,
+     "pairs": 89.0,
+     "n_perm": 100000,
+     "supported": false
+    }
+   },
+   "pre_knn": {
+    "spearman_with_stage": -0.3071217518377058,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.7049617611036101,
+    "conditional_skill": 0.012975149742288711,
+    "permutation_floor": 0.03297643271505351,
+    "clears_floor": false,
+    "gene_count": {
+     "conditional_skill": 0.012975149742288711,
+     "controls_p975": 0.349788547444876,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.1389480043082051,
+     "at_or_above_the_score": 824,
+     "wilson95": [
+      0.7991696849540425,
+      0.8463505755083477
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.07019243493092983,
+     "controls_p975": 0.11778668783902946,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.026322092524784943,
+     "at_or_above_the_score": 176,
+     "wilson95": [
+      0.15364942449165223,
+      0.2008303150459575
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": 17.0,
+     "tau": 0.19101123595505617,
+     "p_two_sided": 0.2991670083299167,
+     "samples": 28,
+     "samples_dropped": 0,
+     "batches": 4,
+     "samples_in_tested_batches": 28,
+     "pairs": 89.0,
+     "n_perm": 100000,
+     "supported": false
+    },
+    "trend_linear": {
+     "S": 17.0,
+     "tau": 0.19101123595505617,
+     "p_two_sided": 0.2992470075299247,
+     "samples": 28,
+     "samples_dropped": 0,
+     "batches": 4,
+     "samples_in_tested_batches": 28,
+     "pairs": 89.0,
+     "n_perm": 100000,
+     "supported": false
+    }
+   },
+   "max_difference_from_november_sets": 0.0
+  },
+  "GSE112294": {
+   "family": "out of species: descriptive, no prediction",
+   "void": null,
+   "blind": {
+    "species": "human",
+    "matched_genes": 9019,
+    "settings": {
+     "seed": 14,
+     "batch_size": 10000,
+     "smooth_batch_size": 1000
+    },
+    "versions": {
+     "cytotrace2-py": "1.1.0.4",
+     "torch": "2.16.0",
+     "numpy": "1.26.4",
+     "pandas": "2.3.3",
+     "scipy": "1.17.1",
+     "scikit-learn": "1.10.0"
+    },
+    "symbols_dropped": 0,
+    "share_of_model_genes": 0.6319809403685797,
+    "below_9000": false,
+    "share_of_counts_reaching_the_model": 0.5202923508009729,
+    "chunks": [
+     5250,
+     5250,
+     5250,
+     5250,
+     5250,
+     5250,
+     5249
+    ],
+    "tool_seconds": 597.0,
+    "peak_gb": 5.38,
+    "warnings": [
+     "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+    ],
+    "finished": "2026-12-19T08:16:20+05:00",
+    "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+   },
+   "cells": 36749,
+   "units": 32,
+   "score": {
+    "spearman_with_stage": 0.06846783230524721,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "rises with stage",
+     "an_exceedance_is_support": false
+    },
+    "spearman_with_gene_count": 0.5060016347326449,
+    "conditional_skill": 0.04879820312884583,
+    "permutation_floor": 0.05336794196445119,
+    "clears_floor": false,
+    "gene_count": {
+     "conditional_skill": 0.04879820312884583,
+     "controls_p975": 0.3962837523699662,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.16070870654423336,
+     "at_or_above_the_score": 840,
+     "wilson95": [
+      0.8159830661137858,
+      0.8614147380751421
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": -0.15115472592568577,
+     "controls_p975": 0.1364312238739791,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.03743251048612367,
+     "at_or_above_the_score": 1000,
+     "wilson95": [
+      0.9961732414543059,
+      1.0
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": -109.0,
+     "tau": -0.2540792540792541,
+     "p_two_sided": 0.07370926290737093,
+     "samples": 32,
+     "samples_dropped": 0,
+     "batches": 1,
+     "samples_in_tested_batches": 32,
+     "pairs": 429.0,
+     "n_perm": 100000,
+     "supported": false
+    },
+    "trend_linear": {
+     "S": -123.0,
+     "tau": -0.2867132867132867,
+     "p_two_sided": 0.043649563504364955,
+     "samples": 32,
+     "samples_dropped": 0,
+     "batches": 1,
+     "samples_in_tested_batches": 32,
+     "pairs": 429.0,
+     "n_perm": 100000,
+     "supported": false
+    }
+   },
+   "pre_knn": {
+    "spearman_with_stage": 0.09529551186173633,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "rises with stage",
+     "an_exceedance_is_support": false
+    },
+    "spearman_with_gene_count": 0.43014960685999803,
+    "conditional_skill": 0.06032774834348318,
+    "permutation_floor": 0.05897073077483906,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.06032774834348318,
+     "controls_p975": 0.3962837523699662,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.16070870654423336,
+     "at_or_above_the_score": 806,
+     "wilson95": [
+      0.7803394531628941,
+      0.8293185706071412
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": -0.09942133550704171,
+     "controls_p975": 0.1364312238739791,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.03743251048612367,
+     "at_or_above_the_score": 1000,
+     "wilson95": [
+      0.9961732414543059,
+      1.0
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": {
+     "S": -57.0,
+     "tau": -0.13286713286713286,
+     "p_two_sided": 0.35945640543594565,
+     "samples": 32,
+     "samples_dropped": 0,
+     "batches": 1,
+     "samples_in_tested_batches": 32,
+     "pairs": 429.0,
+     "n_perm": 100000,
+     "supported": false
+    },
+    "trend_linear": {
+     "S": -87.0,
+     "tau": -0.20279720279720279,
+     "p_two_sided": 0.15795842041579583,
+     "samples": 32,
+     "samples_dropped": 0,
+     "batches": 1,
+     "samples_in_tested_batches": 32,
+     "pairs": 429.0,
+     "n_perm": 100000,
+     "supported": false
+    }
+   },
+   "max_difference_from_november_sets": 0.0
+  },
+  "GSE223922": {
+   "family": "out of species: descriptive, no prediction",
+   "void": null,
+   "blind": {
+    "species": "human",
+    "matched_genes": 9013,
+    "settings": {
+     "seed": 14,
+     "batch_size": 10000,
+     "smooth_batch_size": 1000
+    },
+    "versions": {
+     "cytotrace2-py": "1.1.0.4",
+     "torch": "2.16.0",
+     "numpy": "1.26.4",
+     "pandas": "2.3.3",
+     "scipy": "1.17.1",
+     "scikit-learn": "1.10.0"
+    },
+    "symbols_dropped": 0,
+    "share_of_model_genes": 0.6315605073225422,
+    "below_9000": false,
+    "share_of_counts_reaching_the_model": 0.531947994783447,
+    "chunks": [
+     5014,
+     5014,
+     5014,
+     5014,
+     5013,
+     5013,
+     5013,
+     5013
+    ],
+    "tool_seconds": 638.8,
+    "peak_gb": 5.5,
+    "warnings": [
+     "33.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "33.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "34.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "34.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "35.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "35.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+    ],
+    "finished": "2026-12-19T08:27:52+05:00",
+    "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+   },
+   "cells": 40108,
+   "units": 184,
+   "score": {
+    "spearman_with_stage": -0.32767398611283177,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.5938792777293079,
+    "conditional_skill": 0.26438226234191997,
+    "permutation_floor": 0.028211325161583978,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.26438226234191997,
+     "controls_p975": 0.160033755922076,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.04786005427512127,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.12528409598350834,
+     "controls_p975": 0.11526723320058259,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.030177902601177073,
+     "at_or_above_the_score": 16,
+     "wilson95": [
+      0.009872241965303086,
+      0.02583206030692877
+     ],
+     "depends_on_the_sets_drawn": true,
+     "label": "at the boundary"
+    },
+    "trend": {
+     "S": 106.0,
+     "tau": 0.2849462365591398,
+     "p_two_sided": 4.999950000499995e-05,
+     "samples": 184,
+     "samples_dropped": 0,
+     "batches": 26,
+     "samples_in_tested_batches": 152,
+     "pairs": 372.0,
+     "n_perm": 100000,
+     "supported": true
+    },
+    "trend_linear": {
+     "S": 104.0,
+     "tau": 0.27956989247311825,
+     "p_two_sided": 0.00012999870001299986,
+     "samples": 184,
+     "samples_dropped": 0,
+     "batches": 26,
+     "samples_in_tested_batches": 152,
+     "pairs": 372.0,
+     "n_perm": 100000,
+     "supported": true
+    }
+   },
+   "pre_knn": {
+    "spearman_with_stage": -0.31417921997306286,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "falls with stage",
+     "an_exceedance_is_support": true
+    },
+    "spearman_with_gene_count": 0.5456776384615929,
+    "conditional_skill": 0.23485311896804792,
+    "permutation_floor": 0.02590144414908979,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.23485311896804792,
+     "controls_p975": 0.160033755922076,
+     "exceeds": true,
+     "controls": 1000,
+     "controls_median": 0.04786005427512127,
+     "at_or_above_the_score": 0,
+     "wilson95": [
+      2.1601063851133708e-19,
+      0.0038267585456940676
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.10789457406854747,
+     "controls_p975": 0.11526723320058259,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.030177902601177073,
+     "at_or_above_the_score": 33,
+     "wilson95": [
+      0.023592927896309703,
+      0.04598126458536856
+     ],
+     "depends_on_the_sets_drawn": true,
+     "label": "at the boundary"
+    },
+    "trend": {
+     "S": 86.0,
+     "tau": 0.23118279569892472,
+     "p_two_sided": 0.001119988800111999,
+     "samples": 184,
+     "samples_dropped": 0,
+     "batches": 26,
+     "samples_in_tested_batches": 152,
+     "pairs": 372.0,
+     "n_perm": 100000,
+     "supported": true
+    },
+    "trend_linear": {
+     "S": 82.0,
+     "tau": 0.22043010752688172,
+     "p_two_sided": 0.0021499785002149978,
+     "samples": 184,
+     "samples_dropped": 0,
+     "batches": 26,
+     "samples_in_tested_batches": 152,
+     "pairs": 372.0,
+     "n_perm": 100000,
+     "supported": true
+    }
+   },
+   "max_difference_from_november_sets": 0.0
+  },
+  "GSE113074": {
+   "family": "out of species: descriptive, no prediction",
+   "void": null,
+   "blind": {
+    "species": "human",
+    "matched_genes": 9272,
+    "settings": {
+     "seed": 14,
+     "batch_size": 10000,
+     "smooth_batch_size": 1000
+    },
+    "versions": {
+     "cytotrace2-py": "1.1.0.4",
+     "torch": "2.16.0",
+     "numpy": "1.26.4",
+     "pandas": "2.3.3",
+     "scipy": "1.17.1",
+     "scikit-learn": "1.10.0"
+    },
+    "symbols_dropped": 0,
+    "share_of_model_genes": 0.6497092004764908,
+    "below_9000": false,
+    "share_of_counts_reaching_the_model": 0.6898806875776862,
+    "chunks": [
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4908,
+     4907
+    ],
+    "tool_seconds": 1490.6,
+    "peak_gb": 5.9,
+    "warnings": [
+     "39.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "40.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "40.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "40.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.2% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.7% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "41.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "42.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "42.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "42.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "42.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "42.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "43.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+     "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+    ],
+    "finished": "2026-12-19T08:54:45+05:00",
+    "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+   },
+   "cells": 127607,
+   "units": null,
+   "score": {
+    "spearman_with_stage": 0.09203752807924886,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "rises with stage",
+     "an_exceedance_is_support": false
+    },
+    "spearman_with_gene_count": 0.5784092029521202,
+    "conditional_skill": 0.06727426336924698,
+    "permutation_floor": 0.038197803014478324,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.06727426336924698,
+     "controls_p975": 0.2909066122969096,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.11754648323961628,
+     "at_or_above_the_score": 718,
+     "wilson95": [
+      0.6893175582817094,
+      0.7450139749923679
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": -0.07110923324418293,
+     "controls_p975": 0.09036449450445415,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.021904127991092724,
+     "at_or_above_the_score": 1000,
+     "wilson95": [
+      0.9961732414543059,
+      1.0
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": null
+   },
+   "pre_knn": {
+    "spearman_with_stage": 0.06630056314228847,
+    "direction": {
+     "authors": "falls with stage",
+     "observed": "rises with stage",
+     "an_exceedance_is_support": false
+    },
+    "spearman_with_gene_count": 0.5267265520437552,
+    "conditional_skill": 0.03926219162301741,
+    "permutation_floor": 0.030867840558247324,
+    "clears_floor": true,
+    "gene_count": {
+     "conditional_skill": 0.03926219162301741,
+     "controls_p975": 0.2909066122969096,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.11754648323961628,
+     "at_or_above_the_score": 838,
+     "wilson95": [
+      0.8138772229118192,
+      0.8595358883112916
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "joint": {
+     "conditional_skill": -0.060254828579351896,
+     "controls_p975": 0.09036449450445415,
+     "exceeds": false,
+     "controls": 1000,
+     "controls_median": 0.021904127991092724,
+     "at_or_above_the_score": 998,
+     "wilson95": [
+      0.9927371920716791,
+      0.9994513564168097
+     ],
+     "depends_on_the_sets_drawn": false,
+     "label": null
+    },
+    "trend": null
+   },
+   "max_difference_from_november_sets": 0.0
+  }
+ }
+}

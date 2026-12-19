@@ -1,0 +1,24 @@
+== 2026-12-19 08:55:40 analyse, commit e0e0673, 4 at a time
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "e0e067328a98fdbdadb5a0406390204c21e0038a", "head": "e0e067328a98fdbdadb5a0406390204c21e0038a", "blind_stage": {"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "5969b2e24afdf1b43bf1ea7c2f28752465ea5069", "head": "2f7a0916944bf748428f6ced53e063a79f0c2c01", "plan_or_code_changed_since": []}}
+  GSE169210 gene_count: block 40/40, 6 s, 0.0 min left here
+  GSE169210 joint: block 40/40, 15 s, 0.0 min left here
+GSE169210: 33,700 cells, 1000 sets, 36 s
+  GSE106474 gene_count: block 40/40, 8 s, 0.0 min left here
+  GSE106474 joint: block 40/40, 19 s, 0.0 min left here
+GSE106474: 39,505 cells, 1000 sets, 37 s
+  GSE112294 gene_count: block 40/40, 7 s, 0.0 min left here
+  GSE112294 joint: block 40/40, 18 s, 0.0 min left here
+GSE112294: 36,749 cells, 1000 sets, 37 s
+  GSE223922 gene_count: block 40/40, 8 s, 0.0 min left here
+  GSE223922 joint: block 40/40, 21 s, 0.0 min left here
+GSE223922: 40,108 cells, 1000 sets, 41 s
+  GSE113074 gene_count: block 40/40, 27 s, 0.0 min left here
+  GSE113074 joint: block 37/40, 64 s, 0.1 min left here
+  GSE113074 joint: block 40/40, 64 s, 0.0 min left here
+GSE113074: 127,607 cells, 1000 sets, 119 s
+{"id": "C1", "data_set": "GSE169210", "statement": "the score falls with embryo time, Spearman -0.1 or below", "verdict": "held", "observed": {"spearman_with_stage": -0.5307388064618644}}
+{"id": "C2", "data_set": "GSE169210", "statement": "conditional skill on gene count above its permutation floor", "verdict": "held", "observed": {"conditional_skill": 0.37113206564497114, "permutation_floor": 0.00919499558843327}}
+{"id": "C3", "data_set": "GSE169210", "statement": "above the 97.5th percentile of the random sets on the four primitives jointly", "verdict": "held", "observed": {"joint": {"conditional_skill": 0.3209116969185848, "controls_p975": 0.10489446529821285, "exceeds": true, "controls": 1000, "controls_median": 0.028652839958788666, "at_or_above_the_score": 0, "wilson95": [2.1601063851133708e-19, 0.0038267585456940676], "depends_on_the_sets_drawn": false, "label": null}}}
+{"id": "C4", "data_set": "GSE169210", "statement": "residual trend supported over embryos", "verdict": "held", "observed": {"trend": {"S": 631.0, "tau": 0.5924882629107981, "p_two_sided": 9.99990000099999e-06, "samples": 153, "samples_dropped": 0, "batches": 17, "samples_in_tested_batches": 152, "pairs": 1065.0, "n_perm": 100000, "supported": true}}}
+{"held": 4, "failed": 0, "void": 0}
+== 2026-12-19 09:00:43 exit 0

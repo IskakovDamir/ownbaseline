@@ -1465,15 +1465,16 @@ def trained_score_on_mouse():
 
 
 def trained_score_rows(d):
-    """The series in species above the line, the four others below it."""
+    """The series in species above the line, the four others below it. Those carry no prediction, so nothing in their rows is bold."""
     def row(g):
         x = d["data_sets"][g]
-        s = x["score"]
+        s, plain = x["score"], x["family"] != "in species"
+        cells = [re.sub(r"\\textbf\{(.*?)\}", r"\1", c) if plain else c for c in (among_sets(s["gene_count"]), among_sets(s["joint"]))]
         return " & ".join([g, f"{x['blind']['matched_genes']:,}", pc(x["blind"]["share_of_counts_reaching_the_model"]), sgn(s["spearman_with_stage"]),
-                           among_sets(s["gene_count"]), among_sets(s["joint"]), pval(s["trend"]["p_two_sided"]) if s.get("trend") else "n/a"]) + r" \\"
+                           *cells, f"{txt(s['trend']['tau'])} ({pval(s['trend']['p_two_sided'])})" if s.get("trend") else "n/a"]) + r" \\"
     inside = [g for g, x in d["data_sets"].items() if x["family"] == "in species"]
     others = [g for g in ROW_ORDER if g in d["data_sets"] and g not in inside]
-    return tabular("lrrrllr", [r"series & genes & counts, \% & with stage & gene count removed & four primitives removed & trend, $p$ \\"],
+    return tabular("lrrrllr", [r"series & genes & counts, \% & with stage & gene count removed & four primitives removed & trend, $\\tau$ ($p$) \\"],
                    [*map(row, inside), r"\midrule", *map(row, others)])
 
 

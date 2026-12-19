@@ -255,3 +255,4 @@ def test_the_trained_score_prints_its_mouse_row_and_no_other_series_as_a_number(
     assert all(name.startswith(("cttMou", "cttPred", "cttRows", "cttCommit")) for name in record if name.startswith("ctt"))
     above, below = make_tex.trained_score_rows(d).split(r"\midrule")[1:]
     assert "GSE169210" in above and "GSE169210" not in below and below.count("GSE") == 4
+    assert r"\textbf" in above and r"\textbf" not in below                                                 # no prediction, so no mark of success

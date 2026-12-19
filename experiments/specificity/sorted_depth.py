@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common import (REPO, SERIES, WORK, load_cells, load_degree, load_genes, load_matrix, lognorm, num,  # noqa: E402
                     scaffold_columns, sha256)
-from controls import gene_count_signature, pcc_degree, thin_counts  # noqa: E402
+from controls import census, gene_count_signature, pcc_degree, thin_counts  # noqa: E402
 
 ATLASES = ("GSE117498h", "GSE125970")
 DEPTHS = (1000, 500, 2000)
@@ -45,6 +45,11 @@ def auroc(pos, neg):
     return float((r[:len(pos)].sum() - len(pos) * (len(pos) + 1) / 2) / (len(pos) * len(neg)))
 
 
+def signature(x, genes):
+    """The gene-count signature of CytoTRACE, as its authors compute it."""
+    return gene_count_signature(*census(x, genes))[0]
+
+
 def blind():
     WORK.mkdir(parents=True, exist_ok=True)
     out = {}
@@ -56,16 +61,10 @@ def blind():
             rec[f"keep_{depth}"] = keep
             rec[f"genes_{depth}"] = np.asarray((xt > 0).sum(axis=1)).ravel().astype(np.float64)
             if depth == 1000:
-                xn, _ = lognorm(xt)
-                rec["gcs_1000"], _ = gene_count_signature(xn, rec["genes_1000"])
-                xk = x.tocsr()[keep].astype(np.float64)                  # the kept cells at raw depth
-                xn, _ = lognorm(xk)
-                gck = np.asarray((xk > 0).sum(axis=1)).ravel().astype(np.float64)
-                rec["gcs_kept_raw"], _ = gene_count_signature(xn, gck)
-        xall = x.astype(np.float64)
-        xn, _ = lognorm(xall)
-        rec["genes_raw"] = np.asarray((xall > 0).sum(axis=1)).ravel().astype(np.float64)
-        rec["gcs_raw"], _ = gene_count_signature(xn, rec["genes_raw"])
+                rec["gcs_1000"] = signature(xt, load_genes(geo))
+                rec["gcs_kept_raw"] = signature(x.tocsr()[keep], load_genes(geo))        # the kept cells at raw depth
+        rec["genes_raw"] = np.asarray((x > 0).sum(axis=1)).ravel().astype(np.float64)
+        rec["gcs_raw"] = signature(x, load_genes(geo))
         path = WORK / f"{geo}_depth2.npz"
         np.savez(path, **rec)
         out[path.name] = {"sha256": sha256(path), "shapes": {k: list(v.shape) for k, v in rec.items()}}

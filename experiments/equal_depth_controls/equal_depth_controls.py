@@ -49,7 +49,7 @@ import sprint12_common as c  # noqa: E402
 import unit_level_controls as u  # noqa: E402
 from breadth_analyse import sample_trend_test, supported  # noqa: E402
 from common import load_degree, lognorm, scaffold_columns  # noqa: E402
-from controls import cytotrace_pipeline, gene_count_signature, pcc_degree, thin_counts  # noqa: E402
+from controls import cytotrace_v1, pcc_degree, thin_counts  # noqa: E402
 from equal_depth_scores import MCE_SERIES, mce_scores, network, scent  # noqa: E402
 from own_baseline.conditional_null import m_for, strata_1d  # noqa: E402
 from stats import conditional_skill, residual  # noqa: E402
@@ -96,9 +96,9 @@ def gate(keep, detected, november, n):
         raise GateFailed("the thinned matrix is not the November draw")
 
 
-def cytotrace(xn, detected, procs, tag):
-    gcs, _ = gene_count_signature(xn, detected)
-    return {"GCS": gcs, "CytoTRACE": cytotrace_pipeline(xn, gcs[:, None], procs, tag)[:, 0]}
+def cytotrace(x, genes, procs, tag):
+    r = cytotrace_v1(x, list(genes)[:x.shape[1]], procs, tag=tag)
+    return {"GCS": r["gcs"], "CytoTRACE": r["ct_v1"]}
 
 
 def build(run, geo):
@@ -116,7 +116,7 @@ def build(run, geo):
     if "cytotrace_thinned" in nov:
         thin |= {"GCS": nov["gcs_thinned"][:k], "CytoTRACE": nov["cytotrace_thinned"][:k]}
     else:
-        thin |= cytotrace(xn, thin["detected_genes"], run.procs, f"{geo} thinned")
+        thin |= cytotrace(xt, genes, run.procs, f"{geo} thinned")
     del xn
     if "scores_depth3" in src:                                          # the deposit's series: scored in November
         d3 = np.load(src["scores_depth3"])
@@ -142,7 +142,7 @@ def build(run, geo):
     del x
     raw, xn = arm(xk, genes, geo, sets)
     raw |= ({"GCS": nov["gcs_kept_raw"][:k], "CytoTRACE": nov["cytotrace_kept_raw"][:k]} if "cytotrace_kept_raw" in nov
-            else cytotrace(xn, raw["detected_genes"], run.procs, f"{geo} raw"))
+            else cytotrace(xk, genes, run.procs, f"{geo} raw"))
     raw |= {name: stored[name][keep] for name in ("SR", "CCAT", *(("MCE",) if has_mce else ()))}
     was = c.primitives(geo, run.n)
     for q in PRIMS:
@@ -175,7 +175,7 @@ def reliability(run, geo):
     every, halves = np.arange(len(cells)), []
     for half in two_halves(x, (K_HALVES, sid)):
         v, xn = arm(half, genes, geo, sets)
-        v |= cytotrace(xn, v["detected_genes"], run.procs, f"{geo} half")
+        v |= cytotrace(half, genes, run.procs, f"{geo} half")
         v["SR"], v["CCAT"] = scent(half, every, *net)
         if geo in MCE_SERIES:
             v["MCE"] = mce_scores(half, every[:20] if run.dry else every, *net[:2], procs=run.procs)

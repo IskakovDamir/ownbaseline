@@ -15,7 +15,7 @@ from scipy.stats import rankdata, spearmanr
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-sys.path[:0] = [str(REPO), str(REPO / "experiments"), str(REPO / "experiments" / "specificity"), str(REPO / "scores")]
+sys.path[:0] = [str(REPO), str(REPO / "experiments"), str(REPO / "experiments" / "specificity")]
 CHUNKS, CELLS, SEED = 5, 1000, 20261220
 
 
@@ -86,21 +86,44 @@ def without_spikes(x, genes):
     return x[:, np.flatnonzero(keep)], np.asarray(genes)[keep]
 
 
-def r_steps(x, chunks, census=True, log_mean=True, rank_in_chunk=True):
+def smooth_chunk(job):
+    b, score = job[0].toarray(), job[1]
+    return smooth(transition(b[:, most_variable(b)]), score)
+
+
+def in_order(pool, jobs, ahead=12):
+    """The results of smooth_chunk in the order of the jobs. With a pool at most `ahead` chunks wait in memory."""
+    if pool is None:
+        yield from map(smooth_chunk, jobs)
+        return
+    from threading import Semaphore
+    room = Semaphore(ahead)
+
+    def held():
+        for job in jobs:
+            room.acquire()
+            yield job
+    for v in pool.imap(smooth_chunk, held(), chunksize=1):
+        room.release()
+        yield v
+
+
+def r_steps(x, chunks, census=True, log_mean=True, rank_in_chunk=True, pool=None):
     """The R function on sparse raw counts (cells by genes), with the cells split as `chunks` says.
 
     The three switches put one step back to what the port does: no rescaling to the number of detected genes,
     the exponential of the mean logarithm, one rank over all cells.
     """
-    x = x.tocsr().astype(np.float64)
-    lib = np.asarray(x.sum(1)).ravel()
+    x = x.tocsr()
+    lib = np.asarray(x.sum(1, dtype=np.float64)).ravel()
     n_genes = np.diff(x.indptr).astype(float) if (x.data > 0).all() else np.asarray((x > 0).sum(1)).ravel().astype(float)
     assert (n_genes > 10).all(), "R would drop these cells"
-    scale = n_genes / lib if census else np.median(lib) / lib
-    a = x.copy()
-    a.data = np.log2(x.data * np.repeat(scale, np.diff(x.indptr)) + 1)
-    n = a.shape[0]
-    sx, sxx, sxy = np.asarray(a.sum(0)).ravel(), np.asarray(a.multiply(a).sum(0)).ravel(), a.T @ n_genes
+    v = np.repeat(n_genes / lib if census else np.median(lib) / lib, np.diff(x.indptr))     # in place, for the largest matrix
+    v *= x.data
+    v += 1
+    np.log2(v, out=v)
+    a, n, g = sp.csr_matrix((v, x.indices, x.indptr), shape=x.shape), x.shape[0], x.shape[1]
+    sx, sxx, sxy = np.bincount(x.indices, v, g), np.bincount(x.indices, v * v, g), a.T @ n_genes
     den = np.sqrt(np.maximum(n * sxx - sx ** 2, 0) * (n * (n_genes ** 2).sum() - n_genes.sum() ** 2))
     r = np.divide(n * sxy - sx * n_genes.sum(), den, out=np.full(len(den), -np.inf), where=den > 0)
     top = np.argsort(r, kind="stable")[-200:]
@@ -108,16 +131,20 @@ def r_steps(x, chunks, census=True, log_mean=True, rank_in_chunk=True):
     if not log_mean:
         gcs = np.exp(gcs * np.log(2))
     out, plain = np.empty(n), np.empty(n)
-    for idx in chunks:
-        b = a[idx].toarray()
-        v = smooth(transition(b[:, most_variable(b)]), gcs[idx])
-        plain[idx], out[idx] = v, rankdata(v)
+    for idx, w in zip(chunks, in_order(pool, ((a[i], gcs[i]) for i in chunks))):
+        plain[idx], out[idx] = w, rankdata(w)
     return {"score": out if rank_in_chunk else plain, "gcs": gcs, "top": top}
 
 
 def one_chunk(job):
     folder, geo, k = job
-    from cytotrace_full import cytotrace_v1_full
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("port_until_20_december", REPO / "experiments" / "cytotrace_v1" / "cytotrace_full.py")
+    old = module_from_spec(spec)
+    spec.loader.exec_module(old)
+    cytotrace_v1_full = old.cytotrace_v1_full
+    sys.path.insert(0, str(REPO / "scores"))
+    from cytotrace_full import cytotrace_v1
     rho = lambda a, b: float(spearmanr(a, b).statistic)
     f = folder / f"{geo}_{k}"
     x = sp.load_npz(f"{f}.npz")
@@ -128,6 +155,7 @@ def one_chunk(job):
     port = cytotrace_v1_full(SimpleNamespace(X=x.toarray(), layers={}))
     row = {"series": geo, "chunk": k, "port": rho(port["ct_v1"], t["cytotrace"]), "port_gcs": rho(port["gcs"], t["gcs"]),
            "gene_count_equal": bool(np.array_equal(port["gene_counts"], t["counts"]))}
+    row["corrected"] = rho(cytotrace_v1(x, genes)["ct_v1"], t["cytotrace"])           # scores/cytotrace_full.py as it is now
     y, kept = without_spikes(x, genes)
     row["port_without_spikes"] = rho(cytotrace_v1_full(SimpleNamespace(X=y.toarray(), layers={}))["ct_v1"], t["cytotrace"])
     for name, kw in {"transcription": {}, "without_census": {"census": False}, "exponential_mean": {"log_mean": False},
@@ -146,7 +174,7 @@ def compare(folder):
     from multiprocessing import get_context
     with get_context("spawn").Pool(4) as pool:              # one thread each; the order of the rows is kept
         rows = pool.map(one_chunk, [(folder, g, k) for g, k in names()], chunksize=1)
-    low = {c: min(r[c] for r in rows) for c in ("port", "port_without_spikes", "port_gcs", "transcription", "transcription_gcs", "without_census", "exponential_mean", "both", "port_vs_both")}
+    low = {c: min(r[c] for r in rows) for c in ("port", "corrected", "port_without_spikes", "port_gcs", "transcription", "transcription_gcs", "without_census", "exponential_mean", "both", "port_vs_both")}
     out = {"plan": "PLAN.md", "line": 0.99, "passes": low["port"] >= 0.99, "transcription_faithful": low["transcription"] >= 0.9999,
            "lowest": low, "median": {c: float(np.median([r[c] for r in rows])) for c in low}, "rows": rows}
     (HERE / "results").mkdir(exist_ok=True)

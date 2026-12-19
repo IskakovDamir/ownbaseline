@@ -39,7 +39,7 @@ import scipy.sparse as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common import REPO, lognorm, load_degree, rng_for, sha256  # noqa: E402
-from controls import (cytotrace_pipeline, gene_count_signature, gene_set_scores, pcc_degree,  # noqa: E402
+from controls import (cytotrace_v1, gene_set_scores, pcc_degree,  # noqa: E402
                       thin_counts)
 
 # seed index of each series: the deposit's three series hold 0 to 2 in common.SERIES
@@ -76,13 +76,9 @@ def scores(geo, procs):
     """CytoTRACE v1 and its gene-count signature; SR, CCAT and MCE are collected from their own runners."""
     t0 = time.time()
     p = paths(geo)
-    x, _ = load_counts(geo)
-    x = x.astype(np.float64)
-    xn, _ = lognorm(x)
-    gc = np.asarray((x > 0).sum(axis=1)).ravel().astype(np.float64)
-    gcs, top = gene_count_signature(xn, gc)
-    out = {"cytotrace_gene_count_signature": gcs, "gcs_genes": top,
-           "cytotrace_v1": cytotrace_pipeline(xn, gcs[:, None], procs, geo)[:, 0]}
+    x, genes = load_counts(geo)
+    r = cytotrace_v1(x, genes[:x.shape[1]], procs, tag=geo)
+    out = {"cytotrace_gene_count_signature": r["gcs"], "gcs_genes": r["gcs_top_gene_idx"], "cytotrace_v1": r["ct_v1"]}
     z = np.load(p["scent"])
     out["scent_sr"], out["scent_ccat"] = z["sr"], z["ccat"]
     if p["mce"].is_file():
@@ -128,7 +124,7 @@ def signatures(geo):
 def thin(geo, procs):
     t0 = time.time()
     p = paths(geo)
-    x, _ = load_counts(geo)
+    x, genes = load_counts(geo)
     sid = SID[geo]
     out, kept = {}, {}
     for depth in (THIN_PRIMARY, *THIN_SENS):
@@ -137,16 +133,9 @@ def thin(geo, procs):
         out[f"genes_{depth}"] = np.asarray((xt > 0).sum(axis=1)).ravel().astype(np.float64)
         kept[depth] = int(len(keep))
         if depth == THIN_PRIMARY:
-            xn, _ = lognorm(xt)
-            gcs, _ = gene_count_signature(xn, out[f"genes_{depth}"])
-            out["gcs_thinned"] = gcs
-            out["cytotrace_thinned"] = cytotrace_pipeline(xn, gcs[:, None], procs, f"{geo}_thin")[:, 0]
-            xk = x.tocsr()[keep].astype(np.float64)      # the same cells at raw depth
-            xn, _ = lognorm(xk)
-            gck = np.asarray((xk > 0).sum(axis=1)).ravel().astype(np.float64)
-            gcs, _ = gene_count_signature(xn, gck)
-            out["gcs_kept_raw"] = gcs
-            out["cytotrace_kept_raw"] = cytotrace_pipeline(xn, gcs[:, None], procs, f"{geo}_kept")[:, 0]
+            for name, m in (("thinned", xt), ("kept_raw", x.tocsr()[keep])):      # the second: the same cells at raw depth
+                r = cytotrace_v1(m, genes[:x.shape[1]], procs, tag=f"{geo}_{name}")
+                out[f"gcs_{name}"], out[f"cytotrace_{name}"] = r["gcs"], r["ct_v1"]
     path = p["blind"] / "thinned.npz"
     np.savez(path, **out)
     record("thin", geo, {"series": geo, "cells": int(x.shape[0]), "kept": kept,

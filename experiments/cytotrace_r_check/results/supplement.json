@@ -1,0 +1,75 @@
+{
+ "note": "Two numbers that the correction of CytoTRACE made necessary. Not registered; they change no outcome.",
+ "exact_p": {
+  "GSE106474": {
+   "S": 55,
+   "pairs": 89,
+   "tau": 0.6179775280898876,
+   "stored_tau": 0.6179775280898876,
+   "exact_p": 0.00018223903754789386,
+   "registered_p": 9.99990000099999e-05
+  },
+  "GSE112294": {
+   "S": 411,
+   "pairs": 429,
+   "tau": 0.958041958041958,
+   "stored_tau": 0.958041958041958,
+   "exact_p": 6.888653186247761e-18,
+   "registered_p": 9.99990000099999e-06
+  },
+  "GSE169210": {
+   "S": -299,
+   "pairs": 1065,
+   "tau": -0.28075117370892017,
+   "stored_tau": -0.28075117370892017,
+   "exact_p": 0.0001142010742850699,
+   "registered_p": 0.00012999870001299986
+  },
+  "GSE223922": {
+   "S": 78,
+   "pairs": 372,
+   "tau": 0.20967741935483872,
+   "stored_tau": 0.20967741935483872,
+   "exact_p": 0.0034233328261758823,
+   "registered_p": 0.0033799662003379965
+  },
+  "GSE223922b": {
+   "S": 90,
+   "pairs": 362,
+   "tau": 0.24861878453038674,
+   "stored_tau": 0.24861878453038674,
+   "exact_p": 0.0005629321131891638,
+   "registered_p": 0.0006399936000639994
+  }
+ },
+ "ceiling": {
+  "GSE112294": {
+   "signature": 1.8309146942179655,
+   "best_200_outside": 1.3584815706432791,
+   "median_matched_set": 1.2900297615663345,
+   "best_falls_short_percent": 25.803120433007155,
+   "matched_falls_short_percent": 29.541787739196558
+  },
+  "GSE169210": {
+   "signature": 1.4448227263920443,
+   "best_200_outside": 1.0369788492278846,
+   "median_matched_set": 1.0297421594857532,
+   "best_falls_short_percent": 28.22795279408511,
+   "matched_falls_short_percent": 28.72882321991255
+  },
+  "GSE223922": {
+   "signature": 1.607696909901651,
+   "best_200_outside": 0.7901700854251452,
+   "median_matched_set": 0.7820360921900336,
+   "best_falls_short_percent": 50.85080523831553,
+   "matched_falls_short_percent": 51.35674595294994
+  },
+  "GSE223922b": {
+   "signature": 1.6040295936944613,
+   "best_200_outside": 0.8039615261422354,
+   "median_matched_set": 0.7967192142176058,
+   "best_falls_short_percent": 49.87863507614464,
+   "matched_falls_short_percent": 50.330142451887546
+  }
+ }
+}

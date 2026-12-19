@@ -185,8 +185,8 @@ definition, for cmEntropy, which equals a transcriptome entropy by construction,
 and for the per-cell entropy inside StemID, whose published score multiplies it
 by a count of links between clusters; SLICE leaves a negative residual against
 its own under either reading. It is false for CytoTRACE and NCG; dpath and
-StemFinder clear under both readings and fail inside one batch, so the claim is
-withdrawn for them. CytoTRACE keeps τ_b
+StemFinder clear under both readings and fail inside one batch at raw depth, so
+the claim is withdrawn for them. CytoTRACE keeps τ_b
 0.288 after four primitives are removed at once. The two
 entropy-rate scores split: signalling entropy's residual beyond the degree
 correlation runs toward the later stages and MCE's toward the earlier ones, so
@@ -209,6 +209,17 @@ is removed. With four primitives removed the 97.5th percentile of those sets is
 Spearman −0.933 with stage on GSE106474 and +0.939 on GSE112294, and at −0.912
 and −0.920 once every cell is drawn down to 1,000 counts.
 
+Plans registered on 19 December 2026 narrow this result. The random sets above
+are drawn from all genes and are not smoothed over similar cells as CytoTRACE is.
+At 1,000 counts per cell, with gene count removed, CytoTRACE still exceeds such
+sets on the two early zebrafish series and no longer on the later one, GSE223922.
+Against 150 sets of equally expressed and equally detected genes, passed through
+its own pipeline at raw depth, none reaches it on GSE106474 or GSE112294, and 105
+do on the one draw of GSE223922 that was read. On GSE112294 it runs against its
+authors' direction at raw depth, so that row is no support for the score. The
+plans, results and errata are in `experiments/`, starting from
+`PREREG_common_rules_2026_12.md` and `PREREG_errata_2026_12.md`.
+
 ### SCENT signalling entropy and CCAT each clear under one reading only
 
 SCENT's signalling entropy rate (SR) and CCAT share one primitive,
@@ -222,7 +233,7 @@ CCAT's is 0.044.
 
 ## Random gene sets pass the same test
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets.svg" width="820" alt="Nine potency scores against 1,000 random 200-gene sets on GSE106474 with four primitives removed: six sit above the sets' 97.5th percentile of +0.118, and of those CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. The same percentile is 0.090 to 0.136 on five staged series."></picture></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/random-sets.svg" width="820" alt="Nine potency scores against 1,000 random 200-gene sets on GSE106474 at raw depth with four primitives removed: six sit above the sets' 97.5th percentile of +0.118, and of those CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. The same percentile is 0.090 to 0.136 on five staged series."></picture></a></p>
 
 78.5 percent of 1,000 random 200-gene sets keep stage ordering once gene count
 is removed, and 52.6 percent once four primitives are removed at once. On four
@@ -235,10 +246,12 @@ Kendall τ_b of 0.09 to 0.14 on all five series. A score adds something to
 arbitrary genes only above that line.
 
 The evidence shrinks again when stage is tested over the embryo samples it was
-assigned to. Of the six scores that pass on cells, three hold over the 28
-samples of the first series, and CytoTRACE alone repeats on all three zebrafish
-series. On mouse embryos, which their authors timed in part from transcription,
-no score beats the random sets once four primitives are removed.
+assigned to. At raw depth, of the six scores that pass on cells, three hold over
+the samples of the first series, and CytoTRACE alone repeats on all three zebrafish
+series against sets drawn from all genes. On mouse embryos, which their authors
+timed in part from transcription, no unsupervised score beats the random sets once
+four primitives are removed. CytoTRACE 2, which is trained on mouse and human
+labels, does, at 0.321 against 0.105.
 
 | series | what it is | 97.5th percentile, four primitives removed |
 |---|---|---|

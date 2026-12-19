@@ -681,7 +681,7 @@ RANDOM_ROWS = [
 ]
 # quantiles of the 1,000 sets' joint CS on GSE106474
 RANDOM_Q = {"0.025": -0.054, "0.25": -0.002, "0.5": 0.026, "0.75": 0.057, "0.975": 0.118}
-# the same 97.5th percentile on the five staged series
+# the same 97.5th percentile on the five embryo series
 RANDOM_975 = [("Xenopus", "GSE113074", 0.090), ("mouse", "GSE169210", 0.105),
               ("zebrafish", "GSE223922", 0.115), ("zebrafish", "GSE106474", 0.118),
               ("zebrafish", "GSE112294", 0.136)]
@@ -825,7 +825,7 @@ def draw_random_sets(phone=False):
     sy = ay + (34 if phone else 30)
     t5 = 3.2
     body.append(f'<g class="{tl.appear(t5)}">' +
-                text_el(PAD, sy, "the same 97.5th line on five staged series", "d", fss) +
+                text_el(PAD, sy, "the same 97.5th line on five embryo series", "d", fss) +
                 "</g>")
     ty = sy + 16
     body.append(f'<line x1="{X(0.08):.2f}" y1="{ty}" x2="{X(0.15):.2f}" y2="{ty}" '
@@ -864,7 +864,7 @@ def draw_random_sets(phone=False):
     label = ("Nine potency scores against 1,000 random 200-gene sets on GSE106474, with all "
              "four primitives removed: six sit above the sets' 97.5th percentile (+0.118); "
              "of those, CytoTRACE, ORIGINS and NCG also hold over the 28 embryo samples. "
-             "The same percentile is 0.090 to 0.136 on five staged series.")
+             "The same percentile is 0.090 to 0.136 on five embryo series.")
     return frame(W, H, label, css, ['<g class="cyc">'] + body + ["</g>"])
 
 
@@ -961,7 +961,7 @@ def main():
         "random-sets-phone.svg": draw_random_sets(phone=True),
         "social.svg": draw_social(cap),
         "link-site.svg": draw_link("iskakov.dev/ownbaseline"),
-        "link-paper.svg": draw_link("the paper", "pdf, 45 pages"),
+        "link-paper.svg": draw_link("the paper", "pdf, 72 pages"),
         "link-pypi.svg": draw_link("pip install own-baseline"),
     }
     for name, svg in outputs.items():

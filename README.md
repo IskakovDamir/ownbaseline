@@ -2,7 +2,7 @@
   <a href="https://iskakov.dev/ownbaseline"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash-phone.svg"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/splash.svg" width="820" alt="own-baseline, the command-line splash: does your score beat its own baseline? Five verbs: check, requirements, floors, primitives, verify. Opens iskakov.dev/ownbaseline."></picture></a>
 </p>
 
-<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-paper.svg" alt="the paper, pdf, 72 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
+<p align="center"><a href="https://iskakov.dev/ownbaseline"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-site.svg" alt="iskakov.dev/ownbaseline"></a><a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-paper.svg" alt="the paper, pdf, 73 pages"></a><a href="https://pypi.org/project/own-baseline/"><img src="https://raw.githubusercontent.com/IskakovDamir/ownbaseline/main/docs/readme/link-pypi.svg" alt="pip install own-baseline"></a></p>
 
 <p align="center">
   <a href="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml"><img src="https://github.com/IskakovDamir/ownbaseline/actions/workflows/ci.yml/badge.svg?branch=main" alt="tests"></a>
@@ -10,7 +10,7 @@
   <a href="https://pypi.org/project/own-baseline/"><img src="https://img.shields.io/pypi/pyversions/own-baseline?logo=python&logoColor=white" alt="Python versions"></a>
   <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
 <br>
-  <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2072%20pages-A855F7?logo=adobeacrobatreader&logoColor=white" alt="the paper, PDF, 72 pages"></a>
+  <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2073%20pages-A855F7?logo=adobeacrobatreader&logoColor=white" alt="the paper, PDF, 73 pages"></a>
   <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00" alt="Open in Colab"></a>
   <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C" alt="preregistered: 7 plans"></a>
   <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C" alt="reproduce.py self-test runs in CI"></a>
@@ -386,7 +386,7 @@ of hours, and every other series.
 ## Paper
 
 *Most random gene sets order embryo cells by stage once gene count is removed:
-what a single-cell potency score has to beat.* The PDF, 72 pages:
+what a single-cell potency score has to beat.* The PDF, 73 pages:
 [iskakov.dev/papers/ownbaseline.pdf](https://iskakov.dev/papers/ownbaseline.pdf).
 
 The audit's numbers are those of tag `preprint-2026-11-05`: commit `e44b9d8`, the

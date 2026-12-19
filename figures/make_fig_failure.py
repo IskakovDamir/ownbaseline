@@ -128,7 +128,7 @@ def draw_toy(ax, pair, labels, prim_tau, pt):
             elif k == "conditional_taub":
                 # above the whisker and the floor, so neither strikes the digits
                 top = max(v, rec["conditional_CI95"][1], rec["floor"])
-                ax.text(x, top + 0.03, f"{v:+.3f}", ha="center", va="bottom", fontsize=pt,
+                ax.text(x - (0.06 if j == 0 else 0), top + 0.03, f"{v:+.3f}", ha="center", va="bottom", fontsize=pt,
                         zorder=7)
             else:
                 ax.text(x, v + (0.03 if v >= 0 else -0.03), f"{v:+.2f}", ha="center",

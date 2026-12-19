@@ -10,7 +10,9 @@
     "w5/summary.json": "647c8ce574de589911ac2020600810e95b010a132e72c81cac714a0af0abc344",
     "stemsc/summary.json": "568fa45ed0384e3ca5cc590e125b6960a17318693791e9d409e0adf5138e67c8",
     "atlas_run/per_dataset_results.json": "e5b3f5df607271096780708936672fa44d17a2da090b593efff6ef7248a5fb7f",
-    "w6/direction.json": "341a7ae206087c8521e1c242608f2f6fd001e340ba0e13b11ddbabeff5ed3363"
+    "w6/direction.json": "341a7ae206087c8521e1c242608f2f6fd001e340ba0e13b11ddbabeff5ed3363",
+    "w4/c1_gse117498_results.json": "081f1577eb3890daab0ff2ae51da09d542fe7c0756070b13234f22189fb294a4",
+    "w4/c2_gse125970_results.json": "d7f03f7200799e5a15ba4920590e146b2f60a794c1895fe66e76f6de14961f5f"
   },
   "rows": [
     {
@@ -405,7 +407,7 @@
       "wtau_null_p97_5": null,
       "clears_own_wtau_floor": null,
       "subsample_3000": false,
-      "reason": "weights fitted to PCBC stem-cell class data, outside the unsupervised class this figure audits; joint four-primitive residual, $\\tau_b$: GSE117498 +0.080 vs floor +0.026, above; GSE117498h (gene names merged) -0.058 vs floor +0.026, not above",
+      "reason": "weights fitted to PCBC stem-cell class data, outside the unsupervised class this figure audits; joint four-primitive residual, $\\tau_b$: GSE117498 +0.080 vs floor +0.026, above; GSE117498h (gene names merged) \u22120.058 vs floor +0.026, not above",
       "sources": {
         "mRNAsi_GSE117498": "w5/summary.json:rows/mRNAsi_GSE117498",
         "mRNAsi_GSE117498h": "w5/summary.json:rows/mRNAsi_GSE117498h"
@@ -429,7 +431,7 @@
       "wtau_null_p97_5": null,
       "clears_own_wtau_floor": null,
       "subsample_3000": false,
-      "reason": "gene weights fitted to timepoint labels in 17 training samples, outside the unsupervised class this figure audits; joint four-primitive residual, $\\tau_b$: GSE106474 +0.063 vs floor +0.023, above; GSE117498 +0.149 vs floor +0.030, above; GSE117498h (gene names merged) +0.142 vs floor +0.030, above; GSE125970 +0.153 vs floor +0.025, above; GSE113074 -0.068 vs floor +0.021, not above",
+      "reason": "gene weights fitted to timepoint labels in 17 training samples, outside the unsupervised class this figure audits; joint four-primitive residual, $\\tau_b$: GSE106474 +0.063 vs floor +0.023, above; GSE117498 +0.149 vs floor +0.030, above; GSE117498h (gene names merged) +0.142 vs floor +0.030, above; GSE125970 +0.153 vs floor +0.025, above; GSE113074 \u22120.068 vs floor +0.021, not above",
       "sources": {
         "FitDevo_GSE106474": "w5/summary.json:rows/FitDevo_GSE106474",
         "FitDevo_GSE117498": "w5/summary.json:rows/FitDevo_GSE117498",

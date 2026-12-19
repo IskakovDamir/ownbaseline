@@ -961,7 +961,7 @@ def main():
         "random-sets-phone.svg": draw_random_sets(phone=True),
         "social.svg": draw_social(cap),
         "link-site.svg": draw_link("iskakov.dev/ownbaseline"),
-        "link-paper.svg": draw_link("the paper", "pdf, 73 pages"),
+        "link-paper.svg": draw_link("the paper", "pdf, 74 pages"),
         "link-pypi.svg": draw_link("pip install own-baseline"),
     }
     for name, svg in outputs.items():

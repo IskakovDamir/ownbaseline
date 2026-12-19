@@ -1,0 +1,11 @@
+== 2026-12-19 09:00:43 blind, commit e0e0673, 8 workers
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392", "head": "e0e067328a98fdbdadb5a0406390204c21e0038a"}
+GSE106474_strata.npz written, 0 s since the start
+GSE169210_strata.npz written, 0 s since the start
+GSE112294_strata.npz written, 0 s since the start
+GSE223922_strata.npz written, 1 s since the start
+GSE223922b_strata.npz written, 1 s since the start
+GSE113074_strata.npz written, 1 s since the start
+6 blind files and 28 others hashed in /Users/damir/potency-ownbaseline/experiments/floor_all_sets/blind_manifest.json
+no hash of November to compare with: experiments/specificity/results/breadth_GSE169210.json, experiments/specificity/results/breadth_GSE169210_control_values.npz, experiments/specificity/results/breadth_GSE223922.json, experiments/specificity/results/breadth_GSE223922_control_values.npz, experiments/specificity/results/breadth_GSE223922b.json, experiments/specificity/results/breadth_GSE223922b_control_values.npz, experiments/specificity/results/floor_extended.json, experiments/specificity/results/specificity_GSE106474.json, experiments/specificity/results/specificity_GSE106474_control_values.npz, experiments/specificity/results/specificity_GSE112294.json, experiments/specificity/results/specificity_GSE112294_control_values.npz, experiments/specificity/results/specificity_GSE113074.json, experiments/specificity/results/specificity_GSE113074_control_values.npz
+== 2026-12-19 09:01:15 exit 0

@@ -1,0 +1,297 @@
+== 2026-12-19 09:01:18 analyse, commit 61bf014, 8 workers
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "61bf0144ed22e6f431b35ff52d80d372a2b92279", "head": "61bf0144ed22e6f431b35ff52d80d372a2b92279", "blind_stage": {"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392", "head": "e0e067328a98fdbdadb5a0406390204c21e0038a", "plan_or_code_changed_since": []}}
+stored conditional skills: those of the November sets, on every data set
+  GSE106474 detected_genes check: block 25/25, 61 s, 0.0 min left here
+  GSE106474 pcc_x_degree check: block 25/25, 56 s, 0.0 min left here
+  GSE106474 shannon_entropy check: block 25/25, 55 s, 0.0 min left here
+  GSE106474 log10_library_size check: block 25/25, 55 s, 0.0 min left here
+  GSE106474 detected_genes new sets: block 33/400, 70 s, 13.0 min left here
+  GSE106474 detected_genes new sets: block 69/400, 130 s, 10.4 min left here
+  GSE106474 detected_genes new sets: block 103/400, 191 s, 9.2 min left here
+  GSE106474 detected_genes new sets: block 137/400, 264 s, 8.5 min left here
+  GSE106474 detected_genes new sets: block 176/400, 325 s, 6.9 min left here
+  GSE106474 detected_genes new sets: block 209/400, 396 s, 6.0 min left here
+  GSE106474 detected_genes new sets: block 249/400, 469 s, 4.7 min left here
+  GSE106474 detected_genes new sets: block 289/400, 542 s, 3.5 min left here
+  GSE106474 detected_genes new sets: block 329/400, 613 s, 2.2 min left here
+  GSE106474 detected_genes new sets: block 369/400, 685 s, 1.0 min left here
+  GSE106474 detected_genes new sets: block 400/400, 730 s, 0.0 min left here
+  GSE106474 pcc_x_degree new sets: block 33/400, 73 s, 13.5 min left here
+  GSE106474 pcc_x_degree new sets: block 73/400, 146 s, 10.9 min left here
+  GSE106474 pcc_x_degree new sets: block 105/400, 207 s, 9.7 min left here
+  GSE106474 pcc_x_degree new sets: block 142/400, 268 s, 8.1 min left here
+  GSE106474 pcc_x_degree new sets: block 177/400, 339 s, 7.1 min left here
+  GSE106474 pcc_x_degree new sets: block 216/400, 400 s, 5.7 min left here
+  GSE106474 pcc_x_degree new sets: block 249/400, 471 s, 4.8 min left here
+  GSE106474 pcc_x_degree new sets: block 289/400, 542 s, 3.5 min left here
+  GSE106474 pcc_x_degree new sets: block 328/400, 602 s, 2.2 min left here
+  GSE106474 pcc_x_degree new sets: block 361/400, 670 s, 1.2 min left here
+  GSE106474 pcc_x_degree new sets: block 400/400, 729 s, 0.0 min left here
+  GSE106474 shannon_entropy new sets: block 33/400, 72 s, 13.3 min left here
+  GSE106474 shannon_entropy new sets: block 73/400, 144 s, 10.7 min left here
+  GSE106474 shannon_entropy new sets: block 113/400, 215 s, 9.1 min left here
+  GSE106474 shannon_entropy new sets: block 153/400, 288 s, 7.7 min left here
+  GSE106474 shannon_entropy new sets: block 190/400, 348 s, 6.4 min left here
+  GSE106474 shannon_entropy new sets: block 225/400, 419 s, 5.4 min left here
+  GSE106474 shannon_entropy new sets: block 265/400, 490 s, 4.2 min left here
+  GSE106474 shannon_entropy new sets: block 302/400, 551 s, 3.0 min left here
+  GSE106474 shannon_entropy new sets: block 337/400, 621 s, 1.9 min left here
+  GSE106474 shannon_entropy new sets: block 374/400, 682 s, 0.8 min left here
+  GSE106474 shannon_entropy new sets: block 400/400, 725 s, 0.0 min left here
+  GSE106474 log10_library_size new sets: block 33/400, 72 s, 13.4 min left here
+  GSE106474 log10_library_size new sets: block 73/400, 145 s, 10.8 min left here
+  GSE106474 log10_library_size new sets: block 113/400, 219 s, 9.3 min left here
+  GSE106474 log10_library_size new sets: block 151/400, 279 s, 7.7 min left here
+  GSE106474 log10_library_size new sets: block 185/400, 352 s, 6.8 min left here
+  GSE106474 log10_library_size new sets: block 222/400, 412 s, 5.5 min left here
+  GSE106474 log10_library_size new sets: block 257/400, 482 s, 4.5 min left here
+  GSE106474 log10_library_size new sets: block 297/400, 552 s, 3.2 min left here
+  GSE106474 log10_library_size new sets: block 337/400, 619 s, 1.9 min left here
+  GSE106474 log10_library_size new sets: block 373/400, 679 s, 0.8 min left here
+  GSE106474 log10_library_size new sets: block 400/400, 722 s, 0.0 min left here
+GSE106474 {"cells": 39505, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 50, "recomputed": {"share": 0.8, "0.025": 0.01633257248125649, "0.5": 0.02793793483119359, "0.975": 0.031960653201702084}, "november": {"share": 0.8, "0.025": 0.01633257248125649, "0.5": 0.02793793483119359, "0.975": 0.031960653201702084}, "agrees": true}, "new": {"sets": 800, "above": 645, "share": 0.80625, "wilson95": [0.7774249146037627, 0.8321480236743048], "reading": "above one half", "median_floor": 0.028334052535201333}, "all": {"sets": 1000, "above": 798, "share": 0.798, "wilson95": [0.7719968299823364, 0.8217224219244299], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 50, "recomputed": {"share": 0.98, "0.025": -0.02299057361374742, "0.5": 0.04524728799778185, "0.975": 0.05887025972602073}, "november": {"share": 0.98, "0.025": -0.02299057361374742, "0.5": 0.04524728799778185, "0.975": 0.05887025972602073}, "agrees": true}, "new": {"sets": 800, "above": 774, "share": 0.9675, "wilson95": [0.9528056544718122, 0.9777260962057276], "reading": "above one half", "median_floor": 0.04453131453831784}, "all": {"sets": 1000, "above": 966, "share": 0.966, "wilson95": [0.9528648096352631, 0.9755686514001499], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 50, "recomputed": {"share": 0.52, "0.025": 0.005216572846424548, "0.5": 0.04151694108407088, "0.975": 0.052023070222993954}, "november": {"share": 0.52, "0.025": 0.005216572846424548, "0.5": 0.04151694108407088, "0.975": 0.052023070222993954}, "agrees": true}, "new": {"sets": 800, "above": 395, "share": 0.49375, "wilson95": [0.45921784709518787, 0.5283418888583209], "reading": "undecided", "median_floor": 0.040457403520014354}, "all": {"sets": 1000, "above": 496, "share": 0.496, "wilson95": [0.4650858931601359, 0.5269447209082295], "reading": "undecided"}}, "log10_library_size": {"check": {"sets": 50, "recomputed": {"share": 0.88, "0.025": 0.014545391345041243, "0.5": 0.020381208292242506, "0.975": 0.023226458533313052}, "november": {"share": 0.88, "0.025": 0.014545391345041243, "0.5": 0.020381208292242506, "0.975": 0.023226458533313052}, "agrees": true}, "new": {"sets": 800, "above": 726, "share": 0.9075, "wilson95": [0.8854292599904071, 0.9256759558408173], "reading": "above one half", "median_floor": 0.020626739854010142}, "all": {"sets": 1000, "above": 906, "share": 0.906, "wilson95": [0.8863268455156524, 0.9225658265452439], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/specificity_GSE106474_control_values.npz", "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/specificity_GSE106474_control_values.npz", "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/specificity_GSE106474_control_values.npz", "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/specificity_GSE106474_control_values.npz", "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78", "sets_computed_again": 20, "largest_difference": 0.0}}}
+  GSE169210 detected_genes check: block 25/25, 43 s, 0.0 min left here
+  GSE169210 pcc_x_degree check: block 25/25, 42 s, 0.0 min left here
+  GSE169210 shannon_entropy check: block 25/25, 42 s, 0.0 min left here
+  GSE169210 log10_library_size check: block 25/25, 42 s, 0.0 min left here
+  GSE169210 detected_genes new sets: block 41/400, 71 s, 10.3 min left here
+  GSE169210 detected_genes new sets: block 81/400, 131 s, 8.6 min left here
+  GSE169210 detected_genes new sets: block 121/400, 194 s, 7.4 min left here
+  GSE169210 detected_genes new sets: block 161/400, 256 s, 6.3 min left here
+  GSE169210 detected_genes new sets: block 208/400, 316 s, 4.9 min left here
+  GSE169210 detected_genes new sets: block 241/400, 381 s, 4.2 min left here
+  GSE169210 detected_genes new sets: block 281/400, 441 s, 3.1 min left here
+  GSE169210 detected_genes new sets: block 321/400, 508 s, 2.1 min left here
+  GSE169210 detected_genes new sets: block 361/400, 576 s, 1.0 min left here
+  GSE169210 detected_genes new sets: block 400/400, 636 s, 0.0 min left here
+  GSE169210 pcc_x_degree new sets: block 33/400, 71 s, 13.2 min left here
+  GSE169210 pcc_x_degree new sets: block 65/400, 136 s, 11.7 min left here
+  GSE169210 pcc_x_degree new sets: block 97/400, 198 s, 10.3 min left here
+  GSE169210 pcc_x_degree new sets: block 137/400, 265 s, 8.5 min left here
+  GSE169210 pcc_x_degree new sets: block 177/400, 336 s, 7.1 min left here
+  GSE169210 pcc_x_degree new sets: block 217/400, 406 s, 5.7 min left here
+  GSE169210 pcc_x_degree new sets: block 257/400, 472 s, 4.4 min left here
+  GSE169210 pcc_x_degree new sets: block 297/400, 536 s, 3.1 min left here
+  GSE169210 pcc_x_degree new sets: block 337/400, 599 s, 1.9 min left here
+  GSE169210 pcc_x_degree new sets: block 377/400, 665 s, 0.7 min left here
+  GSE169210 pcc_x_degree new sets: block 400/400, 693 s, 0.0 min left here
+  GSE169210 shannon_entropy new sets: block 33/400, 62 s, 11.5 min left here
+  GSE169210 shannon_entropy new sets: block 81/400, 132 s, 8.6 min left here
+  GSE169210 shannon_entropy new sets: block 129/400, 200 s, 7.0 min left here
+  GSE169210 shannon_entropy new sets: block 177/400, 269 s, 5.6 min left here
+  GSE169210 shannon_entropy new sets: block 224/400, 329 s, 4.3 min left here
+  GSE169210 shannon_entropy new sets: block 264/400, 389 s, 3.3 min left here
+  GSE169210 shannon_entropy new sets: block 297/400, 450 s, 2.6 min left here
+  GSE169210 shannon_entropy new sets: block 337/400, 513 s, 1.6 min left here
+  GSE169210 shannon_entropy new sets: block 377/400, 575 s, 0.6 min left here
+  GSE169210 shannon_entropy new sets: block 400/400, 600 s, 0.0 min left here
+  GSE169210 log10_library_size new sets: block 34/400, 60 s, 10.8 min left here
+  GSE169210 log10_library_size new sets: block 81/400, 129 s, 8.5 min left here
+  GSE169210 log10_library_size new sets: block 126/400, 189 s, 6.9 min left here
+  GSE169210 log10_library_size new sets: block 169/400, 257 s, 5.9 min left here
+  GSE169210 log10_library_size new sets: block 217/400, 325 s, 4.6 min left here
+  GSE169210 log10_library_size new sets: block 265/400, 393 s, 3.3 min left here
+  GSE169210 log10_library_size new sets: block 313/400, 459 s, 2.1 min left here
+  GSE169210 log10_library_size new sets: block 361/400, 526 s, 0.9 min left here
+  GSE169210 log10_library_size new sets: block 400/400, 572 s, 0.0 min left here
+GSE169210 {"cells": 33700, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 50, "recomputed": {"share": 0.86, "0.025": 0.003835856741222824, "0.5": 0.00555345555432986, "0.975": 0.007541031830995239}, "november": {"share": 0.86, "0.025": 0.003835856741222824, "0.5": 0.00555345555432986, "0.975": 0.007541031830995239}, "agrees": true}, "new": {"sets": 800, "above": 728, "share": 0.91, "wilson95": [0.8881602940838061, 0.9279210273660149], "reading": "above one half", "median_floor": 0.005594425139697854}, "all": {"sets": 1000, "above": 903, "share": 0.903, "wilson95": [0.883084794281343, 0.9198308383308276], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 50, "recomputed": {"share": 0.64, "0.025": 0.0036890726250443234, "0.5": 0.0077448899251397856, "0.975": 0.01266914380898829}, "november": {"share": 0.64, "0.025": 0.0036890726250443234, "0.5": 0.0077448899251397856, "0.975": 0.01266914380898829}, "agrees": true}, "new": {"sets": 800, "above": 580, "share": 0.725, "wilson95": [0.6930387590058559, 0.7548107466678263], "reading": "above one half", "median_floor": 0.007455259950646414}, "all": {"sets": 1000, "above": 712, "share": 0.712, "wilson95": [0.6831644883240577, 0.7392129660525679], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 50, "recomputed": {"share": 0.54, "0.025": 0.009979516817305113, "0.5": 0.011868994909523006, "0.975": 0.014341892463104508}, "november": {"share": 0.54, "0.025": 0.009979516817305113, "0.5": 0.011868994909523006, "0.975": 0.014341892463104508}, "agrees": true}, "new": {"sets": 800, "above": 430, "share": 0.5375, "wilson95": [0.5028529681457246, 0.5717886161332224], "reading": "above one half", "median_floor": 0.012185648080879956}, "all": {"sets": 1000, "above": 536, "share": 0.536, "wilson95": [0.505011804992341, 0.5667126683923691], "reading": "above one half"}}, "log10_library_size": {"check": {"sets": 50, "recomputed": {"share": 0.76, "0.025": 0.005520208990675652, "0.5": 0.007579098108399173, "0.975": 0.009648045621211042}, "november": {"share": 0.76, "0.025": 0.005520208990675652, "0.5": 0.007579098108399173, "0.975": 0.009648045621211042}, "agrees": true}, "new": {"sets": 800, "above": 663, "share": 0.82875, "wilson95": [0.8010886633822244, 0.8532692254632113], "reading": "above one half", "median_floor": 0.007119640350704585}, "all": {"sets": 1000, "above": 816, "share": 0.816, "wilson95": [0.7907901790055152, 0.838791309593606], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/breadth_GSE169210_control_values.npz", "sha256": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/breadth_GSE169210_control_values.npz", "sha256": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/breadth_GSE169210_control_values.npz", "sha256": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/breadth_GSE169210_control_values.npz", "sha256": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c", "sets_computed_again": 20, "largest_difference": 0.0}}}
+  GSE112294 detected_genes check: block 25/25, 41 s, 0.0 min left here
+  GSE112294 pcc_x_degree check: block 25/25, 41 s, 0.0 min left here
+  GSE112294 shannon_entropy check: block 25/25, 41 s, 0.0 min left here
+  GSE112294 log10_library_size check: block 25/25, 41 s, 0.0 min left here
+  GSE112294 detected_genes new sets: block 41/400, 69 s, 10.1 min left here
+  GSE112294 detected_genes new sets: block 89/400, 138 s, 8.0 min left here
+  GSE112294 detected_genes new sets: block 137/400, 207 s, 6.6 min left here
+  GSE112294 detected_genes new sets: block 185/400, 274 s, 5.3 min left here
+  GSE112294 detected_genes new sets: block 233/400, 343 s, 4.1 min left here
+  GSE112294 detected_genes new sets: block 281/400, 411 s, 2.9 min left here
+  GSE112294 detected_genes new sets: block 329/400, 481 s, 1.7 min left here
+  GSE112294 detected_genes new sets: block 377/400, 551 s, 0.6 min left here
+  GSE112294 detected_genes new sets: block 400/400, 576 s, 0.0 min left here
+  GSE112294 pcc_x_degree new sets: block 33/400, 60 s, 11.2 min left here
+  GSE112294 pcc_x_degree new sets: block 73/400, 122 s, 9.1 min left here
+  GSE112294 pcc_x_degree new sets: block 113/400, 183 s, 7.8 min left here
+  GSE112294 pcc_x_degree new sets: block 158/400, 244 s, 6.2 min left here
+  GSE112294 pcc_x_degree new sets: block 201/400, 311 s, 5.1 min left here
+  GSE112294 pcc_x_degree new sets: block 249/400, 378 s, 3.8 min left here
+  GSE112294 pcc_x_degree new sets: block 297/400, 446 s, 2.6 min left here
+  GSE112294 pcc_x_degree new sets: block 345/400, 515 s, 1.4 min left here
+  GSE112294 pcc_x_degree new sets: block 393/400, 584 s, 0.2 min left here
+  GSE112294 pcc_x_degree new sets: block 400/400, 585 s, 0.0 min left here
+  GSE112294 shannon_entropy new sets: block 41/400, 68 s, 10.0 min left here
+  GSE112294 shannon_entropy new sets: block 89/400, 136 s, 7.9 min left here
+  GSE112294 shannon_entropy new sets: block 137/400, 203 s, 6.5 min left here
+  GSE112294 shannon_entropy new sets: block 185/400, 271 s, 5.2 min left here
+  GSE112294 shannon_entropy new sets: block 233/400, 338 s, 4.0 min left here
+  GSE112294 shannon_entropy new sets: block 281/400, 406 s, 2.9 min left here
+  GSE112294 shannon_entropy new sets: block 329/400, 473 s, 1.7 min left here
+  GSE112294 shannon_entropy new sets: block 377/400, 540 s, 0.5 min left here
+  GSE112294 shannon_entropy new sets: block 400/400, 564 s, 0.0 min left here
+  GSE112294 log10_library_size new sets: block 41/400, 67 s, 9.8 min left here
+  GSE112294 log10_library_size new sets: block 89/400, 135 s, 7.8 min left here
+  GSE112294 log10_library_size new sets: block 137/400, 202 s, 6.5 min left here
+  GSE112294 log10_library_size new sets: block 185/400, 269 s, 5.2 min left here
+  GSE112294 log10_library_size new sets: block 233/400, 337 s, 4.0 min left here
+  GSE112294 log10_library_size new sets: block 281/400, 406 s, 2.9 min left here
+  GSE112294 log10_library_size new sets: block 329/400, 474 s, 1.7 min left here
+  GSE112294 log10_library_size new sets: block 377/400, 541 s, 0.5 min left here
+  GSE112294 log10_library_size new sets: block 400/400, 565 s, 0.0 min left here
+GSE112294 {"cells": 36749, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 50, "recomputed": {"share": 0.92, "0.025": 0.004031037411926045, "0.5": 0.030103097410150638, "0.975": 0.06450877527374183}, "november": {"share": 0.92, "0.025": 0.004031037411926045, "0.5": 0.030103097410150638, "0.975": 0.06450877527374183}, "agrees": true}, "new": {"sets": 800, "above": 689, "share": 0.86125, "wilson95": [0.835564319629012, 0.8834829422581777], "reading": "above one half", "median_floor": 0.03188609610454671}, "all": {"sets": 1000, "above": 865, "share": 0.865, "wilson95": [0.8424178446080625, 0.8847886216535809], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 50, "recomputed": {"share": 0.82, "0.025": -0.009173692814564144, "0.5": 0.021368115040359674, "0.975": 0.06208798041423898}, "november": {"share": 0.82, "0.025": -0.009173692814564144, "0.5": 0.021368115040359674, "0.975": 0.06208798041423898}, "agrees": true}, "new": {"sets": 800, "above": 624, "share": 0.78, "wilson95": [0.7499940643174583, 0.8073297649653463], "reading": "above one half", "median_floor": 0.022645128393703702}, "all": {"sets": 1000, "above": 786, "share": 0.786, "wilson95": [0.7595111791436029, 0.8102999149682601], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 50, "recomputed": {"share": 0.62, "0.025": -0.013559135363612074, "0.5": 0.005419107184205043, "0.975": 0.026291491878581763}, "november": {"share": 0.62, "0.025": -0.013559135363612074, "0.5": 0.005419107184205043, "0.975": 0.026291491878581763}, "agrees": true}, "new": {"sets": 800, "above": 519, "share": 0.64875, "wilson95": [0.6150318053271695, 0.6810464789793206], "reading": "above one half", "median_floor": 0.00542321332778806}, "all": {"sets": 1000, "above": 653, "share": 0.653, "wilson95": [0.6229619704163657, 0.681867041468652], "reading": "above one half"}}, "log10_library_size": {"check": {"sets": 50, "recomputed": {"share": 0.82, "0.025": -0.004902879842746597, "0.5": 0.025738079615284022, "0.975": 0.07029774274075502}, "november": {"share": 0.82, "0.025": -0.004902879842746597, "0.5": 0.025738079615284022, "0.975": 0.07029774274075502}, "agrees": true}, "new": {"sets": 800, "above": 669, "share": 0.83625, "wilson95": [0.8090114423085465, 0.8602747633926787], "reading": "above one half", "median_floor": 0.028261496038808728}, "all": {"sets": 1000, "above": 837, "share": 0.837, "wilson95": [0.8128247622391338, 0.8585960025010683], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/specificity_GSE112294_control_values.npz", "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/specificity_GSE112294_control_values.npz", "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/specificity_GSE112294_control_values.npz", "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/specificity_GSE112294_control_values.npz", "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4", "sets_computed_again": 20, "largest_difference": 0.0}}}
+  GSE223922 detected_genes check: block 25/25, 43 s, 0.0 min left here
+  GSE223922 pcc_x_degree check: block 25/25, 45 s, 0.0 min left here
+  GSE223922 shannon_entropy check: block 25/25, 44 s, 0.0 min left here
+  GSE223922 log10_library_size check: block 25/25, 44 s, 0.0 min left here
+  GSE223922 detected_genes new sets: block 33/400, 64 s, 11.9 min left here
+  GSE223922 detected_genes new sets: block 73/400, 127 s, 9.5 min left here
+  GSE223922 detected_genes new sets: block 113/400, 192 s, 8.1 min left here
+  GSE223922 detected_genes new sets: block 153/400, 256 s, 6.9 min left here
+  GSE223922 detected_genes new sets: block 193/400, 318 s, 5.7 min left here
+  GSE223922 detected_genes new sets: block 233/400, 379 s, 4.5 min left here
+  GSE223922 detected_genes new sets: block 273/400, 442 s, 3.4 min left here
+  GSE223922 detected_genes new sets: block 313/400, 505 s, 2.3 min left here
+  GSE223922 detected_genes new sets: block 353/400, 567 s, 1.3 min left here
+  GSE223922 detected_genes new sets: block 393/400, 630 s, 0.2 min left here
+  GSE223922 detected_genes new sets: block 400/400, 631 s, 0.0 min left here
+  GSE223922 pcc_x_degree new sets: block 33/400, 67 s, 12.4 min left here
+  GSE223922 pcc_x_degree new sets: block 73/400, 134 s, 10.0 min left here
+  GSE223922 pcc_x_degree new sets: block 113/400, 198 s, 8.4 min left here
+  GSE223922 pcc_x_degree new sets: block 153/400, 262 s, 7.1 min left here
+  GSE223922 pcc_x_degree new sets: block 193/400, 326 s, 5.8 min left here
+  GSE223922 pcc_x_degree new sets: block 233/400, 391 s, 4.7 min left here
+  GSE223922 pcc_x_degree new sets: block 273/400, 455 s, 3.5 min left here
+  GSE223922 pcc_x_degree new sets: block 313/400, 519 s, 2.4 min left here
+  GSE223922 pcc_x_degree new sets: block 353/400, 583 s, 1.3 min left here
+  GSE223922 pcc_x_degree new sets: block 393/400, 647 s, 0.2 min left here
+  GSE223922 pcc_x_degree new sets: block 400/400, 649 s, 0.0 min left here
+  GSE223922 shannon_entropy new sets: block 33/400, 64 s, 11.9 min left here
+  GSE223922 shannon_entropy new sets: block 73/400, 129 s, 9.6 min left here
+  GSE223922 shannon_entropy new sets: block 113/400, 193 s, 8.2 min left here
+  GSE223922 shannon_entropy new sets: block 153/400, 257 s, 6.9 min left here
+  GSE223922 shannon_entropy new sets: block 193/400, 322 s, 5.8 min left here
+  GSE223922 shannon_entropy new sets: block 233/400, 386 s, 4.6 min left here
+  GSE223922 shannon_entropy new sets: block 273/400, 451 s, 3.5 min left here
+  GSE223922 shannon_entropy new sets: block 313/400, 515 s, 2.4 min left here
+  GSE223922 shannon_entropy new sets: block 353/400, 580 s, 1.3 min left here
+  GSE223922 shannon_entropy new sets: block 393/400, 644 s, 0.2 min left here
+  GSE223922 shannon_entropy new sets: block 400/400, 646 s, 0.0 min left here
+  GSE223922 log10_library_size new sets: block 33/400, 65 s, 12.0 min left here
+  GSE223922 log10_library_size new sets: block 73/400, 130 s, 9.7 min left here
+  GSE223922 log10_library_size new sets: block 113/400, 195 s, 8.3 min left here
+  GSE223922 log10_library_size new sets: block 153/400, 261 s, 7.0 min left here
+  GSE223922 log10_library_size new sets: block 193/400, 326 s, 5.8 min left here
+  GSE223922 log10_library_size new sets: block 233/400, 391 s, 4.7 min left here
+  GSE223922 log10_library_size new sets: block 273/400, 456 s, 3.5 min left here
+  GSE223922 log10_library_size new sets: block 313/400, 521 s, 2.4 min left here
+  GSE223922 log10_library_size new sets: block 353/400, 586 s, 1.3 min left here
+  GSE223922 log10_library_size new sets: block 393/400, 652 s, 0.2 min left here
+  GSE223922 log10_library_size new sets: block 400/400, 653 s, 0.0 min left here
+GSE223922 {"cells": 40108, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 50, "recomputed": {"share": 0.92, "0.025": -0.009134812106787316, "0.5": -0.0038090628735980214, "0.975": 0.02843331306792101}, "november": {"share": 0.92, "0.025": -0.009134812106787316, "0.5": -0.0038090628735980214, "0.975": 0.02843331306792101}, "agrees": true}, "new": {"sets": 800, "above": 732, "share": 0.915, "wilson95": [0.8936360976639138, 0.9323974350231001], "reading": "above one half", "median_floor": -0.003299002004809486}, "all": {"sets": 1000, "above": 913, "share": 0.913, "wilson95": [0.8939135187797911, 0.9289255786614656], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 50, "recomputed": {"share": 0.54, "0.025": -0.0018845913070230037, "0.5": 0.015156372773747415, "0.975": 0.025569603220563022}, "november": {"share": 0.54, "0.025": -0.0018845913070230037, "0.5": 0.015156372773747415, "0.975": 0.025569603220563022}, "agrees": true}, "new": {"sets": 800, "above": 434, "share": 0.5425, "wilson95": [0.507856681797435, 0.5767371137187048], "reading": "above one half", "median_floor": 0.01525984891794863}, "all": {"sets": 1000, "above": 549, "share": 0.549, "wilson95": [0.5180304039507058, 0.5795945737118163], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 50, "recomputed": {"share": 0.78, "0.025": -0.0002704849381256514, "0.5": 0.0069927572521292355, "0.975": 0.01546604015735494}, "november": {"share": 0.78, "0.025": -0.0002704849381256514, "0.5": 0.0069927572521292355, "0.975": 0.01546604015735494}, "agrees": true}, "new": {"sets": 800, "above": 613, "share": 0.76625, "wilson95": [0.7356933630413959, 0.7942618853391281], "reading": "above one half", "median_floor": 0.007495241002366499}, "all": {"sets": 1000, "above": 766, "share": 0.766, "wilson95": [0.7387721668252786, 0.7911919976284122], "reading": "above one half"}}, "log10_library_size": {"check": {"sets": 50, "recomputed": {"share": 0.8, "0.025": -0.002743369920329703, "0.5": 0.018287376005668293, "0.975": 0.03107985719146514}, "november": {"share": 0.8, "0.025": -0.002743369920329703, "0.5": 0.018287376005668293, "0.975": 0.03107985719146514}, "agrees": true}, "new": {"sets": 800, "above": 630, "share": 0.7875, "wilson95": [0.7578134830639598, 0.8144386630746341], "reading": "above one half", "median_floor": 0.019430184059196758}, "all": {"sets": 1000, "above": 789, "share": 0.789, "wilson95": [0.7626295061426136, 0.8131586274179753], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/breadth_GSE223922_control_values.npz", "sha256": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/breadth_GSE223922_control_values.npz", "sha256": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/breadth_GSE223922_control_values.npz", "sha256": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/breadth_GSE223922_control_values.npz", "sha256": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1", "sets_computed_again": 20, "largest_difference": 0.0}}}
+  GSE223922b detected_genes check: block 25/25, 44 s, 0.0 min left here
+  GSE223922b pcc_x_degree check: block 25/25, 45 s, 0.0 min left here
+  GSE223922b shannon_entropy check: block 25/25, 45 s, 0.0 min left here
+  GSE223922b log10_library_size check: block 25/25, 45 s, 0.0 min left here
+  GSE223922b detected_genes new sets: block 33/400, 62 s, 11.5 min left here
+  GSE223922b detected_genes new sets: block 73/400, 125 s, 9.3 min left here
+  GSE223922b detected_genes new sets: block 113/400, 187 s, 7.9 min left here
+  GSE223922b detected_genes new sets: block 153/400, 250 s, 6.7 min left here
+  GSE223922b detected_genes new sets: block 193/400, 313 s, 5.6 min left here
+  GSE223922b detected_genes new sets: block 233/400, 376 s, 4.5 min left here
+  GSE223922b detected_genes new sets: block 273/400, 439 s, 3.4 min left here
+  GSE223922b detected_genes new sets: block 313/400, 502 s, 2.3 min left here
+  GSE223922b detected_genes new sets: block 353/400, 565 s, 1.3 min left here
+  GSE223922b detected_genes new sets: block 393/400, 628 s, 0.2 min left here
+  GSE223922b detected_genes new sets: block 400/400, 629 s, 0.0 min left here
+  GSE223922b pcc_x_degree new sets: block 33/400, 63 s, 11.7 min left here
+  GSE223922b pcc_x_degree new sets: block 73/400, 128 s, 9.6 min left here
+  GSE223922b pcc_x_degree new sets: block 113/400, 192 s, 8.1 min left here
+  GSE223922b pcc_x_degree new sets: block 153/400, 259 s, 7.0 min left here
+  GSE223922b pcc_x_degree new sets: block 193/400, 322 s, 5.8 min left here
+  GSE223922b pcc_x_degree new sets: block 233/400, 387 s, 4.6 min left here
+  GSE223922b pcc_x_degree new sets: block 273/400, 451 s, 3.5 min left here
+  GSE223922b pcc_x_degree new sets: block 313/400, 515 s, 2.4 min left here
+  GSE223922b pcc_x_degree new sets: block 353/400, 580 s, 1.3 min left here
+  GSE223922b pcc_x_degree new sets: block 393/400, 648 s, 0.2 min left here
+  GSE223922b pcc_x_degree new sets: block 400/400, 649 s, 0.0 min left here
+  GSE223922b shannon_entropy new sets: block 33/400, 65 s, 12.0 min left here
+  GSE223922b shannon_entropy new sets: block 73/400, 129 s, 9.6 min left here
+  GSE223922b shannon_entropy new sets: block 113/400, 192 s, 8.1 min left here
+  GSE223922b shannon_entropy new sets: block 153/400, 256 s, 6.9 min left here
+  GSE223922b shannon_entropy new sets: block 193/400, 320 s, 5.7 min left here
+  GSE223922b shannon_entropy new sets: block 233/400, 384 s, 4.6 min left here
+  GSE223922b shannon_entropy new sets: block 273/400, 447 s, 3.5 min left here
+  GSE223922b shannon_entropy new sets: block 313/400, 511 s, 2.4 min left here
+  GSE223922b shannon_entropy new sets: block 353/400, 575 s, 1.3 min left here
+  GSE223922b shannon_entropy new sets: block 393/400, 639 s, 0.2 min left here
+  GSE223922b shannon_entropy new sets: block 400/400, 640 s, 0.0 min left here
+  GSE223922b log10_library_size new sets: block 33/400, 64 s, 11.9 min left here
+  GSE223922b log10_library_size new sets: block 73/400, 137 s, 10.3 min left here
+  GSE223922b log10_library_size new sets: block 105/400, 209 s, 9.8 min left here
+  GSE223922b log10_library_size new sets: block 137/400, 282 s, 9.0 min left here
+  GSE223922b log10_library_size new sets: block 169/400, 355 s, 8.1 min left here
+  GSE223922b log10_library_size new sets: block 201/400, 421 s, 6.9 min left here
+  GSE223922b log10_library_size new sets: block 225/400, 485 s, 6.3 min left here
+  GSE223922b log10_library_size new sets: block 257/400, 549 s, 5.1 min left here
+  GSE223922b log10_library_size new sets: block 289/400, 616 s, 3.9 min left here
+  GSE223922b log10_library_size new sets: block 321/400, 677 s, 2.8 min left here
+  GSE223922b log10_library_size new sets: block 353/400, 738 s, 1.6 min left here
+  GSE223922b log10_library_size new sets: block 385/400, 800 s, 0.5 min left here
+  GSE223922b log10_library_size new sets: block 400/400, 816 s, 0.0 min left here
+GSE223922b {"cells": 39279, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 50, "recomputed": {"share": 0.88, "0.025": -0.012086254028680165, "0.5": -0.001954485798762721, "0.975": 0.004588908734557598}, "november": {"share": 0.88, "0.025": -0.012086254028680165, "0.5": -0.001954485798762721, "0.975": 0.004588908734557598}, "agrees": true}, "new": {"sets": 800, "above": 675, "share": 0.84375, "wilson95": [0.8169532114023841, 0.8672613111546305], "reading": "above one half", "median_floor": -0.0033198787339670383}, "all": {"sets": 1000, "above": 852, "share": 0.852, "wilson95": [0.828644950507886, 0.8726610114759453], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 50, "recomputed": {"share": 0.48, "0.025": 0.0001145406525734181, "0.5": 0.017828827581755673, "0.975": 0.024973437523487796}, "november": {"share": 0.48, "0.025": 0.0001145406525734181, "0.5": 0.017828827581755673, "0.975": 0.024973437523487796}, "agrees": true}, "new": {"sets": 800, "above": 431, "share": 0.53875, "wilson95": [0.5041035710197964, 0.5730260660684487], "reading": "above one half", "median_floor": 0.015423136130598545}, "all": {"sets": 1000, "above": 548, "share": 0.548, "wilson95": [0.5170282249589023, 0.5786044062207112], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 50, "recomputed": {"share": 0.66, "0.025": -0.0007828807659617815, "0.5": 0.009147009481231337, "0.975": 0.01800573617619254}, "november": {"share": 0.66, "0.025": -0.0007828807659617815, "0.5": 0.009147009481231337, "0.975": 0.01800573617619254}, "agrees": true}, "new": {"sets": 800, "above": 554, "share": 0.6925, "wilson95": [0.6596664624144516, 0.7234936702174766], "reading": "above one half", "median_floor": 0.00819793703874441}, "all": {"sets": 1000, "above": 700, "share": 0.7, "wilson95": [0.6708761388477603, 0.7275931577339619], "reading": "above one half"}}, "log10_library_size": {"check": {"sets": 50, "recomputed": {"share": 0.76, "0.025": 0.003750238455978794, "0.5": 0.020571126246080165, "0.975": 0.03547666825677336}, "november": {"share": 0.76, "0.025": 0.003750238455978794, "0.5": 0.020571126246080165, "0.975": 0.03547666825677336}, "agrees": true}, "new": {"sets": 800, "above": 602, "share": 0.7525, "wilson95": [0.7214354724163495, 0.7811511950618938], "reading": "above one half", "median_floor": 0.019570476287506886}, "all": {"sets": 1000, "above": 764, "share": 0.764, "wilson95": [0.7367028472500525, 0.7892766242378211], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/breadth_GSE223922b_control_values.npz", "sha256": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/breadth_GSE223922b_control_values.npz", "sha256": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/breadth_GSE223922b_control_values.npz", "sha256": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/breadth_GSE223922b_control_values.npz", "sha256": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712", "sets_computed_again": 20, "largest_difference": 0.0}}}
+  GSE113074 detected_genes check: block 9/10, 86 s, 0.2 min left here
+  GSE113074 detected_genes check: block 10/10, 86 s, 0.0 min left here
+  GSE113074 pcc_x_degree check: block 9/10, 96 s, 0.2 min left here
+  GSE113074 pcc_x_degree check: block 10/10, 96 s, 0.0 min left here
+  GSE113074 shannon_entropy check: block 1/10, 61 s, 9.2 min left here
+  GSE113074 shannon_entropy check: block 10/10, 95 s, 0.0 min left here
+  GSE113074 log10_library_size check: block 9/10, 95 s, 0.2 min left here
+  GSE113074 log10_library_size check: block 10/10, 95 s, 0.0 min left here
+  GSE113074 detected_genes new sets: block 1/90, 65 s, 96.2 min left here
+  GSE113074 detected_genes new sets: block 9/90, 131 s, 19.6 min left here
+  GSE113074 detected_genes new sets: block 17/90, 196 s, 14.0 min left here
+  GSE113074 detected_genes new sets: block 25/90, 264 s, 11.4 min left here
+  GSE113074 detected_genes new sets: block 33/90, 328 s, 9.4 min left here
+  GSE113074 detected_genes new sets: block 41/90, 394 s, 7.8 min left here
+  GSE113074 detected_genes new sets: block 49/90, 459 s, 6.4 min left here
+  GSE113074 detected_genes new sets: block 62/90, 519 s, 3.9 min left here
+  GSE113074 detected_genes new sets: block 73/90, 634 s, 2.5 min left here
+  GSE113074 detected_genes new sets: block 81/90, 697 s, 1.3 min left here
+  GSE113074 detected_genes new sets: block 90/90, 732 s, 0.0 min left here
+  GSE113074 pcc_x_degree new sets: block 1/90, 62 s, 92.3 min left here
+  GSE113074 pcc_x_degree new sets: block 9/90, 129 s, 19.3 min left here
+  GSE113074 pcc_x_degree new sets: block 17/90, 196 s, 14.0 min left here
+  GSE113074 pcc_x_degree new sets: block 25/90, 265 s, 11.5 min left here
+  GSE113074 pcc_x_degree new sets: block 33/90, 333 s, 9.6 min left here
+  GSE113074 pcc_x_degree new sets: block 41/90, 404 s, 8.0 min left here
+  GSE113074 pcc_x_degree new sets: block 49/90, 468 s, 6.5 min left here
+  GSE113074 pcc_x_degree new sets: block 62/90, 528 s, 4.0 min left here
+  GSE113074 pcc_x_degree new sets: block 65/90, 591 s, 3.8 min left here
+  GSE113074 pcc_x_degree new sets: block 73/90, 655 s, 2.5 min left here
+  GSE113074 pcc_x_degree new sets: block 81/90, 716 s, 1.3 min left here
+  GSE113074 pcc_x_degree new sets: block 90/90, 751 s, 0.0 min left here
+  GSE113074 shannon_entropy new sets: block 9/90, 126 s, 18.9 min left here
+  GSE113074 shannon_entropy new sets: block 17/90, 206 s, 14.8 min left here
+  GSE113074 shannon_entropy new sets: block 25/90, 279 s, 12.1 min left here
+  GSE113074 shannon_entropy new sets: block 33/90, 345 s, 9.9 min left here
+  GSE113074 shannon_entropy new sets: block 41/90, 405 s, 8.1 min left here
+  GSE113074 shannon_entropy new sets: block 49/90, 466 s, 6.5 min left here
+  GSE113074 shannon_entropy new sets: block 57/90, 528 s, 5.1 min left here
+  GSE113074 shannon_entropy new sets: block 65/90, 593 s, 3.8 min left here
+  GSE113074 shannon_entropy new sets: block 73/90, 656 s, 2.5 min left here
+  GSE113074 shannon_entropy new sets: block 81/90, 718 s, 1.3 min left here
+  GSE113074 shannon_entropy new sets: block 90/90, 755 s, 0.0 min left here
+  GSE113074 log10_library_size new sets: block 1/90, 63 s, 92.7 min left here
+  GSE113074 log10_library_size new sets: block 9/90, 127 s, 19.1 min left here
+  GSE113074 log10_library_size new sets: block 17/90, 190 s, 13.6 min left here
+  GSE113074 log10_library_size new sets: block 33/90, 303 s, 8.7 min left here
+  GSE113074 log10_library_size new sets: block 49/90, 427 s, 6.0 min left here
+  GSE113074 log10_library_size new sets: block 57/90, 489 s, 4.7 min left here
+  GSE113074 log10_library_size new sets: block 73/90, 602 s, 2.3 min left here
+  GSE113074 log10_library_size new sets: block 89/90, 689 s, 0.1 min left here
+  GSE113074 log10_library_size new sets: block 90/90, 689 s, 0.0 min left here
+GSE113074 {"cells": 127607, "finished": true, "pooled_with_november": true, "by_primitive": {"detected_genes": {"check": {"sets": 20, "recomputed": {"share": 0.95, "0.025": -0.006608390269057144, "0.5": 0.00814832344308581, "0.975": 0.023075248036104397}, "november": {"share": 0.95, "0.025": -0.006608390269057144, "0.5": 0.00814832344308581, "0.975": 0.023075248036104397}, "agrees": true}, "new": {"sets": 180, "above": 176, "share": 0.9777777777777777, "wilson95": [0.9442636694888034, 0.991325076633246], "reading": "above one half", "median_floor": 0.005048991707090113}, "all": {"sets": 200, "above": 195, "share": 0.975, "wilson95": [0.9428216592483453, 0.9892752804161398], "reading": "above one half"}}, "pcc_x_degree": {"check": {"sets": 20, "recomputed": {"share": 0.75, "0.025": -0.0112430740023232, "0.5": -0.0037975314904027564, "0.975": 0.02031493972702864}, "november": {"share": 0.75, "0.025": -0.0112430740023232, "0.5": -0.0037975314904027564, "0.975": 0.02031493972702864}, "agrees": true}, "new": {"sets": 180, "above": 119, "share": 0.6611111111111111, "wilson95": [0.5892403967812732, 0.7262488315622085], "reading": "above one half", "median_floor": 0.0035616254249661032}, "all": {"sets": 200, "above": 134, "share": 0.67, "wilson95": [0.6021668471867698, 0.7314257417457829], "reading": "above one half"}}, "shannon_entropy": {"check": {"sets": 20, "recomputed": {"share": 0.85, "0.025": 0.004045089244510212, "0.5": 0.02213775448247165, "0.975": 0.031622564427343694}, "november": {"share": 0.85, "0.025": 0.004045089244510212, "0.5": 0.02213775448247165, "0.975": 0.031622564427343694}, "agrees": true}, "new": {"sets": 180, "above": 155, "share": 0.8611111111111112, "wilson95": [0.803008498976186, 0.9041225300695491], "reading": "above one half", "median_floor": 0.020220996322176936}, "all": {"sets": 200, "above": 172, "share": 0.86, "wilson95": [0.8051011908581415, 0.9013301739402051], "reading": "above one half"}}, "log10_library_size": {"check": {"sets": 20, "recomputed": {"share": 0.95, "0.025": -0.0166698925053829, "0.5": -0.0028228519486179528, "0.975": 0.014386602181068114}, "november": {"share": 0.95, "0.025": -0.0166698925053829, "0.5": -0.0028228519486179528, "0.975": 0.014386602181068114}, "agrees": true}, "new": {"sets": 180, "above": 162, "share": 0.9, "wilson95": [0.8474778523111289, 0.9358057490933775], "reading": "above one half", "median_floor": -0.0003799304486041543}, "all": {"sets": 200, "above": 181, "share": 0.905, "wilson95": [0.8563983879055893, 0.9383368974925508], "reading": "above one half"}}}, "conditional_skill_of_the_sets": {"detected_genes": {"file": "experiments/specificity/results/specificity_GSE113074_control_values.npz", "sha256": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555", "sets_computed_again": 20, "largest_difference": 0.0}, "pcc_x_degree": {"file": "experiments/specificity/results/specificity_GSE113074_control_values.npz", "sha256": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555", "sets_computed_again": 20, "largest_difference": 0.0}, "shannon_entropy": {"file": "experiments/specificity/results/specificity_GSE113074_control_values.npz", "sha256": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555", "sets_computed_again": 20, "largest_difference": 0.0}, "log10_library_size": {"file": "experiments/specificity/results/specificity_GSE113074_control_values.npz", "sha256": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555", "sets_computed_again": 20, "largest_difference": 0.0}}}
+{"id": "G1", "verdict": "held", "held_on": "15 of 15", "void": 0, "cells": {"GSE106474|detected_genes": {"verdict": "held", "share": 0.80625, "wilson95": [0.7774249146037627, 0.8321480236743048]}, "GSE106474|pcc_x_degree": {"verdict": "held", "share": 0.9675, "wilson95": [0.9528056544718122, 0.9777260962057276]}, "GSE106474|log10_library_size": {"verdict": "held", "share": 0.9075, "wilson95": [0.8854292599904071, 0.9256759558408173]}, "GSE169210|detected_genes": {"verdict": "held", "share": 0.91, "wilson95": [0.8881602940838061, 0.9279210273660149]}, "GSE169210|pcc_x_degree": {"verdict": "held", "share": 0.725, "wilson95": [0.6930387590058559, 0.7548107466678263]}, "GSE169210|log10_library_size": {"verdict": "held", "share": 0.82875, "wilson95": [0.8010886633822244, 0.8532692254632113]}, "GSE112294|detected_genes": {"verdict": "held", "share": 0.86125, "wilson95": [0.835564319629012, 0.8834829422581777]}, "GSE112294|pcc_x_degree": {"verdict": "held", "share": 0.78, "wilson95": [0.7499940643174583, 0.8073297649653463]}, "GSE112294|log10_library_size": {"verdict": "held", "share": 0.83625, "wilson95": [0.8090114423085465, 0.8602747633926787]}, "GSE223922|detected_genes": {"verdict": "held", "share": 0.915, "wilson95": [0.8936360976639138, 0.9323974350231001]}, "GSE223922|pcc_x_degree": {"verdict": "held", "share": 0.5425, "wilson95": [0.507856681797435, 0.5767371137187048]}, "GSE223922|log10_library_size": {"verdict": "held", "share": 0.7875, "wilson95": [0.7578134830639598, 0.8144386630746341]}, "GSE223922b|detected_genes": {"verdict": "held", "share": 0.84375, "wilson95": [0.8169532114023841, 0.8672613111546305]}, "GSE223922b|pcc_x_degree": {"verdict": "held", "share": 0.53875, "wilson95": [0.5041035710197964, 0.5730260660684487]}, "GSE223922b|log10_library_size": {"verdict": "held", "share": 0.7525, "wilson95": [0.7214354724163495, 0.7811511950618938]}}}
+{"id": "G2", "verdict": "held", "held_on": "4 of 4", "void": 0, "cells": {"GSE169210|shannon_entropy": {"verdict": "held", "share": 0.5375, "wilson95": [0.5028529681457246, 0.5717886161332224]}, "GSE112294|shannon_entropy": {"verdict": "held", "share": 0.64875, "wilson95": [0.6150318053271695, 0.6810464789793206]}, "GSE223922|shannon_entropy": {"verdict": "held", "share": 0.76625, "wilson95": [0.7356933630413959, 0.7942618853391281]}, "GSE223922b|shannon_entropy": {"verdict": "held", "share": 0.6925, "wilson95": [0.6596664624144516, 0.7234936702174766]}}}
+{"id": "G3", "verdict": "held", "held_on": "1 of 1", "void": 0, "cells": {"GSE106474|shannon_entropy": {"verdict": "held", "share": 0.49375, "wilson95": [0.45921784709518787, 0.5283418888583209]}}}
+{"id": "G4", "verdict": "held", "held_on": "4 of 4", "void": 0, "cells": {"GSE113074|detected_genes": {"verdict": "held", "share": 0.9777777777777777, "wilson95": [0.9442636694888034, 0.991325076633246]}, "GSE113074|pcc_x_degree": {"verdict": "held", "share": 0.6611111111111111, "wilson95": [0.5892403967812732, 0.7262488315622085]}, "GSE113074|shannon_entropy": {"verdict": "held", "share": 0.8611111111111112, "wilson95": [0.803008498976186, 0.9041225300695491]}, "GSE113074|log10_library_size": {"verdict": "held", "share": 0.9, "wilson95": [0.8474778523111289, 0.9358057490933775]}}}
+{"held": 4, "failed": 0, "void": 0}
+== 2026-12-19 13:49:49 exit 0

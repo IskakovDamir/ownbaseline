@@ -5107,7 +5107,7 @@
   ]
  },
  "mtcCommonMin": {
-  "value": "30",
+  "value": "29.5",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5121,7 +5121,7 @@
   ]
  },
  "mtcCommonMax": {
-  "value": "46",
+  "value": "45.5",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5195,6 +5195,182 @@
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "eqyLibSur": {
+  "value": "26",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLibSurLo": {
+  "value": "1.8",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLibSurHi": {
+  "value": "3.8",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLibSurb": {
+  "value": "8",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLibSurbLo": {
+  "value": "0.4",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLibSurbHi": {
+  "value": "1.6",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchF": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchFJoint": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchW": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchWJoint": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchX": {
+  "value": "881",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchXJoint": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchSur": {
+  "value": "997",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchSurJoint": {
+  "value": "737",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchSurb": {
+  "value": "998",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchSurbJoint": {
+  "value": "809",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchXSig": {
+  "value": "241",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyMatchBalance": {
+  "value": "5.3",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLooMin": {
+  "value": "0.005",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLooMax": {
+  "value": "0.084",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLooFailed": {
+  "value": "3",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
+  ]
+ },
+ "eqyLooSamples": {
+  "value": "28",
+  "files": [
+   "../../exploratory_2026_12/results/equal_depth_library_size.json",
+   "../../exploratory_2026_12/results/equal_depth_matched.json",
+   "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
   ]
  }
 }

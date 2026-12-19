@@ -71,9 +71,10 @@ def test_the_equal_depth_table_keeps_every_row_of_november():
 
 def test_numbers_of_the_unregistered_checks_keep_a_prefix_of_their_own():
     record = make_tex.registered("numbers", set())[1]
-    unregistered = {make_tex.SMOOTHING, make_tex.DRAWS}
-    assert all(bool(unregistered & set(r["files"])) == name.startswith("eqx") for name, r in record.items())
-    assert all(json.loads((SPECIFICITY / "results" / f).read_text())["registered"] is False for f in unregistered)
+    unregistered = {"eqx": {make_tex.SMOOTHING, make_tex.DRAWS}, "eqy": {make_tex.LIBRARY_REMOVED, make_tex.MATCHED_AT_DEPTH, make_tex.LEFT_OUT}}
+    for prefix, files in unregistered.items():
+        assert all(bool(files & set(r["files"])) == name.startswith(prefix) for name, r in record.items())
+        assert all(json.loads((SPECIFICITY / "results" / f).read_text())["registered"] is False for f in files)
     d = json.loads((SPECIFICITY / "results" / make_tex.SMOOTHING).read_text())
     # The text says "at the boundary" by hand. These are the rows it has to say it of, and what they show.
     rows = {(depth, family, k): r for depth in ("at_1000_counts", "at_raw_depth") for family in ("averaged_sets", "formula_on_sets")
@@ -164,7 +165,25 @@ def test_a_number_of_the_two_plans_sits_where_its_name_says():
     assert record["eqdXLostPct"] == "29.7" and 1 - d["GSE113074"]["thinned"]["cells"] / 127607 == make_tex.lost(d["GSE113074"]["raw"]["cells_kept_per_stage"].values())
     assert record["mtcSurCtNotBelow"] == str(m["GSE223922"]["rows"]["CytoTRACE"]["gene_count"]["at_or_above_the_score"]) == "105"
     assert record["mtcSurSigJointNotBelow"] == "1,000" and record["mtcXSigJointMed"] == "$-$0.041"
-    assert (record["mtcCommonMin"], record["mtcCommonMax"]) == ("30", "46")          # 59 and 91 of 200 genes: 29.5 and 45.5 percent
+    assert (record["mtcCommonMin"], record["mtcCommonMax"]) == ("29.5", "45.5")          # 59 and 91 of 200 genes
+
+
+def test_a_number_of_the_checks_on_equal_depth_sits_where_its_name_says():
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items() if k.startswith("eqy")}
+    library, matched, left = (plan(f)["data_sets"] for f in (make_tex.LIBRARY_REMOVED, make_tex.MATCHED_AT_DEPTH, make_tex.LEFT_OUT))
+    assert len(record) == 22
+    for tag, g in (("Sur", "GSE223922"), ("Surb", "GSE223922b")):
+        n = library[g]["gene_count_and_library_size"]["at_or_above_the_score"]
+        assert [record[f"eqyLib{tag}{end}"] for end in ("", "Lo", "Hi")] == [str(n), *(f"{100 * v:.1f}" for v in make_tex.wilson(n, 1000))]
+    for g, tag in make_tex.TAGS.items():
+        for end, cond in (("", "gene_count"), ("Joint", "joint")):
+            assert record.get(f"eqyMatch{tag}{end}") == (None if tag == "Mou" else str(matched[g]["rows"]["CytoTRACE"][cond]["at_or_above_the_score"]))
+    assert record["eqyMatchXSig"] == str(matched["GSE113074"]["rows"]["signature"]["gene_count"]["at_or_above_the_score"])
+    assert all(x["balance"]["adequate"] for x in matched.values()) and float(record["eqyMatchBalance"]) <= 10
+    out = left["GSE106474"]["without_sample"]
+    assert record["eqyLooSamples"] == str(len(out)) == str(left["GSE106474"]["all_samples"]["samples"])
+    assert record["eqyLooFailed"] == str(sum(t["p_two_sided"] >= 0.05 for t in out.values()))                    # no sign turns: only p decides
+    assert [record["eqyLooMin"], record["eqyLooMax"]] == [f"{v:.3f}" for v in (min(t["p_two_sided"] for t in out.values()), max(t["p_two_sided"] for t in out.values()))]
 
 
 def test_the_new_tables_have_every_row_and_no_ragged_line():

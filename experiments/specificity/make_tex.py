@@ -1370,8 +1370,7 @@ def sets_matched_to_the_signature():
     yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.1f}"
     for end, pick in (("Min", min), ("Max", max)):
         yield f"mtcShare{end}", lambda d, m: pc(pick(x["above_floor"]["share"] for x in d["data_sets"].values()))
-        # 59 and 91 of 200 genes, stored in single precision: 29.4999987 percent is 29.5 and rounds up
-        yield f"mtcCommon{end}", lambda d, m: f"{round(100 * pick(b['median_share_of_genes_two_sets_have_in_common'] for b in balance(m)), 4):.0f}"
+        yield f"mtcCommon{end}", lambda d, m: pc(pick(b["median_share_of_genes_two_sets_have_in_common"] for b in balance(m)))      # 59 and 91 of 200 genes
     sets = lambda d, row: one(v["controls"] for x in d["data_sets"].values() for v in x["rows"][row].values())  # noqa: E731
     yield "mtcSets", lambda d, m: f"{sets(d, 'signature'):,}"
     yield "mtcPipelineSets", lambda d, m: str(sets(d, "CytoTRACE"))
@@ -1407,6 +1406,34 @@ def matched_sets(d, *november):
 @results(MATCHED, *NOVEMBER, into="tables")
 def matched_control_table():
     yield "mtctable", matched_sets
+
+
+LIBRARY_REMOVED, MATCHED_AT_DEPTH, LEFT_OUT = (f"../../exploratory_2026_12/results/equal_depth_{s}.json" for s in ("library_size", "matched", "leave_one_out"))
+
+
+@results(LIBRARY_REMOVED, MATCHED_AT_DEPTH, LEFT_OUT)
+def checks_of_equal_depth_controls():
+    """eqy: not registered, made after the result of equal_depth_controls was known, and to be named so in the text. Lib: random sets at or above
+    CytoTRACE at raw depth with gene count and library size removed, Lo and Hi their Wilson interval in percent. Match: sets matched at 1,000 counts
+    to CytoTRACE's signature that reach CytoTRACE on gene count, after Joint on three primitives, after Sig the signature in its place. Loo: the
+    trend over the samples of GSE106474 with one of them left out, p and the number of samples without which it is not supported."""
+    for tag in ("Sur", "Surb"):
+        row = lambda b: b["data_sets"][{"Sur": "GSE223922", "Surb": "GSE223922b"}[tag]]["gene_count_and_library_size"]  # noqa: E731
+        yield f"eqyLib{tag}", lambda b, m, o: str(row(b)["at_or_above_the_score"])
+        yield f"eqyLib{tag}Lo", lambda b, m, o: pc(row(b)["wilson95"][0])
+        yield f"eqyLib{tag}Hi", lambda b, m, o: pc(row(b)["wilson95"][1])
+    reach = lambda m, g, score, cond: f"{m['data_sets'][g]['rows'][score][cond]['at_or_above_the_score']:,}"  # noqa: E731
+    for g, tag in TAGS.items():
+        if tag != "Mou":
+            yield f"eqyMatch{tag}", lambda b, m, o: reach(m, g, "CytoTRACE", "gene_count")
+            yield f"eqyMatch{tag}Joint", lambda b, m, o: reach(m, g, "CytoTRACE", "joint")
+    yield "eqyMatchXSig", lambda b, m, o: reach(m, "GSE113074", "signature", "gene_count")
+    yield "eqyMatchBalance", lambda b, m, o: f"{max(abs(x['balance'][k]['difference_percent']) for x in m['data_sets'].values() for k in ('detection_rate', 'mean_expression')):.1f}"
+    left = lambda o: o["data_sets"]["GSE106474"]["without_sample"].values()  # noqa: E731
+    yield "eqyLooMin", lambda b, m, o: f"{min(t['p_two_sided'] for t in left(o)):.3f}"
+    yield "eqyLooMax", lambda b, m, o: f"{max(t['p_two_sided'] for t in left(o)):.3f}"
+    yield "eqyLooFailed", lambda b, m, o: str(sum(not t["supported"] for t in left(o)))
+    yield "eqyLooSamples", lambda b, m, o: str(len(left(o)))
 
 
 def main():

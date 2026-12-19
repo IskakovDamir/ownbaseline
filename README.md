@@ -12,7 +12,7 @@
 <br>
   <a href="https://iskakov.dev/papers/ownbaseline.pdf"><img src="https://img.shields.io/badge/paper-PDF%2C%2045%20pages-A855F7?logo=adobeacrobatreader&logoColor=white" alt="the paper, PDF, 45 pages"></a>
   <a href="https://colab.research.google.com/github/IskakovDamir/ownbaseline/blob/main/notebooks/quickstart.ipynb"><img src="https://img.shields.io/badge/open%20in-Colab-F9AB00?logo=googlecolab&logoColor=F9AB00" alt="Open in Colab"></a>
-  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-7%20plans-C7F23C" alt="preregistered: 7 plans"></a>
+  <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/experiments/specificity/PREREG.md"><img src="https://img.shields.io/badge/preregistered-14%20plans-C7F23C" alt="preregistered: 14 plans"></a>
   <a href="#reproduction"><img src="https://img.shields.io/badge/reproduce.py-self--test%20in%20CI-C7F23C" alt="reproduce.py self-test runs in CI"></a>
   <a href="https://github.com/IskakovDamir/ownbaseline/blob/main/data/README.md"><img src="https://img.shields.io/badge/data-public%20GEO-blue" alt="data: public GEO accessions"></a>
   <a href="#known-defects"><img src="https://img.shields.io/badge/known%20defects-recorded%2C%20not%20patched-orange" alt="known defects: recorded, not patched"></a>

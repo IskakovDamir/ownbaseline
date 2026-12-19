@@ -270,3 +270,10 @@ def test_cytotrace_is_not_the_only_score_above_the_random_sets_once_gene_count_i
     for g in zebrafish:
         november = plan(dict(zip(make_tex.ROW_ORDER, make_tex.NOVEMBER))[g])["controls"]["a1_g200"]["detected_genes"]["conditional_skill"]
         assert units[g]["by_primitive"]["detected_genes"]["scores"]["MCE"]["conditional_skill"] > november["quantiles"]["0.975"], g
+
+
+def test_the_december_total_is_the_sum_of_its_plans():
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    for o in ("Held", "Failed"):
+        assert int(record[f"decPred{o}"]) == sum(int(v) for k, v in record.items() if re.fullmatch(rf"(unit|eqs|eqd|mtc|ctt|flr)Pred{o}", k))
+    assert int(record["decPredAll"]) == int(record["decPredHeld"]) + int(record["decPredFailed"])

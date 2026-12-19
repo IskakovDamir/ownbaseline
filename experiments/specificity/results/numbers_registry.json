@@ -5539,5 +5539,35 @@
   "files": [
    "../../cytotrace2_staged/results/cytotrace2_staged.json"
   ]
+ },
+ "decPredAll": {
+  "value": "26",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json",
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json",
+   "../../matched_controls/results/matched_controls.json",
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "decPredHeld": {
+  "value": "16",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json",
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json",
+   "../../matched_controls/results/matched_controls.json",
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "decPredFailed": {
+  "value": "10",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json",
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json",
+   "../../matched_controls/results/matched_controls.json",
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
  }
 }

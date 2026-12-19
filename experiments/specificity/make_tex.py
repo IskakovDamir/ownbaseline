@@ -1486,6 +1486,18 @@ def trained_score_table():
     yield "ctttable", trained_score_rows
 
 
+PLANS_OF_DECEMBER = (UNIT_LEVEL, EQUAL_DEPTH, CONTROLS_AT_DEPTH, MATCHED, TRAINED)          # those of 19 December 2026 that have run
+
+
+@results(*PLANS_OF_DECEMBER)
+def predictions_of_december():
+    """decPred: the predictions of all plans of 19 December together. The table of outcomes counts them plan by plan."""
+    outcomes = lambda *plans: [o for d in plans for o in prediction_outcomes(d).values()]  # noqa: E731
+    yield "decPredAll", lambda *d: str(len(outcomes(*d)))
+    yield "decPredHeld", lambda *d: str(outcomes(*d).count(True))
+    yield "decPredFailed", lambda *d: str(outcomes(*d).count(False))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)

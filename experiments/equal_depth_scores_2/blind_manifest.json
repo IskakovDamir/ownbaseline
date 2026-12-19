@@ -1,0 +1,186 @@
+{
+ "plan": "equal_depth_scores_2",
+ "code": "f37aac112652",
+ "locked": {
+  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+  "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392",
+  "head": "f8383780fc2200ed0dbe7ba15b1c892cc6973bf2"
+ },
+ "plan_and_code": {
+  "experiments/equal_depth_scores_2/PREREG_equal_depth_scores_2.md": "6dd9eee4cb3095a6331ec42e2b23de9aefc469a2ef43f7f342e2a7ef498fe3bb",
+  "experiments/PREREG_common_rules_2026_12.md": "4354ed0752e8c60686c2df8e7a3e79b33d6ae1ec57d22ed2eba83835bc5afc3f",
+  "experiments/equal_depth_scores_2/equal_depth_scores_2.py": "ed92b1fb11b625e98f23895bbbc357a22853e49d03d9e5fd7ebcf0d3ef6a7079",
+  "experiments/sprint12_common.py": "04096749bdfc0e72f380323366d310e6ce5f573447fc90a27ffcfaf1c03e9ff5",
+  "experiments/equal_depth_controls/PREREG_equal_depth_controls.md": "7abb990c12414a765c4872ee7ce03e140edcd6f746dec19ce3b6349ab905279b",
+  "experiments/w5_new_rows/prepare_inputs.py": "1a448c7061ede753728cec3905ff68b3282594f8897e5589685175f8cdd42a0a",
+  "experiments/w5_new_rows/w5_io.R": "1102879c64b4f3b6fa6156bc29311e2c3c22efd7890ea96a184df8e157bfaaf4",
+  "experiments/w5_new_rows/score_stemfinder.R": "d5bf640000d4c7d508cfa243f65f936d2404a148b14825ccc2eb7fb58c7aa9e2"
+ },
+ "files": {
+  "GSE106474_origins.npz": {
+   "path": "data/scratch/sprint12/equal_depth_scores_2/GSE106474_origins.npz",
+   "sha256": "93307d5774a6f046e77173b50fe4c83e81837727e5c1686617b47c0cb4dac0d2",
+   "shapes": {
+    "code": [],
+    "raw": [
+     39505
+    ],
+    "keep": [
+     39315
+    ],
+    "score": [
+     39315
+    ],
+    "checks": []
+   }
+  },
+  "GSE106474_stemfinder_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_scores_2/GSE106474_stemfinder_raw.npz",
+   "sha256": "f3710e4a109ac20ce9fd8abadcecc27072e35580499f571c4d1b557427aa7b1f",
+   "shapes": {
+    "code": [],
+    "raw": [
+     39505
+    ],
+    "checks": []
+   }
+  },
+  "GSE106474_stemfinder.npz": {
+   "path": "data/scratch/sprint12/equal_depth_scores_2/GSE106474_stemfinder.npz",
+   "sha256": "37b40506495e25b0186e1ab4d6e0cc17f24a6e4cb26784befc0ec5fac56120b2",
+   "shapes": {
+    "code": [],
+    "raw": [
+     39505
+    ],
+    "keep": [
+     39315
+    ],
+    "score": [
+     39315
+    ],
+    "primitive": [
+     39315
+    ],
+    "checks": []
+   }
+  },
+  "GSE113074_origins.npz": {
+   "path": "data/scratch/sprint12/equal_depth_scores_2/GSE113074_origins.npz",
+   "sha256": "4146861a41dbe6619c40e4a8d088c94df5432eeacc245f170e9fb198a2725971",
+   "shapes": {
+    "code": [],
+    "raw": [
+     127607
+    ],
+    "keep": [
+     89755
+    ],
+    "score": [
+     89755
+    ],
+    "checks": []
+   }
+  }
+ },
+ "reads": {
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139"
+ },
+ "blind_inputs": {
+  "data/deposit/ownbaseline-data-v1/scores/GSE106474_scores.csv.gz": "257c3456ae5ae28aa9228b27d665b2fed1828ba151b450ae69b137906de32a2b",
+  "data/deposit/ownbaseline-data-v1/scores/GSE113074_audit_scores.csv.gz": "3f8e3541fb001187d5e55371b4ef80b5068d0880d2368280d74c329a50619751",
+  "data/runs/w5_new_rows/src/stemfinder/R/gene_set_score.R": "20b29c8c4bd9d5ebfe87cc83630b0d8ba5f59051d41ca64d9066c64916b3dbe5",
+  "data/runs/w5_new_rows/src/stemfinder/R/run_stemFinder.R": "2c608c0d6bc8ea748483fc4240c956cdbf13d831ce57339ea719ce1d0d207b81",
+  "data/runs/w5_new_rows/src/stemfinder/data/g2m_genes_human.rda": "77dbbc6323f2f557f3bd7a54f217aebf0d26ca77e1d9cd93c4bb27711abc31e4",
+  "data/runs/w5_new_rows/src/stemfinder/data/s_genes_human.rda": "8117002e174255c93bae3126e0b77b7fc8a40c95dd57382e3f184ed168c3522a",
+  "data/scratch/specificity/GSE106474_counts_csr.npz": "e3e10ca00d69ebe33f0eca4da89cea5597f9e7148bcff89543bdbb3607361315",
+  "data/scratch/specificity/GSE106474_thinned.npz": "bc4df0d76ffd9744134b1b276cca4cd8336a04e11a0010dbb6e4e68e63be7575",
+  "data/scratch/specificity/GSE113074_counts_csr.npz": "661063e5687802c201d73fc094b7fc5d137c829387cac17fb9c1bbd3ffaf5812",
+  "data/scratch/specificity/GSE113074_thinned.npz": "7b4b31a5c112b4806d1c2632420cae5c62c150f38e8ed898616f1a39cb9a0968",
+  "data/scratch/sprint12/origins/differentiation_edges.rda": "7e03fc9c61b08a2446915684622bda4533c92e356d57c7120ed6a829b268cfe5"
+ },
+ "not_recorded_in_november": [
+  "data/runs/w5_new_rows/src/stemfinder/R/gene_set_score.R",
+  "data/runs/w5_new_rows/src/stemfinder/R/run_stemFinder.R",
+  "data/runs/w5_new_rows/src/stemfinder/data/g2m_genes_human.rda",
+  "data/runs/w5_new_rows/src/stemfinder/data/s_genes_human.rda",
+  "data/scratch/specificity/GSE106474_counts_csr.npz",
+  "data/scratch/specificity/GSE113074_counts_csr.npz",
+  "data/scratch/sprint12/origins/differentiation_edges.rda"
+ ],
+ "checks": {
+  "GSE106474_origins": {
+   "void": null,
+   "fidelity": {
+    "cells": 39505,
+    "registered_minimum": 0.999,
+    "spearman_vs_deposit": 0.9999999999980534,
+    "reached": true,
+    "max_abs_diff": 5.551115123125783e-16
+   },
+   "network_genes": 1844,
+   "network_edges": 31885
+  },
+  "GSE106474_stemfinder_raw": {
+   "fidelity": {
+    "cells": 39505,
+    "registered_minimum": 0.99,
+    "spearman_vs_deposit": 1.0,
+    "reached": true,
+    "max_abs_diff": 0.0
+   },
+   "run": {
+    "seconds": "1027.5",
+    "n_cells": "39505",
+    "n_genes_after_gene_steps": "20576",
+    "n_markers": "82",
+    "n_markers_unique": "81",
+    "n_markers_listed": "98",
+    "n_variable_features_used_for_pca": "2487",
+    "pcs": "7",
+    "k": "199",
+    "seurat": "5.6.0",
+    "seuratobject": "5.4.0",
+    "r": "R version 4.6.1 (2026-06-24)"
+   }
+  },
+  "GSE106474_stemfinder": {
+   "void": null,
+   "fidelity": {
+    "cells": 39505,
+    "registered_minimum": 0.99,
+    "spearman_vs_deposit": 1.0,
+    "reached": true,
+    "max_abs_diff": 0.0
+   },
+   "run": {
+    "seconds": "1008.4",
+    "n_cells": "39315",
+    "n_genes_after_gene_steps": "17272",
+    "n_markers": "82",
+    "n_markers_unique": "81",
+    "n_markers_listed": "98",
+    "n_variable_features_used_for_pca": "2488",
+    "pcs": "10",
+    "k": "198",
+    "seurat": "5.6.0",
+    "seuratobject": "5.4.0",
+    "r": "R version 4.6.1 (2026-06-24)"
+   }
+  },
+  "GSE113074_origins": {
+   "void": null,
+   "fidelity": {
+    "cells": 127607,
+    "registered_minimum": 0.999,
+    "spearman_vs_deposit": 0.9999999999952182,
+    "reached": true,
+    "max_abs_diff": 7.771561172376096e-16
+   },
+   "network_genes": 2230,
+   "network_edges": 53122
+  }
+ },
+ "seconds": 2147.7
+}

@@ -4,15 +4,15 @@ make_fig_failure.py: the failure case of section 1, as one full-width figure.
 
     python3 figures/make_fig_failure.py
 
-Writes figures/fig1_failure.pdf (\\begin{figure*}, 6.50 in), plus
-figures/fig1_failure_values.json and figures/fig1_failure_caption.txt.
+Writes figures/fig1_failure.pdf (\\begin{figure*}, 6.50 in, printed at scale 1),
+plus figures/fig1_failure_values.json and figures/fig1_failure_caption.txt.
 
-(a) Simulation. Depth d (the primitive) and a biological position b are
-    independent standard normals; the developmental ordinal is the
-    equal-occupancy 12-level binning of z = 0.6 d + 0.8 b, so depth tracks the
-    ordering, which is the case where a depth-restating score looks validated.
-    Score A restates depth: A = d + 0.3 e_A. Score B carries ordering beyond
-    depth: B = d + 0.5 b + s e_B, with the noise s chosen by bisection so that
+(a) Simulation. The number of detected genes d (the primitive) and a biological
+    position b are independent standard normals; the developmental ordinal is the
+    equal-occupancy 12-level binning of z = 0.6 d + 0.8 b, so d tracks the
+    ordering, which is the case where a score that restates d looks validated.
+    Score A restates d: A = d + 0.3 e_A. Score B carries ordering beyond
+    d: B = d + 0.5 b + s e_B, with the noise s chosen by bisection so that
     B's marginal Kendall tau_b with the ordinal equals A's. n = 3,000, the
     seed is fixed before anything is drawn. Every statistic is the paper's
     estimator: marginal tau_b, Spearman rho of score and primitive, and
@@ -37,6 +37,7 @@ import json
 import sys
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
 
@@ -48,6 +49,8 @@ from own_baseline.conditional_skill import _unit, align  # noqa: E402
 from own_baseline import floors as F  # noqa: E402
 import make_paper_a_figures as MPA  # noqa: E402
 
+matplotlib.rcParams["pdf.fonttype"] = 42     # embed TrueType, not Type 3, for arXiv
+matplotlib.rcParams["ps.fonttype"] = 42
 TEXT_W_IN = MPA.TEXT_W_IN
 SEED = 20261012          # fixed before drawing: the date the figure was added
 N, LEVELS = 3000, 12
@@ -149,7 +152,7 @@ def draw_toy(ax, pair, labels, prim_tau, pt):
     ax.spines[["top", "right"]].set_visible(False)
     ax.set_xlim(-0.55, 2.55)
     ax.set_ylim(-0.1, 1.08)
-    ax.set_ylabel(r"$\tau_b$ or $\rho$", fontsize=pt, labelpad=2)
+    ax.set_ylabel(r"$\tau_b$ or $\rho$", fontsize=9.4, labelpad=1)     # its subscript prints at 6.6pt
 
 
 def draw_tissue(ax, p, pt):
@@ -159,7 +162,7 @@ def draw_tissue(ax, p, pt):
     ax.bar([0, 1], vals, 0.52, color=["#5f5f5f", "#c8c8c8"], edgecolor="#555", lw=0.5, zorder=3)
     for x, v in zip((0, 1), vals):
         ax.text(x, v + 0.02 * ymax, f"{v:,.0f}", ha="center", va="bottom", fontsize=pt, color="#333")
-    lift = 0.17 * ymax
+    lift = 0.215 * ymax                 # clear of the number above the taller bar
     ax.annotate("", xy=(1, vals[1] + lift), xytext=(0, vals[0] + lift),
                 arrowprops=dict(arrowstyle="->", color=col, lw=1.0))
     ax.text(0.5, 0.97, f"AUROC {p['auroc_gene_count_top_vs_bottom']:.3f}",
@@ -176,21 +179,20 @@ def draw_tissue(ax, p, pt):
 
 
 def main():
-    import matplotlib
     matplotlib.use("Agg")
     import matplotlib.patches as mp
     import matplotlib.pyplot as plt
 
     t, tis = toy(), tissue()
     pt = 7.0
-    W, H = TEXT_W_IN, 2.15
+    W, H = TEXT_W_IN, 2.28
     fig = plt.figure(figsize=(W, H))
     bottom, height = 0.56 / H, 1.29 / H
     ax_a = fig.add_axes([0.42 / W, bottom, 2.85 / W, height])
     ax_b = fig.add_axes([3.86 / W, bottom, 1.05 / W, height])
     ax_c = fig.add_axes([5.42 / W, bottom, 1.05 / W, height])
     draw_toy(ax_a, [t["A"], t["B"]], ["A", "B"], t["primitive_marginal_taub"], pt)
-    ax_a.set_title("(a) simulated: A restates depth, B adds to it", fontsize=pt + 0.5,
+    ax_a.set_title("(a) simulated cells: A restates the number of\ndetected genes, B adds to it", fontsize=pt + 0.5,
                    loc="left", pad=3)
     for ax, p, letter in ((ax_b, tis[0], "b"), (ax_c, tis[1], "c")):
         draw_tissue(ax, p, pt)
@@ -200,10 +202,10 @@ def main():
                mp.Patch(facecolor=FAILS, edgecolor="#333", lw=0.4, label="does not clear"),
                plt.Line2D([0], [0], color=FLOORC, lw=1.3, ls=(0, (2.0, 1.2)),
                           label="its own null floor"),
-               plt.Line2D([0], [0], color="#111", lw=0.9, label="95% bootstrap CI"),
-               plt.Line2D([0], [0], color=PRIMC, lw=1.6, label=r"depth's own $\tau_b$")]
+               plt.Line2D([0], [0], color="#111", lw=0.9, label="95% bootstrap interval"),
+               plt.Line2D([0], [0], color=PRIMC, lw=1.6, label="the primitive itself")]
     fig.legend(handles=handles, fontsize=pt, loc="lower left", ncol=5, frameon=False,
-               bbox_to_anchor=(0.0, -0.01), handlelength=1.5, columnspacing=1.2,
+               bbox_to_anchor=(0.0, -0.01), handlelength=1.5, columnspacing=0.95,
                handletextpad=0.4)
     out = HERE / "fig1_failure.pdf"
     fig.savefig(out)
@@ -213,9 +215,9 @@ def main():
     (HERE / "fig1_failure_values.json").write_text(json.dumps(vals, indent=2) + "\n")
     A, B = t["A"], t["B"]
     hb, ic = tis
-    cap = (f"(a) Simulated cells (n = {t['n']:,}) whose 12-level ordinal follows depth and an "
-           f"independent position: A restates depth, B adds to it, both at tau_b "
-           f"{A['marginal_taub']:+.3f} with the ordinal. Beyond depth A keeps "
+    cap = (f"(a) Simulated cells (n = {t['n']:,}) whose 12-level ordinal follows the number of "
+           f"detected genes and an independent position: A restates that number, B adds to it, both at tau_b "
+           f"{A['marginal_taub']:+.3f} with the ordinal. Beyond it A keeps "
            f"{A['conditional_taub']:+.3f} against a floor of {A['floor']:.4f} and B "
            f"{B['conditional_taub']:+.3f} against {B['floor']:.4f}. (b) {hb['hi']} "
            f"{hb['hi_genes']:,.1f} against {hb['lo']} {hb['lo_genes']:,.1f} median detected genes, "

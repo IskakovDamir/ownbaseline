@@ -1,0 +1,376 @@
+{
+ "plan": "cytotrace2_staged",
+ "code": "a71b76b2203e",
+ "locked": {
+  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+  "locked_at_commit": "5969b2e24afdf1b43bf1ea7c2f28752465ea5069",
+  "head": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+ },
+ "plan_and_code": {
+  "experiments/cytotrace2_staged/PREREG_cytotrace2_staged.md": "0ad20bf5084eed73366d8d33167d3f9155ea5ec6b59520a499ea357e8b658159",
+  "experiments/PREREG_common_rules_2026_12.md": "4354ed0752e8c60686c2df8e7a3e79b33d6ae1ec57d22ed2eba83835bc5afc3f",
+  "experiments/cytotrace2_staged/cytotrace2_staged.py": "16ca70c4e2337adb321eaed98ac64db47c9cf6cc6db8038871d674648dfe3aee",
+  "experiments/sprint12_common.py": "04096749bdfc0e72f380323366d310e6ce5f573447fc90a27ffcfaf1c03e9ff5",
+  "experiments/cytotrace2_staged/score_chunk.py": "2d86d29a9bf6f9a5315d1f00c169e9fe9c7f279b0066bf5e3d3bf590f435d978",
+  "experiments/cytotrace2_staged/models.sha256": "f2bfa0f909f4aa887d7f862263d0796fee2f1d8a955d0b60cd72d3f962e8828a",
+  "experiments/cytotrace2_staged/requirements-ct2.txt": "033818005c8269ec7c077fb2b90ec6623537a43a4ca3aa977f40807633de8424"
+ },
+ "files": {
+  "GSE169210_scores.npz": {
+   "path": "data/scratch/sprint12/cytotrace2_staged/GSE169210_scores.npz",
+   "sha256": "2ca9609b9768b0f13e093c7c75e214d6b3d7dd5b3ce4c570f05c935ad926bf05",
+   "shapes": {
+    "code": [],
+    "score": [
+     33700
+    ],
+    "pre_knn": [
+     33700
+    ],
+    "detected_genes": [
+     33700
+    ],
+    "facts": []
+   }
+  },
+  "GSE106474_scores.npz": {
+   "path": "data/scratch/sprint12/cytotrace2_staged/GSE106474_scores.npz",
+   "sha256": "eecc27a71f07e6328909c0ac71274826ac9c9a9fd0033232621c6bf0d4b172de",
+   "shapes": {
+    "code": [],
+    "score": [
+     39505
+    ],
+    "pre_knn": [
+     39505
+    ],
+    "detected_genes": [
+     39505
+    ],
+    "facts": []
+   }
+  },
+  "GSE112294_scores.npz": {
+   "path": "data/scratch/sprint12/cytotrace2_staged/GSE112294_scores.npz",
+   "sha256": "7682f99b84d18ddf130983dbc41e7541976e1070e37975bcea4754a2e82cf85c",
+   "shapes": {
+    "code": [],
+    "score": [
+     36749
+    ],
+    "pre_knn": [
+     36749
+    ],
+    "detected_genes": [
+     36749
+    ],
+    "facts": []
+   }
+  },
+  "GSE223922_scores.npz": {
+   "path": "data/scratch/sprint12/cytotrace2_staged/GSE223922_scores.npz",
+   "sha256": "3917fe616eb07bf44368bc083acc87d8de578d6270f405770681b0836bf44709",
+   "shapes": {
+    "code": [],
+    "score": [
+     40108
+    ],
+    "pre_knn": [
+     40108
+    ],
+    "detected_genes": [
+     40108
+    ],
+    "facts": []
+   }
+  },
+  "GSE113074_scores.npz": {
+   "path": "data/scratch/sprint12/cytotrace2_staged/GSE113074_scores.npz",
+   "sha256": "1eecaf6d038c89fd20cc86b4e7c41b60afbb95ba71965bdd19010a105b3c4365",
+   "shapes": {
+    "code": [],
+    "score": [
+     127607
+    ],
+    "pre_knn": [
+     127607
+    ],
+    "detected_genes": [
+     127607
+    ],
+    "facts": []
+   }
+  }
+ },
+ "reads": {
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
+  "data/runs/breadth/GSE169210/blind/signatures.npz": "10284a9b6a1cce95b20311e530bab1447f786aca1f4713bf77db645681fd18f4",
+  "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/primitives.npz": "d41b1461a5a75324f46e92295d124081d4172c4f43bfe30450eff897af9369ab",
+  "data/runs/breadth/GSE223922/blind/signatures.npz": "93d523e53bb4a2ad37be2a47e1cbc1542c8ae13479dcce31fc9c49ed70f7909c",
+  "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec",
+  "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
+  "data/scratch/specificity/GSE112294_signatures.npz": "e73c5defdefb0d890a3fc1586a0f4330c1add859eaed48f552e749337841ec84",
+  "data/scratch/specificity/GSE113074_signatures.npz": "a401b7b9bee95d25e7d293717e7f7bc5e778641d0b3a0017ed113da5d7b2ff69",
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555"
+ },
+ "blind_inputs": {
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz": "e9d478777f4d03dc46bec089c7097def8248f5b1f877df3b2121dce891552a16",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz": "04284c68b01b8924429fbcb6c7d531572883c509289a39413aed83722f3e7276",
+  "data/scratch/specificity/GSE106474_counts_csr.npz": "e3e10ca00d69ebe33f0eca4da89cea5597f9e7148bcff89543bdbb3607361315",
+  "data/scratch/specificity/GSE112294_counts_csr.npz": "e4d7a533776a3aaaac34dcd30b677c02185177f2aeb67913c1aa7b0ba5499d46",
+  "data/scratch/specificity/GSE113074_counts_csr.npz": "661063e5687802c201d73fc094b7fc5d137c829387cac17fb9c1bbd3ffaf5812"
+ },
+ "not_recorded_in_november": [
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz",
+  "data/scratch/specificity/GSE106474_counts_csr.npz",
+  "data/scratch/specificity/GSE112294_counts_csr.npz",
+  "data/scratch/specificity/GSE113074_counts_csr.npz"
+ ],
+ "checks": {
+  "GSE169210": {
+   "species": "mouse",
+   "matched_genes": 13275,
+   "settings": {
+    "seed": 14,
+    "batch_size": 10000,
+    "smooth_batch_size": 1000
+   },
+   "versions": {
+    "cytotrace2-py": "1.1.0.4",
+    "torch": "2.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0"
+   },
+   "symbols_dropped": 0,
+   "share_of_model_genes": 0.9302081143577885,
+   "below_9000": false,
+   "share_of_counts_reaching_the_model": 0.8082303651112932,
+   "chunks": [
+    4815,
+    4815,
+    4814,
+    4814,
+    4814,
+    4814,
+    4814
+   ],
+   "tool_seconds": 420.1,
+   "peak_gb": 5.15,
+   "warnings": [
+    "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+   ],
+   "finished": "2026-12-19T07:55:18+05:00",
+   "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+  },
+  "GSE106474": {
+   "species": "human",
+   "matched_genes": 9279,
+   "settings": {
+    "seed": 14,
+    "batch_size": 10000,
+    "smooth_batch_size": 1000
+   },
+   "versions": {
+    "cytotrace2-py": "1.1.0.4",
+    "torch": "2.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0"
+   },
+   "symbols_dropped": 3,
+   "share_of_model_genes": 0.6501997056968678,
+   "below_9000": false,
+   "share_of_counts_reaching_the_model": 0.5668027526689334,
+   "chunks": [
+    4939,
+    4938,
+    4938,
+    4938,
+    4938,
+    4938,
+    4938,
+    4938
+   ],
+   "tool_seconds": 572.8,
+   "peak_gb": 5.48,
+   "warnings": [
+    "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+   ],
+   "finished": "2026-12-19T08:05:32+05:00",
+   "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+  },
+  "GSE112294": {
+   "species": "human",
+   "matched_genes": 9019,
+   "settings": {
+    "seed": 14,
+    "batch_size": 10000,
+    "smooth_batch_size": 1000
+   },
+   "versions": {
+    "cytotrace2-py": "1.1.0.4",
+    "torch": "2.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0"
+   },
+   "symbols_dropped": 0,
+   "share_of_model_genes": 0.6319809403685797,
+   "below_9000": false,
+   "share_of_counts_reaching_the_model": 0.5202923508009729,
+   "chunks": [
+    5250,
+    5250,
+    5250,
+    5250,
+    5250,
+    5250,
+    5249
+   ],
+   "tool_seconds": 597.0,
+   "peak_gb": 5.38,
+   "warnings": [
+    "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+   ],
+   "finished": "2026-12-19T08:16:20+05:00",
+   "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+  },
+  "GSE223922": {
+   "species": "human",
+   "matched_genes": 9013,
+   "settings": {
+    "seed": 14,
+    "batch_size": 10000,
+    "smooth_batch_size": 1000
+   },
+   "versions": {
+    "cytotrace2-py": "1.1.0.4",
+    "torch": "2.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0"
+   },
+   "symbols_dropped": 0,
+   "share_of_model_genes": 0.6315605073225422,
+   "below_9000": false,
+   "share_of_counts_reaching_the_model": 0.531947994783447,
+   "chunks": [
+    5014,
+    5014,
+    5014,
+    5014,
+    5013,
+    5013,
+    5013,
+    5013
+   ],
+   "tool_seconds": 638.8,
+   "peak_gb": 5.5,
+   "warnings": [
+    "33.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "33.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "34.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "34.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "35.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "35.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+   ],
+   "finished": "2026-12-19T08:27:52+05:00",
+   "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+  },
+  "GSE113074": {
+   "species": "human",
+   "matched_genes": 9272,
+   "settings": {
+    "seed": 14,
+    "batch_size": 10000,
+    "smooth_batch_size": 1000
+   },
+   "versions": {
+    "cytotrace2-py": "1.1.0.4",
+    "torch": "2.16.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.10.0"
+   },
+   "symbols_dropped": 0,
+   "share_of_model_genes": 0.6497092004764908,
+   "below_9000": false,
+   "share_of_counts_reaching_the_model": 0.6898806875776862,
+   "chunks": [
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4908,
+    4907
+   ],
+   "tool_seconds": 1490.6,
+   "peak_gb": 5.9,
+   "warnings": [
+    "39.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "40.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "40.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "40.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.2% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.7% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "41.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "42.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "42.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "42.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "42.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "42.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "43.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g",
+    "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."
+   ],
+   "finished": "2026-12-19T08:54:45+05:00",
+   "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"
+  }
+ },
+ "seconds": 4078.5
+}

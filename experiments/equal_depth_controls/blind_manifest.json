@@ -1,0 +1,739 @@
+{
+ "plan": "equal_depth_controls",
+ "code": "8af99bc2e380",
+ "locked": {
+  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+  "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392",
+  "head": "a1779ea1dd7d779c9750e6befb226c19bc89606b"
+ },
+ "plan_and_code": {
+  "experiments/equal_depth_controls/PREREG_equal_depth_controls.md": "7abb990c12414a765c4872ee7ce03e140edcd6f746dec19ce3b6349ab905279b",
+  "experiments/PREREG_common_rules_2026_12.md": "4354ed0752e8c60686c2df8e7a3e79b33d6ae1ec57d22ed2eba83835bc5afc3f",
+  "experiments/equal_depth_controls/equal_depth_controls.py": "72af64bea2909f2ce53f5038cf3b9b46e41ffaa46e3ea097e897776fdf04bae4",
+  "experiments/sprint12_common.py": "04096749bdfc0e72f380323366d310e6ce5f573447fc90a27ffcfaf1c03e9ff5",
+  "experiments/unit_level_controls/unit_level_controls.py": "08707aa5400f93704bb925e118567b027139c24933139a2d1a0a9845c8eb2683",
+  "experiments/unit_level_controls/unit_stats.py": "7acaa26462b486ff5b079fdf604a8a1c45ef24a5d34b3cd68165fee5bc78009a"
+ },
+ "files": {
+  "GSE106474_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE106474_thinned.npz",
+   "sha256": "824efb7b859f6ac35c02c89b7d3b1fcb965c9b461311acf992723acc30bf75de",
+   "shapes": {
+    "code": [],
+    "keep": [
+     39315
+    ],
+    "detected_genes": [
+     39315
+    ],
+    "pcc_x_degree": [
+     39315
+    ],
+    "shannon_entropy": [
+     39315
+    ],
+    "a1_g200": [
+     39315,
+     1000
+    ],
+    "GCS": [
+     39315
+    ],
+    "CytoTRACE": [
+     39315
+    ],
+    "SR": [
+     39315
+    ],
+    "CCAT": [
+     39315
+    ],
+    "MCE": [
+     39315
+    ]
+   }
+  },
+  "GSE106474_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE106474_raw.npz",
+   "sha256": "20d4e888137be6ca9327303deb093fd73e40cdae53b04fdae67beef0f664f5cd",
+   "shapes": {
+    "code": [],
+    "keep": [
+     39315
+    ],
+    "detected_genes": [
+     39315
+    ],
+    "pcc_x_degree": [
+     39315
+    ],
+    "shannon_entropy": [
+     39315
+    ],
+    "a1_g200": [
+     39315,
+     1000
+    ],
+    "GCS": [
+     39315
+    ],
+    "CytoTRACE": [
+     39315
+    ],
+    "SR": [
+     39315
+    ],
+    "CCAT": [
+     39315
+    ],
+    "MCE": [
+     39315
+    ],
+    "checks": []
+   }
+  },
+  "GSE106474_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE106474_reliability.npz",
+   "sha256": "0e8586aa9bfe44d9762972cc95cdb0f26c2f73ee28f747a47a02c7206727706e",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": [],
+    "MCE": []
+   }
+  },
+  "GSE112294_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE112294_thinned.npz",
+   "sha256": "dd98fc439182f7a426376858e682e4342b0d3a0c1d6ed4c762e383a717f95d08",
+   "shapes": {
+    "code": [],
+    "keep": [
+     36749
+    ],
+    "detected_genes": [
+     36749
+    ],
+    "pcc_x_degree": [
+     36749
+    ],
+    "shannon_entropy": [
+     36749
+    ],
+    "a1_g200": [
+     36749,
+     1000
+    ],
+    "GCS": [
+     36749
+    ],
+    "CytoTRACE": [
+     36749
+    ],
+    "SR": [
+     36749
+    ],
+    "CCAT": [
+     36749
+    ],
+    "MCE": [
+     36749
+    ]
+   }
+  },
+  "GSE112294_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE112294_raw.npz",
+   "sha256": "b0f549ed786d12d9c711959700398a3b3396a8ffd05e702d88140fa60b0377de",
+   "shapes": {
+    "code": [],
+    "keep": [
+     36749
+    ],
+    "detected_genes": [
+     36749
+    ],
+    "pcc_x_degree": [
+     36749
+    ],
+    "shannon_entropy": [
+     36749
+    ],
+    "a1_g200": [
+     36749,
+     1000
+    ],
+    "GCS": [
+     36749
+    ],
+    "CytoTRACE": [
+     36749
+    ],
+    "SR": [
+     36749
+    ],
+    "CCAT": [
+     36749
+    ],
+    "MCE": [
+     36749
+    ],
+    "checks": []
+   }
+  },
+  "GSE112294_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE112294_reliability.npz",
+   "sha256": "994dc895424d01ca341e66da23573e14b8bfb40ba807ebe3e20485dacf837eba",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": [],
+    "MCE": []
+   }
+  },
+  "GSE113074_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE113074_thinned.npz",
+   "sha256": "21bda89a95738f032611eb5e104138f383184f2b834a3101a18f870b03d575d1",
+   "shapes": {
+    "code": [],
+    "keep": [
+     89755
+    ],
+    "detected_genes": [
+     89755
+    ],
+    "pcc_x_degree": [
+     89755
+    ],
+    "shannon_entropy": [
+     89755
+    ],
+    "a1_g200": [
+     89755,
+     1000
+    ],
+    "GCS": [
+     89755
+    ],
+    "CytoTRACE": [
+     89755
+    ],
+    "SR": [
+     89755
+    ],
+    "CCAT": [
+     89755
+    ]
+   }
+  },
+  "GSE113074_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE113074_raw.npz",
+   "sha256": "fb8e50cbfe09e8081dff619b3e9c256db2647c9af0c6362cdd674f2c2f935586",
+   "shapes": {
+    "code": [],
+    "keep": [
+     89755
+    ],
+    "detected_genes": [
+     89755
+    ],
+    "pcc_x_degree": [
+     89755
+    ],
+    "shannon_entropy": [
+     89755
+    ],
+    "a1_g200": [
+     89755,
+     1000
+    ],
+    "GCS": [
+     89755
+    ],
+    "CytoTRACE": [
+     89755
+    ],
+    "SR": [
+     89755
+    ],
+    "CCAT": [
+     89755
+    ],
+    "checks": []
+   }
+  },
+  "GSE113074_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE113074_reliability.npz",
+   "sha256": "95e16b125731afd28d63681dd722a7756f426669dc3419404122c8b332bd339f",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": []
+   }
+  },
+  "GSE169210_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE169210_thinned.npz",
+   "sha256": "9d88e9ef01d0524af5587dcd6d81f580321b9d35b42935eb5ba0c2e7876a33ca",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33700
+    ],
+    "detected_genes": [
+     33700
+    ],
+    "pcc_x_degree": [
+     33700
+    ],
+    "shannon_entropy": [
+     33700
+    ],
+    "a1_g200": [
+     33700,
+     1000
+    ],
+    "GCS": [
+     33700
+    ],
+    "CytoTRACE": [
+     33700
+    ],
+    "SR": [
+     33700
+    ],
+    "CCAT": [
+     33700
+    ]
+   }
+  },
+  "GSE169210_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE169210_raw.npz",
+   "sha256": "c6123a17c475f6b437152abc1f9199a0125ebb24525444864f9d7afe831bfa35",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33700
+    ],
+    "detected_genes": [
+     33700
+    ],
+    "pcc_x_degree": [
+     33700
+    ],
+    "shannon_entropy": [
+     33700
+    ],
+    "a1_g200": [
+     33700,
+     1000
+    ],
+    "GCS": [
+     33700
+    ],
+    "CytoTRACE": [
+     33700
+    ],
+    "SR": [
+     33700
+    ],
+    "CCAT": [
+     33700
+    ],
+    "checks": []
+   }
+  },
+  "GSE169210_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE169210_reliability.npz",
+   "sha256": "4c4696c4572f5265ec73d87ddc01d1927cbc763b6c0cf531f36994ae5e0f0aaf",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": []
+   }
+  },
+  "GSE223922_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922_thinned.npz",
+   "sha256": "9b9db4a61b17907bbbade17297ca6a2a8a773acb3403e96369a266e76f9b5522",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33955
+    ],
+    "detected_genes": [
+     33955
+    ],
+    "pcc_x_degree": [
+     33955
+    ],
+    "shannon_entropy": [
+     33955
+    ],
+    "a1_g200": [
+     33955,
+     1000
+    ],
+    "GCS": [
+     33955
+    ],
+    "CytoTRACE": [
+     33955
+    ],
+    "SR": [
+     33955
+    ],
+    "CCAT": [
+     33955
+    ]
+   }
+  },
+  "GSE223922_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922_raw.npz",
+   "sha256": "1ba08ccddda2b71e049b6c54199a07b4444a57db832f6c0c9f58bf18bb62fbc9",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33955
+    ],
+    "detected_genes": [
+     33955
+    ],
+    "pcc_x_degree": [
+     33955
+    ],
+    "shannon_entropy": [
+     33955
+    ],
+    "a1_g200": [
+     33955,
+     1000
+    ],
+    "GCS": [
+     33955
+    ],
+    "CytoTRACE": [
+     33955
+    ],
+    "SR": [
+     33955
+    ],
+    "CCAT": [
+     33955
+    ],
+    "checks": []
+   }
+  },
+  "GSE223922_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922_reliability.npz",
+   "sha256": "e64a44ecd1d794c54fe7562cacbab69303fd7823892f07125b2593af32c2a04a",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": []
+   }
+  },
+  "GSE223922b_thinned.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922b_thinned.npz",
+   "sha256": "dfe8b8f56488c80168f096d860ccc3cffe3c93af716525c58db694bdae5b95b9",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33566
+    ],
+    "detected_genes": [
+     33566
+    ],
+    "pcc_x_degree": [
+     33566
+    ],
+    "shannon_entropy": [
+     33566
+    ],
+    "a1_g200": [
+     33566,
+     1000
+    ],
+    "GCS": [
+     33566
+    ],
+    "CytoTRACE": [
+     33566
+    ],
+    "SR": [
+     33566
+    ],
+    "CCAT": [
+     33566
+    ]
+   }
+  },
+  "GSE223922b_raw.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922b_raw.npz",
+   "sha256": "f062b12c1c81d7a25f3cd03e3963acb8ab8b28f9dfe31c59ede725f5a1f26b99",
+   "shapes": {
+    "code": [],
+    "keep": [
+     33566
+    ],
+    "detected_genes": [
+     33566
+    ],
+    "pcc_x_degree": [
+     33566
+    ],
+    "shannon_entropy": [
+     33566
+    ],
+    "a1_g200": [
+     33566,
+     1000
+    ],
+    "GCS": [
+     33566
+    ],
+    "CytoTRACE": [
+     33566
+    ],
+    "SR": [
+     33566
+    ],
+    "CCAT": [
+     33566
+    ],
+    "checks": []
+   }
+  },
+  "GSE223922b_reliability.npz": {
+   "path": "data/scratch/sprint12/equal_depth_controls/GSE223922b_reliability.npz",
+   "sha256": "af4bad2c4a4c18256f229b583beac0d44e253092abff68c90dacf6facd3f8003",
+   "shapes": {
+    "code": [],
+    "cells": [
+     4000
+    ],
+    "detected_genes": [],
+    "pcc_x_degree": [],
+    "shannon_entropy": [],
+    "a1_g200": [
+     1000
+    ],
+    "GCS": [],
+    "CytoTRACE": [],
+    "SR": [],
+    "CCAT": []
+   }
+  }
+ },
+ "reads": {
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
+  "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6",
+  "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
+  "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d",
+  "experiments/specificity/results/breadth_GSE169210.json": "6c7340a3e77d3df05394be8a66c124602324281fb3fead70023b7612aac25a8e",
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c",
+  "experiments/specificity/results/breadth_GSE223922.json": "132923ba817f86520f393973ee5d12476edcf8f0e7fdfdbba192a22f37aaf38a",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1",
+  "experiments/specificity/results/breadth_GSE223922b.json": "81170e2f039773f9a83eca29106f714d84e114a9467b724bab73ee14b36b4f41",
+  "experiments/specificity/results/breadth_GSE223922b_control_values.npz": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712",
+  "experiments/specificity/results/floor_extended.json": "9a524184f9e1e6cc341df0d618b4dd4bb661bfdec8e786905a11460a6dd155c9",
+  "experiments/specificity/results/specificity_GSE106474.json": "c173c1e3d2b0cafa9a553fd6f9bad51707cb3d4f56846cd643ab2d1a5d54de5b",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78",
+  "experiments/specificity/results/specificity_GSE112294.json": "18599eb45e80b1d224494e245009230b941e5766311cde80118ee52a3d81c4f1",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4",
+  "experiments/specificity/results/specificity_GSE113074.json": "88e2e58f7071fff05598c6142112fdc7905c2158d0aa8b6581075d7a99194bed",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555",
+  "experiments/unit_level_controls/results/unit_level_controls.json": "81c6ea7b06e3c867f2f7e6d22616cb64df756de9e334d5701e62488fd2be26fc"
+ },
+ "blind_inputs": {
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
+  "data/deposit/ownbaseline-data-v1/scores/GSE106474_scores.csv.gz": "257c3456ae5ae28aa9228b27d665b2fed1828ba151b450ae69b137906de32a2b",
+  "data/deposit/ownbaseline-data-v1/scores/GSE112294_scores.csv.gz": "b05558fb69bb1b34548623845e624488c1eee1f30e0d5b8f346e93f9693d43ae",
+  "data/deposit/ownbaseline-data-v1/scores/GSE113074_audit_scores.csv.gz": "3f8e3541fb001187d5e55371b4ef80b5068d0880d2368280d74c329a50619751",
+  "data/runs/breadth/GSE169210/blind/scores.npz": "fe71fae305243706fe3ba638bf571bb53ba22a480001891af3bd2aa35c289edd",
+  "data/runs/breadth/GSE169210/blind/signatures.npz": "10284a9b6a1cce95b20311e530bab1447f786aca1f4713bf77db645681fd18f4",
+  "data/runs/breadth/GSE169210/blind/thinned.npz": "d10732c94f5ad659f2ea2bbb4449e8432500207fb4a23bd5d8274565083bade3",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz": "e9d478777f4d03dc46bec089c7097def8248f5b1f877df3b2121dce891552a16",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/primitives.npz": "d41b1461a5a75324f46e92295d124081d4172c4f43bfe30450eff897af9369ab",
+  "data/runs/breadth/GSE223922/blind/scores.npz": "eb86f6a218e439367f0756de12dadceefbe7025b33f9b0366c9a0e75caa53d6a",
+  "data/runs/breadth/GSE223922/blind/signatures.npz": "93d523e53bb4a2ad37be2a47e1cbc1542c8ae13479dcce31fc9c49ed70f7909c",
+  "data/runs/breadth/GSE223922/blind/thinned.npz": "48a7a97c7c9ae484ec9301a349f72e471ef0acb5d3f8f35e84eff860c8c37de4",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz": "04284c68b01b8924429fbcb6c7d531572883c509289a39413aed83722f3e7276",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec",
+  "data/runs/breadth/GSE223922b/blind/scores.npz": "9eeb0b7a00422abb6e4a72932cba1a5e0ca2454d59df919c573fbd27be3a09ea",
+  "data/runs/breadth/GSE223922b/blind/signatures.npz": "98384db8d7245645b41147aa416dd2233dbc78b4af08d37c986d969db955613f",
+  "data/runs/breadth/GSE223922b/blind/thinned.npz": "c2d1a9421f7a02a9859777a2feeab7cd45209191b45b77b701ddb094f6316787",
+  "data/runs/breadth/GSE223922b/root/track2/data/prepared/X_cells_genes.npz": "8405cbd2b14bc7a3bfea9caf7fd5867e1c4e011af42eff796e1be7bde1856992",
+  "data/runs/breadth/GSE223922b/root/track2/data/prepared/primitives.npz": "d67001dc5ad04d42086441ee19d7478a39246c628ebfeedd5eb22321a849f3da",
+  "data/scratch/specificity/GSE106474_counts_csr.npz": "e3e10ca00d69ebe33f0eca4da89cea5597f9e7148bcff89543bdbb3607361315",
+  "data/scratch/specificity/GSE106474_pcc_depth2.npz": "194d7621351bc6856cefe105bf922e9a13f847b680327d9eb2efd5266498d52f",
+  "data/scratch/specificity/GSE106474_scores_depth3.npz": "eed8d3c31510c75dc75f3d85dbb90a0d40c3c62b5392bfd7539476e3cc577401",
+  "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
+  "data/scratch/specificity/GSE106474_thinned.npz": "bc4df0d76ffd9744134b1b276cca4cd8336a04e11a0010dbb6e4e68e63be7575",
+  "data/scratch/specificity/GSE112294_counts_csr.npz": "e4d7a533776a3aaaac34dcd30b677c02185177f2aeb67913c1aa7b0ba5499d46",
+  "data/scratch/specificity/GSE112294_pcc_depth2.npz": "74a4b1688b0188881164eaea0329796067941d4a8a5df8f068a087152c263f40",
+  "data/scratch/specificity/GSE112294_scores_depth3.npz": "199ba9f39fb26d721237574b4c39371b9594c980ee071988c77e0d5f739e2320",
+  "data/scratch/specificity/GSE112294_signatures.npz": "e73c5defdefb0d890a3fc1586a0f4330c1add859eaed48f552e749337841ec84",
+  "data/scratch/specificity/GSE112294_thinned.npz": "694e6b679ac65264c8e37ab2b9e4ce443aea96a1b80feaa993c42340433e5ee8",
+  "data/scratch/specificity/GSE113074_counts_csr.npz": "661063e5687802c201d73fc094b7fc5d137c829387cac17fb9c1bbd3ffaf5812",
+  "data/scratch/specificity/GSE113074_pcc_depth2.npz": "8e4663c4be38505818637865630f211e6bdf88adb1ce7a56d6819e62b43cd513",
+  "data/scratch/specificity/GSE113074_scores_depth3.npz": "c1f78e94f83eafe61dc7b627c5a44724b0b4490ebfa3bbae032dc2d7d7511fbd",
+  "data/scratch/specificity/GSE113074_signatures.npz": "a401b7b9bee95d25e7d293717e7f7bc5e778641d0b3a0017ed113da5d7b2ff69",
+  "data/scratch/specificity/GSE113074_thinned.npz": "7b4b31a5c112b4806d1c2632420cae5c62c150f38e8ed898616f1a39cb9a0968"
+ },
+ "not_recorded_in_november": [
+  "experiments/specificity/results/breadth_GSE169210.json",
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz",
+  "experiments/specificity/results/breadth_GSE223922.json",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz",
+  "experiments/specificity/results/breadth_GSE223922b.json",
+  "experiments/specificity/results/breadth_GSE223922b_control_values.npz",
+  "experiments/specificity/results/floor_extended.json",
+  "experiments/specificity/results/specificity_GSE106474.json",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz",
+  "experiments/specificity/results/specificity_GSE112294.json",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz",
+  "experiments/specificity/results/specificity_GSE113074.json",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz",
+  "experiments/unit_level_controls/results/unit_level_controls.json",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz",
+  "data/runs/breadth/GSE223922b/root/track2/data/prepared/X_cells_genes.npz",
+  "data/scratch/specificity/GSE106474_counts_csr.npz",
+  "data/scratch/specificity/GSE112294_counts_csr.npz",
+  "data/scratch/specificity/GSE113074_counts_csr.npz"
+ ],
+ "checks": {
+  "GSE106474": {
+   "cells": 39505,
+   "kept": 39315,
+   "pcc_max_abs_diff_vs_november": 0.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.21416253610060493,
+    "of_all_cells": 0.21395635653859224
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.00011775039137928989,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15
+  },
+  "GSE112294": {
+   "cells": 36749,
+   "kept": 36749,
+   "pcc_max_abs_diff_vs_november": 0.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.14448237481923631,
+    "of_all_cells": 0.14448237481923631
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 8.881784197001252e-15,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 2.6645352591003757e-15
+  },
+  "GSE113074": {
+   "cells": 127607,
+   "kept": 89755,
+   "pcc_max_abs_diff_vs_november": 0.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.2797122546699068,
+    "of_all_cells": 0.258299711035562
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.01241366431747859,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 2.6645352591003757e-15
+  },
+  "GSE169210": {
+   "cells": 33700,
+   "kept": 33700,
+   "SR_spearman_vs_november_at_raw_depth": 1.0,
+   "CCAT_spearman_vs_november_at_raw_depth": 1.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.19406417016836364,
+    "of_all_cells": 0.19406417016836364
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 7.271960811294775e-15,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15
+  },
+  "GSE223922": {
+   "cells": 40108,
+   "kept": 33955,
+   "SR_spearman_vs_november_at_raw_depth": 1.0,
+   "CCAT_spearman_vs_november_at_raw_depth": 1.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.11119397453687783,
+    "of_all_cells": 0.10970262801522099
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.009195432357658795,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15
+  },
+  "GSE223922b": {
+   "cells": 39279,
+   "kept": 33566,
+   "SR_spearman_vs_november_at_raw_depth": 1.0,
+   "CCAT_spearman_vs_november_at_raw_depth": 1.0,
+   "fraction_of_counts_kept": {
+    "of_the_kept_cells": 0.11384981932828037,
+    "of_all_cells": 0.11237059249609431
+   },
+   "detected_genes_max_abs_diff_vs_raw_primitive": 0.0,
+   "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.007766582243937392,
+   "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15
+  }
+ },
+ "seconds": 709.6
+}

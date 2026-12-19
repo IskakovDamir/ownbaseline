@@ -1,0 +1,259 @@
+{
+ "registered": false,
+ "series": "GSE106474",
+ "plan": "equal_depth_scores_2",
+ "note": "made after the registered result was known; changes no outcome",
+ "draws": {
+  "registered draw": {
+   "conditional_skill": 0.05576334084964613,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.08655913440865591,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 1": {
+   "conditional_skill": 0.05712342666442215,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.08836911630883691,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 2": {
+   "conditional_skill": 0.057418594377697356,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.08856911430885692,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 3": {
+   "conditional_skill": 0.05549909565319219,
+   "S": 29.0,
+   "tau": 0.3258426966292135,
+   "p_two_sided": 0.06605933940660594,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 4": {
+   "conditional_skill": 0.055945954596705746,
+   "S": 29.0,
+   "tau": 0.3258426966292135,
+   "p_two_sided": 0.06537934620653793,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 5": {
+   "conditional_skill": 0.056264909288199653,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.0889091109088909,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 6": {
+   "conditional_skill": 0.05539343586015989,
+   "S": 23.0,
+   "tau": 0.25842696629213485,
+   "p_two_sided": 0.14989850101498986,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 7": {
+   "conditional_skill": 0.0584616120352912,
+   "S": 29.0,
+   "tau": 0.3258426966292135,
+   "p_two_sided": 0.06544934550654494,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 8": {
+   "conditional_skill": 0.056059365826307106,
+   "S": 23.0,
+   "tau": 0.25842696629213485,
+   "p_two_sided": 0.15021849781502186,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 9": {
+   "conditional_skill": 0.05581671035046174,
+   "S": 31.0,
+   "tau": 0.34831460674157305,
+   "p_two_sided": 0.047099529004709956,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": true
+  },
+  "new draw 10": {
+   "conditional_skill": 0.05514668549513202,
+   "S": 35.0,
+   "tau": 0.39325842696629215,
+   "p_two_sided": 0.023929760702392975,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": true
+  },
+  "new draw 11": {
+   "conditional_skill": 0.05850524646419528,
+   "S": 29.0,
+   "tau": 0.3258426966292135,
+   "p_two_sided": 0.06758932410675893,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 12": {
+   "conditional_skill": 0.05578853163133796,
+   "S": 25.0,
+   "tau": 0.2808988764044944,
+   "p_two_sided": 0.11659883401165988,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 13": {
+   "conditional_skill": 0.057365915681357654,
+   "S": 35.0,
+   "tau": 0.39325842696629215,
+   "p_two_sided": 0.023209767902320978,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": true
+  },
+  "new draw 14": {
+   "conditional_skill": 0.05660944316550839,
+   "S": 31.0,
+   "tau": 0.34831460674157305,
+   "p_two_sided": 0.04778952210477895,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": true
+  },
+  "new draw 15": {
+   "conditional_skill": 0.05678961274090826,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.0894891051089489,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 16": {
+   "conditional_skill": 0.05860010862260814,
+   "S": 25.0,
+   "tau": 0.2808988764044944,
+   "p_two_sided": 0.11484885151148488,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 17": {
+   "conditional_skill": 0.06007462106633565,
+   "S": 31.0,
+   "tau": 0.34831460674157305,
+   "p_two_sided": 0.04773952260477395,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": true
+  },
+  "new draw 18": {
+   "conditional_skill": 0.054917221887892886,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.08776912230877691,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 19": {
+   "conditional_skill": 0.05601566758815424,
+   "S": 27.0,
+   "tau": 0.30337078651685395,
+   "p_two_sided": 0.0885991140088599,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  },
+  "new draw 20": {
+   "conditional_skill": 0.057294879341575795,
+   "S": 23.0,
+   "tau": 0.25842696629213485,
+   "p_two_sided": 0.15216847831521685,
+   "samples": 28,
+   "pairs": 89.0,
+   "supported": false
+  }
+ },
+ "batches": {
+  "origins": {
+   "DS2": {
+    "cells": 6726,
+    "stages": 5,
+    "conditional_skill": -0.025307436512679325,
+    "permutation_floor": 0.01988113452547108,
+    "clears": false
+   },
+   "DS3": {
+    "cells": 13207,
+    "stages": 5,
+    "conditional_skill": 0.06146318343270399,
+    "permutation_floor": 0.03553866451300465,
+    "clears": true
+   },
+   "DS4": {
+    "cells": 9169,
+    "stages": 5,
+    "conditional_skill": 0.03185496657397993,
+    "permutation_floor": 0.023801353942419955,
+    "clears": true
+   },
+   "DS5": {
+    "cells": 10213,
+    "stages": 7,
+    "conditional_skill": 0.09388625911383461,
+    "permutation_floor": 0.08516217493098116,
+    "clears": true
+   }
+  },
+  "stemfinder": {
+   "DS2": {
+    "cells": 6726,
+    "stages": 5,
+    "conditional_skill": 0.5621010101295345,
+    "permutation_floor": 0.03432837609641724,
+    "clears": true
+   },
+   "DS3": {
+    "cells": 13207,
+    "stages": 5,
+    "conditional_skill": 0.5027702692985957,
+    "permutation_floor": 0.043803262688846524,
+    "clears": true
+   },
+   "DS4": {
+    "cells": 9169,
+    "stages": 5,
+    "conditional_skill": 0.6291480302244488,
+    "permutation_floor": 0.034303376317162425,
+    "clears": true
+   },
+   "DS5": {
+    "cells": 10213,
+    "stages": 7,
+    "conditional_skill": 0.3993437022809441,
+    "permutation_floor": 0.03672464712480426,
+    "clears": true
+   }
+  }
+ }
+}

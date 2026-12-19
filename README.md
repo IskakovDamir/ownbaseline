@@ -860,7 +860,8 @@ detail in the commit messages and in `tests/test_estimator.py`.
   measures and prints on every run: side by side in one column each panel gets
   1.03 in of plotting width, against 2.06 in for its own title and 1.38 in for
   its two x tick labels at 7pt. Nothing on a retargeted figure is set below 7pt
-  at final size, `FontLedger.enforce()` raises rather than shrinking type,
+  at final size (6.5pt on `fig2_appendix.pdf` since 2026-12-19),
+  `FontLedger.enforce()` raises rather than shrinking type,
   and each run reads the rendered width back out of the written PDF's MediaBox
   instead of trusting the `figsize` it asked for.
 - **Two residual implementations, not merged.** `rank_resid_multi` (the

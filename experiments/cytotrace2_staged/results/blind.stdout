@@ -1,0 +1,71 @@
+== 2026-12-19 07:47:36 blind, commit 2f7a091, 1 at a time
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "5969b2e24afdf1b43bf1ea7c2f28752465ea5069", "head": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+07:48 GSE169210 chunk 1/7: 62 s, 4.88 GB, 1.1 min so far, about 7 min left
+07:50 GSE169210 chunk 2/7: 67 s, 4.86 GB, 2.3 min so far, about 6 min left
+07:51 GSE169210 chunk 3/7: 58 s, 4.91 GB, 3.4 min so far, about 5 min left
+07:52 GSE169210 chunk 4/7: 56 s, 4.94 GB, 4.4 min so far, about 3 min left
+07:53 GSE169210 chunk 5/7: 56 s, 5.15 GB, 5.4 min so far, about 2 min left
+07:54 GSE169210 chunk 6/7: 61 s, 4.91 GB, 6.5 min so far, about 1 min left
+07:55 GSE169210 chunk 7/7: 60 s, 4.82 GB, 7.6 min so far, about 0 min left
+GSE169210_scores.npz written, 460 s since the start
+GSE169210 {"species": "mouse", "matched_genes": 13275, "settings": {"seed": 14, "batch_size": 10000, "smooth_batch_size": 1000}, "versions": {"cytotrace2-py": "1.1.0.4", "torch": "2.16.0", "numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.17.1", "scikit-learn": "1.10.0"}, "symbols_dropped": 0, "share_of_model_genes": 0.9302081143577885, "below_9000": false, "share_of_counts_reaching_the_model": 0.8082303651112932, "chunks": [4815, 4815, 4814, 4814, 4814, 4814, 4814], "tool_seconds": 420.1, "peak_gb": 5.15, "warnings": ["Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."], "finished": "2026-12-19T07:55:18+05:00", "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+07:56 GSE106474 chunk 1/8: 77 s, 4.86 GB, 1.4 min so far, about 9 min left
+07:58 GSE106474 chunk 2/8: 72 s, 5.02 GB, 2.6 min so far, about 8 min left
+07:59 GSE106474 chunk 3/8: 67 s, 5.12 GB, 3.8 min so far, about 6 min left
+08:00 GSE106474 chunk 4/8: 71 s, 5.1 GB, 5.1 min so far, about 5 min left
+08:01 GSE106474 chunk 5/8: 68 s, 5.48 GB, 6.3 min so far, about 4 min left
+08:03 GSE106474 chunk 6/8: 77 s, 4.81 GB, 7.6 min so far, about 3 min left
+08:04 GSE106474 chunk 7/8: 74 s, 4.84 GB, 9.0 min so far, about 1 min left
+08:05 GSE106474 chunk 8/8: 67 s, 4.87 GB, 10.2 min so far, about 0 min left
+GSE106474_scores.npz written, 1074 s since the start
+GSE106474 {"species": "human", "matched_genes": 9279, "settings": {"seed": 14, "batch_size": 10000, "smooth_batch_size": 1000}, "versions": {"cytotrace2-py": "1.1.0.4", "torch": "2.16.0", "numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.17.1", "scikit-learn": "1.10.0"}, "symbols_dropped": 3, "share_of_model_genes": 0.6501997056968678, "below_9000": false, "share_of_counts_reaching_the_model": 0.5668027526689334, "chunks": [4939, 4938, 4938, 4938, 4938, 4938, 4938, 4938], "tool_seconds": 572.8, "peak_gb": 5.48, "warnings": ["Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."], "finished": "2026-12-19T08:05:32+05:00", "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+08:07 GSE112294 chunk 1/7: 86 s, 5.02 GB, 1.5 min so far, about 9 min left
+08:08 GSE112294 chunk 2/7: 80 s, 4.75 GB, 3.0 min so far, about 7 min left
+08:10 GSE112294 chunk 3/7: 84 s, 5.38 GB, 4.5 min so far, about 6 min left
+08:11 GSE112294 chunk 4/7: 89 s, 5.08 GB, 6.0 min so far, about 5 min left
+08:13 GSE112294 chunk 5/7: 83 s, 5.26 GB, 7.5 min so far, about 3 min left
+08:14 GSE112294 chunk 6/7: 91 s, 5.15 GB, 9.1 min so far, about 2 min left
+08:16 GSE112294 chunk 7/7: 85 s, 5.22 GB, 10.7 min so far, about 0 min left
+GSE112294_scores.npz written, 1722 s since the start
+GSE112294 {"species": "human", "matched_genes": 9019, "settings": {"seed": 14, "batch_size": 10000, "smooth_batch_size": 1000}, "versions": {"cytotrace2-py": "1.1.0.4", "torch": "2.16.0", "numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.17.1", "scikit-learn": "1.10.0"}, "symbols_dropped": 0, "share_of_model_genes": 0.6319809403685797, "below_9000": false, "share_of_counts_reaching_the_model": 0.5202923508009729, "chunks": [5250, 5250, 5250, 5250, 5250, 5250, 5249], "tool_seconds": 597.0, "peak_gb": 5.38, "warnings": ["Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."], "finished": "2026-12-19T08:16:20+05:00", "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+08:17 GSE223922 chunk 1/8: 80 s, 5.22 GB, 1.4 min so far, about 10 min left
+08:19 GSE223922 chunk 2/8: 81 s, 4.98 GB, 2.9 min so far, about 9 min left
+08:20 GSE223922 chunk 3/8: 88 s, 5.07 GB, 4.5 min so far, about 7 min left
+08:22 GSE223922 chunk 4/8: 86 s, 5.22 GB, 6.0 min so far, about 6 min left
+08:23 GSE223922 chunk 5/8: 81 s, 5.07 GB, 7.5 min so far, about 4 min left
+08:25 GSE223922 chunk 6/8: 83 s, 5.04 GB, 9.0 min so far, about 3 min left
+08:26 GSE223922 chunk 7/8: 76 s, 5.37 GB, 10.4 min so far, about 1 min left
+08:27 GSE223922 chunk 8/8: 64 s, 5.5 GB, 11.5 min so far, about 0 min left
+GSE223922_scores.npz written, 2415 s since the start
+GSE223922 {"species": "human", "matched_genes": 9013, "settings": {"seed": 14, "batch_size": 10000, "smooth_batch_size": 1000}, "versions": {"cytotrace2-py": "1.1.0.4", "torch": "2.16.0", "numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.17.1", "scikit-learn": "1.10.0"}, "symbols_dropped": 0, "share_of_model_genes": 0.6315605073225422, "below_9000": false, "share_of_counts_reaching_the_model": 0.531947994783447, "chunks": [5014, 5014, 5014, 5014, 5013, 5013, 5013, 5013], "tool_seconds": 638.8, "peak_gb": 5.5, "warnings": ["33.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "33.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "34.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "34.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "35.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "35.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."], "finished": "2026-12-19T08:27:52+05:00", "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+08:29 GSE113074 chunk 1/26: 58 s, 5.51 GB, 1.0 min so far, about 26 min left
+08:30 GSE113074 chunk 2/26: 61 s, 5.9 GB, 2.1 min so far, about 26 min left
+08:31 GSE113074 chunk 3/26: 60 s, 5.14 GB, 3.2 min so far, about 24 min left
+08:32 GSE113074 chunk 4/26: 60 s, 5.21 GB, 4.3 min so far, about 23 min left
+08:33 GSE113074 chunk 5/26: 61 s, 5.22 GB, 5.3 min so far, about 22 min left
+08:34 GSE113074 chunk 6/26: 52 s, 5.83 GB, 6.3 min so far, about 21 min left
+08:35 GSE113074 chunk 7/26: 53 s, 5.65 GB, 7.2 min so far, about 20 min left
+08:36 GSE113074 chunk 8/26: 53 s, 5.23 GB, 8.2 min so far, about 18 min left
+08:37 GSE113074 chunk 9/26: 53 s, 5.11 GB, 9.1 min so far, about 17 min left
+08:38 GSE113074 chunk 10/26: 54 s, 5.47 GB, 10.1 min so far, about 16 min left
+08:39 GSE113074 chunk 11/26: 57 s, 5.36 GB, 11.1 min so far, about 15 min left
+08:40 GSE113074 chunk 12/26: 56 s, 5.15 GB, 12.1 min so far, about 14 min left
+08:41 GSE113074 chunk 13/26: 57 s, 5.57 GB, 13.1 min so far, about 13 min left
+08:42 GSE113074 chunk 14/26: 57 s, 5.2 GB, 14.2 min so far, about 12 min left
+08:43 GSE113074 chunk 15/26: 56 s, 5.4 GB, 15.2 min so far, about 11 min left
+08:44 GSE113074 chunk 16/26: 57 s, 5.65 GB, 16.2 min so far, about 10 min left
+08:45 GSE113074 chunk 17/26: 60 s, 5.12 GB, 17.3 min so far, about 9 min left
+08:46 GSE113074 chunk 18/26: 58 s, 5.19 GB, 18.3 min so far, about 8 min left
+08:47 GSE113074 chunk 19/26: 53 s, 5.31 GB, 19.2 min so far, about 7 min left
+08:48 GSE113074 chunk 20/26: 53 s, 5.1 GB, 20.2 min so far, about 6 min left
+08:49 GSE113074 chunk 21/26: 54 s, 5.3 GB, 21.1 min so far, about 5 min left
+08:50 GSE113074 chunk 22/26: 55 s, 4.93 GB, 22.1 min so far, about 4 min left
+08:51 GSE113074 chunk 23/26: 64 s, 5.09 GB, 23.3 min so far, about 3 min left
+08:52 GSE113074 chunk 24/26: 70 s, 4.69 GB, 24.6 min so far, about 2 min left
+08:53 GSE113074 chunk 25/26: 60 s, 5.53 GB, 25.6 min so far, about 1 min left
+08:54 GSE113074 chunk 26/26: 58 s, 5.78 GB, 26.7 min so far, about 0 min left
+GSE113074_scores.npz written, 4028 s since the start
+GSE113074 {"species": "human", "matched_genes": 9272, "settings": {"seed": 14, "batch_size": 10000, "smooth_batch_size": 1000}, "versions": {"cytotrace2-py": "1.1.0.4", "torch": "2.16.0", "numpy": "1.26.4", "pandas": "2.3.3", "scipy": "1.17.1", "scikit-learn": "1.10.0"}, "symbols_dropped": 0, "share_of_model_genes": 0.6497092004764908, "below_9000": false, "share_of_counts_reaching_the_model": 0.6898806875776862, "chunks": [4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4908, 4907], "tool_seconds": 1490.6, "peak_gb": 5.9, "warnings": ["39.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "40.5% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "40.6% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "40.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.2% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.7% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "41.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "42.1% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "42.3% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "42.4% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "42.8% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "42.9% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "43.0% of input cells express fewer than 500 genes. For best results, a minimum gene count of 500-1000 is recommended. Please see FAQ for guidelines at https://g", "Validating sparse tensor invariants because weights_only=True; this is an O(nnz) scan per sparse tensor and may be slow for large checkpoints."], "finished": "2026-12-19T08:54:45+05:00", "finished_at_commit": "2f7a0916944bf748428f6ced53e063a79f0c2c01"}
+5 blind files and 17 others hashed in /Users/damir/potency-ownbaseline/experiments/cytotrace2_staged/blind_manifest.json
+no hash of November to compare with: experiments/specificity/results/breadth_GSE169210_control_values.npz, experiments/specificity/results/breadth_GSE223922_control_values.npz, experiments/specificity/results/specificity_GSE106474_control_values.npz, experiments/specificity/results/specificity_GSE112294_control_values.npz, experiments/specificity/results/specificity_GSE113074_control_values.npz, data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz, data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz, data/scratch/specificity/GSE106474_counts_csr.npz, data/scratch/specificity/GSE112294_counts_csr.npz, data/scratch/specificity/GSE113074_counts_csr.npz
+== 2026-12-19 08:55:36 exit 0

@@ -15,14 +15,34 @@ OUTPUTS
     figures/fig2_body_caption.txt, figures/fig2_appendix_caption.txt
     figures/fig2_values.json
 
+FIGURES OF THE PREPRINT, AND THE COMMAND THAT DRAWS EACH
+--------------------------------------------------------
+    fig2_body, fig2_appendix   python3 figures/make_paper_a_figures.py --only 2
+    fig1_failure               python3 figures/make_fig_failure.py
+    fig_series                 python3 figures/make_fig_series.py
+    fig_five_series            python3 experiments/specificity/make_figure_breadth.py --out <dir>
+    fig_floor_sweep            python3 experiments/specificity/make_figure_breadth2.py --out <dir>
+    fig_survival               python3 experiments/specificity/make_figure_breadth2.py --out <dir>
+
+The two schematics, fig_schematic and fig_controls, are TikZ and live with the
+manuscript. fig1, fig3 and fig4 of this file are not in the preprint. Every
+script embeds TrueType fonts, not Type 3 (pdf.fonttype 42), for arXiv.
+
+PRINT SIZE
+----------
+The preprint is one column, 6.50 in wide. It sets fig2_body at 0.62 of that, a
+scale of 1.27, and caps fig2_appendix at 0.78 of a 9 in text height, 7.02 in, so
+the appendix figure has to be no taller than that or LaTeX shrinks its type. No
+type on either is below 6.5pt in print, math subscripts included.
+
 PAGE GEOMETRY
 -------------
 The paper's two-column build is jmlr.cls at 10pt: a 229.87749pt column and a
 469.75499pt text block, i.e. 3.18 in and 6.50 in, over 10pt body text. The
 retargeted figures are emitted at exactly those widths, so \\includegraphics
-needs no scale factor and nothing on them is set below 7pt at final size. Both
-are enforced rather than claimed: FontLedger.enforce() raises on type below the
-floor, and each run reads the width back out of the written PDF's own MediaBox.
+needs no scale factor and nothing on them is set below 7pt at final size, 6.5pt
+on fig2_appendix. Both are enforced rather than claimed: FontLedger.enforce()
+raises on type below the floor, and each run reads the width back out of the written PDF's own MediaBox.
 
 Figure 2 comes in two variants from one `rows` object. The body variant carries
 only the scores measured on the ordinal, because a fourteen-row audit with a
@@ -96,6 +116,11 @@ import re
 import sys
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.rcParams["pdf.fonttype"] = 42     # embed TrueType, not Type 3, for arXiv
+matplotlib.rcParams["ps.fonttype"] = 42
+
 ORDINAL_ACCESSION = "GSE106474"      # the staged zebrafish atlas these figures audit
 
 REPO = Path(__file__).resolve().parent.parent
@@ -125,6 +150,8 @@ TEXT_W_PT = 469.75499
 COLUMN_W_IN = 3.18                     # \columnwidth, \begin{figure}
 TEXT_W_IN = 6.50                       # \textwidth,   \begin{figure*}
 MIN_PT = 7.0                           # nothing smaller survives next to 10pt body text
+MIN_PRINT_PT = 6.5                     # the floor of fig2_appendix, which fills its page
+APPENDIX_MAX_H_IN = 0.78 * 9.0         # the height the preprint gives fig2_appendix
 
 
 class TypographyTooSmall(RuntimeError):
@@ -682,7 +709,7 @@ def build_rows(grid: NullGrid):
                 f"({', '.join(species)}), "
                 + (f"and ALSO on {ORDINAL_ACCESSION} — this row's premise is wrong, check it"
                    if here else
-                   f"never on {ORDINAL_ACCESSION}"))
+                   "here out of species"))
         rows.append(row)
 
     for spec in BY_CONSTRUCTION:
@@ -900,12 +927,13 @@ OUTC = "#4a4a4a"
 
 APPENDIX_FIG = "Figure A1"          # what the body caption calls the full audit
 BODY_FIG = "Figure 2"               # the body audit figure, after Figure 1
+BODY_FIG_DRAWN = "the nine-row figure"   # on the figure itself, free of any numbering
 
 _KIND_COLOR = {"blocked": BLOCKC, "off-ordinal": OFFC, "out-of-class": OUTC,
                "by-construction": BANDC}
 _KIND_LEAD = {"blocked": "blocked, no value drawn",
               "off-ordinal": "not on this ordinal, no value drawn",
-              "out-of-class": "not in this figure's class, no value drawn"}
+              "out-of-class": "no value drawn"}
 _KIND_HATCH = {"blocked": "///", "off-ordinal": "\\\\", "out-of-class": "..."}
 _KIND_VERDICT = {"blocked": "not measured", "off-ordinal": "measured elsewhere",
                  "out-of-class": "outside the class", "by-construction": "not a measurement"}
@@ -1073,7 +1101,7 @@ def make_fig2_body(rows):
     pt_tick = fs(7.0, "y tick labels")
     pt_value = fs(7.0, "per-bar values")
     pt_xtick = fs(7.0, "x tick labels")
-    pt_xlab = fs(7.0, "x axis label")
+    pt_xlab = fs(7.5, "x axis label")    # its subscript prints at 6.6pt
     pt_head = fs(8.5, "headline")
     pt_leg = fs(7.0, "legend")
     pt_foot = fs(7.0, "subsample footnote")
@@ -1141,7 +1169,7 @@ def make_fig2_body(rows):
         mp.Patch(facecolor=FAILS, edgecolor="#333", lw=0.5, label="does not clear"),
         plt.Line2D([0], [0], color=FLOORC, lw=1.5, ls=(0, (2.0, 1.3)),
                    label="that row's own null floor"),
-        plt.Line2D([0], [0], color="#111", lw=1.0, label="95% bootstrap CI"),
+        plt.Line2D([0], [0], color="#111", lw=1.0, label="95% bootstrap interval"),
     ]
     fig.legend(handles=handles, fontsize=pt_leg, loc="lower left", frameon=False,
                bbox_to_anchor=(0.006, 0.018 / H), ncol=2, handlelength=1.9,
@@ -1171,24 +1199,24 @@ def make_fig2_appendix(rows):
     import matplotlib.pyplot as plt
 
     _floors_checked(rows)
-    fs = FontLedger("fig2_appendix")
+    fs = FontLedger("fig2_appendix", floor_pt=MIN_PRINT_PT)
     meas = [r for r in rows if r.kind == "measured"]
     band = [r for r in rows if r.kind == "by-construction"]
 
-    pt_tick = fs(7.0, "y tick labels")
-    pt_value = fs(7.0, "per-bar values")
-    pt_xtick = fs(7.0, "x tick labels")
-    pt_xlab = fs(7.5, "x axis label")
-    pt_reason = fs(7.0, "per-row reasons")
-    pt_table = fs(7.0, "n / floor / verdict table")
-    pt_head = fs(9.0, "headline")
-    pt_sub = fs(7.5, "sub-headline")
-    pt_leg = fs(7.0, "legend")
-    pt_foot = fs(7.0, "subsample footnote")
+    pt_tick = fs(6.6, "y tick labels")
+    pt_value = fs(6.6, "per-bar values")
+    pt_xtick = fs(6.6, "x tick labels")
+    pt_xlab = fs(7.0, "x axis label")
+    pt_reason = fs(6.6, "per-row reasons")
+    pt_table = fs(6.6, "n / floor / verdict table")
+    pt_head = fs(8.5, "headline")
+    pt_sub = fs(6.8, "sub-headline")
+    pt_leg = fs(6.6, "legend")
+    pt_foot = fs(6.6, "subsample footnote")
     fs.enforce()
 
     W = TEXT_W_IN
-    BAR_H, MEAS_ROW_H, BAND_ROW_H = 0.150, 0.250, 0.235
+    BAR_H, MEAS_ROW_H, BAND_ROW_H = 0.135, 0.210, 0.210
     RIGHT_IN, GAP_IN, STUB_IN = 0.04, 0.17, 0.055
     n_clear = sum(1 for r in meas if r.clears)
     n_blocked = len([r for r in rows if r.kind == "blocked"])
@@ -1196,13 +1224,14 @@ def make_fig2_appendix(rows):
     n_out = len([r for r in rows if r.kind == "out-of-class"])
     pen = subsample_penalty(rows)
 
-    ylabels = [_ylabel(r) for r in rows]
+    # the one long primitive name breaks at its comma, which widens the axes for all
+    ylabels = [_ylabel(r).replace("H, top", "H,\ntop") for r in rows]
     head = "Field audit on a staged ordinal (zebrafish GSE106474, 12 stages)"
-    sub = (f"The full audit behind {BODY_FIG}, which draws the {len(meas)} measured rows "
+    sub = (f"The full audit behind {BODY_FIG_DRAWN}, which draws the {len(meas)} measured rows "
            f"only. Every score considered has a row: {len(meas)} measured, {n_blocked} "
            f"blocked, {n_off} measured on another ordinal, {n_out} outside the audited "
            f"class, {len(band)} never measured.")
-    xlab = "conditional skill beyond the declared primitive   (Kendall $\\tau_b$)"
+    xlab = "conditional skill beyond the declared primitive"
     foot = ""
     if any(r.subsample for r in meas):
         n_sub = min(r.n for r in meas if r.subsample)
@@ -1213,10 +1242,12 @@ def make_fig2_appendix(rows):
     if _against_foot(rows):
         foot = (foot + ". " if foot else "") + _against_foot(rows)
 
-    n_txt = [f"{r.n:,}" + (" ‡" if r.subsample else "") if r.kind == "measured" else "—"
+    # a row without a value reads n/a once, under the floor: its reason runs on over
+    # the empty n column, which is what keeps the figure inside the page
+    n_txt = [f"{r.n:,}" + (" ‡" if r.subsample else "") if r.kind == "measured" else ""
              for r in rows]
-    floor_txt = [(f"{r.floor:+.4f}" if r.floor is not None else "—")
-                 if r.kind == "measured" else "" for r in rows]
+    floor_txt = [f"{r.floor:+.4f}" if r.kind == "measured" and r.floor is not None else "n/a"
+                 for r in rows]
     verdict_txt = [("yes" if r.clears else ("no, negative" if r.tau <= 0 else "no"))
                    if r.kind == "measured" else _KIND_VERDICT[r.kind] for r in rows]
 
@@ -1232,18 +1263,24 @@ def make_fig2_appendix(rows):
     TABLE_IN = max(TABLE_IN, pm.width("its own floor", pt_table) + C_N + 0.30)
     axes_w = W - LEFT_IN - TABLE_IN - GAP_IN - RIGHT_IN
 
-    wrap_w = axes_w - STUB_IN - 0.06
+    wrap_band = axes_w - STUB_IN - 0.06
+    wrap_w = wrap_band + GAP_IN + C_FLOOR - pm.width("n/a", pt_table) - 0.10
     wrapped, heights = {}, []
-    for r in rows:
+    for r, yl in zip(rows, ylabels):
         if r.kind == "measured":
             heights.append(MEAS_ROW_H)
             continue
         text = (r.reason if r.kind == "by-construction"
                 else f"{_KIND_LEAD[r.kind]}: {r.reason}")
-        lines = pm.wrap(text, wrap_w, pt_reason)
+        # the manuscript's name for the same quantity; row.reason keeps the wording
+        # that fig2_values.json records and stage_gap.json pins by digest
+        text = text.replace("joint four-primitive residual, $\\tau_b$",
+                            "conditional skill with four primitives removed")
+        lines = pm.wrap(text, wrap_band if r.kind == "by-construction" else wrap_w, pt_reason)
         wrapped[r.score] = lines
         base = BAND_ROW_H if r.kind == "by-construction" else MEAS_ROW_H
-        heights.append(max(base, len(lines) * _line_in(pt_reason, 1.18) + 0.075))
+        n_lines = max(len(lines), yl.count("\n") + 1)
+        heights.append(max(base, n_lines * _line_in(pt_reason, 1.18) + 0.055))
     label_w = max(pm.width(f"{r.tau:+.3f}", pt_value) for r in meas) if meas else 0.30
     run_w = W - 2 * TEXT_MARGIN_IN
     head_lines = pm.wrap(head, run_w, pt_head)
@@ -1257,9 +1294,12 @@ def make_fig2_appendix(rows):
     TBLHEAD_IN = _line_in(pt_table, 1.35) + 0.03
     XAXIS_IN = 0.20 + len(xlab_lines) * _line_in(pt_xlab, 1.30)
     FOOT_IN = (0.06 + len(foot_lines) * _line_in(pt_foot, 1.25)) if foot_lines else 0.0
-    LEG_IN = 4 * _line_in(pt_leg, 1.55) + 0.04         # eight entries, two columns
+    LEG_IN = 4 * _line_in(pt_leg, 1.42) + 0.04         # eight entries, two columns
     AX_H = sum(heights)
     H = HEAD_IN + TBLHEAD_IN + AX_H + XAXIS_IN + FOOT_IN + LEG_IN
+    if H > APPENDIX_MAX_H_IN:
+        raise TypographyTooSmall(f"fig2_appendix: {H:.2f} in tall, over the {APPENDIX_MAX_H_IN:.2f} in "
+                                 f"the page gives it, so LaTeX would shrink its type")
 
     fig = plt.figure(figsize=(W, H))
     xlo, xhi = _xlim_for(meas, axes_w, label_w) if meas else (-0.32, 0.80)
@@ -1323,7 +1363,7 @@ def make_fig2_appendix(rows):
                  color=(FLOORC if r.subsample else "#333") if r.kind == "measured" else c)
         if ft:
             axt.text(C_FLOOR, yi, ft, fontsize=pt_table, va="center", ha="right",
-                     color=FLOORC)
+                     color=FLOORC if r.kind == "measured" else c)
         axt.text(C_VERDICT, yi, vt, fontsize=pt_table, va="center", ha="left", color=c,
                  style="normal" if r.kind == "measured" else "italic",
                  fontweight="bold" if (r.kind == "measured" and r.clears) else "normal")
@@ -1354,7 +1394,7 @@ def make_fig2_appendix(rows):
         mp.Patch(facecolor="none", edgecolor=OFFC, hatch="\\\\",
                  label="measured, but on another ordinal"),
         plt.Line2D([0], [0], color=FLOORC, lw=1.5, ls=(0, (2.0, 1.3)),
-                   label="that row's floor: 97.5th pct of its own null, at its $n$ and $\\rho$"),
+                   label="that row's floor: 97.5th percentile of its own null, at its $n$ and $\\rho$"),
         mp.Patch(facecolor="none", edgecolor=OUTC, hatch="...",
                  label="outside the unsupervised class audited here"),
         plt.Line2D([0], [0], color="#111", lw=1.0,

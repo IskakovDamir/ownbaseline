@@ -38,7 +38,10 @@ def test_a_changed_result_file_is_caught(tmp_path, capsys):
     d["rows"]["CytoTRACE"]["conditional_skill"] -= 0.1
     f.write_text(json.dumps(d))
     assert rp.paper(out=tmp_path / "out", source=src) == 1
-    assert "DIFFERS    experiments/specificity/results/numbers.json" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "DIFFERS    experiments/specificity/results/REPORT.md" in out
+    # make_tex.py writes another number, or stops because the December files disagree with the changed one
+    assert "DIFFERS    experiments/specificity/results/numbers.json" in out or "FAILED     experiments/specificity/make_tex.py" in out
 
 
 def test_a_file_a_generator_writes_without_being_declared_is_caught(tmp_path, capsys):

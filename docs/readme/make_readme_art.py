@@ -666,7 +666,8 @@ def _finish_audit(W, H, body, frames):
 # conditional skill with all four primitives removed at once ("joint CS"),
 # against 1,000 random 200-gene sets residualised the same way on the same
 # cells. (score, joint CS, exceeds the sets' 97.5th, clears its own floor on
-# cells, holds over the 28 samples)
+# cells, holds over the 28 samples), all at raw depth. At 1,000 counts per cell
+# ORIGINS loses its place and its trend, and StemFinder gains a trend.
 RANDOM_ROWS = [
     ("CytoTRACE v1",  0.288, True,  True,  True),
     ("SCENT SR",      0.183, True,  True,  False),
@@ -718,11 +719,11 @@ def draw_random_sets(phone=False):
     body.append(text_el(PAD + 2 * CW, 38, "against random gene sets", "ac b",
                         f' font-size="{FS + 1}"'))
     if phone:
-        body.append(text_el(PAD, 60, "GSE106474 · four primitives removed at once", "d", fss))
+        body.append(text_el(PAD, 60, "GSE106474 at raw depth · four primitives removed", "d", fss))
         body.append(text_el(PAD, 86, "band: 1,000 random 200-gene sets on the", "d", fss))
         body.append(text_el(PAD, 102, "same cells, 2.5th to 97.5th percentile", "d", fss))
     else:
-        body.append(text_el(PAD + 29 * CW, 38, "GSE106474 · four primitives removed at once",
+        body.append(text_el(PAD + 29 * CW, 38, "GSE106474 at raw depth · four primitives removed",
                             "d", fs))
         body.append(text_el(PAD, 64, "Kendall τ_b of what is left. The band: 1,000 random "
                             "200-gene sets on the same cells, 2.5th to 97.5th percentile.",

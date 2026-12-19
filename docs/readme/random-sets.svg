@@ -98,7 +98,7 @@ g,rect,text,path{transform-box:fill-box}
 <g class="cyc">
 <text x="24.00" y="38.00" class="ac" font-size="13.5">▌</text>
 <text x="39.00" y="38.00" class="ac b" font-size="13.5">against random gene sets</text>
-<text x="241.50" y="38.00" class="d" font-size="12.5">GSE106474 · four primitives removed at once</text>
+<text x="241.50" y="38.00" class="d" font-size="12.5">GSE106474 at raw depth · four primitives removed</text>
 <text x="24.00" y="64.00" class="d" font-size="11.00">Kendall τ_b of what is left. The band: 1,000 random 200-gene sets on the same cells, 2.5th to 97.5th percentile.</text>
 <g class="band"><rect x="268.27" y="118" width="115.77" height="274" fill="#FFFFFF" fill-opacity=".045"/><rect x="303.27" y="118" width="39.71" height="274" fill="#FFFFFF" fill-opacity=".06"/><line x1="322.12" y1="118" x2="322.12" y2="392" stroke="#FFFFFF" stroke-opacity=".25" stroke-dasharray="2 3"/></g>
 <line x1="304.62" y1="118" x2="304.62" y2="392" stroke="#FFFFFF" stroke-opacity=".16"/>

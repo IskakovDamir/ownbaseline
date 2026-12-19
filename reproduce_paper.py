@@ -65,6 +65,7 @@ GENERATORS = [
     (f"{NULL}/consolidate.py", [], ["own_baseline/data/null_floors.csv.gz"]),
     (f"{SPEC}/report.py", [], [f"{SPEC}/results/REPORT.md", f"{SPEC}/results/predictions.json"]),
     (f"{SPEC}/breadth_analyse.py", ["report"], [f"{SPEC}/results/REPORT_breadth.md", f"{SPEC}/results/predictions_breadth.json"]),
+    (f"{SPEC}/floor_predictions.py", [], [f"{SPEC}/results/predictions_breadth_3.json"]),
     (f"{SPEC}/make_tex.py", ["--out", "tex"], [f"{SPEC}/results/numbers.json", f"{SPEC}/results/SCORECARD.md"]),
 ]
 

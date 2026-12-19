@@ -1478,7 +1478,8 @@ THROUGH_PIPELINE = "../../exploratory_2026_12/results/equal_depth_pipeline.json"
 def smoothed_sets_at_equal_depth():
     """eqz: not registered, made after the result of equal_depth_controls was known, and to be named so in the text. At 1,000 counts the first
     Sets random sets passed through CytoTRACE's own pipeline. After the series: the number that reach CytoTRACE with gene count removed, after
-    Joint with three primitives removed; Hi the 97.5th percentile of the sets; Raw the same sets before the pipeline."""
+    Joint with three primitives removed; Cs CytoTRACE's own conditional skill; Hi the 97.5th percentile of the sets; Raw and RawHi the same
+    sets before the pipeline."""
     at = lambda d, g, part, cond: d["data_sets"][g][part][cond]  # noqa: E731
     yield "eqzSets", lambda d: f"{d['sets']:,}"
     for g, tag in TAGS.items():
@@ -1486,6 +1487,8 @@ def smoothed_sets_at_equal_depth():
             yield f"eqz{tag}{end}", lambda d: str(at(d, g, "in_its_pipeline", cond)["at_or_above_the_score"])
             yield f"eqz{tag}{end}Hi", lambda d: txt(at(d, g, "in_its_pipeline", cond)["controls_p975"])
             yield f"eqz{tag}{end}Raw", lambda d: str(at(d, g, "same_sets_unsmoothed", cond)["at_or_above_the_score"])
+            yield f"eqz{tag}{end}Cs", lambda d: txt(at(d, g, "in_its_pipeline", cond)["conditional_skill"])
+            yield f"eqz{tag}{end}RawHi", lambda d: txt(at(d, g, "same_sets_unsmoothed", cond)["controls_p975"])
 
 
 def smoothed_sets_rows(d):

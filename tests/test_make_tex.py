@@ -71,7 +71,7 @@ def test_the_equal_depth_table_keeps_every_row_of_november():
 
 def test_numbers_of_the_unregistered_checks_keep_a_prefix_of_their_own():
     record = make_tex.registered("numbers", set())[1]
-    unregistered = {"eqx": {make_tex.SMOOTHING, make_tex.DRAWS}, "eqy": {make_tex.LIBRARY_REMOVED, make_tex.MATCHED_AT_DEPTH, make_tex.LEFT_OUT}}
+    unregistered = {"eqx": {make_tex.SMOOTHING, make_tex.DRAWS}, "eqy": {make_tex.LIBRARY_REMOVED, make_tex.MATCHED_AT_DEPTH, make_tex.LEFT_OUT}, "eqz": {make_tex.THROUGH_PIPELINE}}
     for prefix, files in unregistered.items():
         assert all(bool(files & set(r["files"])) == name.startswith(prefix) for name, r in record.items())
         assert all(json.loads((SPECIFICITY / "results" / f).read_text())["registered"] is False for f in files)
@@ -324,3 +324,17 @@ def test_the_longest_runs_are_read_from_their_own_records():
     november = ("secondsMceMou", "secondsMceSurb", "secondsXenopus", "secondsSmoothF", "secondsSmoothW")
     assert [seconds[k] for k in november] == sorted((seconds[k] for k in november), reverse=True)              # the order in which the text names them
     assert seconds["secondsFloorAll"] == max(seconds.values())
+
+
+def test_the_smoothed_sets_at_equal_depth_are_the_first_of_the_plan():
+    d, record = plan(make_tex.THROUGH_PIPELINE), {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items() if k.startswith("eqz")}
+    registered = plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"]
+    assert d["registered"] is False and list(d["data_sets"]) and set(d["data_sets"]) == set(make_tex.ROW_ORDER)
+    for g, tag in make_tex.TAGS.items():
+        x, row = d["data_sets"][g], registered[g]["thinned"]["rows"]["CytoTRACE"]
+        for end, cond, reading in (("", "gene_count", "on_primitive"), ("Joint", "joint", "jointly")):
+            smoothed, drawn = x["in_its_pipeline"][cond], x["same_sets_unsmoothed"][cond]
+            assert smoothed["controls"] == drawn["controls"] == d["sets"]
+            assert smoothed["conditional_skill"] == drawn["conditional_skill"] and abs(smoothed["conditional_skill"] - row[reading]["conditional_skill"]) < 1e-9
+            assert drawn["at_or_above_the_score"] <= row[reading]["at_or_above_the_score"]                 # the first of the plan's sets
+            assert [record[f"eqz{tag}{end}"], record[f"eqz{tag}{end}Raw"]] == [str(r["at_or_above_the_score"]) for r in (smoothed, drawn)]

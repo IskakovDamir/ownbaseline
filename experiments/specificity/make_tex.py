@@ -1471,6 +1471,36 @@ def checks_of_equal_depth_controls():
     yield "eqyLooSamples", lambda b, m, o: str(len(left(o)))
 
 
+THROUGH_PIPELINE = "../../exploratory_2026_12/results/equal_depth_pipeline.json"
+
+
+@results(THROUGH_PIPELINE)
+def smoothed_sets_at_equal_depth():
+    """eqz: not registered, made after the result of equal_depth_controls was known, and to be named so in the text. At 1,000 counts the first
+    Sets random sets passed through CytoTRACE's own pipeline. After the series: the number that reach CytoTRACE with gene count removed, after
+    Joint with three primitives removed; Hi the 97.5th percentile of the sets; Raw the same sets before the pipeline."""
+    at = lambda d, g, part, cond: d["data_sets"][g][part][cond]  # noqa: E731
+    yield "eqzSets", lambda d: f"{d['sets']:,}"
+    for g, tag in TAGS.items():
+        for end, cond in (("", "gene_count"), ("Joint", "joint")):
+            yield f"eqz{tag}{end}", lambda d: str(at(d, g, "in_its_pipeline", cond)["at_or_above_the_score"])
+            yield f"eqz{tag}{end}Hi", lambda d: txt(at(d, g, "in_its_pipeline", cond)["controls_p975"])
+            yield f"eqz{tag}{end}Raw", lambda d: str(at(d, g, "same_sets_unsmoothed", cond)["at_or_above_the_score"])
+
+
+def smoothed_sets_rows(d):
+    """CytoTRACE / 97.5th percentile (sets at or above it), the sets before and after the pipeline, on gene count and jointly."""
+    rows = [" & ".join([DRAW.get(g, g), *(among_sets(d["data_sets"][g][part][cond]) for cond in ("gene_count", "joint")
+                                          for part in ("same_sets_unsmoothed", "in_its_pipeline"))]) + r" \\" for g in ROW_ORDER]
+    return tabular("lllll", [r" & \multicolumn{2}{c}{gene count removed} & \multicolumn{2}{c}{three primitives removed} \\", r"\cmidrule(lr){2-3}\cmidrule(l){4-5}",
+                             r"series & sets as drawn & sets in its pipeline & sets as drawn & sets in its pipeline \\"], rows)
+
+
+@results(THROUGH_PIPELINE, into="tables")
+def smoothed_sets_table():
+    yield "eqztable", smoothed_sets_rows
+
+
 TRAINED = "../../cytotrace2_staged/results/cytotrace2_staged.json"
 
 

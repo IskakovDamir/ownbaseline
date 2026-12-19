@@ -2,40 +2,41 @@
  "plan": "unit_level_controls",
  "dry_run": false,
  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
- "locked_at_commit": "37320a7e7750bb31cfeda839903148b8c7459ae1",
- "head": "37320a7e7750bb31cfeda839903148b8c7459ae1",
+ "locked_at_commit": "ae6efd17fd4c9c8c645152303a61baa11935c8ff",
+ "head": "9017e60de136d260428ad38a7b0f236d4e8c8082",
  "november_files": {
   "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
-  "data/deposit/ownbaseline-data-v1/scores/GSE106474_scores.csv.gz": "257c3456ae5ae28aa9228b27d665b2fed1828ba151b450ae69b137906de32a2b",
-  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v2/scores/GSE106474_scores.csv.gz": "f72d8d51d042a3a8bea6f31165b1333d0895900ecb75c2d745417e82d3e40a38",
+  "data/deposit/ownbaseline-data-v2/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
   "data/scratch/specificity/GSE112294_signatures.npz": "e73c5defdefb0d890a3fc1586a0f4330c1add859eaed48f552e749337841ec84",
-  "data/deposit/ownbaseline-data-v1/scores/GSE112294_scores.csv.gz": "b05558fb69bb1b34548623845e624488c1eee1f30e0d5b8f346e93f9693d43ae",
-  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v2/scores/GSE112294_scores.csv.gz": "ac448c6e69b92a510c8af776fea2ed64bfc3badd53feb958f0c9daac52585ea0",
+  "data/deposit/ownbaseline-data-v2/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
   "data/runs/breadth/GSE169210/blind/signatures.npz": "10284a9b6a1cce95b20311e530bab1447f786aca1f4713bf77db645681fd18f4",
-  "data/runs/breadth/GSE169210/blind/scores.npz": "fe71fae305243706fe3ba638bf571bb53ba22a480001891af3bd2aa35c289edd",
+  "data/runs/breadth/GSE169210/blind/scores.npz": "059729fd91e4231d2538f1293221729fa24552dcc7fbbc3363359a20685805f8",
   "data/runs/breadth/GSE169210/root/track2/data/prepared/primitives.npz": "d41b1461a5a75324f46e92295d124081d4172c4f43bfe30450eff897af9369ab",
   "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6",
   "data/runs/breadth/GSE223922/blind/signatures.npz": "93d523e53bb4a2ad37be2a47e1cbc1542c8ae13479dcce31fc9c49ed70f7909c",
-  "data/runs/breadth/GSE223922/blind/scores.npz": "eb86f6a218e439367f0756de12dadceefbe7025b33f9b0366c9a0e75caa53d6a",
+  "data/runs/breadth/GSE223922/blind/scores.npz": "820f955930daa6f6fd01a03cc1efd841ca5e13a232e742f4ab9b959125f101b0",
   "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec",
   "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
   "data/runs/breadth/GSE223922b/blind/signatures.npz": "98384db8d7245645b41147aa416dd2233dbc78b4af08d37c986d969db955613f",
-  "data/runs/breadth/GSE223922b/blind/scores.npz": "9eeb0b7a00422abb6e4a72932cba1a5e0ca2454d59df919c573fbd27be3a09ea",
+  "data/runs/breadth/GSE223922b/blind/scores.npz": "9e711deb2df6328671ccb1e6393b5008c73f2ac14e6cfea3df10532d811de75e",
   "data/runs/breadth/GSE223922b/root/track2/data/prepared/primitives.npz": "d67001dc5ad04d42086441ee19d7478a39246c628ebfeedd5eb22321a849f3da",
   "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d"
  },
- "written": "2026-12-19T02:14:38+05:00",
+ "written": "2026-12-20T02:56:01+05:00",
  "versions": {
   "python": "3.14.3",
   "numpy": "2.4.3",
   "scipy": "1.18.0"
  },
- "procs": 2,
- "seconds_this_call": 103.7,
- "seconds_in_blocks": 50.5,
+ "values_of_random_sets_reused": [],
+ "procs": 6,
+ "seconds_this_call": 50.6,
+ "seconds_in_blocks": 15.7,
  "tally": {
-  "held": 13,
-  "failed": 3,
+  "held": 12,
+  "failed": 4,
   "void": 0
  },
  "permutations": 10000,
@@ -85,17 +86,17 @@
      },
      "conditional_skill_of_the_sets": {
       "file": "experiments/specificity/results/specificity_GSE106474_control_values.npz",
-      "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78",
+      "sha256": "e029c7071bf9be4f20fc97e94c51b10b005160d0c14fb5bc48df541ae2123c5b",
       "sets_computed_again": 20,
       "largest_difference": 0.0
      },
      "scores": {
       "CytoTRACE": {
        "tau": 0.6179775280898876,
-       "p": 0.0004999500049995,
+       "p": 0.00019998000199980003,
        "S": 55.0,
        "sign": -1.0,
-       "conditional_skill": 0.6530681030073291,
+       "conditional_skill": 0.6554723452985008,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.6853932584269663,
@@ -109,16 +110,16 @@
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.9328459390006424,
+       "spearman_with_stage": -0.9157674676668822,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": false,
        "november": {
         "tau": 0.6179775280898876,
-        "p": 0.00015999840001599985,
+        "p": 9.99990000099999e-05,
         "S": 55.0,
         "supported": true,
-        "conditional_skill": 0.6530681030073291
+        "conditional_skill": 0.6554723452985008
        }
       },
       "SR": {
@@ -256,31 +257,31 @@
      },
      "conditional_skill_of_the_sets": {
       "file": "experiments/specificity/results/specificity_GSE106474_control_values.npz",
-      "sha256": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78",
+      "sha256": "e029c7071bf9be4f20fc97e94c51b10b005160d0c14fb5bc48df541ae2123c5b",
       "sets_computed_again": 20,
       "largest_difference": 0.0
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.6404494382022472,
+       "tau": 0.797752808988764,
        "p": 9.999000099990002e-05,
-       "S": 57.0,
+       "S": 71.0,
        "sign": -1.0,
-       "conditional_skill": 0.6015832434116374,
+       "conditional_skill": 0.6187277944812855,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.9325842696629213,
        "exceeds": false,
        "controls": 1000,
        "controls_median": 0.8426966292134831,
-       "at_or_above_the_score": 920,
+       "at_or_above_the_score": 735,
        "wilson95": [
-        0.9015335608115609,
-        0.9352519620100561
+        0.7067846795425392,
+        0.7614167439409845
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.9328459390006424,
+       "spearman_with_stage": -0.9157674676668822,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": false,
@@ -413,7 +414,7 @@
      }
     }
    },
-   "seconds": 14.5
+   "seconds": 6.7
   },
   "GSE112294": {
    "cells": 36749,
@@ -459,7 +460,7 @@
      },
      "conditional_skill_of_the_sets": {
       "file": "experiments/specificity/results/specificity_GSE112294_control_values.npz",
-      "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4",
+      "sha256": "588bd8b130d8e9a1d34273f6c54f1836e629f39a5b89ec783e1b9e28bb5c3b30",
       "sets_computed_again": 20,
       "largest_difference": 0.0
      },
@@ -469,7 +470,7 @@
        "p": 9.999000099990002e-05,
        "S": 411.0,
        "sign": 1.0,
-       "conditional_skill": 0.8233786825878363,
+       "conditional_skill": 0.7826330384559296,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.8789044289044288,
@@ -483,7 +484,7 @@
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": 0.9385271304409328,
+       "spearman_with_stage": 0.915564094630066,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": false,
        "exceeds_in_the_authors_direction": false,
@@ -492,7 +493,7 @@
         "p": 9.99990000099999e-06,
         "S": 411.0,
         "supported": true,
-        "conditional_skill": 0.8233786825878363
+        "conditional_skill": 0.7826330384559296
        }
       },
       "SR": {
@@ -605,31 +606,31 @@
      },
      "conditional_skill_of_the_sets": {
       "file": "experiments/specificity/results/specificity_GSE112294_control_values.npz",
-      "sha256": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4",
+      "sha256": "588bd8b130d8e9a1d34273f6c54f1836e629f39a5b89ec783e1b9e28bb5c3b30",
       "sets_computed_again": 20,
       "largest_difference": 0.0
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.5757575757575758,
-       "p": 9.999000099990002e-05,
-       "S": 247.0,
+       "tau": 0.46853146853146854,
+       "p": 0.000999900009999,
+       "S": 201.0,
        "sign": 1.0,
-       "conditional_skill": 0.42819714308371537,
+       "conditional_skill": 0.4074622628594827,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.6364801864801863,
        "exceeds": false,
        "controls": 1000,
        "controls_median": 0.36596736596736595,
-       "at_or_above_the_score": 106,
+       "at_or_above_the_score": 325,
        "wilson95": [
-        0.08840506673570833,
-        0.12661041899829856
+        0.2966879017280839,
+        0.35465146376290896
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": 0.9385271304409328,
+       "spearman_with_stage": 0.915564094630066,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": false,
        "exceeds_in_the_authors_direction": false,
@@ -731,7 +732,7 @@
      }
     }
    },
-   "seconds": 14.1
+   "seconds": 6.1
   },
   "GSE169210": {
    "cells": 33700,
@@ -783,34 +784,34 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": -0.04037558685446009,
-       "p": 0.5956404359564044,
-       "S": -43.0,
+       "tau": -0.28075117370892017,
+       "p": 9.999000099990002e-05,
+       "S": -299.0,
        "sign": -1.0,
-       "conditional_skill": 0.14986334397505116,
+       "conditional_skill": 0.06699995370588069,
        "supported": false,
        "passes_over_units": false,
        "controls_p975": 0.3483568075117371,
        "exceeds": false,
        "controls": 1000,
        "controls_median": 0.09671361502347418,
-       "at_or_above_the_score": 816,
+       "at_or_above_the_score": 993,
        "wilson95": [
-        0.7907901790055152,
-        0.838791309593606
+        0.98562168445634,
+        0.9966051316176056
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.20776434811677388,
+       "spearman_with_stage": -0.08223819785072461,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": false,
        "november": {
-        "tau": -0.04225352112676056,
-        "p": 0.5770542294577055,
-        "S": -45.0,
+        "tau": -0.28075117370892017,
+        "p": 0.00012999870001299986,
+        "S": -299.0,
         "supported": false,
-        "conditional_skill": 0.14986334397505116
+        "conditional_skill": 0.06699995370588069
        }
       },
       "SR": {
@@ -929,25 +930,25 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": -0.044131455399061034,
-       "p": 0.5614438556144385,
-       "S": -47.0,
+       "tau": -0.26948356807511736,
+       "p": 0.00029997000299970003,
+       "S": -287.0,
        "sign": -1.0,
-       "conditional_skill": 0.06494160140343516,
-       "supported": false,
+       "conditional_skill": -0.07359417602284238,
+       "supported": true,
        "passes_over_units": false,
        "controls_p975": 0.3014553990610328,
        "exceeds": false,
        "controls": 1000,
        "controls_median": 0.07605633802816901,
-       "at_or_above_the_score": 840,
+       "at_or_above_the_score": 997,
        "wilson95": [
-        0.8159830661137858,
-        0.8614147380751421
+        0.9912169858787877,
+        0.9989792161267922
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.20776434811677388,
+       "spearman_with_stage": -0.08223819785072461,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": false,
@@ -1049,7 +1050,7 @@
      }
     }
    },
-   "seconds": 15.4
+   "seconds": 7.4
   },
   "GSE223922": {
    "cells": 40108,
@@ -1101,34 +1102,34 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.3225806451612903,
-       "p": 9.999000099990002e-05,
-       "S": 120.0,
+       "tau": 0.21505376344086022,
+       "p": 0.0025997400259974,
+       "S": 80.0,
        "sign": -1.0,
-       "conditional_skill": 0.247654225845796,
+       "conditional_skill": 0.20301556169529192,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.21518817204301063,
-       "exceeds": true,
+       "exceeds": false,
        "controls": 1000,
        "controls_median": 0.021505376344086023,
-       "at_or_above_the_score": 0,
+       "at_or_above_the_score": 35,
        "wilson95": [
-        2.1601063851133708e-19,
-        0.0038267585456940676
+        0.025272262952495538,
+        0.048286622494999945
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.36426149697718097,
+       "spearman_with_stage": -0.2793780621530154,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
-       "exceeds_in_the_authors_direction": true,
+       "exceeds_in_the_authors_direction": false,
        "november": {
-        "tau": 0.3172043010752688,
-        "p": 9.99990000099999e-06,
-        "S": 118.0,
+        "tau": 0.20967741935483872,
+        "p": 0.0033799662003379965,
+        "S": 78.0,
         "supported": true,
-        "conditional_skill": 0.247654225845796
+        "conditional_skill": 0.20301556169529192
        }
       },
       "SR": {
@@ -1247,25 +1248,25 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.21505376344086022,
-       "p": 0.0027997200279972004,
-       "S": 80.0,
+       "tau": 0.026881720430107527,
+       "p": 0.7299270072992701,
+       "S": 10.0,
        "sign": -1.0,
-       "conditional_skill": 0.15665245480261228,
-       "supported": true,
-       "passes_over_units": true,
+       "conditional_skill": 0.08244199430466449,
+       "supported": false,
+       "passes_over_units": false,
        "controls_p975": 0.22043010752688172,
        "exceeds": false,
        "controls": 1000,
        "controls_median": -0.026881720430107527,
-       "at_or_above_the_score": 34,
+       "at_or_above_the_score": 364,
        "wilson95": [
-        0.024431348599850015,
-        0.04713519036473686
+        0.33475165068696855,
+        0.3942892276374601
        ],
-       "depends_on_the_sets_drawn": true,
-       "label": "at the boundary",
-       "spearman_with_stage": -0.36426149697718097,
+       "depends_on_the_sets_drawn": false,
+       "label": null,
+       "spearman_with_stage": -0.2793780621530154,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": false,
@@ -1367,7 +1368,7 @@
      }
     }
    },
-   "seconds": 20.8
+   "seconds": 8.0
   },
   "GSE223922b": {
    "cells": 39279,
@@ -1419,34 +1420,34 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.3259668508287293,
-       "p": 9.999000099990002e-05,
-       "S": 118.0,
+       "tau": 0.2541436464088398,
+       "p": 0.0005999400059994001,
+       "S": 92.0,
        "sign": -1.0,
-       "conditional_skill": 0.25862805592596055,
+       "conditional_skill": 0.20878580458256282,
        "supported": true,
        "passes_over_units": true,
        "controls_p975": 0.22099447513812154,
        "exceeds": true,
        "controls": 1000,
        "controls_median": 0.027624309392265192,
-       "at_or_above_the_score": 1,
+       "at_or_above_the_score": 12,
        "wilson95": [
-        0.00017654636867653708,
-        0.005642558659926144
+        0.006877647776907175,
+        0.020857268563690235
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.38518677031562026,
+       "spearman_with_stage": -0.2965709079400875,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
        "exceeds_in_the_authors_direction": true,
        "november": {
-        "tau": 0.34806629834254144,
-        "p": 9.99990000099999e-06,
-        "S": 126.0,
+        "tau": 0.24861878453038674,
+        "p": 0.0006399936000639994,
+        "S": 90.0,
         "supported": true,
-        "conditional_skill": 0.25862805592596055
+        "conditional_skill": 0.20878580458256282
        }
       },
       "SR": {
@@ -1565,28 +1566,28 @@
      },
      "scores": {
       "CytoTRACE": {
-       "tau": 0.24861878453038674,
-       "p": 0.0008999100089991,
-       "S": 90.0,
+       "tau": 0.04419889502762431,
+       "p": 0.5601439856014399,
+       "S": 16.0,
        "sign": -1.0,
-       "conditional_skill": 0.16480579269628243,
-       "supported": true,
-       "passes_over_units": true,
+       "conditional_skill": 0.08971623271026756,
+       "supported": false,
+       "passes_over_units": false,
        "controls_p975": 0.16574585635359115,
-       "exceeds": true,
+       "exceeds": false,
        "controls": 1000,
        "controls_median": -0.0055248618784530384,
-       "at_or_above_the_score": 0,
+       "at_or_above_the_score": 290,
        "wilson95": [
-        2.1601063851133708e-19,
-        0.0038267585456940676
+        0.2627220347857213,
+        0.3188852038034701
        ],
        "depends_on_the_sets_drawn": false,
        "label": null,
-       "spearman_with_stage": -0.38518677031562026,
+       "spearman_with_stage": -0.2965709079400875,
        "authors_polarity": "higher = more potent",
        "runs_as_its_authors_state": true,
-       "exceeds_in_the_authors_direction": true,
+       "exceeds_in_the_authors_direction": false,
        "november": null
       },
       "SR": {
@@ -1685,7 +1686,7 @@
      }
     }
    },
-   "seconds": 15.7
+   "seconds": 7.7
   }
  },
  "predictions": [
@@ -1758,8 +1759,8 @@
    "data_set": "GSE223922",
    "statement": "CytoTRACE's tau over units on gene count exceeds the 97.5th percentile of the sets'",
    "predicted": true,
-   "observed": true,
-   "verdict": "held"
+   "observed": false,
+   "verdict": "failed"
   },
   {
    "id": "U2",
@@ -1828,10 +1829,10 @@
   },
   "U2": {
    "verdict": "failed",
-   "held": 4,
-   "failed": 1,
+   "held": 3,
+   "failed": 2,
    "void": 0,
-   "GSE223922_held_on_both_draws": true
+   "GSE223922_held_on_both_draws": false
   },
   "U3": {
    "verdict": "held",
@@ -1862,7 +1863,198 @@
   }
  },
  "cell_floor": {
-  "available": false,
-  "reason": "not available: experiments/floor_all_sets/results/floor_all_sets.json does not exist. Once it does, `unit_level_controls.py cell-floor` writes this table to a file of its own."
+  "available": true,
+  "floor_all_sets": {
+   "dry_run": false,
+   "locked_at_commit": "61bf0144ed22e6f431b35ff52d80d372a2b92279",
+   "head": "61bf0144ed22e6f431b35ff52d80d372a2b92279",
+   "written": "2026-12-19T13:49:48+05:00"
+  },
+  "sha256": {
+   "experiments/floor_all_sets/results/floor_all_sets.json": "cc467eeef1e612ff29026c7a47deaf2789619fefb56a2b054a1ba81721b4ee63",
+   "experiments/floor_all_sets/results/floor_all_sets_values.npz": "e828896dff9314102d0d129b54c2cef159dc6773af1a7fa8129c8309bd6f5b60"
+  },
+  "by_data_set_and_primitive": {
+   "GSE106474|detected_genes": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 576,
+    "above_the_floor_only": 109,
+    "pass_only": 3,
+    "neither": 162,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 798,
+     "share": 0.798,
+     "wilson95": [
+      0.7719968299823364,
+      0.8217224219244299
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE106474|pcc_x_degree": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 820,
+    "above_the_floor_only": 3,
+    "pass_only": 0,
+    "neither": 27,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 966,
+     "share": 0.966,
+     "wilson95": [
+      0.9528648096352631,
+      0.9755686514001499
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE112294|detected_genes": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 661,
+    "above_the_floor_only": 74,
+    "pass_only": 24,
+    "neither": 91,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 865,
+     "share": 0.865,
+     "wilson95": [
+      0.8424178446080625,
+      0.8847886216535809
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE112294|pcc_x_degree": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 525,
+    "above_the_floor_only": 140,
+    "pass_only": 4,
+    "neither": 181,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 786,
+     "share": 0.786,
+     "wilson95": [
+      0.7595111791436029,
+      0.8102999149682601
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE169210|detected_genes": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 305,
+    "above_the_floor_only": 466,
+    "pass_only": 3,
+    "neither": 76,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 903,
+     "share": 0.903,
+     "wilson95": [
+      0.883084794281343,
+      0.9198308383308276
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE169210|pcc_x_degree": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 199,
+    "above_the_floor_only": 413,
+    "pass_only": 10,
+    "neither": 228,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 712,
+     "share": 0.712,
+     "wilson95": [
+      0.6831644883240577,
+      0.7392129660525679
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE223922|detected_genes": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 105,
+    "above_the_floor_only": 673,
+    "pass_only": 0,
+    "neither": 72,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 913,
+     "share": 0.913,
+     "wilson95": [
+      0.8939135187797911,
+      0.9289255786614656
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE223922|pcc_x_degree": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 97,
+    "above_the_floor_only": 364,
+    "pass_only": 0,
+    "neither": 389,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 549,
+     "share": 0.549,
+     "wilson95": [
+      0.5180304039507058,
+      0.5795945737118163
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE223922b|detected_genes": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 106,
+    "above_the_floor_only": 613,
+    "pass_only": 0,
+    "neither": 131,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 852,
+     "share": 0.852,
+     "wilson95": [
+      0.828644950507886,
+      0.8726610114759453
+     ],
+     "reading": "above one half"
+    }
+   },
+   "GSE223922b|pcc_x_degree": {
+    "available": true,
+    "sets_with_a_stored_floor": 850,
+    "above_the_floor_and_pass": 39,
+    "above_the_floor_only": 416,
+    "pass_only": 1,
+    "neither": 394,
+    "above_the_floor_on_all_sets": {
+     "sets": 1000,
+     "above": 548,
+     "share": 0.548,
+     "wilson95": [
+      0.5170282249589023,
+      0.5786044062207112
+     ],
+     "reading": "above one half"
+    }
+   }
+  }
  }
 }

@@ -1029,13 +1029,17 @@ def origins_and_stemfinder_at_equal_depth():
 @results(SMOOTHING)
 def sets_pooled_over_the_neighbours():
     """eqx: not registered, computed after the result of equal_depth_scores_2 was known, and to be named so in the text. Smooth:
-    the sets averaged over StemFinder's neighbours. Formula: the sets in the place of its markers. Raw: at raw depth, four primitives."""
+    the sets averaged over StemFinder's neighbours. Formula: the sets in the place of its markers. Raw: at raw depth, four primitives.
+    The bare name is the number of sets at or above StemFinder, WilsonLo and WilsonHi its Wilson interval in percent, Hi the sets'
+    97.5th percentile. Where the interval holds 2.5 percent the text says "at the boundary": FormulaThree and FormulaJoint."""
     for pre, depth, covs in (("", "at_1000_counts", (("Own", "cell_cycle"), ("Three", "three"), ("Joint", "three_and_cell_cycle"))),
                              ("Raw", "at_raw_depth", (("Joint", "four"),))):
         for name, family in (("Smooth", "averaged_sets"), ("Formula", "formula_on_sets")):
             for tag, cov in covs:
                 yield f"eqx{pre}{name}{tag}", lambda d: str(d[depth][family][cov]["at_or_above_the_score"])
                 yield f"eqx{pre}{name}{tag}Hi", lambda d: txt(d[depth][family][cov]["controls_p975"])
+                yield f"eqx{pre}{name}{tag}WilsonLo", lambda d: pc(d[depth][family][cov]["wilson95"][0])
+                yield f"eqx{pre}{name}{tag}WilsonHi", lambda d: pc(d[depth][family][cov]["wilson95"][1])
     yield "eqxSetsPass", lambda d: str(d["trend_over_samples_on_the_cell_cycle_score"]["unsmoothed_sets"]["pass"])
     yield "eqxSmoothSetsPass", lambda d: str(d["trend_over_samples_on_the_cell_cycle_score"]["averaged_sets"]["pass"])
     yield "eqxAvgPrimCs", lambda d: txt(d["on_the_averaged_cell_cycle_score"]["conditional_skill"])
@@ -1053,19 +1057,21 @@ def sets_pooled_over_the_neighbours():
 
 def equal_depth_rows(november, december, smoothing):
     """The rows of depththreetable as they are, and those of equal_depth_scores_2, series by series. `raw against 1,000` of the
-    later rows is in no plan: it comes from the unregistered file."""
+    later rows is in no plan: it comes from the unregistered file and carries a dagger, which the caption has to explain. `cells`
+    counts the cells kept at 1,000 counts, while `with stage, raw` is taken over every cell of the series, in all rows."""
     T = [r"\begin{tabular}{llrrrrrrc}", r"\toprule",
          r"series & score & cells & \shortstack{with stage,\\raw} & \shortstack{with stage,\\1,000} & \shortstack{raw against\\1,000} & "
          r"\shortstack{CS,\\1,000} & \shortstack{permutation\\floor} & clears \\", r"\midrule"]
     for g in SERIES:
-        rows = [(n, r["cells"], r["spearman_with_stage_raw"], r["spearman_with_stage_at_1000"], r["spearman_raw_score_with_score_at_1000"],
+        rows = [(n, r["cells"], r["spearman_with_stage_raw"], r["spearman_with_stage_at_1000"], f"{r['spearman_raw_score_with_score_at_1000']:.2f}",
                  r["conditional_skill_at_1000"], r["permutation_floor"], r["clears"]) for n, r in november["series"][g].items()]
         for geo, s, n in SCORED_IN_DECEMBER:
             if geo == g:
                 r = december["rows"][f"{g}|{s}"]
-                rows.append((n, r["cells"], r["spearman_with_stage_at_raw_depth"], r["spearman_with_stage"],
-                             smoothing["raw_score_with_score_at_1000"][f"{g}|{s}"], r["conditional_skill"], r["permutation_floor"], r["clears"]))
-        T += [f"{g} & {n} & {cells:,} & {sgn(raw)} & {sgn(thin)} & {agree:.2f} & {sgn(cs)} & {floor:.4f} & {yes(clears)} \\\\"
+                agree = f"{smoothing['raw_score_with_score_at_1000'][f'{g}|{s}']:.2f}\\rlap{{$^\\dagger$}}"       # no width: the decimals stay in line
+                rows.append((n, r["cells"], r["spearman_with_stage_at_raw_depth"], r["spearman_with_stage"], agree, r["conditional_skill"],
+                             r["permutation_floor"], r["clears"]))
+        T += [f"{g} & {n} & {cells:,} & {sgn(raw)} & {sgn(thin)} & {agree} & {sgn(cs)} & {floor:.4f} & {yes(clears)} \\\\"
               for n, cells, raw, thin, agree, cs, floor, clears in rows]
     return "\n".join(T + [r"\bottomrule", r"\end{tabular}"])
 

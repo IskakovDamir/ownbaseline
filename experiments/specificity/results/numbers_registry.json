@@ -3760,6 +3760,18 @@
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
  },
+ "eqxSmoothOwnWilsonLo": {
+  "value": "21.2",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothOwnWilsonHi": {
+  "value": "26.4",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
  "eqxSmoothThree": {
   "value": "136",
   "files": [
@@ -3768,6 +3780,18 @@
  },
  "eqxSmoothThreeHi": {
   "value": "0.252",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothThreeWilsonLo": {
+  "value": "11.6",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothThreeWilsonHi": {
+  "value": "15.9",
   "files": [
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
@@ -3784,6 +3808,18 @@
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
  },
+ "eqxSmoothJointWilsonLo": {
+  "value": "17.2",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothJointWilsonHi": {
+  "value": "22.1",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
  "eqxFormulaOwn": {
   "value": "169",
   "files": [
@@ -3792,6 +3828,18 @@
  },
  "eqxFormulaOwnHi": {
   "value": "0.597",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaOwnWilsonLo": {
+  "value": "14.7",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaOwnWilsonHi": {
+  "value": "19.3",
   "files": [
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
@@ -3808,6 +3856,18 @@
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
  },
+ "eqxFormulaThreeWilsonLo": {
+  "value": "1.1",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaThreeWilsonHi": {
+  "value": "2.7",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
  "eqxFormulaJoint": {
   "value": "27",
   "files": [
@@ -3816,6 +3876,18 @@
  },
  "eqxFormulaJointHi": {
   "value": "0.196",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaJointWilsonLo": {
+  "value": "1.9",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaJointWilsonHi": {
+  "value": "3.9",
   "files": [
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
@@ -3832,6 +3904,18 @@
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
  },
+ "eqxRawSmoothJointWilsonLo": {
+  "value": "48.1",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawSmoothJointWilsonHi": {
+  "value": "54.3",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
  "eqxRawFormulaJoint": {
   "value": "78",
   "files": [
@@ -3840,6 +3924,18 @@
  },
  "eqxRawFormulaJointHi": {
   "value": "0.181",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawFormulaJointWilsonLo": {
+  "value": "6.3",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawFormulaJointWilsonHi": {
+  "value": "9.6",
   "files": [
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]

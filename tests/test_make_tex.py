@@ -66,12 +66,20 @@ def test_the_equal_depth_table_keeps_every_row_of_november():
     old, new = ([line for line in tables.split(r"\newcommand{\%s}{" % name)[1].split(r"\bottomrule")[0].splitlines() if line.startswith("GSE")]
                 for name in ("depththreetable", "equaldepthtable"))
     assert (len(old), len(new)) == (8, 11) and [line for line in new if line in old] == old
+    assert all((r"\dagger" in line) == (line not in old) for line in new)        # the later rows hold one number from the unregistered check
 
 
 def test_numbers_of_the_unregistered_check_keep_a_prefix_of_their_own():
     record = make_tex.registered("numbers", set())[1]
     assert all((make_tex.SMOOTHING in r["files"]) == name.startswith("eqx") for name, r in record.items())
-    assert json.loads((SPECIFICITY / "results" / make_tex.SMOOTHING).read_text())["registered"] is False
+    d = json.loads((SPECIFICITY / "results" / make_tex.SMOOTHING).read_text())
+    assert d["registered"] is False
+    # The text says "at the boundary" by hand. These are the rows it has to say it of, and what they show.
+    rows = {(depth, family, k): r for depth in ("at_1000_counts", "at_raw_depth") for family in ("averaged_sets", "formula_on_sets")
+            for k, r in d[depth][family].items()}
+    assert {key: r["exceeds"] for key, r in rows.items() if r["label"]} == {
+        ("at_1000_counts", "formula_on_sets", "three"): True, ("at_1000_counts", "formula_on_sets", "three_and_cell_cycle"): False}
+    assert len(rows) == 8 and not any(r["exceeds"] for r in rows.values() if not r["label"])
 
 
 def test_a_missing_file_gives_an_error_that_names_it_and_leaves_other_macros_alone():

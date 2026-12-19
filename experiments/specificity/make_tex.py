@@ -1571,6 +1571,12 @@ def cells_against_units_table():
     yield "cellunittable", cells_against_units_rows
 
 
+@results(UNIT_LEVEL, CELL_FLOOR)
+def sets_without_a_stored_floor():
+    yield "flrCrossLeftOut", lambda units, crossed: str(one({x["above_the_floor_on_all_sets"]["sets"] - x["sets_with_a_stored_floor"]
+                                                             for x in crossed["by_data_set_and_primitive"].values()}))
+
+
 def cells_against_units_rows(units, crossed):
     rows = []
     for g in UNIT_SERIES:

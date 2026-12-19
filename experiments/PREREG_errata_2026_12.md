@@ -110,3 +110,11 @@ Nothing here was registered and nothing changes a verdict: C1 to C4 held. An ind
 5. **The trend over embryos** is passed by 359 of 1,000 random sets on gene count (`unit_level_controls`), so C4 alone is weak.
 6. **The four descriptive series.** On GSE106474 the trend has p 0.047 although the conditional skill lies below its permutation floor. GSE112294 and GSE223922 pass the tool's limit of 9,000 genes by 19 and 13. The tool warned of many cells with few genes on GSE223922 and GSE113074. The field `an_exceedance_is_support` in the result file describes the direction only.
 7. **Files of the method.** None of its weights, gene tables or code is in a tracked file of this repository.
+
+Added later the same day, after a sceptic's report. These checks are not registered either, all concern GSE169210, and their scripts are not kept here.
+
+8. **Item 3, all recipes.** Over seven ways of smoothing the random sets their joint 97.5th percentile lies between 0.233 and 0.308. The score stays above it under each, once at the boundary. With gene count alone removed it is at the boundary under one recipe (19 of 1,000 sets) and inside the sets under another (94 of 1,000).
+9. **The contrast with the unsupervised scores.** Averaged over 30 similar cells, signalling entropy, CCAT and MCE exceed the unsmoothed sets jointly (2, 9 and 1 of 1,000 sets at or above them). None of them exceeds sets smoothed in the same way. The contrast does not isolate the training.
+10. **The time range.** In the 26 embryos from E7.8 on the score's Spearman correlation with time is 0.001, and 466 of 1,000 sets reach its joint value. Before E7.8 it is -0.523 and no set does. The cut was chosen after the result was seen.
+11. **Markers.** Of five pluripotency genes only Dnmt3b comes close. With all five removed as measured the score keeps 0.152 against 0.064, and with the five smoothed as the tool smooths it keeps 0.030 against 0.044.
+12. **In the score's favour.** With four primitives removed the trend over embryos has a tau of 0.540, and no random set reaches it. C3 holds with any one of the 18 sort sessions left out, at 0.292 to 0.363.

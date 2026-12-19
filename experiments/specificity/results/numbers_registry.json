@@ -5541,23 +5541,25 @@
   ]
  },
  "decPredAll": {
-  "value": "26",
+  "value": "30",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json",
    "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
    "../../equal_depth_controls/results/equal_depth_controls.json",
    "../../matched_controls/results/matched_controls.json",
-   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+   "../../cytotrace2_staged/results/cytotrace2_staged.json",
+   "../../floor_all_sets/results/floor_all_sets.json"
   ]
  },
  "decPredHeld": {
-  "value": "16",
+  "value": "20",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json",
    "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
    "../../equal_depth_controls/results/equal_depth_controls.json",
    "../../matched_controls/results/matched_controls.json",
-   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+   "../../cytotrace2_staged/results/cytotrace2_staged.json",
+   "../../floor_all_sets/results/floor_all_sets.json"
   ]
  },
  "decPredFailed": {
@@ -5567,7 +5569,1491 @@
    "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
    "../../equal_depth_controls/results/equal_depth_controls.json",
    "../../matched_controls/results/matched_controls.json",
-   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+   "../../cytotrace2_staged/results/cytotrace2_staged.json",
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredAllWord": {
+  "value": "four",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredHeld": {
+  "value": "4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredHeldWord": {
+  "value": "four",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredFailed": {
+  "value": "0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredFailedWord": {
+  "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrCommit": {
+  "value": "61bf014",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFSets": {
+  "value": "1,000",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcCount": {
+  "value": "798",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcPct": {
+  "value": "79.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcLo": {
+  "value": "77.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcHi": {
+  "value": "82.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccCount": {
+  "value": "966",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccPct": {
+  "value": "96.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccLo": {
+  "value": "95.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccHi": {
+  "value": "97.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShCount": {
+  "value": "496",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShPct": {
+  "value": "49.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShLo": {
+  "value": "46.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShHi": {
+  "value": "52.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibCount": {
+  "value": "906",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibPct": {
+  "value": "90.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibLo": {
+  "value": "88.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibHi": {
+  "value": "92.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWSets": {
+  "value": "1,000",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcCount": {
+  "value": "865",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcPct": {
+  "value": "86.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcLo": {
+  "value": "84.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcHi": {
+  "value": "88.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccCount": {
+  "value": "786",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccPct": {
+  "value": "78.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccLo": {
+  "value": "76.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccHi": {
+  "value": "81.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShCount": {
+  "value": "653",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShPct": {
+  "value": "65.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShLo": {
+  "value": "62.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShHi": {
+  "value": "68.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibCount": {
+  "value": "837",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibPct": {
+  "value": "83.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibLo": {
+  "value": "81.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibHi": {
+  "value": "85.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXSets": {
+  "value": "200",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcCount": {
+  "value": "195",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcPct": {
+  "value": "97.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcLo": {
+  "value": "94.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcHi": {
+  "value": "98.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccCount": {
+  "value": "134",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccPct": {
+  "value": "67.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccLo": {
+  "value": "60.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccHi": {
+  "value": "73.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShCount": {
+  "value": "172",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShPct": {
+  "value": "86.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShLo": {
+  "value": "80.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShHi": {
+  "value": "90.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibCount": {
+  "value": "181",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibPct": {
+  "value": "90.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibLo": {
+  "value": "85.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibHi": {
+  "value": "93.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurSets": {
+  "value": "1,000",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcCount": {
+  "value": "913",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcPct": {
+  "value": "91.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcLo": {
+  "value": "89.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcHi": {
+  "value": "92.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccCount": {
+  "value": "549",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccPct": {
+  "value": "54.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccLo": {
+  "value": "51.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccHi": {
+  "value": "58.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShCount": {
+  "value": "766",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShPct": {
+  "value": "76.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShLo": {
+  "value": "73.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShHi": {
+  "value": "79.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibCount": {
+  "value": "789",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibPct": {
+  "value": "78.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibLo": {
+  "value": "76.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibHi": {
+  "value": "81.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbSets": {
+  "value": "1,000",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcCount": {
+  "value": "852",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcPct": {
+  "value": "85.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcLo": {
+  "value": "82.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcHi": {
+  "value": "87.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccCount": {
+  "value": "548",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccPct": {
+  "value": "54.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccLo": {
+  "value": "51.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccHi": {
+  "value": "57.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShCount": {
+  "value": "700",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShPct": {
+  "value": "70.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShLo": {
+  "value": "67.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShHi": {
+  "value": "72.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibCount": {
+  "value": "764",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibPct": {
+  "value": "76.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibLo": {
+  "value": "73.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibHi": {
+  "value": "78.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouSets": {
+  "value": "1,000",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcCount": {
+  "value": "903",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcPct": {
+  "value": "90.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcLo": {
+  "value": "88.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcHi": {
+  "value": "92.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccCount": {
+  "value": "712",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccPct": {
+  "value": "71.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccLo": {
+  "value": "68.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccHi": {
+  "value": "73.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShCount": {
+  "value": "536",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShPct": {
+  "value": "53.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShLo": {
+  "value": "50.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShHi": {
+  "value": "56.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibCount": {
+  "value": "816",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibPct": {
+  "value": "81.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibLo": {
+  "value": "79.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibHi": {
+  "value": "83.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFNewSets": {
+  "value": "800",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcNewCount": {
+  "value": "645",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcNewPct": {
+  "value": "80.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcNewLo": {
+  "value": "77.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFGcNewHi": {
+  "value": "83.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccNewCount": {
+  "value": "774",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccNewPct": {
+  "value": "96.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccNewLo": {
+  "value": "95.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFPccNewHi": {
+  "value": "97.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShNewCount": {
+  "value": "395",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShNewPct": {
+  "value": "49.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShNewLo": {
+  "value": "45.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFShNewHi": {
+  "value": "52.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibNewCount": {
+  "value": "726",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibNewPct": {
+  "value": "90.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibNewLo": {
+  "value": "88.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFLibNewHi": {
+  "value": "92.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWNewSets": {
+  "value": "800",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcNewCount": {
+  "value": "689",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcNewPct": {
+  "value": "86.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcNewLo": {
+  "value": "83.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWGcNewHi": {
+  "value": "88.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccNewCount": {
+  "value": "624",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccNewPct": {
+  "value": "78.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccNewLo": {
+  "value": "75.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWPccNewHi": {
+  "value": "80.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShNewCount": {
+  "value": "519",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShNewPct": {
+  "value": "64.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShNewLo": {
+  "value": "61.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWShNewHi": {
+  "value": "68.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibNewCount": {
+  "value": "669",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibNewPct": {
+  "value": "83.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibNewLo": {
+  "value": "80.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWLibNewHi": {
+  "value": "86.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXNewSets": {
+  "value": "180",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcNewCount": {
+  "value": "176",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcNewPct": {
+  "value": "97.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcNewLo": {
+  "value": "94.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXGcNewHi": {
+  "value": "99.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccNewCount": {
+  "value": "119",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccNewPct": {
+  "value": "66.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccNewLo": {
+  "value": "58.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXPccNewHi": {
+  "value": "72.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShNewCount": {
+  "value": "155",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShNewPct": {
+  "value": "86.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShNewLo": {
+  "value": "80.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXShNewHi": {
+  "value": "90.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibNewCount": {
+  "value": "162",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibNewPct": {
+  "value": "90.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibNewLo": {
+  "value": "84.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXLibNewHi": {
+  "value": "93.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurNewSets": {
+  "value": "800",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcNewCount": {
+  "value": "732",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcNewPct": {
+  "value": "91.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcNewLo": {
+  "value": "89.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurGcNewHi": {
+  "value": "93.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccNewCount": {
+  "value": "434",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccNewPct": {
+  "value": "54.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccNewLo": {
+  "value": "50.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurPccNewHi": {
+  "value": "57.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShNewCount": {
+  "value": "613",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShNewPct": {
+  "value": "76.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShNewLo": {
+  "value": "73.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurShNewHi": {
+  "value": "79.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibNewCount": {
+  "value": "630",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibNewPct": {
+  "value": "78.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibNewLo": {
+  "value": "75.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurLibNewHi": {
+  "value": "81.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbNewSets": {
+  "value": "800",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcNewCount": {
+  "value": "675",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcNewPct": {
+  "value": "84.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcNewLo": {
+  "value": "81.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbGcNewHi": {
+  "value": "86.7",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccNewCount": {
+  "value": "431",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccNewPct": {
+  "value": "53.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccNewLo": {
+  "value": "50.4",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbPccNewHi": {
+  "value": "57.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShNewCount": {
+  "value": "554",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShNewPct": {
+  "value": "69.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShNewLo": {
+  "value": "66.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbShNewHi": {
+  "value": "72.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibNewCount": {
+  "value": "602",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibNewPct": {
+  "value": "75.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibNewLo": {
+  "value": "72.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbLibNewHi": {
+  "value": "78.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouNewSets": {
+  "value": "800",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcNewCount": {
+  "value": "728",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcNewPct": {
+  "value": "91.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcNewLo": {
+  "value": "88.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouGcNewHi": {
+  "value": "92.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccNewCount": {
+  "value": "580",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccNewPct": {
+  "value": "72.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccNewLo": {
+  "value": "69.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouPccNewHi": {
+  "value": "75.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShNewCount": {
+  "value": "430",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShNewPct": {
+  "value": "53.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShNewLo": {
+  "value": "50.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouShNewHi": {
+  "value": "57.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibNewCount": {
+  "value": "663",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibNewPct": {
+  "value": "82.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibNewLo": {
+  "value": "80.1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouLibNewHi": {
+  "value": "85.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFMin": {
+  "value": "49.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWMin": {
+  "value": "65.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXMin": {
+  "value": "67.0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurMin": {
+  "value": "54.9",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbMin": {
+  "value": "54.8",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouMin": {
+  "value": "53.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrZebraMin": {
+  "value": "49.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMinPct": {
+  "value": "49.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMinSeries": {
+  "value": "GSE106474",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMinCovariate": {
+  "value": "Shannon entropy",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrFMax": {
+  "value": "96.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrWMax": {
+  "value": "86.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrXMax": {
+  "value": "97.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurMax": {
+  "value": "91.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSurbMax": {
+  "value": "85.2",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMouMax": {
+  "value": "90.3",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrZebraMax": {
+  "value": "96.6",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMaxPct": {
+  "value": "97.5",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMaxSeries": {
+  "value": "GSE113074",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrMaxCovariate": {
+  "value": "gene count",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrCells": {
+  "value": "24",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrAbove": {
+  "value": "23",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrAboveWord": {
+  "value": "twenty-three",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrUndecided": {
+  "value": "1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrUndecidedWord": {
+  "value": "one",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrBelow": {
+  "value": "0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrBelowWord": {
+  "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseCells": {
+  "value": "20",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseAbove": {
+  "value": "19",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseAboveWord": {
+  "value": "nineteen",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseUndecided": {
+  "value": "1",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseUndecidedWord": {
+  "value": "one",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseBelow": {
+  "value": "0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrNoMouseBelowWord": {
+  "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrUndecidedCells": {
+  "value": "Shannon entropy on GSE106474",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrBelowCells": {
+  "value": "none",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrCrossLeftOut": {
+  "value": "150",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json",
+   "../../unit_level_controls/results/unit_level_controls_cell_floor.json"
   ]
  }
 }

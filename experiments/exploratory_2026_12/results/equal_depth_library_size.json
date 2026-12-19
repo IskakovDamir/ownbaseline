@@ -15,7 +15,7 @@
   "GSE106474": {
    "cells": 39315,
    "gene_count_and_library_size": {
-    "conditional_skill": 0.46162610711049656,
+    "conditional_skill": 0.46473549742522813,
     "controls_p975": 0.21800992587387166,
     "exceeds": true,
     "controls": 1000,
@@ -29,7 +29,7 @@
     "label": null
    },
    "gene_count_alone_registered": {
-    "conditional_skill": 0.6598954117432826,
+    "conditional_skill": 0.6564580925642238,
     "controls_p975": 0.350834636893434,
     "exceeds": true,
     "controls": 1000,
@@ -42,17 +42,17 @@
     "depends_on_the_sets_drawn": false,
     "label": null
    },
-   "written": "2026-12-19T09:36:49+05:00",
-   "seconds": 31,
+   "written": "2026-12-20T03:08:30+05:00",
+   "seconds": 43,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE106474_raw.npz": "20d4e888137be6ca9327303deb093fd73e40cdae53b04fdae67beef0f664f5cd",
-    "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548"
+    "data/scratch/sprint12/equal_depth_controls/GSE106474_raw.npz": "f379e20a16d1a76a87f8e3a3487a2fb043586b5e26e89ee5e74d04993de40ffc",
+    "data/deposit/ownbaseline-data-v2/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548"
    }
   },
   "GSE112294": {
    "cells": 36749,
    "gene_count_and_library_size": {
-    "conditional_skill": 0.6124439992135594,
+    "conditional_skill": 0.5884026409272171,
     "controls_p975": 0.24900971110697112,
     "exceeds": true,
     "controls": 1000,
@@ -66,7 +66,7 @@
     "label": null
    },
    "gene_count_alone_registered": {
-    "conditional_skill": 0.8233786825878363,
+    "conditional_skill": 0.7826330384559296,
     "controls_p975": 0.3962837523699662,
     "exceeds": true,
     "controls": 1000,
@@ -79,35 +79,21 @@
     "depends_on_the_sets_drawn": false,
     "label": null
    },
-   "written": "2026-12-19T09:37:17+05:00",
-   "seconds": 28,
+   "written": "2026-12-20T03:09:07+05:00",
+   "seconds": 38,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE112294_raw.npz": "b0f549ed786d12d9c711959700398a3b3396a8ffd05e702d88140fa60b0377de",
-    "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e"
+    "data/scratch/sprint12/equal_depth_controls/GSE112294_raw.npz": "cbf9b0f2afc5fd680b99dde996d6b9768ea7a29cfb2730d73ece3b515186e139",
+    "data/deposit/ownbaseline-data-v2/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e"
    }
   },
   "GSE223922": {
    "cells": 33955,
    "gene_count_and_library_size": {
-    "conditional_skill": 0.19341933371284933,
+    "conditional_skill": 0.22355618073733488,
     "controls_p975": 0.19406905960515494,
-    "exceeds": false,
-    "controls": 1000,
-    "controls_median": 0.06427998999163143,
-    "at_or_above_the_score": 26,
-    "wilson95": [
-     0.017803938148884417,
-     0.03782382895243356
-    ],
-    "depends_on_the_sets_drawn": true,
-    "label": "at the boundary"
-   },
-   "gene_count_alone_registered": {
-    "conditional_skill": 0.19488902804156244,
-    "controls_p975": 0.16851620576257498,
     "exceeds": true,
     "controls": 1000,
-    "controls_median": 0.054349520019209646,
+    "controls_median": 0.06427998999163143,
     "at_or_above_the_score": 6,
     "wilson95": [
      0.0027526691257485827,
@@ -116,10 +102,24 @@
     "depends_on_the_sets_drawn": false,
     "label": null
    },
-   "written": "2026-12-19T09:37:44+05:00",
-   "seconds": 27,
+   "gene_count_alone_registered": {
+    "conditional_skill": 0.22376964826436926,
+    "controls_p975": 0.16851620576257498,
+    "exceeds": true,
+    "controls": 1000,
+    "controls_median": 0.054349520019209646,
+    "at_or_above_the_score": 1,
+    "wilson95": [
+     0.00017654636867653708,
+     0.005642558659926144
+    ],
+    "depends_on_the_sets_drawn": false,
+    "label": null
+   },
+   "written": "2026-12-20T03:09:41+05:00",
+   "seconds": 34,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE223922_raw.npz": "1ba08ccddda2b71e049b6c54199a07b4444a57db832f6c0c9f58bf18bb62fbc9",
+    "data/scratch/sprint12/equal_depth_controls/GSE223922_raw.npz": "450f04643d0c8de2032b15409ae95fa9b51735bbdad472ae0e283acd3d71ad06",
     "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
     "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec"
    }
@@ -127,7 +127,7 @@
   "GSE223922b": {
    "cells": 33566,
    "gene_count_and_library_size": {
-    "conditional_skill": 0.2257791021848089,
+    "conditional_skill": 0.22763458639128178,
     "controls_p975": 0.1904152684629347,
     "exceeds": true,
     "controls": 1000,
@@ -141,7 +141,7 @@
     "label": null
    },
    "gene_count_alone_registered": {
-    "conditional_skill": 0.22660306760566604,
+    "conditional_skill": 0.2278567918560106,
     "controls_p975": 0.16188466872703794,
     "exceeds": true,
     "controls": 1000,
@@ -154,10 +154,10 @@
     "depends_on_the_sets_drawn": false,
     "label": null
    },
-   "written": "2026-12-19T09:38:11+05:00",
-   "seconds": 27,
+   "written": "2026-12-20T03:10:16+05:00",
+   "seconds": 35,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE223922b_raw.npz": "f062b12c1c81d7a25f3cd03e3963acb8ab8b28f9dfe31c59ede725f5a1f26b99",
+    "data/scratch/sprint12/equal_depth_controls/GSE223922b_raw.npz": "4f3026afe6a20949b76e5908c26b2c0a21af9ab10ee6dae699b729a159369fda",
     "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d",
     "data/runs/breadth/GSE223922b/root/track2/data/prepared/primitives.npz": "d67001dc5ad04d42086441ee19d7478a39246c628ebfeedd5eb22321a849f3da"
    }

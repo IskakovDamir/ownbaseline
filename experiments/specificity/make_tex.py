@@ -1587,15 +1587,13 @@ def outcomes_the_correction_turned():
     yield "rckTurnedWord", lambda d: word(sum(v == ["held", "failed"] for f, rows in d["files"].items() if "specificity" in f for k, v in rows.items() if k.endswith("/outcome")))
 
 
-@results(R_CHECK + "supplement.json", "specificity_GSE106474.json")
+@results(R_CHECK + "supplement.json")
 def exact_p_and_the_best_match():
     """rckExact: the exact permutation p of CytoTRACE's trend over the samples of GSE106474. rckCeil: by how many percent the 200 most expressed genes
     outside the signature fall short of its mean expression, over the data sets whose matched sets the plan calls inadequate."""
-    yield "rckExactF", lambda d, z: pval(d["exact_p"]["GSE106474"]["exact_p"])
-    ps = lambda d, z: [d["exact_p"]["GSE106474"]["exact_p"] if n == "CytoTRACE" else z["rows"][n]["sample_test"]["p_two_sided"] for n in ORDER]  # noqa: E731
-    yield "rckExactFHolm", lambda d, z: pval(dict(zip(ORDER, holm(ps(d, z))))["CytoTRACE"])
+    yield "rckExactF", lambda d: pval(d["exact_p"]["GSE106474"]["exact_p"])
     for end, pick in (("Min", min), ("Max", max)):
-        yield f"rckCeil{end}", lambda d, z: f"{pick(x['best_falls_short_percent'] for x in d['ceiling'].values()):.0f}"
+        yield f"rckCeil{end}", lambda d: f"{pick(x['best_falls_short_percent'] for x in d['ceiling'].values()):.0f}"
 
 
 @results(R_CHECK + "inside_batches.json")

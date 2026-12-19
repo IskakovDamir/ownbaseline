@@ -6251,29 +6251,19 @@
  "rckExactF": {
   "value": "0.0002",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json",
-   "specificity_GSE106474.json"
-  ]
- },
- "rckExactFHolm": {
-  "value": "0.0015",
-  "files": [
-   "../../cytotrace_r_check/results/supplement.json",
-   "specificity_GSE106474.json"
+   "../../cytotrace_r_check/results/supplement.json"
   ]
  },
  "rckCeilMin": {
   "value": "26",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json",
-   "specificity_GSE106474.json"
+   "../../cytotrace_r_check/results/supplement.json"
   ]
  },
  "rckCeilMax": {
   "value": "51",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json",
-   "specificity_GSE106474.json"
+   "../../cytotrace_r_check/results/supplement.json"
   ]
  },
  "rckInsideF": {

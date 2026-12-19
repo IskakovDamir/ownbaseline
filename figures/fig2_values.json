@@ -381,7 +381,7 @@
       "wtau_null_p97_5": null,
       "clears_own_wtau_floor": null,
       "subsample_3000": false,
-      "reason": "supervised model, outside the unsupervised class this figure audits; measured on the 23-dataset probe (Human, Mouse), never on GSE106474",
+      "reason": "supervised model, outside the unsupervised class this figure audits; measured on the 23-dataset probe (Human, Mouse), here out of species",
       "sources": {
         "status": "atlas_run/per_dataset_results.json:per_dataset"
       }

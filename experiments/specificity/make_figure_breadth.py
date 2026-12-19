@@ -7,7 +7,8 @@ make_figure_breadth.py: fig_five_series.pdf, the five embryo time series in one 
 (a) The conditional skill of 1,000 random 200-gene sets after four primitives are removed, per
     series, with the scores of the audit on the same cells. (b) CytoTRACE's Spearman correlation
     with stage at raw depth and with every cell drawn down to 1,000 counts.
-Reads only result files under results/; computes nothing new. The per-set control values
+Reads only result files, under results/ and, for Xenopus at 1,000 counts in (b), under
+../equal_depth_controls/results/; computes nothing new. The per-set control values
 (results/*_control_values.npz) are git-ignored and have to be in place.
 Drawn at 6.50 in, the width it is printed at, so a font size here is the size on the page.
 """
@@ -23,6 +24,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 R = Path(__file__).resolve().parent / "results"
+EQUAL_DEPTH = R.parents[1] / "equal_depth_controls" / "results" / "equal_depth_controls.json"
 SERIES = [("GSE106474", "specificity", "zebrafish\n3 to 12 h"), ("GSE112294", "specificity", "zebrafish\n4 to 24 h"),
           ("GSE113074", "specificity", "Xenopus\nten stages"), ("GSE223922", "breadth", "zebrafish\n14 to 120 h"),
           ("GSE169210", "breadth", "mouse\nE6.5 to E8.1")]
@@ -51,6 +53,8 @@ def main():
         dp = d["depth"]
         raw = dp.get("spearman_cytotrace_with_stage", d["rows"]["CytoTRACE"]["spearman_with_stage"])
         thin = dp["thinned"].get("1000", {}).get("spearman_cytotrace_with_stage")
+        if thin is None:                     # Xenopus: rerun in December, over the cells that reach 1,000 counts
+            thin = json.loads(EQUAL_DEPTH.read_text())["data_sets"][geo]["thinned"]["rows"]["CytoTRACE"]["spearman_with_stage"]
         bx.scatter(raw, i, facecolor="white", edgecolor="#1a7f37", s=34, linewidth=0.9, zorder=3, label="raw depth" if i == 0 else None)
         if thin is not None:
             if abs(thin - raw) > 0.1:        # closer than that the two marks touch and leave no room for an arrow

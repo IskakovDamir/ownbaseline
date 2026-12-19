@@ -189,7 +189,7 @@ def test_a_number_of_the_checks_on_equal_depth_sits_where_its_name_says():
 
 def test_the_new_tables_have_every_row_and_no_ragged_line():
     tables = new_tables()
-    assert {k: len(v) for k, v in tables.items()} == {"eqdmaintable": 6, "eqdcellstable": 20, "eqdsharestable": 6, "eqdrowstable": 52, "eqdunitstable": 10, "mtctable": 6}
+    assert {k: len(v) for k, v in tables.items()} == {"eqdmaintable": 6, "eqdcellstable": 20, "eqdsharestable": 6, "eqdrowstable": 52, "eqdunitstable": 10, "mtctable": 9}
     assert {k: {len(line) for line in v} for k, v in tables.items()} == {"eqdmaintable": {11}, "eqdcellstable": {1, 7}, "eqdsharestable": {7}, "eqdrowstable": {9},
                                                                         "eqdunitstable": {11}, "mtctable": {10}}
 
@@ -216,6 +216,8 @@ def test_bold_and_the_double_dagger_follow_the_counts():
     assert [r"\ddagger" in cell for line in tables["eqdunitstable"] for cell in line].count(True) == 1         # CCAT on the second draw, raw
     assert [line[0] for line in tables["eqdsharestable"] if r"\ddagger" in " ".join(line)] == ["GSE106474", "GSE169210"]
     assert r"\ddagger" not in str(tables["mtctable"])
+    ways = {line[1]: line[2] for line in tables["mtctable"][6:]}                                           # CytoTRACE's three rows
+    assert ["against" in ways[g] for g in ("GSE106474", "GSE112294", "GSE223922")] == [False, True, False]
     # the main table is CytoTRACE's part of the long one
     for i, g in enumerate(make_tex.ROW_ORDER):
         at = scores.index((g, "CytoTRACE", "on_primitive"))

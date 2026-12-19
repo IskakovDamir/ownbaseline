@@ -1367,40 +1367,47 @@ def sets_matched_to_the_signature():
         yield f"mtc{tag}ShareLo", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][0])
         yield f"mtc{tag}ShareHi", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][1])
     balance = lambda m: [c["balance"] for c in m["checks"].values()]  # noqa: E731
-    yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.1f}"
+    yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.2f}"
     for end, pick in (("Min", min), ("Max", max)):
         yield f"mtcShare{end}", lambda d, m: pc(pick(x["above_floor"]["share"] for x in d["data_sets"].values()))
         yield f"mtcCommon{end}", lambda d, m: pc(pick(b["median_share_of_genes_two_sets_have_in_common"] for b in balance(m)))      # 59 and 91 of 200 genes
     sets = lambda d, row: one(v["controls"] for x in d["data_sets"].values() for v in x["rows"][row].values())  # noqa: E731
     yield "mtcSets", lambda d, m: f"{sets(d, 'signature'):,}"
     yield "mtcPipelineSets", lambda d, m: str(sets(d, "CytoTRACE"))
+    yield "mtcPipelineZeroUpper", lambda d, m: pc(1 - 0.025 ** (1 / sets(d, "CytoTRACE")))          # exact two-sided bound for no set among them
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"mtcPool{end}", lambda d, m: f"{pick(x['balance']['distinct_genes_drawn'] for x in d['data_sets'].values()):,}"
+    for i, end in enumerate(("Lo", "Hi")):
+        yield f"mtcMouSigWilson{end}", lambda d, m: pc(d["data_sets"]["GSE169210"]["rows"]["signature"]["gene_count"]["wilson95"][i])
     yield from prediction_counts("mtc")
 
 
 def matched_sets(d, *november):
-    """The signature and CytoTRACE among matched sets. `all genes` is the 97.5th percentile of November's unmatched sets on the same cells: for
-    CytoTRACE the sets that passed through its pipeline, which November ran on two series."""
-    rows = []
-    for g, nov in zip(ROW_ORDER, november):
-        x = d["data_sets"][g]
-        cells = []
-        for row, plain, smoothed in (("signature", "GCS", None), ("CytoTRACE", "CytoTRACE", "a3")):
+    """The signature and CytoTRACE among matched sets, with the direction each score runs in. `all genes` is the 97.5th percentile of November's
+    sets drawn from all genes on the same cells: for CytoTRACE those that passed through its pipeline, which November ran on two series."""
+    november, blocks = dict(zip(ROW_ORDER, november)), []
+    for row, plain, smoothed in (("signature", "GCS", None), ("CytoTRACE", "CytoTRACE", "a3")):
+        lines = []
+        for g in (g for g in ROW_ORDER if d["data_sets"][g]["rows"][row]):
+            x, nov = d["data_sets"][g], november[g]
+            way, cells = x["direction"][row], []
             for cond, cs, p975, cov in (("gene_count", "conditional_skill", "control_p975", "detected_genes"),
                                         ("joint", "conditional_skill_joint", "joint_control_p975", "joint")):
-                r = x["rows"][row].get(cond)
-                if r and r["conditional_skill"] != nov["rows"][plain][cs]:
+                r = x["rows"][row][cond]
+                if r["conditional_skill"] != nov["rows"][plain][cs]:
                     raise SystemExit(f"{g}, {row}, {cond}: matched_controls.json and the November file score different cells")
-                if smoothed:
-                    sets = nov.get("cytotrace_ablation", {}).get(smoothed)
-                    bar = sets and sets[cov]["quantiles"]["0.975"]
-                else:
-                    bar = nov["rows"][plain]["vs_controls"]["a1_g200"][p975]
-                cells += [among_sets(r) if r else "n/a", txt(bar) if bar else "n/a"]
-        rows.append(" & ".join([DRAW.get(g, g), *cells, pc(x["above_floor"]["share"])]) + r" \\")
-    pair = r" & \shortstack[l]{gene count,\\matched} & \shortstack[l]{all\\genes} & \shortstack[l]{jointly,\\matched} & \shortstack[l]{all\\genes}"
-    return tabular("@{}lllllllllr@{}", [
-        r" & \multicolumn{4}{c}{signature, CS / 97.5th (sets at or above)} & \multicolumn{4}{c}{CytoTRACE in its pipeline, the same} & \\",
-        r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}", "series" + pair * 2 + r" & \shortstack[r]{above\\floor, \%} \\"], rows)
+                sets = nov.get("cytotrace_ablation", {}).get(smoothed) if smoothed else None
+                bar = sets[cov]["quantiles"]["0.975"] if sets else None if smoothed else nov["rows"][plain]["vs_controls"]["a1_g200"][p975]
+                lo, hi = r["wilson95"]
+                cells += [among_sets(r, count=False), f"{r['at_or_above_the_score']:,} ({pc(lo)} to {pc(hi)})", txt(bar) if bar else "n/a"]
+            against = "" if way["observed"] == way["authors"] else ", against"
+            share = pc(x["above_floor"]["share"]) if row == "signature" else ""
+            lines.append(" & ".join([row if not lines else "", DRAW.get(g, g), sgn(way["spearman_with_stage"]) + against, *cells, share]) + r" \\")
+        blocks.append(lines)
+    three = r" & CS / 97.5th & sets at or above & \shortstack{all\\genes}"
+    return tabular("lllllrllrr", [
+        r" & & & \multicolumn{3}{c}{gene count removed} & \multicolumn{3}{c}{four primitives removed} & \\", r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}",
+        "score & series & direction" + three * 2 + r" & \shortstack{above\\floor, \%} \\"], [*blocks[0], r"\addlinespace", *blocks[1]])
 
 
 @results(MATCHED, *NOVEMBER, into="tables")

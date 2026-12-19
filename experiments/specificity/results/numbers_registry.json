@@ -5093,7 +5093,7 @@
   ]
  },
  "mtcBalanceMax": {
-  "value": "2.1",
+  "value": "2.13",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5136,6 +5136,41 @@
  },
  "mtcPipelineSets": {
   "value": "150",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPipelineZeroUpper": {
+  "value": "2.4",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPoolMin": {
+  "value": "744",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPoolMax": {
+  "value": "1,127",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcMouSigWilsonLo": {
+  "value": "0.8",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcMouSigWilsonHi": {
+  "value": "2.2",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"

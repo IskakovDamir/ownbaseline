@@ -3,8 +3,8 @@
  "registered": false,
  "status": "Not registered: made after the registered result of equal_depth_scores_2 was known. It changes no verdict of that plan.",
  "series": "GSE106474",
- "written": "2026-12-19T05:22:03+05:00",
- "seconds": 468,
+ "written": "2026-12-19T05:50:46+05:00",
+ "seconds": 483,
  "versions": {
   "python": "3.14.3",
   "numpy": "2.4.3",
@@ -15,10 +15,12 @@
  "read": {
   "data/runs/w5_new_rows/src/stemfinder/data/s_genes_human.rda": "8117002e174255c93bae3126e0b77b7fc8a40c95dd57382e3f184ed168c3522a",
   "data/runs/w5_new_rows/src/stemfinder/data/g2m_genes_human.rda": "77dbbc6323f2f557f3bd7a54f217aebf0d26ca77e1d9cd93c4bb27711abc31e4",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/features.tsv.gz": "ef58a160dbeb8e9ab020783374661f24239a8d1fadcfe3829f92949a0475fbe2",
   "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
   "data/scratch/sprint12/equal_depth_scores_2/GSE106474_stemfinder.npz": "37b40506495e25b0186e1ab4d6e0cc17f24a6e4cb26784befc0ec5fac56120b2",
   "data/scratch/sprint12/equal_depth_controls/GSE106474_thinned.npz": "824efb7b859f6ac35c02c89b7d3b1fcb965c9b461311acf992723acc30bf75de",
   "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
+  "data/scratch/specificity/GSE106474_thinned.npz": "bc4df0d76ffd9744134b1b276cca4cd8336a04e11a0010dbb6e4e68e63be7575",
   "data/scratch/specificity/GSE106474_counts_csr.npz": "e3e10ca00d69ebe33f0eca4da89cea5597f9e7148bcff89543bdbb3607361315",
   "data/scratch/sprint12/equal_depth_scores_2/GSE106474_origins.npz": "93307d5774a6f046e77173b50fe4c83e81837727e5c1686617b47c0cb4dac0d2",
   "data/scratch/sprint12/equal_depth_controls/GSE106474_raw.npz": "20d4e888137be6ca9327303deb093fd73e40cdae53b04fdae67beef0f664f5cd",

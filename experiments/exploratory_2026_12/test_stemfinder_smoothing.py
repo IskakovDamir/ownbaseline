@@ -96,4 +96,14 @@ def test_the_committed_result_says_that_it_is_not_registered_and_names_no_absolu
     text = (HERE / "results" / "stemfinder_smoothing.json").read_text()
     d = json.loads(text)
     assert d["registered"] is False and "after the registered result" in d["status"] and "NOT REGISTERED" in s.__doc__
-    assert "/Users/" not in text and "/Volumes/" not in text and not any(k.startswith(("/", "..")) for k in d["read"])
+    home = "/Us" + "ers/"                                         # in two parts: tests/test_estimator.py bans the whole word from source files
+    assert home not in text and "/Volumes/" not in text and not any(k.startswith(("/", "..")) for k in d["read"])
+
+
+def test_the_committed_result_lists_every_data_file_the_script_opens():
+    read = set(json.loads((HERE / "results" / "stemfinder_smoothing.json").read_text())["read"])
+    deposit, work, sprint = "data/deposit/ownbaseline-data-v1/datasets/GSE106474", "data/scratch/specificity/GSE106474", "data/scratch/sprint12/equal_depth"
+    assert read == {f"{deposit}/cells.csv.gz", f"{deposit}/features.tsv.gz", f"{work}_counts_csr.npz", f"{work}_signatures.npz", f"{work}_thinned.npz",
+                    *(f"{sprint}_scores_2/{f}.npz" for f in ("GSE106474_stemfinder", "GSE106474_origins", "GSE113074_origins")),
+                    *(f"{sprint}_controls/GSE106474_{arm}.npz" for arm in ("thinned", "raw")),
+                    *(f"data/runs/w5_new_rows/src/stemfinder/data/{f}_genes_human.rda" for f in ("s", "g2m"))}

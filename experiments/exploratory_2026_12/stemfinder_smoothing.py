@@ -24,8 +24,9 @@ the registered StemFinder row. Strata break ties in the cell-cycle score at rand
 count of sets that pass moves by a few.
 
 The data are read and never written. --root, or OWNBASELINE_ROOT, names the clone whose data/ folder holds
-them; the default is this repository. Every file is checked against the hash recorded before. One process,
-8 minutes, 1.6 GB resident at its peak. Writes results/stemfinder_smoothing.json.
+them; the default is this repository. Every file read there is checked against the hash recorded before. One process,
+8 minutes. Two runs with the same numbers peaked at 1.6 and at 2.5 GB resident, so leave it 3 GB or more. Writes
+results/stemfinder_smoothing.json.
 """
 import argparse
 import json
@@ -251,6 +252,7 @@ def analysis():
     registered = json.loads((result / "equal_depth_scores_2.json").read_text())["rows"][f"{Z}|stemfinder"]
     checks = json.loads((PLANS / "equal_depth_scores_2" / "blind_manifest.json").read_text())["checks"]
     listed = [str(g) for f in plan.SRC_FILES[2:] for g in next(iter(plan.rdata.read_rda(checked(plan.STEMFINDER_SRC / f)).values()))]
+    checked(c.DEPOSIT / "datasets" / Z / "features.tsv.gz")
     genes = np.array(c.load_genes(Z))
     checked(c.sources(Z)["labels"])
     stage, sample, batch = c.read_stage(Z)
@@ -271,6 +273,7 @@ def analysis():
         return graph, on
 
     # ---- 1,000 counts
+    checked(c.sources(Z)["thinned"])
     _, thin, passed = plan.thinned(Z, counts())
     if not passed:
         raise SystemExit("the thinned matrix is not the November draw")

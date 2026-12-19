@@ -19,11 +19,11 @@
    "cells": 39315,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.39287912075628556,
-     "controls_p975": 0.2690636087211688,
+     "conditional_skill": 0.39440330004203294,
+     "controls_p975": 0.3650435027471946,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.09529042387892611,
+     "controls_median": 0.26297437601543217,
      "at_or_above_the_score": 0,
      "wilson95": [
       8.563957083229338e-19,
@@ -33,11 +33,11 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.22731663963998616,
-     "controls_p975": 0.14176053692568572,
+     "conditional_skill": 0.2340000037111935,
+     "controls_p975": 0.22221957474186324,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.04876882900981722,
+     "controls_median": 0.1704771780042058,
      "at_or_above_the_score": 0,
      "wilson95": [
       8.563957083229338e-19,
@@ -49,7 +49,7 @@
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.39287912075628556,
+     "conditional_skill": 0.39440330004203294,
      "controls_p975": 0.1549176319775392,
      "exceeds": true,
      "controls": 300,
@@ -63,7 +63,7 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.22731663963998616,
+     "conditional_skill": 0.2340000037111935,
      "controls_p975": 0.07945487381823876,
      "exceeds": true,
      "controls": 300,
@@ -77,13 +77,13 @@
      "label": null
     }
    },
-   "written": "2026-12-19T14:51:49+05:00",
-   "seconds": 3701,
+   "written": "2026-12-20T03:32:36+05:00",
+   "seconds": 379,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE106474_thinned.npz": "824efb7b859f6ac35c02c89b7d3b1fcb965c9b461311acf992723acc30bf75de",
+    "data/scratch/sprint12/equal_depth_controls/GSE106474_thinned.npz": "3526a5e4fe628d07e7124f012e38814fa6427671295acab6d53ae7d25051ee1a",
     "data/scratch/specificity/GSE106474_counts_csr.npz": "e3e10ca00d69ebe33f0eca4da89cea5597f9e7148bcff89543bdbb3607361315",
     "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
-    "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548"
+    "data/deposit/ownbaseline-data-v2/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548"
    }
   },
   "GSE112294": {
@@ -93,29 +93,29 @@
    "cells": 36749,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.4021760415576619,
-     "controls_p975": 0.33498716904227177,
+     "conditional_skill": 0.40876978962156635,
+     "controls_p975": 0.4026971522038638,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.2114024728365637,
-     "at_or_above_the_score": 0,
+     "controls_median": 0.3491828366494445,
+     "at_or_above_the_score": 2,
      "wilson95": [
-      8.563957083229338e-19,
-      0.012642971421476657
+      0.0018301483414602518,
+      0.023977583461063382
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.27409740702852486,
-     "controls_p975": 0.20426688354510347,
+     "conditional_skill": 0.2845183248972323,
+     "controls_p975": 0.2782058708868125,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.12224218017812012,
-     "at_or_above_the_score": 0,
+     "controls_median": 0.23076812791516826,
+     "at_or_above_the_score": 2,
      "wilson95": [
-      8.563957083229338e-19,
-      0.012642971421476657
+      0.0018301483414602518,
+      0.023977583461063382
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
@@ -123,7 +123,7 @@
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.4021760415576619,
+     "conditional_skill": 0.40876978962156635,
      "controls_p975": 0.14127030468210822,
      "exceeds": true,
      "controls": 300,
@@ -137,7 +137,7 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.27409740702852486,
+     "conditional_skill": 0.2845183248972323,
      "controls_p975": 0.07894100057393963,
      "exceeds": true,
      "controls": 300,
@@ -151,13 +151,13 @@
      "label": null
     }
    },
-   "written": "2026-12-19T15:53:32+05:00",
-   "seconds": 3703,
+   "written": "2026-12-20T03:37:49+05:00",
+   "seconds": 313,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE112294_thinned.npz": "dd98fc439182f7a426376858e682e4342b0d3a0c1d6ed4c762e383a717f95d08",
+    "data/scratch/sprint12/equal_depth_controls/GSE112294_thinned.npz": "c3b04fc9d2c1b3ad7eef7b247bca55eab62fc921d1044b5333b6b81dac27dc3e",
     "data/scratch/specificity/GSE112294_counts_csr.npz": "e4d7a533776a3aaaac34dcd30b677c02185177f2aeb67913c1aa7b0ba5499d46",
     "data/scratch/specificity/GSE112294_signatures.npz": "e73c5defdefb0d890a3fc1586a0f4330c1add859eaed48f552e749337841ec84",
-    "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e"
+    "data/deposit/ownbaseline-data-v2/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e"
    }
   },
   "GSE169210": {
@@ -167,29 +167,29 @@
    "cells": 33700,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.33090382403695845,
-     "controls_p975": 0.13702107195152413,
+     "conditional_skill": 0.3175729744414616,
+     "controls_p975": 0.2723007553344457,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.03843216977519677,
-     "at_or_above_the_score": 0,
+     "controls_median": 0.10346103274971997,
+     "at_or_above_the_score": 1,
      "wilson95": [
-      8.563957083229338e-19,
-      0.012642971421476657
+      0.0005886577153496197,
+      0.018636693896650527
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.33679706522365976,
-     "controls_p975": 0.11747021157049828,
+     "conditional_skill": 0.32881171620112476,
+     "controls_p975": 0.2564597148296544,
      "exceeds": true,
      "controls": 300,
-     "controls_median": 0.032740014666381316,
-     "at_or_above_the_score": 0,
+     "controls_median": 0.09334661212880122,
+     "at_or_above_the_score": 1,
      "wilson95": [
-      8.563957083229338e-19,
-      0.012642971421476657
+      0.0005886577153496197,
+      0.018636693896650527
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
@@ -197,7 +197,7 @@
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.33090382403695845,
+     "conditional_skill": 0.3175729744414616,
      "controls_p975": 0.07548920159854684,
      "exceeds": true,
      "controls": 300,
@@ -211,7 +211,7 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.33679706522365976,
+     "conditional_skill": 0.32881171620112476,
      "controls_p975": 0.07260507405661017,
      "exceeds": true,
      "controls": 300,
@@ -225,10 +225,10 @@
      "label": null
     }
    },
-   "written": "2026-12-19T16:39:05+05:00",
-   "seconds": 2733,
+   "written": "2026-12-20T03:42:24+05:00",
+   "seconds": 275,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE169210_thinned.npz": "9d88e9ef01d0524af5587dcd6d81f580321b9d35b42935eb5ba0c2e7876a33ca",
+    "data/scratch/sprint12/equal_depth_controls/GSE169210_thinned.npz": "49b8a50780feaf38a4c704c3c3da64a421dcc600711c1e0399a8c6a9db7badb2",
     "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz": "e9d478777f4d03dc46bec089c7097def8248f5b1f877df3b2121dce891552a16",
     "data/runs/breadth/GSE169210/blind/signatures.npz": "10284a9b6a1cce95b20311e530bab1447f786aca1f4713bf77db645681fd18f4",
     "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6"
@@ -241,29 +241,29 @@
    "cells": 33955,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.12417218157353034,
-     "controls_p975": 0.25887939244077657,
+     "conditional_skill": 0.12409156077804068,
+     "controls_p975": 0.30745673345759805,
      "exceeds": false,
      "controls": 300,
-     "controls_median": 0.11729164605604733,
-     "at_or_above_the_score": 142,
+     "controls_median": 0.11166099326361692,
+     "at_or_above_the_score": 132,
      "wilson95": [
-      0.4175289975574689,
-      0.5298119609183431
+      0.38493919456182957,
+      0.4965779620087476
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.06305335406605116,
-     "controls_p975": 0.17623730851193017,
+     "conditional_skill": 0.05944351240258195,
+     "controls_p975": 0.23953951816374655,
      "exceeds": false,
      "controls": 300,
-     "controls_median": 0.056846791343117625,
-     "at_or_above_the_score": 136,
+     "controls_median": 0.0612838595837487,
+     "at_or_above_the_score": 154,
      "wilson95": [
-      0.3979451520267581,
-      0.509901525305913
+      0.4569640163215099,
+      0.569365504440584
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
@@ -271,7 +271,7 @@
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.12417218157353034,
+     "conditional_skill": 0.12409156077804068,
      "controls_p975": 0.1542050760132706,
      "exceeds": false,
      "controls": 300,
@@ -285,24 +285,24 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.06305335406605116,
+     "conditional_skill": 0.05944351240258195,
      "controls_p975": 0.10182561587564812,
      "exceeds": false,
      "controls": 300,
      "controls_median": 0.024513914396869303,
-     "at_or_above_the_score": 45,
+     "at_or_above_the_score": 50,
      "wilson95": [
-      0.11403246846242018,
-      0.19481761153261343
+      0.12876533093803702,
+      0.21299665000961404
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     }
    },
-   "written": "2026-12-19T17:21:35+05:00",
-   "seconds": 2550,
+   "written": "2026-12-20T03:47:35+05:00",
+   "seconds": 311,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE223922_thinned.npz": "9b9db4a61b17907bbbade17297ca6a2a8a773acb3403e96369a266e76f9b5522",
+    "data/scratch/sprint12/equal_depth_controls/GSE223922_thinned.npz": "fcebae91b68e5c78bd93df77ad3a2377e19789a9eb91fdd6c2f012d92f59c392",
     "data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz": "04284c68b01b8924429fbcb6c7d531572883c509289a39413aed83722f3e7276",
     "data/runs/breadth/GSE223922/blind/signatures.npz": "93d523e53bb4a2ad37be2a47e1cbc1542c8ae13479dcce31fc9c49ed70f7909c",
     "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575"
@@ -315,29 +315,29 @@
    "cells": 33566,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.11731431588313737,
-     "controls_p975": 0.270353376512837,
+     "conditional_skill": 0.11435638078111186,
+     "controls_p975": 0.3094847810631063,
      "exceeds": false,
      "controls": 300,
-     "controls_median": 0.10909495854075174,
-     "at_or_above_the_score": 139,
+     "controls_median": 0.10718015660025929,
+     "at_or_above_the_score": 141,
      "wilson95": [
-      0.40772588269938825,
-      0.5198679352048533
+      0.4142588112282184,
+      0.5264997670570702
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.056402335118489,
-     "controls_p975": 0.18262762357870754,
+     "conditional_skill": 0.049563803471153106,
+     "controls_p975": 0.238163111984898,
      "exceeds": false,
      "controls": 300,
-     "controls_median": 0.05482004997214043,
-     "at_or_above_the_score": 146,
+     "controls_median": 0.06219974970087144,
+     "at_or_above_the_score": 186,
      "wilson95": [
-      0.43063449555941596,
-      0.54303598367849
+      0.563884438407302,
+      0.6730812484515436
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
@@ -345,38 +345,38 @@
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.11731431588313737,
+     "conditional_skill": 0.11435638078111186,
      "controls_p975": 0.17958826818839413,
      "exceeds": false,
      "controls": 300,
      "controls_median": 0.0514311523127469,
-     "at_or_above_the_score": 32,
+     "at_or_above_the_score": 35,
      "wilson95": [
-      0.07657584884482732,
-      0.146703288673401
+      0.08509313440148589,
+      0.1579331436883129
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.056402335118489,
+     "conditional_skill": 0.049563803471153106,
      "controls_p975": 0.13363635648257233,
      "exceeds": false,
      "controls": 300,
      "controls_median": 0.02820958894518419,
-     "at_or_above_the_score": 58,
+     "at_or_above_the_score": 71,
      "wilson95": [
-      0.15263726656607626,
-      0.2417837559057627
+      0.19208870359347793,
+      0.2879032613551664
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
     }
    },
-   "written": "2026-12-19T18:02:40+05:00",
-   "seconds": 2464,
+   "written": "2026-12-20T03:52:12+05:00",
+   "seconds": 277,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE223922b_thinned.npz": "dfe8b8f56488c80168f096d860ccc3cffe3c93af716525c58db694bdae5b95b9",
+    "data/scratch/sprint12/equal_depth_controls/GSE223922b_thinned.npz": "7743fc0b61213565219a7a3ba88f9a499464b0eab5cc93f10aedaf9bc5a2ce93",
     "data/runs/breadth/GSE223922b/root/track2/data/prepared/X_cells_genes.npz": "8405cbd2b14bc7a3bfea9caf7fd5867e1c4e011af42eff796e1be7bde1856992",
     "data/runs/breadth/GSE223922b/blind/signatures.npz": "98384db8d7245645b41147aa416dd2233dbc78b4af08d37c986d969db955613f",
     "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d"
@@ -389,37 +389,37 @@
    "cells": 89755,
    "in_its_pipeline": {
     "gene_count": {
-     "conditional_skill": 0.2577727335420985,
-     "controls_p975": 0.2308695751139253,
-     "exceeds": true,
+     "conditional_skill": 0.2517531072821386,
+     "controls_p975": 0.32590840381853653,
+     "exceeds": false,
      "controls": 300,
-     "controls_median": 0.07937779477060915,
-     "at_or_above_the_score": 3,
+     "controls_median": 0.1830116998363348,
+     "at_or_above_the_score": 56,
      "wilson95": [
-      0.0034066184112404615,
-      0.02898349358180666
-     ],
-     "depends_on_the_sets_drawn": true,
-     "label": "at the boundary"
-    },
-    "joint": {
-     "conditional_skill": 0.2070112377445979,
-     "controls_p975": 0.12925010971977782,
-     "exceeds": true,
-     "controls": 300,
-     "controls_median": 0.04409615522456865,
-     "at_or_above_the_score": 0,
-     "wilson95": [
-      8.563957083229338e-19,
-      0.012642971421476657
+      0.1466374818489523,
+      0.23461878024183971
      ],
      "depends_on_the_sets_drawn": false,
      "label": null
+    },
+    "joint": {
+     "conditional_skill": 0.21385579887729156,
+     "controls_p975": 0.2128249053359493,
+     "exceeds": true,
+     "controls": 300,
+     "controls_median": 0.1297975694915406,
+     "at_or_above_the_score": 8,
+     "wilson95": [
+      0.013573069738659566,
+      0.05172894320700501
+     ],
+     "depends_on_the_sets_drawn": true,
+     "label": "at the boundary"
     }
    },
    "same_sets_unsmoothed": {
     "gene_count": {
-     "conditional_skill": 0.2577727335420985,
+     "conditional_skill": 0.2517531072821386,
      "controls_p975": 0.1725396523714355,
      "exceeds": true,
      "controls": 300,
@@ -433,7 +433,7 @@
      "label": null
     },
     "joint": {
-     "conditional_skill": 0.2070112377445979,
+     "conditional_skill": 0.21385579887729156,
      "controls_p975": 0.08569699241630112,
      "exceeds": true,
      "controls": 300,
@@ -447,13 +447,13 @@
      "label": null
     }
    },
-   "written": "2026-12-19T20:15:56+05:00",
-   "seconds": 7997,
+   "written": "2026-12-20T04:07:05+05:00",
+   "seconds": 853,
    "read": {
-    "data/scratch/sprint12/equal_depth_controls/GSE113074_thinned.npz": "21bda89a95738f032611eb5e104138f383184f2b834a3101a18f870b03d575d1",
+    "data/scratch/sprint12/equal_depth_controls/GSE113074_thinned.npz": "2923d330e8b5bd2b9a328e59e5c2675f4291d4fd0fe1f81da685d2e37fc90d7a",
     "data/scratch/specificity/GSE113074_counts_csr.npz": "661063e5687802c201d73fc094b7fc5d137c829387cac17fb9c1bbd3ffaf5812",
     "data/scratch/specificity/GSE113074_signatures.npz": "a401b7b9bee95d25e7d293717e7f7bc5e778641d0b3a0017ed113da5d7b2ff69",
-    "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139"
+    "data/deposit/ownbaseline-data-v2/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139"
    }
   }
  }

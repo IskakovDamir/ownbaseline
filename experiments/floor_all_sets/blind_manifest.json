@@ -1,0 +1,181 @@
+{
+ "plan": "floor_all_sets",
+ "code": "9aa87ae1c742",
+ "locked": {
+  "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+  "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392",
+  "head": "e0e067328a98fdbdadb5a0406390204c21e0038a"
+ },
+ "plan_and_code": {
+  "experiments/floor_all_sets/PREREG_floor_all_sets.md": "3d52d1a03f8b87a23cab81dffc5f9006f65f2c84268a4e9df9f115a28113370b",
+  "experiments/PREREG_common_rules_2026_12.md": "4354ed0752e8c60686c2df8e7a3e79b33d6ae1ec57d22ed2eba83835bc5afc3f",
+  "experiments/floor_all_sets/floor_all_sets.py": "36486933adb2a87875a3699e91866dcd24e0219f369e617f67e6039d899092a9",
+  "experiments/sprint12_common.py": "04096749bdfc0e72f380323366d310e6ce5f573447fc90a27ffcfaf1c03e9ff5",
+  "experiments/unit_level_controls/unit_level_controls.py": "08707aa5400f93704bb925e118567b027139c24933139a2d1a0a9845c8eb2683",
+  "experiments/unit_level_controls/unit_stats.py": "7acaa26462b486ff5b079fdf604a8a1c45ef24a5d34b3cd68165fee5bc78009a"
+ },
+ "files": {
+  "GSE106474_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE106474_strata.npz",
+   "sha256": "5b0a71edcb8eccac99fde68e92bbfcf40e9ca3b684cde75cdc6d2cb242e10676",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     39505
+    ],
+    "pcc_x_degree": [
+     39505
+    ],
+    "shannon_entropy": [
+     39505
+    ],
+    "log10_library_size": [
+     39505
+    ]
+   }
+  },
+  "GSE169210_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE169210_strata.npz",
+   "sha256": "9ac96a7564a0c4fa917a133bb0995ba6417e8cf18fc8131490f5064e2894e0f4",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     33700
+    ],
+    "pcc_x_degree": [
+     33700
+    ],
+    "shannon_entropy": [
+     33700
+    ],
+    "log10_library_size": [
+     33700
+    ]
+   }
+  },
+  "GSE112294_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE112294_strata.npz",
+   "sha256": "43563cceec52a6b0b58d555854ef514462d68adc3dc4b1033e3ad565941bc3f4",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     36749
+    ],
+    "pcc_x_degree": [
+     36749
+    ],
+    "shannon_entropy": [
+     36749
+    ],
+    "log10_library_size": [
+     36749
+    ]
+   }
+  },
+  "GSE223922_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE223922_strata.npz",
+   "sha256": "32cc80d50e596320304e1cdcf1b31eb4270f6640e73a8c51e3b0d85aa698d895",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     40108
+    ],
+    "pcc_x_degree": [
+     40108
+    ],
+    "shannon_entropy": [
+     40108
+    ],
+    "log10_library_size": [
+     40108
+    ]
+   }
+  },
+  "GSE223922b_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE223922b_strata.npz",
+   "sha256": "aecb6fe1c12667bc3384ebc4f81bf4bcc1063b565c0115e8bd91c4dfc84e6581",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     39279
+    ],
+    "pcc_x_degree": [
+     39279
+    ],
+    "shannon_entropy": [
+     39279
+    ],
+    "log10_library_size": [
+     39279
+    ]
+   }
+  },
+  "GSE113074_strata.npz": {
+   "path": "data/scratch/sprint12/floor_all_sets/GSE113074_strata.npz",
+   "sha256": "4aa77be2b4da6dbd4ac07a5b89bcffe83724cf0d74bbe24a236962d5afd6d072",
+   "shapes": {
+    "code": [],
+    "detected_genes": [
+     127607
+    ],
+    "pcc_x_degree": [
+     127607
+    ],
+    "shannon_entropy": [
+     127607
+    ],
+    "log10_library_size": [
+     127607
+    ]
+   }
+  }
+ },
+ "reads": {
+  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
+  "data/runs/breadth/GSE169210/blind/signatures.npz": "10284a9b6a1cce95b20311e530bab1447f786aca1f4713bf77db645681fd18f4",
+  "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6",
+  "data/runs/breadth/GSE169210/root/track2/data/prepared/primitives.npz": "d41b1461a5a75324f46e92295d124081d4172c4f43bfe30450eff897af9369ab",
+  "data/runs/breadth/GSE223922/blind/signatures.npz": "93d523e53bb4a2ad37be2a47e1cbc1542c8ae13479dcce31fc9c49ed70f7909c",
+  "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
+  "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec",
+  "data/runs/breadth/GSE223922b/blind/signatures.npz": "98384db8d7245645b41147aa416dd2233dbc78b4af08d37c986d969db955613f",
+  "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d",
+  "data/runs/breadth/GSE223922b/root/track2/data/prepared/primitives.npz": "d67001dc5ad04d42086441ee19d7478a39246c628ebfeedd5eb22321a849f3da",
+  "data/scratch/specificity/GSE106474_signatures.npz": "7616fdc0d7d65b3e612652f11a26dbf38875ce03bcb25c2b9950d0d0ded2b6c4",
+  "data/scratch/specificity/GSE112294_signatures.npz": "e73c5defdefb0d890a3fc1586a0f4330c1add859eaed48f552e749337841ec84",
+  "data/scratch/specificity/GSE113074_signatures.npz": "a401b7b9bee95d25e7d293717e7f7bc5e778641d0b3a0017ed113da5d7b2ff69",
+  "experiments/specificity/results/breadth_GSE169210.json": "6c7340a3e77d3df05394be8a66c124602324281fb3fead70023b7612aac25a8e",
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz": "96372960d5d2d1ed38ef8f2d064361bad3f4bf4fa45d0cbb0151b7a198a5e98c",
+  "experiments/specificity/results/breadth_GSE223922.json": "132923ba817f86520f393973ee5d12476edcf8f0e7fdfdbba192a22f37aaf38a",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz": "c4c7f5b07068d3efee29d3136b7c0f5920fa150d287cd568ef3448f6ccb905a1",
+  "experiments/specificity/results/breadth_GSE223922b.json": "81170e2f039773f9a83eca29106f714d84e114a9467b724bab73ee14b36b4f41",
+  "experiments/specificity/results/breadth_GSE223922b_control_values.npz": "a54d16f1fe44a0d46a3bcd9601b77009c4b738532bc21c7b7b4f76bc5a0f9712",
+  "experiments/specificity/results/floor_extended.json": "9a524184f9e1e6cc341df0d618b4dd4bb661bfdec8e786905a11460a6dd155c9",
+  "experiments/specificity/results/specificity_GSE106474.json": "c173c1e3d2b0cafa9a553fd6f9bad51707cb3d4f56846cd643ab2d1a5d54de5b",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz": "971ab6118aaea78f360712b1462ba9ce6ab77d2929416e3a71e3d3227316df78",
+  "experiments/specificity/results/specificity_GSE112294.json": "18599eb45e80b1d224494e245009230b941e5766311cde80118ee52a3d81c4f1",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz": "8baca26e9fc61f5100f588b9323226e6c4bb8f6144822f26df2d26300d1d75f4",
+  "experiments/specificity/results/specificity_GSE113074.json": "88e2e58f7071fff05598c6142112fdc7905c2158d0aa8b6581075d7a99194bed",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz": "e8458d593781a53be2624ee6624174baadefa8623d5c680525b4109331bf1555"
+ },
+ "blind_inputs": {},
+ "not_recorded_in_november": [
+  "experiments/specificity/results/breadth_GSE169210.json",
+  "experiments/specificity/results/breadth_GSE169210_control_values.npz",
+  "experiments/specificity/results/breadth_GSE223922.json",
+  "experiments/specificity/results/breadth_GSE223922_control_values.npz",
+  "experiments/specificity/results/breadth_GSE223922b.json",
+  "experiments/specificity/results/breadth_GSE223922b_control_values.npz",
+  "experiments/specificity/results/floor_extended.json",
+  "experiments/specificity/results/specificity_GSE106474.json",
+  "experiments/specificity/results/specificity_GSE106474_control_values.npz",
+  "experiments/specificity/results/specificity_GSE112294.json",
+  "experiments/specificity/results/specificity_GSE112294_control_values.npz",
+  "experiments/specificity/results/specificity_GSE113074.json",
+  "experiments/specificity/results/specificity_GSE113074_control_values.npz"
+ ],
+ "checks": {},
+ "seconds": 30.3
+}

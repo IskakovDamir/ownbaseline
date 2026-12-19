@@ -247,11 +247,14 @@ arbitrary genes only above that line.
 
 The evidence shrinks again when stage is tested over the embryo samples it was
 assigned to. At raw depth, of the six scores that pass on cells, three hold over
-the samples of the first series, and CytoTRACE alone repeats on all three zebrafish
-series against sets drawn from all genes. On mouse embryos, which their authors
-timed in part from transcription, no unsupervised score beats the random sets once
-four primitives are removed. CytoTRACE 2, which is trained on mouse and human
-labels, does, at 0.321 against 0.105.
+the samples of the first series. On its own primitive only CytoTRACE exceeds sets
+drawn from all genes on all three zebrafish series, on one of them against its
+authors' direction. With gene count removed in place of their own primitive, CCAT
+and MCE exceed them as well. On mouse embryos, which their authors timed in part
+from transcription, no unsupervised score beats the random sets once four
+primitives are removed. CytoTRACE 2, which is trained on mouse and human labels,
+does, at 0.321 against 0.105. Most of that margin goes once the random sets are
+smoothed over similar cells as the score is.
 
 | series | what it is | 97.5th percentile, four primitives removed |
 |---|---|---|

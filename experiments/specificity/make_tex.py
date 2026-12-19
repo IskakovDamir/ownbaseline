@@ -907,6 +907,7 @@ def random_sets_over_units():
             yield f"unit{pid}{o.capitalize()}", lambda d, pid=pid, o=o: str(d["verdicts"][pid][o])
     for o in ("held", "failed"):
         yield f"unitPred{o.capitalize()}", lambda d, o=o: str(sum(v["verdict"] == o for v in d["verdicts"].values()))
+        yield f"unitPred{o.capitalize()}Word", lambda d, o=o: word(sum(v["verdict"] == o for v in d["verdicts"].values()))
 
 
 @results("../../w5_new_rows/results/summary.json", "../../conditional_null/results/summary.json")
@@ -1491,12 +1492,11 @@ PLANS_OF_DECEMBER = (UNIT_LEVEL, EQUAL_DEPTH, CONTROLS_AT_DEPTH, MATCHED, TRAINE
 
 
 @results(*PLANS_OF_DECEMBER)
-def predictions_of_december():
-    """decPred: the predictions of all plans of 19 December together. The table of outcomes counts them plan by plan."""
-    outcomes = lambda *plans: [o for d in plans for o in prediction_outcomes(d).values()]  # noqa: E731
-    yield "decPredAll", lambda *d: str(len(outcomes(*d)))
-    yield "decPredHeld", lambda *d: str(outcomes(*d).count(True))
-    yield "decPredFailed", lambda *d: str(outcomes(*d).count(False))
+def plans_of_december():
+    """decPlan: the plans of 19 December, not their predictions: the shared rules say that held and failed predictions are counted per plan
+    and are not added up across plans."""
+    yield "decPlanAllWord", lambda *d: word(len(d))
+    yield "decPlanFailedWord", lambda *d: word(sum(False in prediction_outcomes(x).values() for x in d))
 
 
 @results(FLOOR_ALL)
@@ -1506,6 +1506,7 @@ def permutation_floor_on_all_sets():
     yield from (m for m in prediction_counts("flr") if "Rows" not in m[0])
     names = {"detected_genes": "gene count", "pcc_x_degree": "PCC(x, degree)", "shannon_entropy": "Shannon entropy", "log10_library_size": "library size"}
     cell = lambda d, g, q, part="all": d["data_sets"][g]["by_primitive"][q][part]  # noqa: E731
+    yield "flrSets", lambda d: f"{one({cell(d, g, q)['sets'] for g in TAGS if g != 'GSE113074' for q in COVARIATES}):,}"
     for part, word_for in (("all", ""), ("new", "New")):
         for g, tag in TAGS.items():
             yield f"flr{tag}{word_for}Sets", lambda d: f"{one({cell(d, g, q, part)['sets'] for q in COVARIATES}):,}"
@@ -1528,6 +1529,9 @@ def permutation_floor_on_all_sets():
         for name, reading in (("Above", "above one half"), ("Undecided", "undecided"), ("Below", "below one half")):
             yield f"flr{tag}{name}", lambda d: str(kinds(d)[f"number {reading}"])
             yield f"flr{tag}{name}Word", lambda d: word(kinds(d)[f"number {reading}"])
+    once = lambda d: [cell(d, g, q)["reading"] for g in TAGS if g not in ("GSE169210", "GSE223922b") for q in COVARIATES]  # noqa: E731
+    yield "flrOneDrawCells", lambda d: str(len(once(d)))                        # without mouse, and GSE223922 counted once
+    yield "flrOneDrawAbove", lambda d: str(once(d).count("above one half"))
     said = lambda cells: " and ".join(f"{names[q]} on {g}" for g, q in (x.split("|") for x in cells)) or "none"  # noqa: E731
     yield "flrUndecidedCells", lambda d: said(d["for_the_paper"]["all"]["undecided"])
     yield "flrBelowCells", lambda d: said(d["for_the_paper"]["all"]["below one half"])
@@ -1551,7 +1555,7 @@ def floor_on_all_sets_rows(d):
                 kind = "above one half" if lo > 0.5 else "below one half" if hi < 0.5 else "undecided"
                 if r.get("reading", kind) != kind:
                     raise SystemExit(f"{g}: the reading in the file is not that of its interval")
-                cells.append(f"{pc(r['above'] / r['sets'])} ({pc(lo)} to {pc(hi)}){mark[kind]}")
+                cells.append(f"{r['above']}: {pc(r['above'] / r['sets'])} ({pc(lo)} to {pc(hi)}){mark[kind]}")
             rows.append(" & ".join([DRAW.get(g, g) if said == "November" else "", said, f"{one({r['sets'] for r in part.values()}):,}", *cells]) + r" \\")
         rows.append(r"\addlinespace")
     return tabular("llrllll", [r"series & \multicolumn{2}{l}{random sets} & gene count & PCC(x, degree) & Shannon entropy & library size \\"], rows[:-1])

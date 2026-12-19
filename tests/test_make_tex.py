@@ -272,11 +272,11 @@ def test_cytotrace_is_not_the_only_score_above_the_random_sets_once_gene_count_i
         assert units[g]["by_primitive"]["detected_genes"]["scores"]["MCE"]["conditional_skill"] > november["quantiles"]["0.975"], g
 
 
-def test_the_december_total_is_the_sum_of_its_plans():
+def test_the_december_plans_are_counted_and_their_predictions_are_not_added_up():
     record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
-    for o in ("Held", "Failed"):
-        assert int(record[f"decPred{o}"]) == sum(int(v) for k, v in record.items() if re.fullmatch(rf"(unit|eqs|eqd|mtc|ctt|flr)Pred{o}", k))
-    assert int(record["decPredAll"]) == int(record["decPredHeld"]) + int(record["decPredFailed"])
+    failed = [int(v) for k, v in record.items() if re.fullmatch(r"(unit|eqs|eqd|mtc|ctt|flr)PredFailed", k)]
+    assert record["decPlanAllWord"] == make_tex.word(len(failed)) and record["decPlanFailedWord"] == make_tex.word(sum(f > 0 for f in failed))
+    assert not [k for k in record if k.startswith("decPred")]
 
 
 def test_the_shares_on_all_sets_follow_from_their_counts():
@@ -290,6 +290,8 @@ def test_the_shares_on_all_sets_follow_from_their_counts():
                 str(every["above"]), f"{100 * every['above'] / every['sets']:.1f}", f"{100 * lo:.1f}", f"{100 * hi:.1f}"], (g, q)
             assert every["above"] >= new["above"] and every["sets"] - new["sets"] == (20 if g == "GSE113074" else 200)
             readings.append((g, "Above" if lo > 0.5 else "Below" if hi < 0.5 else "Undecided"))
+    once = [r[1] for r in readings if r[0] not in ("GSE169210", "GSE223922b")]
+    assert [record["flrOneDrawCells"], record["flrOneDrawAbove"]] == [str(len(once)), str(once.count("Above"))] and record["flrSets"] == "1,000"
     for tag, cells in (("", readings), ("NoMouse", [r for r in readings if r[0] != "GSE169210"])):
         assert record[f"flr{tag}Cells"] == str(len(cells))
         assert [record[f"flr{tag}{k}"] for k in ("Above", "Undecided", "Below")] == [str([r[1] for r in cells].count(k)) for k in ("Above", "Undecided", "Below")]

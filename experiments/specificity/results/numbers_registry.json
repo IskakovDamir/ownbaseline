@@ -3228,8 +3228,20 @@
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
+ "unitPredHeldWord": {
+  "value": "one",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json"
+  ]
+ },
  "unitPredFailed": {
   "value": "2",
+  "files": [
+   "../../unit_level_controls/results/unit_level_controls.json"
+  ]
+ },
+ "unitPredFailedWord": {
+  "value": "two",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -5540,8 +5552,8 @@
    "../../cytotrace2_staged/results/cytotrace2_staged.json"
   ]
  },
- "decPredAll": {
-  "value": "30",
+ "decPlanAllWord": {
+  "value": "six",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json",
    "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
@@ -5551,19 +5563,8 @@
    "../../floor_all_sets/results/floor_all_sets.json"
   ]
  },
- "decPredHeld": {
-  "value": "20",
-  "files": [
-   "../../unit_level_controls/results/unit_level_controls.json",
-   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
-   "../../equal_depth_controls/results/equal_depth_controls.json",
-   "../../matched_controls/results/matched_controls.json",
-   "../../cytotrace2_staged/results/cytotrace2_staged.json",
-   "../../floor_all_sets/results/floor_all_sets.json"
-  ]
- },
- "decPredFailed": {
-  "value": "10",
+ "decPlanFailedWord": {
+  "value": "four",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json",
    "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
@@ -5605,6 +5606,12 @@
  },
  "flrCommit": {
   "value": "61bf014",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrSets": {
+  "value": "1,000",
   "files": [
    "../../floor_all_sets/results/floor_all_sets.json"
   ]
@@ -7033,6 +7040,18 @@
  },
  "flrNoMouseBelowWord": {
   "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrOneDrawCells": {
+  "value": "16",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrOneDrawAbove": {
+  "value": "15",
   "files": [
    "../../floor_all_sets/results/floor_all_sets.json"
   ]

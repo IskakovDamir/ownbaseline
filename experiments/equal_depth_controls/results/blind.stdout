@@ -1,0 +1,47 @@
+== 2026-12-19 03:45:08 blind, commit a1779ea, 4 workers
+{"ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.", "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392", "head": "a1779ea1dd7d779c9750e6befb226c19bc89606b"}
+GSE106474_thinned.npz written, 14 s since the start
+GSE106474_raw.npz written, 20 s since the start
+GSE106474_reliability.npz written, 194 s since the start
+GSE106474 {"cells": 39505, "kept": 39315, "pcc_max_abs_diff_vs_november": 0.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.21416253610060493, "of_all_cells": 0.21395635653859224}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.00011775039137928989, "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15}
+GSE112294_thinned.npz written, 215 s since the start
+GSE112294_raw.npz written, 222 s since the start
+GSE112294_reliability.npz written, 409 s since the start
+GSE112294 {"cells": 36749, "kept": 36749, "pcc_max_abs_diff_vs_november": 0.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.14448237481923631, "of_all_cells": 0.14448237481923631}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 8.881784197001252e-15, "shannon_entropy_max_abs_diff_vs_raw_primitive": 2.6645352591003757e-15}
+  GSE113074 thinned: chunk 10/90
+  GSE113074 thinned: chunk 20/90
+  GSE113074 thinned: chunk 30/90
+  GSE113074 thinned: chunk 40/90
+  GSE113074 thinned: chunk 50/90
+  GSE113074 thinned: chunk 60/90
+  GSE113074 thinned: chunk 70/90
+  GSE113074 thinned: chunk 80/90
+  GSE113074 thinned: chunk 90/90
+GSE113074_thinned.npz written, 462 s since the start
+  GSE113074 raw: chunk 10/90
+  GSE113074 raw: chunk 20/90
+  GSE113074 raw: chunk 30/90
+  GSE113074 raw: chunk 40/90
+  GSE113074 raw: chunk 50/90
+  GSE113074 raw: chunk 60/90
+  GSE113074 raw: chunk 70/90
+  GSE113074 raw: chunk 80/90
+  GSE113074 raw: chunk 90/90
+GSE113074_raw.npz written, 495 s since the start
+GSE113074_reliability.npz written, 514 s since the start
+GSE113074 {"cells": 127607, "kept": 89755, "pcc_max_abs_diff_vs_november": 0.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.2797122546699068, "of_all_cells": 0.258299711035562}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.01241366431747859, "shannon_entropy_max_abs_diff_vs_raw_primitive": 2.6645352591003757e-15}
+GSE169210_thinned.npz written, 546 s since the start
+GSE169210_raw.npz written, 553 s since the start
+GSE169210_reliability.npz written, 566 s since the start
+GSE169210 {"cells": 33700, "kept": 33700, "SR_spearman_vs_november_at_raw_depth": 1.0, "CCAT_spearman_vs_november_at_raw_depth": 1.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.19406417016836364, "of_all_cells": 0.19406417016836364}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 7.271960811294775e-15, "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15}
+GSE223922_thinned.npz written, 588 s since the start
+GSE223922_raw.npz written, 593 s since the start
+GSE223922_reliability.npz written, 603 s since the start
+GSE223922 {"cells": 40108, "kept": 33955, "SR_spearman_vs_november_at_raw_depth": 1.0, "CCAT_spearman_vs_november_at_raw_depth": 1.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.11119397453687783, "of_all_cells": 0.10970262801522099}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.009195432357658795, "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15}
+GSE223922b_thinned.npz written, 625 s since the start
+GSE223922b_raw.npz written, 630 s since the start
+GSE223922b_reliability.npz written, 640 s since the start
+GSE223922b {"cells": 39279, "kept": 33566, "SR_spearman_vs_november_at_raw_depth": 1.0, "CCAT_spearman_vs_november_at_raw_depth": 1.0, "fraction_of_counts_kept": {"of_the_kept_cells": 0.11384981932828037, "of_all_cells": 0.11237059249609431}, "detected_genes_max_abs_diff_vs_raw_primitive": 0.0, "pcc_x_degree_max_abs_diff_vs_raw_primitive": 0.007766582243937392, "shannon_entropy_max_abs_diff_vs_raw_primitive": 3.552713678800501e-15}
+18 blind files and 20 others hashed in /Users/damir/potency-ownbaseline/experiments/equal_depth_controls/blind_manifest.json
+no hash of November to compare with: experiments/specificity/results/breadth_GSE169210.json, experiments/specificity/results/breadth_GSE169210_control_values.npz, experiments/specificity/results/breadth_GSE223922.json, experiments/specificity/results/breadth_GSE223922_control_values.npz, experiments/specificity/results/breadth_GSE223922b.json, experiments/specificity/results/breadth_GSE223922b_control_values.npz, experiments/specificity/results/floor_extended.json, experiments/specificity/results/specificity_GSE106474.json, experiments/specificity/results/specificity_GSE106474_control_values.npz, experiments/specificity/results/specificity_GSE112294.json, experiments/specificity/results/specificity_GSE112294_control_values.npz, experiments/specificity/results/specificity_GSE113074.json, experiments/specificity/results/specificity_GSE113074_control_values.npz, experiments/unit_level_controls/results/unit_level_controls.json, data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz, data/runs/breadth/GSE223922/root/track2/data/prepared/X_cells_genes.npz, data/runs/breadth/GSE223922b/root/track2/data/prepared/X_cells_genes.npz, data/scratch/specificity/GSE106474_counts_csr.npz, data/scratch/specificity/GSE112294_counts_csr.npz, data/scratch/specificity/GSE113074_counts_csr.npz
+== 2026-12-19 03:57:00 exit 0

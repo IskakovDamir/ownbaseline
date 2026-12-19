@@ -10,7 +10,7 @@
     "Kang wdm uniform == Kendall tau-b (scipy.stats.kendalltau)"
   ],
   "score_provenance": {
-    "CytoTRACE_v1": "full R-faithful port (MVG\u2192GCS\u2192NNLS\u2192Markov diffusion), verbatim Gulati 2020 core fns",
+    "CytoTRACE_v1": "the steps of the authors' R function, version 0.3.3 (scores/cytotrace_full.py; experiments/cytotrace_r_check)",
     "SR": "vectorized verbatim-SCENT algorithm; == SCENT R on 500-cell subsample (Spearman 1.000, max|\u0394|<1e-13)",
     "CCAT": "vectorized verbatim-SCENT algorithm; == SCENT R on 500-cell subsample (Spearman 1.000, max|\u0394|<1e-13)",
     "ORIGINS": "vectorized x^T A x on ORIGINS native diff-network; == ORIGINS::activity R on 500-cell subsample (Spearman 1.000)",
@@ -20,19 +20,19 @@
   "conditional_skill": {
     "CytoTRACE_v1 | gene_count": {
       "scipy_weightedtau": {
-        "tau": 0.7900978037695467,
+        "tau": 0.7183594666468924,
         "CI95": [
-          0.7671790981541142,
-          0.8067453824402133
+          0.6819750947574043,
+          0.7520964899639154
         ],
         "n_boot": 300,
         "verdict": "ADDS-BEYOND"
       },
       "kang_wdm_taub": {
-        "tau": 0.6530681030073291,
+        "tau": 0.6554723452985008,
         "CI95": [
-          0.6479361189145809,
-          0.6578909422465541
+          0.6503091596962837,
+          0.6606828636474562
         ],
         "n_boot": 1000,
         "verdict": "ADDS-BEYOND"
@@ -206,19 +206,19 @@
   "depth_robustness_cond_given_primitive_AND_loglib": {
     "CytoTRACE_v1 | gene_count + log10(lib)": {
       "scipy_weightedtau": {
-        "tau": 0.7397798702861642,
+        "tau": 0.7300511548770228,
         "CI95": [
-          0.7300639486910001,
-          0.7601922907934288
+          0.7139745155098752,
+          0.7525639312159519
         ],
         "n_boot": 300,
         "verdict": "ADDS-BEYOND"
       },
       "kang_wdm_taub": {
-        "tau": 0.45739104764325,
+        "tau": 0.4663824380540605,
         "CI95": [
-          0.4524150516383165,
-          0.46246073619611217
+          0.4610300043574313,
+          0.47168003168879385
         ],
         "n_boot": 1000,
         "verdict": "ADDS-BEYOND"
@@ -339,8 +339,8 @@
   },
   "conditional_skill_shield_sensitivity_pointest": {
     "CytoTRACE_v1 | gene_count": {
-      "scipy_weightedtau": 0.7644670808370498,
-      "kang_wdm_taub": 0.5931702247398992
+      "scipy_weightedtau": 0.6906571014630969,
+      "kang_wdm_taub": 0.5971743986998586
     },
     "SR | PCC(x,degree)": {
       "scipy_weightedtau": 0.7163336275788064,
@@ -388,9 +388,9 @@
       "spearman_vs_ordinal": -0.6287553353444192
     },
     "CytoTRACE_v1": {
-      "scipy_weightedtau": -0.6308399471001976,
-      "kang_wdm_taub": -0.8092852744922946,
-      "spearman_vs_ordinal": -0.9328459390006424
+      "scipy_weightedtau": -0.6244149697737887,
+      "kang_wdm_taub": -0.7847614261635888,
+      "spearman_vs_ordinal": -0.9157674676668822
     },
     "SR": {
       "scipy_weightedtau": 0.7061497504731917,
@@ -421,7 +421,7 @@
     }
   },
   "spearman_score_vs_primitive": {
-    "CytoTRACE_v1 | gene_count": 0.48435464052856564,
+    "CytoTRACE_v1 | gene_count": 0.6209845053617935,
     "SR | PCC(x,degree)": 0.9305466517130603,
     "SR | CCAT": 0.9267398922545719,
     "CCAT | PCC(x,degree)": 0.9981774880514592,
@@ -431,8 +431,8 @@
     "dpath | Shannon_H": 0.4769372498819166
   },
   "K2_equivalence_check": {
-    "kendalltau": 0.6530681030073291,
-    "wdm_tau_b_bit_uniform": 0.6530681030073291,
-    "abs_diff": 0.0
+    "kendalltau": 0.6554723452985008,
+    "wdm_tau_b_bit_uniform": 0.6554723452985007,
+    "abs_diff": 1.1102230246251565e-16
   }
 }

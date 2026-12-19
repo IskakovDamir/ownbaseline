@@ -3,6 +3,7 @@
 The stored CytoTRACE scores, computed again by the steps of the R function.
 
   python3 new_inputs.py deposit --procs 4     the score tables of GSE106474, GSE112294 and GSE113074 in the second version of the data deposit
+  python3 new_inputs.py blood                 the gene-count signature in the two tables of the sorted blood atlas, names merged (GSE117498h) and not
   python3 new_inputs.py runs                  the same scores as data/runs/<run>/results/cytotrace_scores.npz, which older scripts read
   python3 new_inputs.py archive               move the label-blind files that rest on the earlier port to <folder>/port_until_2026_12_20
 
@@ -24,6 +25,13 @@ OLD = "port_until_2026_12_20"
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def record_sums(root, changed):
+    sums = root / "SHA256SUMS"
+    lines = [f"{changed.get(n, s)}  {n}" for s, n in (line.split(maxsplit=1) for line in sums.read_text().splitlines())]
+    assert all(any(line.endswith("  " + n) for line in lines) for n in changed)
+    sums.write_text("\n".join(lines) + "\n")
 
 
 def deposit(procs):
@@ -57,10 +65,34 @@ def deposit(procs):
             f.write_text("\n".join(genes[j] for j in r["gcs_top_gene_idx"]) + "\n")
             changed[f"scores/{f.name}"] = sha256(f)
         print(geo, x.shape, round(time.time() - t0), "s", flush=True)
-    sums = root / "SHA256SUMS"
-    lines = [f"{changed.get(n, s)}  {n}" for s, n in (line.split(maxsplit=1) for line in sums.read_text().splitlines())]
-    assert all(any(line.endswith("  " + n) for line in lines) for n in changed)
-    sums.write_text("\n".join(lines) + "\n")
+    record_sums(root, changed)
+
+
+def blood(_):
+    """Every cell of the atlas at raw depth, as in the first version. The signature is all that the paper reads of CytoTRACE there."""
+    import common
+    from cytotrace_full import census, gene_count_signature
+    from own_baseline.paths import deposit_root
+    root, changed = deposit_root(), {}
+    if root.name != "ownbaseline-data-v2":
+        raise SystemExit(f"{root} is not the second version; set OWNBASELINE_DEPOSIT")
+    for geo in ("GSE117498h", "GSE117498"):
+        path = root / "scores" / f"{geo}_sorted_atlas_section2_scores.csv.gz"
+        x, genes = common.load_matrix(geo).tocsr(), [str(g) for g in common.load_genes(geo)]
+        a, expressed = census(x, genes)
+        gcs, _genes = gene_count_signature(a, expressed)
+        with gzip.open(path, "rt", newline="") as fh:
+            head, *rows = csv.reader(fh)
+        i, n = head.index("cytotrace_gene_count_signature"), head.index("gene_count_primitive")
+        assert np.array_equal(np.asarray((x > 0).sum(axis=1)).ravel(), np.array([float(r[n]) for r in rows])), f"{geo}: other cells"
+        for row, value in zip(rows, gcs.tolist()):
+            row[i] = repr(value)
+        text = io.StringIO()
+        csv.writer(text, lineterminator="\n").writerows([head, *rows])
+        path.write_bytes(gzip.compress(text.getvalue().encode(), mtime=0))
+        changed[f"scores/{path.name}"] = sha256(path)
+        print(geo, x.shape, flush=True)
+    record_sums(root, changed)
 
 
 def runs(_):
@@ -93,7 +125,7 @@ def archive(_):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=["deposit", "runs", "archive"])
+    ap.add_argument("what", choices=["deposit", "blood", "runs", "archive"])
     ap.add_argument("--procs", type=int, default=4)
     a = ap.parse_args()
-    {"deposit": deposit, "runs": runs, "archive": archive}[a.what](a.procs)
+    {"deposit": deposit, "blood": blood, "runs": runs, "archive": archive}[a.what](a.procs)

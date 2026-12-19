@@ -4,8 +4,8 @@ Reproduce one published row from the command line, and check it against the
 frozen run record rather than against a number typed into this file.
 
 The row: CytoTRACE v1 residualized on gene count, against the twelve-stage
-zebrafish ordinal of GSE106474. The manuscript reports tau_b = +0.6531 with a
-95% bootstrap interval of [+0.6479, +0.6579] at n = 39,505, against its own
+zebrafish ordinal of GSE106474. The manuscript reports tau_b = +0.6555 with a
+95% bootstrap interval of [+0.6503, +0.6607] at n = 39,505, against its own
 measured null floor of +0.0247.
 
 Two of the three numbers come out of artefacts in this repository. The published
@@ -38,11 +38,11 @@ from own_baseline.paths import data_root                           # noqa: E402
 
 RECORD = REPO / "data/run_record/track2/gate2_conditional_skill.json"
 ROW = "CytoTRACE_v1 | gene_count"
-PUBLISHED_TAU = 0.6531
-PUBLISHED_CI = (0.6479, 0.6579)
+PUBLISHED_TAU = 0.6555
+PUBLISHED_CI = (0.6503, 0.6607)
 PUBLISHED_FLOOR = 0.0247
 PUBLISHED_N = 39505
-PUBLISHED_RHO = 0.4844
+PUBLISHED_RHO = 0.6210
 
 
 def _dig(d, path):
@@ -68,7 +68,7 @@ def main():
     print("\n1. the floor, recomputed from the shipped null grid")
     f = floors.floor(PUBLISHED_N, PUBLISHED_RHO, "taub", 1, 12)
     print(f"     cell: {f['cell']}")
-    ok &= check("floor at n=39,505, rho=0.484", f["floor"], PUBLISHED_FLOOR, 5e-5)
+    ok &= check("floor at n=39,505, rho=0.621", f["floor"], PUBLISHED_FLOOR, 5e-5)
 
     print("\n2. the published value, read from the frozen run record")
     if not RECORD.is_file():
@@ -81,7 +81,7 @@ def main():
         ok &= check("interval, lower", lo, PUBLISHED_CI[0], 5e-5)
         ok &= check("interval, upper", hi, PUBLISHED_CI[1], 5e-5)
         print(f"  ..    ratio to its own floor: {tau / f['floor']:.1f}x  "
-              f"(the manuscript says 26.4)")
+              f"(rounded, 26.5)")
 
     if args.floors_only:
         print("\n--floors-only: skipping the recomputation from the atlas.")

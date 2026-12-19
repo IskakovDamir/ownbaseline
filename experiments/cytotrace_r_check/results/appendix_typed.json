@@ -1,0 +1,4157 @@
+[
+ {
+  "file": "p_appx.tex",
+  "line": 50,
+  "label": "rows above the registered floor",
+  "kind": "statement",
+  "old_printed": "Six of the nine carry skill beyond their primitive, each above its own measured null",
+  "old_recomputed": [
+   "CytoTRACE v1",
+   "SCENT SR",
+   "ORIGINS",
+   "NCG",
+   "dpath",
+   "StemFinder"
+  ],
+  "new": [
+   "CytoTRACE v1",
+   "SCENT SR",
+   "ORIGINS",
+   "NCG",
+   "dpath",
+   "StemFinder"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 52,
+  "label": "joint floor",
+  "kind": "number",
+  "old_printed": "0.0171",
+  "old_recomputed": "0.0171",
+  "new": "0.0171",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.017087757564997804,
+  "new_value": 0.017087757564997804,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": "grid point at k = 4 nearest the correlation with gene count"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "gap 1",
+  "kind": "number",
+  "old_printed": "+0.318",
+  "old_recomputed": "+0.318",
+  "new": "+0.332",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.31817887612479734,
+  "new_value": 0.33152055128592955,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "gap 4",
+  "kind": "number",
+  "old_printed": "+0.896",
+  "old_recomputed": "+0.896",
+  "new": "+0.892",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.8956477913153592,
+  "new_value": 0.8923172317114142,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "smallest from gap 8",
+  "kind": "number",
+  "old_printed": "+0.997",
+  "old_recomputed": "+0.997",
+  "new": "+0.989",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9967263265174832,
+  "new_value": 0.9890528236851639,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "CytoTRACE by gap",
+  "kind": "statement",
+  "old_printed": "For CytoTRACE, signalling entropy and ORIGINS concordance rises with separation and saturates",
+  "old_recomputed": [
+   0.3182,
+   0.5748,
+   0.755,
+   0.8956,
+   0.9636,
+   0.9822,
+   0.99,
+   0.9967,
+   0.9982,
+   0.9992,
+   0.9987
+  ],
+  "new": [
+   0.3315,
+   0.5785,
+   0.7656,
+   0.8923,
+   0.9579,
+   0.9643,
+   0.9779,
+   0.9891,
+   0.9987,
+   0.9995,
+   0.9992
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "3.3 to 3.7 h",
+  "kind": "number",
+  "old_printed": "$-0.163$",
+  "old_recomputed": "$-0.163$",
+  "new": "$-0.162$",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.16344051446945337,
+  "new_value": -0.16209003215434084,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "3.7 to 4.3 h",
+  "kind": "number",
+  "old_printed": "$-0.149$",
+  "old_recomputed": "$-0.149$",
+  "new": "$-0.245$",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.14890119250425896,
+  "new_value": -0.24504258943781942,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "5.3 to 6 h",
+  "kind": "number",
+  "old_printed": "$-0.252$",
+  "old_recomputed": "$-0.252$",
+  "new": "$-0.235$",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.2522928899543248,
+  "new_value": -0.23459089084608978,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "negative transitions of CytoTRACE",
+  "kind": "statement",
+  "old_printed": "CytoTRACE's concordance is negative at three",
+  "old_recomputed": {
+   "3.3>3.7": -0.1634,
+   "3.7>4.3": -0.1489,
+   "5.3>6": -0.2523
+  },
+  "new": {
+   "3.3>3.7": -0.1621,
+   "3.7>4.3": -0.245,
+   "5.3>6": -0.2346
+  },
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "all cross-stage pairs",
+  "kind": "number",
+  "old_printed": "+0.700",
+  "old_recomputed": "+0.700",
+  "new": "+0.703",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7000296652558092,
+  "new_value": 0.7026067158549051,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "reported value",
+  "kind": "number",
+  "old_printed": "0.653",
+  "old_recomputed": "0.653",
+  "new": "0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "retention",
+  "kind": "number",
+  "old_printed": "0.455",
+  "old_recomputed": "0.455",
+  "new": "0.472",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.45452198944815636,
+  "new_value": 0.4718436983377649,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "all cross-stage pairs",
+  "kind": "number",
+  "old_printed": "+0.700",
+  "old_recomputed": "+0.700",
+  "new": "+0.703",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7000296652558092,
+  "new_value": 0.7026067158549051,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "retention, 2.5%",
+  "kind": "number",
+  "old_printed": "0.448",
+  "old_recomputed": "0.448",
+  "new": "0.466",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.44828611219254466,
+  "new_value": 0.4658015319565939,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 68,
+  "label": "retention, 97.5%",
+  "kind": "number",
+  "old_printed": "0.461",
+  "old_recomputed": "0.461",
+  "new": "0.478",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.46057322574016735,
+  "new_value": 0.478136476152028,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g1",
+  "kind": "number",
+  "old_printed": "+0.318",
+  "old_recomputed": "+0.318",
+  "new": "+0.332",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.31817887612479734,
+  "new_value": 0.33152055128592955,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g2",
+  "kind": "number",
+  "old_printed": "+0.575",
+  "old_recomputed": "+0.575",
+  "new": "+0.578",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.5748377819864302,
+  "new_value": 0.5784755566905333,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g3",
+  "kind": "number",
+  "old_printed": "+0.755",
+  "old_recomputed": "+0.755",
+  "new": "+0.766",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7550171566757218,
+  "new_value": 0.7655621815829011,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g4",
+  "kind": "number",
+  "old_printed": "+0.896",
+  "old_recomputed": "+0.896",
+  "new": "+0.892",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.8956477913153592,
+  "new_value": 0.8923172317114142,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g5",
+  "kind": "number",
+  "old_printed": "+0.964",
+  "old_recomputed": "+0.964",
+  "new": "+0.958",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.963636458315357,
+  "new_value": 0.9578663617124876,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g6",
+  "kind": "number",
+  "old_printed": "+0.982",
+  "old_recomputed": "+0.982",
+  "new": "+0.964",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9822044340720314,
+  "new_value": 0.9643401377141388,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g7",
+  "kind": "number",
+  "old_printed": "+0.990",
+  "old_recomputed": "+0.990",
+  "new": "+0.978",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9899619240926137,
+  "new_value": 0.9779474644369084,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g8",
+  "kind": "number",
+  "old_printed": "+0.997",
+  "old_recomputed": "+0.997",
+  "new": "+0.989",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9967263265174832,
+  "new_value": 0.9890528236851639,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g9",
+  "kind": "number",
+  "old_printed": "+0.998",
+  "old_recomputed": "+0.998",
+  "new": "+0.999",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.998152670309291,
+  "new_value": 0.9987013490513403,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g10",
+  "kind": "number",
+  "old_printed": "+0.999",
+  "old_recomputed": "+0.999",
+  "new": "+1.000",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9992167182065134,
+  "new_value": 0.9995240276692864,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 81,
+  "label": "table tab:gap, g11",
+  "kind": "number",
+  "old_printed": "+0.999",
+  "old_recomputed": "+0.999",
+  "new": "+0.999",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.9987484319351723,
+  "new_value": 0.999205513820599,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 97,
+  "label": "locked order of July",
+  "kind": "number",
+  "old_printed": "0.593",
+  "old_recomputed": "0.593",
+  "new": "0.597",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.5931702247398992,
+  "new_value": 0.5971743986998586,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 97,
+  "label": "registered value",
+  "kind": "number",
+  "old_printed": "0.653",
+  "old_recomputed": "0.653",
+  "new": "0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 97,
+  "label": "CytoTRACE on the locked order against its floor",
+  "kind": "statement",
+  "old_printed": "Re-running on that ordinal moves every value and changes no verdict",
+  "old_recomputed": [
+   0.5931702247398992,
+   0.024699989425226325
+  ],
+  "new": [
+   0.5971743986998586,
+   0.024699989425226325
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 103,
+  "label": "lowest Spearman with the R function on 30 chunks: port, R steps",
+  "kind": "statement",
+  "old_printed": "it was not compared numerically with the R package",
+  "old_recomputed": 0.8030661674753661,
+  "new": 1.0,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/compare.py",
+  "note": "the description of the port in this paragraph has to change"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 122,
+  "label": "smallest and largest over six rows, and CytoTRACE's",
+  "kind": "statement",
+  "old_printed": "floors sit two to seven interval half-widths above zero",
+  "old_recomputed": [
+   1.97,
+   6.62,
+   4.96
+  ],
+  "new": [
+   1.97,
+   6.62,
+   4.76
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 132,
+  "label": "gap, names not merged",
+  "kind": "number",
+  "old_printed": "0.229",
+  "old_recomputed": "0.229",
+  "new": "0.059",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.22887120181804496,
+  "new_value": 0.05868470087667729,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, unmerged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 132,
+  "label": "conditional skill, names not merged",
+  "kind": "number",
+  "old_printed": "0.232",
+  "old_recomputed": "0.232",
+  "new": "0.213",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.2315560807416508,
+  "new_value": 0.2131502803875063,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, unmerged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 132,
+  "label": "verdict of the run record, names merged and not",
+  "kind": "statement",
+  "old_printed": "for the conditional skill, and no verdict changes",
+  "old_recomputed": [
+   "SCORE-BEATS-PRIMITIVE",
+   "SCORE-BEATS-PRIMITIVE"
+  ],
+  "new": [
+   "TAUTOLOG",
+   "inconclusive"
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 134,
+  "label": "conditional skill",
+  "kind": "number",
+  "old_printed": "0.195",
+  "old_recomputed": "0.195",
+  "new": "0.031",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.1954788278073881,
+  "new_value": 0.03067042651100297,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 134,
+  "label": "conditional skill",
+  "kind": "number",
+  "old_printed": "0.195",
+  "old_recomputed": "0.195",
+  "new": "0.031",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.1954788278073881,
+  "new_value": 0.03067042651100297,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 134,
+  "label": "both estimators",
+  "kind": "number",
+  "old_printed": "0.1955",
+  "old_recomputed": "0.1955",
+  "new": "0.0307",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.1954788278073881,
+  "new_value": 0.03067042651100297,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 134,
+  "label": "single- and multi-covariate estimator",
+  "kind": "statement",
+  "old_printed": "On these cells both return",
+  "old_recomputed": [
+   0.1954788278073881,
+   0.1954788278073881
+  ],
+  "new": [
+   0.03067042651100297,
+   0.03067042651100297
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 169,
+  "label": "largest difference of the two floors",
+  "kind": "number",
+  "old_printed": "0.0026",
+  "old_recomputed": "0.0026",
+  "new": "0.0026",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.002574399349165951,
+  "new_value": 0.002574399349165951,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 171,
+  "label": "rows above their floors",
+  "kind": "statement",
+  "old_printed": "Six rows clear under each reading, and four clear under both: CytoTRACE, NCG, dpath and StemFinder",
+  "old_recomputed": {
+   "clear_registered": [
+    "CytoTRACE v1",
+    "SCENT SR",
+    "ORIGINS",
+    "NCG",
+    "dpath",
+    "StemFinder"
+   ],
+   "clear_authors_polarity": [
+    "CytoTRACE v1",
+    "NCG",
+    "dpath",
+    "StemFinder",
+    "CCAT",
+    "MCE"
+   ],
+   "clear_both": [
+    "CytoTRACE v1",
+    "NCG",
+    "dpath",
+    "StemFinder"
+   ]
+  },
+  "new": {
+   "clear_registered": [
+    "CytoTRACE v1",
+    "SCENT SR",
+    "ORIGINS",
+    "NCG",
+    "dpath",
+    "StemFinder"
+   ],
+   "clear_authors_polarity": [
+    "CytoTRACE v1",
+    "NCG",
+    "dpath",
+    "StemFinder",
+    "CCAT",
+    "MCE"
+   ],
+   "clear_both": [
+    "CytoTRACE v1",
+    "NCG",
+    "dpath",
+    "StemFinder"
+   ]
+  },
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 171,
+  "label": "rows whose order runs against their authors",
+  "kind": "statement",
+  "old_printed": "Four rows reverse.",
+  "old_recomputed": [
+   "SCENT SR",
+   "ORIGINS",
+   "CCAT",
+   "MCE"
+  ],
+  "new": [
+   "SCENT SR",
+   "ORIGINS",
+   "CCAT",
+   "MCE"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 171,
+  "label": "Spearman with stage on the two series",
+  "kind": "statement",
+  "old_printed": "CytoTRACE's direction does not replicate on a second zebrafish series",
+  "old_recomputed": [
+   -0.9328459390006424,
+   0.9385271304409328
+  ],
+  "new": [
+   -0.9157674676668822,
+   0.915564094630066
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/report.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 175,
+  "label": "rows below the null's 2.5th percentile",
+  "kind": "statement",
+  "old_printed": "CCAT, SLICE and MCE lie below it, outside the values the null produces",
+  "old_recomputed": [
+   "SLICE",
+   "CCAT",
+   "MCE"
+  ],
+  "new": [
+   "SLICE",
+   "CCAT",
+   "MCE"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, Spearman with stage",
+  "kind": "number",
+  "old_printed": "$-$0.933",
+  "old_recomputed": "$-$0.933",
+  "new": "$-$0.916",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.9328459390006424,
+  "new_value": -0.9157674676668822,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, registered",
+  "kind": "number",
+  "old_printed": "+0.653",
+  "old_recomputed": "+0.653",
+  "new": "+0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, floor",
+  "kind": "number",
+  "old_printed": "0.0247",
+  "old_recomputed": "0.0247",
+  "new": "0.0247",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.024699989425226325,
+  "new_value": 0.024699989425226325,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, CI low",
+  "kind": "number",
+  "old_printed": "+0.648",
+  "old_recomputed": "+0.648",
+  "new": "+0.650",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6479361189145809,
+  "new_value": 0.6503091596962837,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, CI high",
+  "kind": "number",
+  "old_printed": "+0.658",
+  "old_recomputed": "+0.658",
+  "new": "+0.661",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6578909422465541,
+  "new_value": 0.6606828636474562,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, authors'",
+  "kind": "number",
+  "old_printed": "+0.653",
+  "old_recomputed": "+0.653",
+  "new": "+0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, floor, alignment off",
+  "kind": "number",
+  "old_printed": "0.0249",
+  "old_recomputed": "0.0249",
+  "new": "0.0249",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.024914753268416114,
+  "new_value": 0.024914753268416114,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, null 2.5%",
+  "kind": "number",
+  "old_printed": "+0.0092",
+  "old_recomputed": "+0.0092",
+  "new": "+0.0092",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.00924787838277195,
+  "new_value": 0.00924787838277195,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, joint, registered",
+  "kind": "number",
+  "old_printed": "+0.288",
+  "old_recomputed": "+0.288",
+  "new": "+0.296",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.28811998409761913,
+  "new_value": 0.29599913813576967,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 186,
+  "label": "table tab:direction, joint, authors'",
+  "kind": "number",
+  "old_printed": "+0.288",
+  "old_recomputed": "+0.288",
+  "new": "+0.296",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.28811998409761913,
+  "new_value": 0.29599913813576967,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 208,
+  "label": "table tab:deviation",
+  "kind": "number",
+  "old_printed": "0.0026",
+  "old_recomputed": "0.0026",
+  "new": "0.0026",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.002574399349165951,
+  "new_value": 0.002574399349165951,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 207,
+  "label": "rows whose verdict differs",
+  "kind": "statement",
+  "old_printed": "four of nine verdicts differ: signalling entropy and ORIGINS fail, CCAT and MCE clear; the count stays six; four rows clear under both",
+  "old_recomputed": [
+   "SCENT SR",
+   "ORIGINS",
+   "CCAT",
+   "MCE"
+  ],
+  "new": [
+   "SCENT SR",
+   "ORIGINS",
+   "CCAT",
+   "MCE"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "isotonic against least squares",
+  "kind": "number",
+  "old_printed": "0.007",
+  "old_recomputed": "0.007",
+  "new": "0.008",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.007122326606207152,
+  "new_value": 0.007980132902157155,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "largest change over seven rows",
+  "kind": "statement",
+  "old_printed": "no value moves by more than 0.034 in Kendall",
+  "old_recomputed": [
+   "SR",
+   0.0331290647119154
+  ],
+  "new": [
+   "SR",
+   0.0331290647119154
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "CytoTRACE above its floor under the isotonic fit",
+  "kind": "statement",
+  "old_printed": "no verdict changes including CCAT's and SLICE's",
+  "old_recomputed": 0.6459457764011219,
+  "new": 0.6474922123963437,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "largest gain",
+  "kind": "number",
+  "old_printed": "0.052",
+  "old_recomputed": "0.052",
+  "new": "0.052",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.05151455902918323,
+  "new_value": 0.05151455902918323,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "gain of every row",
+  "kind": "statement",
+  "old_printed": "the largest gain in explained variance from dropping linearity is",
+  "old_recomputed": {
+   "CytoTRACE": 0.0122,
+   "SR": 0.003,
+   "ORIGINS": 0.0316,
+   "CCAT": 0.0001,
+   "NCG": 0.0515,
+   "dpath": 0.0301,
+   "SLICE": 0.0079
+  },
+  "new": {
+   "CytoTRACE": 0.0106,
+   "SR": 0.003,
+   "ORIGINS": 0.0316,
+   "CCAT": 0.0001,
+   "NCG": 0.0515,
+   "dpath": 0.0301,
+   "SLICE": 0.0079
+  },
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "changes of the three largest rows",
+  "kind": "statement",
+  "old_printed": "CytoTRACE, the most nonlinear pipeline over its primitive, moves least of the three largest rows",
+  "old_recomputed": {
+   "CytoTRACE": -0.0071,
+   "SR": -0.0331,
+   "ORIGINS": -0.0278
+  },
+  "new": {
+   "CytoTRACE": -0.008,
+   "SR": -0.0331,
+   "ORIGINS": -0.0278
+  },
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 226,
+  "label": "Spearman over seven rows between the gain and the drop; the prediction needs a clearly positive one",
+  "kind": "statement",
+  "old_printed": "The plan for this check had predicted the largest drops where the relation is least linear, and that prediction failed",
+  "old_recomputed": -0.1785714285714286,
+  "new": -0.1785714285714286,
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_null.py",
+  "note": "the script of 3 September is not in the repository; recomputed with the package's isotonic fit, its record is in the author's notes"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 230,
+  "label": "correlation with gene count and the grid point nearest it",
+  "kind": "statement",
+  "old_printed": "the grid point of CytoTRACE and ORIGINS, in 40 of 40",
+  "old_recomputed": [
+   0.48435464052856564,
+   0.5
+  ],
+  "new": [
+   0.6209845053617935,
+   0.5
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 230,
+  "label": "CytoTRACE under the earlier rule, both kernels, without and with library size",
+  "kind": "statement",
+  "old_printed": "Under that rule the same five of the first seven rows were substantive",
+  "old_recomputed": [
+   "ADDS-BEYOND",
+   "ADDS-BEYOND",
+   "ADDS-BEYOND",
+   "ADDS-BEYOND"
+  ],
+  "new": [
+   "ADDS-BEYOND",
+   "ADDS-BEYOND",
+   "ADDS-BEYOND",
+   "ADDS-BEYOND"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 232,
+  "label": "CytoTRACE's weighted tau and its floor",
+  "kind": "statement",
+  "old_printed": "would fall from six of nine to five",
+  "old_recomputed": [
+   0.7900978037695467,
+   0.2238306330972379
+  ],
+  "new": [
+   0.7183594666468924,
+   0.2238306330972379
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 232,
+  "label": "joint residuals under weighted tau, CytoTRACE and ORIGINS, and the null mean",
+  "kind": "statement",
+  "old_printed": "ORIGINS carries the same cost one stage later: its joint-4 residual under weighted tau, 0.155, sits below that grid point's null mean of 0.175",
+  "old_recomputed": [
+   0.6998931045418237,
+   0.15526514419439455,
+   0.17529359103065104
+  ],
+  "new": [
+   0.6614991339699039,
+   0.15526514419439455,
+   0.17529359103065104
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/conditional_skill.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 253,
+  "label": "rows that clear at every stratum size, least squares and stratum mean",
+  "kind": "statement",
+  "old_printed": "no verdict moves across the three",
+  "old_recomputed": [
+   "GSE106474 CytoTRACE",
+   "GSE106474 DS2 CytoTRACE",
+   "GSE106474 DS3 CytoTRACE",
+   "GSE106474 DS4 CytoTRACE",
+   "GSE106474 DS5 CytoTRACE",
+   "GSE112294 CytoTRACE",
+   "GSE113074 CytoTRACE"
+  ],
+  "new": [
+   "GSE106474 CytoTRACE",
+   "GSE106474 DS2 CytoTRACE",
+   "GSE106474 DS3 CytoTRACE",
+   "GSE106474 DS4 CytoTRACE",
+   "GSE106474 DS5 CytoTRACE",
+   "GSE112294 CytoTRACE",
+   "GSE113074 CytoTRACE"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 257,
+  "label": "distance of CytoTRACE's correlation from the grid point; marked distant above 0.15",
+  "kind": "statement",
+  "old_printed": "no row of the audit is affected: their values sit far above their floors or below zero",
+  "old_recomputed": [
+   -0.01564535947143436,
+   false
+  ],
+  "new": [
+   0.1209845053617935,
+   false
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "own_baseline/floors.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 261,
+  "label": "of the six, rows whose permutation floor is the higher one",
+  "kind": "statement",
+  "old_printed": "All six rows that clear the registered floor clear the permutation floor too, and it sits above the simulated one for CytoTRACE, signalling entropy and ORIGINS",
+  "old_recomputed": [
+   "CytoTRACE",
+   "ORIGINS",
+   "SR"
+  ],
+  "new": [
+   "CytoTRACE",
+   "ORIGINS",
+   "SR"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 261,
+  "label": "rows above the floor of the stratum mean",
+  "kind": "statement",
+  "old_printed": "stays above its own floor for the same six",
+  "old_recomputed": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "new": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 263,
+  "label": "batches in which CytoTRACE clears",
+  "kind": "statement",
+  "old_printed": "Inside each of the four batches CytoTRACE, signalling entropy, ORIGINS and NCG stay above their floors",
+  "old_recomputed": 4,
+  "new": 4,
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 263,
+  "label": "over samples, 2.5%",
+  "kind": "number",
+  "old_printed": "0.565",
+  "old_recomputed": "0.565",
+  "new": "0.573",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.5654180195945483,
+  "new_value": 0.5729466639579476,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 263,
+  "label": "over samples, 97.5%",
+  "kind": "number",
+  "old_printed": "0.730",
+  "old_recomputed": "0.730",
+  "new": "0.718",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7298424860311273,
+  "new_value": 0.7179299429259014,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 263,
+  "label": "CytoTRACE's trend over samples, p",
+  "kind": "statement",
+  "old_printed": "it supports NCG and does not support signalling entropy",
+  "old_recomputed": 0.00015999840001599985,
+  "new": 9.99990000099999e-05,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 263,
+  "label": "joint T",
+  "kind": "number",
+  "old_printed": "83.6",
+  "old_recomputed": "83.6",
+  "new": "80.9",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 83.6481943918687,
+  "new_value": 80.9434448061674,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "CytoTRACE on GSE112294 and its floor",
+  "kind": "statement",
+  "old_printed": "All four verdicts hold, read against floors at this series' own",
+  "old_recomputed": [
+   0.8233786825878363,
+   0.01050831875454996
+  ],
+  "new": [
+   0.7826330384559296,
+   0.013562334460758139
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "registered floor on GSE112294",
+  "kind": "number",
+  "old_printed": "0.0105",
+  "old_recomputed": "0.0105",
+  "new": "0.0136",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.01050831875454996,
+  "new_value": 0.013562334460758139,
+  "source_script": "experiments/null_calibration/run_missing_cells.py",
+  "note": "a design point at the row's own correlation, rounded to three decimals as before"
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "authors' direction",
+  "kind": "number",
+  "old_printed": "$-0.823$",
+  "old_recomputed": "$-0.823$",
+  "new": "$-0.783$",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.8233786825878363,
+  "new_value": -0.7826330384559296,
+  "source_script": "experiments/conditional_null/report.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "signature with stage, GSE106474",
+  "kind": "number",
+  "old_printed": "$-0.952$",
+  "old_recomputed": "$-0.952$",
+  "new": "$-0.754$",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.9517603848144113,
+  "new_value": -0.7541983927659165,
+  "source_script": "experiments/conditional_null/report.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "signature with stage, GSE112294",
+  "kind": "number",
+  "old_printed": "+0.804",
+  "old_recomputed": "+0.804",
+  "new": "+0.702",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.8040414770450528,
+  "new_value": 0.7020699769902808,
+  "source_script": "experiments/conditional_null/report.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 308,
+  "label": "CytoTRACE with stage at 1,000 counts",
+  "kind": "statement",
+  "old_printed": "At 1,000 counts per cell the gene count and CytoTRACE fall with stage on both series",
+  "old_recomputed": [
+   -0.912187628603403,
+   -0.9202161773235933
+  ],
+  "new": [
+   -0.9114501135548125,
+   -0.9288879446001266
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "correlation with gene count, GSE112294",
+  "kind": "number",
+  "old_printed": "0.172",
+  "old_recomputed": "0.172",
+  "new": "0.249",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.172,
+  "new_value": 0.249,
+  "source_script": "experiments/null_calibration/run_missing_cells.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "joint floor, GSE112294",
+  "kind": "number",
+  "old_printed": "0.0083",
+  "old_recomputed": "0.0083",
+  "new": "0.0105",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.008313079694432525,
+  "new_value": 0.01051339436543751,
+  "source_script": "experiments/null_calibration/run_missing_cells.py, experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "joint value, GSE112294",
+  "kind": "number",
+  "old_printed": "+0.414",
+  "old_recomputed": "+0.414",
+  "new": "+0.396",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.4143193558675493,
+  "new_value": 0.39595445164451093,
+  "source_script": "experiments/null_calibration/run_missing_cells.py, experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "over libraries, 2.5%",
+  "kind": "number",
+  "old_printed": "0.687",
+  "old_recomputed": "0.687",
+  "new": "0.650",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6869668441040953,
+  "new_value": 0.6503304271004468,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "over libraries, 97.5%",
+  "kind": "number",
+  "old_printed": "0.866",
+  "old_recomputed": "0.866",
+  "new": "0.846",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.865529363636911,
+  "new_value": 0.8464453945134227,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "CytoTRACE on GSE112294, smallest and largest with one stage out",
+  "kind": "statement",
+  "old_printed": "no stage removal changes a sign",
+  "old_recomputed": [
+   0.7542815904701383,
+   0.8823453569451013
+  ],
+  "new": [
+   0.7089313388886641,
+   0.8706379409228402
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "W7 for CytoTRACE: joint value, joint floor, T",
+  "kind": "statement",
+  "old_printed": "Of the seven registered predictions, W1 to W4 and W7 hold.",
+  "old_recomputed": [
+   0.4143193558675493,
+   0.008313079694432525,
+   84.00001435992127
+  ],
+  "new": [
+   0.39595445164451093,
+   0.01051339436543751,
+   84.34829013274539
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 310,
+  "label": "CytoTRACE with stage on GSE112294",
+  "kind": "statement",
+  "old_printed": "W6 holds for SR and fails for CytoTRACE",
+  "old_recomputed": 0.9385271304409328,
+  "new": 0.915564094630066,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 335,
+  "label": "CytoTRACE on GSE113074 and its permutation floor",
+  "kind": "statement",
+  "old_printed": "each above its floor, and CCAT",
+  "old_recomputed": [
+   0.2681704924073048,
+   -0.010558193528182462
+  ],
+  "new": [
+   0.18016477761969005,
+   -0.0010327622975507317
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 339,
+  "label": "with stage: CytoTRACE, signature, on each",
+  "kind": "statement",
+  "old_printed": "CytoTRACE and its gene-count signature change sign between the two zebrafish series",
+  "old_recomputed": [
+   -0.9328459390006424,
+   0.9385271304409328,
+   -0.9517603848144113,
+   0.8040414770450528
+  ],
+  "new": [
+   -0.9157674676668822,
+   0.915564094630066,
+   -0.7541983927659165,
+   0.7020699769902808
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/report.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, CS",
+  "kind": "number",
+  "old_printed": "+0.653",
+  "old_recomputed": "+0.653",
+  "new": "+0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, registered floor",
+  "kind": "number",
+  "old_printed": "0.0247",
+  "old_recomputed": "0.0247",
+  "new": "0.0247",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.024699989425226325,
+  "new_value": 0.024699989425226325,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, permutation floor",
+  "kind": "number",
+  "old_printed": "0.0320",
+  "old_recomputed": "0.0320",
+  "new": "0.0340",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.032000378415757404,
+  "new_value": 0.03402745547861901,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, stratum mean",
+  "kind": "number",
+  "old_printed": "+0.642",
+  "old_recomputed": "+0.642",
+  "new": "+0.644",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6423490551564772,
+  "new_value": 0.6439487962036164,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, its floor",
+  "kind": "number",
+  "old_printed": "0.0159",
+  "old_recomputed": "0.0159",
+  "new": "0.0175",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.015901903547191367,
+  "new_value": 0.017512921915143493,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, isotonic",
+  "kind": "number",
+  "old_printed": "+0.646",
+  "old_recomputed": "+0.646",
+  "new": "+0.647",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6459457764011219,
+  "new_value": 0.6474922123963437,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, T",
+  "kind": "number",
+  "old_printed": "164.5",
+  "old_recomputed": "164.5",
+  "new": "161.1",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 164.4993672627491,
+  "new_value": 161.11940701294037,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, batches",
+  "kind": "number",
+  "old_printed": "4",
+  "old_recomputed": "4",
+  "new": "4",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 4,
+  "new_value": 4,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, sample CI low",
+  "kind": "number",
+  "old_printed": "0.565",
+  "old_recomputed": "0.565",
+  "new": "0.573",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.5654180195945483,
+  "new_value": 0.5729466639579476,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, sample CI high",
+  "kind": "number",
+  "old_printed": "0.730",
+  "old_recomputed": "0.730",
+  "new": "0.718",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7298424860311273,
+  "new_value": 0.7179299429259014,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, one stage out, smallest",
+  "kind": "number",
+  "old_printed": "0.630",
+  "old_recomputed": "0.630",
+  "new": "0.631",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6302890187389876,
+  "new_value": 0.6309240431371851,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 274,
+  "label": "table tab:offsim, one stage out, largest",
+  "kind": "number",
+  "old_printed": "0.675",
+  "old_recomputed": "0.675",
+  "new": "0.672",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6753929456802098,
+  "new_value": 0.6721408679863131,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS2, value",
+  "kind": "number",
+  "old_printed": "+0.741",
+  "old_recomputed": "+0.741",
+  "new": "+0.733",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7406108882790898,
+  "new_value": 0.7330783829202825,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS2, floor",
+  "kind": "number",
+  "old_printed": "0.039",
+  "old_recomputed": "0.039",
+  "new": "0.040",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.039480953425725426,
+  "new_value": 0.03961297209310814,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS3, value",
+  "kind": "number",
+  "old_printed": "+0.606",
+  "old_recomputed": "+0.606",
+  "new": "+0.609",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6061300667122755,
+  "new_value": 0.608931004976933,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS3, floor",
+  "kind": "number",
+  "old_printed": "0.031",
+  "old_recomputed": "0.031",
+  "new": "0.038",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.030543198820072143,
+  "new_value": 0.03775616838988682,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS4, value",
+  "kind": "number",
+  "old_printed": "+0.701",
+  "old_recomputed": "+0.701",
+  "new": "+0.694",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7005726205391887,
+  "new_value": 0.6938859600797541,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS4, floor",
+  "kind": "number",
+  "old_printed": "0.034",
+  "old_recomputed": "0.034",
+  "new": "0.033",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.034493817328419975,
+  "new_value": 0.03314977132619035,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS5, value",
+  "kind": "number",
+  "old_printed": "+0.544",
+  "old_recomputed": "+0.544",
+  "new": "+0.557",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.5440040094020386,
+  "new_value": 0.5565867074618188,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 295,
+  "label": "table tab:batch, DS5, floor",
+  "kind": "number",
+  "old_printed": "0.054",
+  "old_recomputed": "0.054",
+  "new": "0.060",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.054349883915982215,
+  "new_value": 0.06005265349037383,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, CS",
+  "kind": "number",
+  "old_printed": "+0.823",
+  "old_recomputed": "+0.823",
+  "new": "+0.783",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.8233786825878363,
+  "new_value": 0.7826330384559296,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, registered floor",
+  "kind": "number",
+  "old_printed": "0.0105",
+  "old_recomputed": "0.0105",
+  "new": "0.0136",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.01050831875454996,
+  "new_value": 0.013562334460758139,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, permutation floor",
+  "kind": "number",
+  "old_printed": "0.1232",
+  "old_recomputed": "0.1232",
+  "new": "0.1196",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.12317712292768651,
+  "new_value": 0.11963001340412807,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, stratum mean",
+  "kind": "number",
+  "old_printed": "+0.726",
+  "old_recomputed": "+0.726",
+  "new": "+0.707",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.725826886811862,
+  "new_value": 0.7074999297601186,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, its floor",
+  "kind": "number",
+  "old_printed": "0.0147",
+  "old_recomputed": "0.0147",
+  "new": "0.0130",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.01468866866365547,
+  "new_value": 0.012957747740571903,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, authors'",
+  "kind": "number",
+  "old_printed": "$-$0.823",
+  "old_recomputed": "$-$0.823",
+  "new": "$-$0.783",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.8233786825878363,
+  "new_value": -0.7826330384559296,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, its floor",
+  "kind": "number",
+  "old_printed": "$-$0.111",
+  "old_recomputed": "$-$0.111",
+  "new": "$-$0.107",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.11115385497639974,
+  "new_value": -0.1074142232363565,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, joint",
+  "kind": "number",
+  "old_printed": "+0.414",
+  "old_recomputed": "+0.414",
+  "new": "+0.396",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.4143193558675493,
+  "new_value": 0.39595445164451093,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 321,
+  "label": "table tab:series, GSE112294, T",
+  "kind": "number",
+  "old_printed": "84.0",
+  "old_recomputed": "84.0",
+  "new": "84.3",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 84.00001435992127,
+  "new_value": 84.34829013274539,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, CS",
+  "kind": "number",
+  "old_printed": "+0.268",
+  "old_recomputed": "+0.268",
+  "new": "+0.180",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.2681704924073048,
+  "new_value": 0.18016477761969005,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, permutation floor",
+  "kind": "number",
+  "old_printed": "$-$0.0106",
+  "old_recomputed": "$-$0.0106",
+  "new": "$-$0.0010",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.010558193528182462,
+  "new_value": -0.0010327622975507317,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, stratum mean",
+  "kind": "number",
+  "old_printed": "+0.253",
+  "old_recomputed": "+0.253",
+  "new": "+0.169",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.25273758663267887,
+  "new_value": 0.1693958618781499,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, its floor",
+  "kind": "number",
+  "old_printed": "0.0057",
+  "old_recomputed": "0.0057",
+  "new": "0.0088",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.005653949347987565,
+  "new_value": 0.008781369468714717,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, authors'",
+  "kind": "number",
+  "old_printed": "+0.268",
+  "old_recomputed": "+0.268",
+  "new": "+0.180",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.2681704924073048,
+  "new_value": 0.18016477761969005,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, its floor",
+  "kind": "number",
+  "old_printed": "0.018",
+  "old_recomputed": "0.018",
+  "new": "0.009",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.018301697438430804,
+  "new_value": 0.008878645564881677,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, joint",
+  "kind": "number",
+  "old_printed": "+0.109",
+  "old_recomputed": "+0.109",
+  "new": "+0.108",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.10878701307758826,
+  "new_value": 0.10832078478655266,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 325,
+  "label": "table tab:series, GSE113074, T",
+  "kind": "number",
+  "old_printed": "52.3",
+  "old_recomputed": "52.3",
+  "new": "52.7",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 52.28386147392169,
+  "new_value": 52.70859332227517,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, isotonic",
+  "kind": "number",
+  "old_printed": "+0.646",
+  "old_recomputed": "+0.646",
+  "new": "+0.647",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6459457764011219,
+  "new_value": 0.6474922123963437,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, its floor",
+  "kind": "number",
+  "old_printed": "0.0200",
+  "old_recomputed": "0.0200",
+  "new": "0.0214",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.01999120252515061,
+  "new_value": 0.021388324291288677,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, T",
+  "kind": "number",
+  "old_printed": "164.5",
+  "old_recomputed": "164.5",
+  "new": "161.1",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 164.4993672627491,
+  "new_value": 161.11940701294037,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, r",
+  "kind": "number",
+  "old_printed": "+0.913",
+  "old_recomputed": "+0.913",
+  "new": "+0.906",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.9133627495100912,
+  "new_value": 0.9063715184452171,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, authors'",
+  "kind": "number",
+  "old_printed": "+0.653",
+  "old_recomputed": "+0.653",
+  "new": "+0.655",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6530681030073291,
+  "new_value": 0.6554723452985008,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, its floor",
+  "kind": "number",
+  "old_printed": "0.032",
+  "old_recomputed": "0.032",
+  "new": "0.034",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.032000378415757404,
+  "new_value": 0.03402745547861901,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, one stage out, smallest",
+  "kind": "number",
+  "old_printed": "+0.630",
+  "old_recomputed": "+0.630",
+  "new": "+0.631",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6302890187389876,
+  "new_value": 0.6309240431371851,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 353,
+  "label": "table tab:offsim-all, GSE106474, one stage out, largest",
+  "kind": "number",
+  "old_printed": "+0.675",
+  "old_recomputed": "+0.675",
+  "new": "+0.672",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.6753929456802098,
+  "new_value": 0.6721408679863131,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, isotonic",
+  "kind": "number",
+  "old_printed": "+0.747",
+  "old_recomputed": "+0.747",
+  "new": "+0.721",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7467148180316231,
+  "new_value": 0.7208663689960652,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, its floor",
+  "kind": "number",
+  "old_printed": "0.0278",
+  "old_recomputed": "0.0278",
+  "new": "0.0218",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.027774365537030818,
+  "new_value": 0.021792474917522942,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, T",
+  "kind": "number",
+  "old_printed": "168.6",
+  "old_recomputed": "168.6",
+  "new": "174.2",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 168.58781926720022,
+  "new_value": 174.22062263956371,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, r",
+  "kind": "number",
+  "old_printed": "+0.935",
+  "old_recomputed": "+0.935",
+  "new": "+0.921",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.934510597681332,
+  "new_value": 0.9214396494327047,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, authors'",
+  "kind": "number",
+  "old_printed": "$-$0.823",
+  "old_recomputed": "$-$0.823",
+  "new": "$-$0.783",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.8233786825878363,
+  "new_value": -0.7826330384559296,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, its floor",
+  "kind": "number",
+  "old_printed": "$-$0.111",
+  "old_recomputed": "$-$0.111",
+  "new": "$-$0.107",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": -0.11115385497639974,
+  "new_value": -0.1074142232363565,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, one stage out, smallest",
+  "kind": "number",
+  "old_printed": "+0.754",
+  "old_recomputed": "+0.754",
+  "new": "+0.709",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.7542815904701383,
+  "new_value": 0.7089313388886641,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 362,
+  "label": "table tab:offsim-all, GSE112294, one stage out, largest",
+  "kind": "number",
+  "old_printed": "+0.882",
+  "old_recomputed": "+0.882",
+  "new": "+0.871",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.8823453569451013,
+  "new_value": 0.8706379409228402,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, isotonic",
+  "kind": "number",
+  "old_printed": "+0.254",
+  "old_recomputed": "+0.254",
+  "new": "+0.170",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.25364676105325695,
+  "new_value": 0.1702854049500453,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, its floor",
+  "kind": "number",
+  "old_printed": "0.0039",
+  "old_recomputed": "0.0039",
+  "new": "0.0073",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.003885450575554495,
+  "new_value": 0.007295677152867072,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, T",
+  "kind": "number",
+  "old_printed": "130.4",
+  "old_recomputed": "130.4",
+  "new": "86.3",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 130.39121067813267,
+  "new_value": 86.25797300071632,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, r",
+  "kind": "number",
+  "old_printed": "+0.351",
+  "old_recomputed": "+0.351",
+  "new": "+0.236",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.35108655661082544,
+  "new_value": 0.23648721435106404,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, authors'",
+  "kind": "number",
+  "old_printed": "+0.268",
+  "old_recomputed": "+0.268",
+  "new": "+0.180",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.2681704924073048,
+  "new_value": 0.18016477761969005,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, its floor",
+  "kind": "number",
+  "old_printed": "0.018",
+  "old_recomputed": "0.018",
+  "new": "0.009",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.018301697438430804,
+  "new_value": 0.008878645564881677,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, one stage out, smallest",
+  "kind": "number",
+  "old_printed": "+0.226",
+  "old_recomputed": "+0.226",
+  "new": "+0.114",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.22567565863398198,
+  "new_value": 0.11359251071679384,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 366,
+  "label": "table tab:offsim-all, GSE113074, one stage out, largest",
+  "kind": "number",
+  "old_printed": "+0.292",
+  "old_recomputed": "+0.292",
+  "new": "+0.222",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.2916158849056968,
+  "new_value": 0.22187452137534883,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 384,
+  "label": "rows above the permutation floor",
+  "kind": "statement",
+  "old_printed": "all six rows that clear stay above it, and the three that do not stay below",
+  "old_recomputed": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "new": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 385,
+  "label": "rows above the floor of the isotonic fit",
+  "kind": "statement",
+  "old_printed": "an isotonic fit and the stratum mean beside it; no row changes side",
+  "old_recomputed": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "new": [
+   "CytoTRACE",
+   "NCG",
+   "ORIGINS",
+   "SR",
+   "StemFinder",
+   "dpath"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 386,
+  "label": "joint T",
+  "kind": "statement",
+  "old_printed": "the five joint rows that clear exceed $T = 3.5$",
+  "old_recomputed": {
+   "CytoTRACE": 83.6,
+   "SR": 69.7,
+   "ORIGINS": 42.3,
+   "StemFinder": 55.9,
+   "dpath": 16.8
+  },
+  "new": {
+   "CytoTRACE": 80.9,
+   "SR": 69.7,
+   "ORIGINS": 42.3,
+   "StemFinder": 55.9,
+   "dpath": 16.8
+  },
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 388,
+  "label": "rows whose interval over samples includes zero",
+  "kind": "statement",
+  "old_printed": "of the six rows that clear, it includes zero for NCG, dpath and StemFinder",
+  "old_recomputed": [
+   "NCG",
+   "StemFinder",
+   "dpath"
+  ],
+  "new": [
+   "NCG",
+   "StemFinder",
+   "dpath"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx.tex",
+  "line": 389,
+  "label": "of the six, rows below their floor with one stage out",
+  "kind": "statement",
+  "old_printed": "StemFinder and dpath fall below their registered floors, without the 6-somite stage and without bud",
+  "old_recomputed": [
+   "StemFinder",
+   "dpath"
+  ],
+  "new": [
+   "StemFinder",
+   "dpath"
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/conditional_null/conditional_null.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 3,
+  "label": "sets at or above CytoTRACE jointly on the two draws; 97.5th percentile at 25",
+  "kind": "statement",
+  "old_printed": "The joint comparisons of CytoTRACE and MCE on the later zebrafish series are close calls",
+  "old_recomputed": [
+   20,
+   20
+  ],
+  "new": [
+   124,
+   110
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 3,
+  "label": "CytoTRACE jointly, the percentile over 200 and over all sets",
+  "kind": "statement",
+  "old_printed": "on the second draw both fall below the percentile when it is taken over the first 200 controls instead of all",
+  "old_recomputed": [
+   0.1280793648222353,
+   0.1320438616562849,
+   0.1182338404336449
+  ],
+  "new": [
+   0.08046660498113092,
+   0.1320438616562849,
+   0.1182338404336449
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 27,
+  "label": "sets at or above it",
+  "kind": "statement",
+  "old_printed": "On GSE112294 CytoTRACE's increment over gene count lies above all \\ctlSets{} controls and its joint increment does too",
+  "old_recomputed": [
+   0,
+   0
+  ],
+  "new": [
+   0,
+   0
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 27,
+  "label": "sets at or above it, on gene count and jointly",
+  "kind": "statement",
+  "old_printed": "On GSE113074 CytoTRACE's increment over gene count lies inside the controls",
+  "old_recomputed": [
+   51,
+   4
+  ],
+  "new": [
+   232,
+   4
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 27,
+  "label": "sets at or above CytoTRACE jointly; its correlation with stage",
+  "kind": "statement",
+  "old_printed": "The joint increments of CytoTRACE and signalling entropy exceed the controls on all three series of the table, against their authors' direction for signalling entropy on each and for CytoTRACE on GSE112294",
+  "old_recomputed": [
+   [
+    0,
+    0,
+    4
+   ],
+   [
+    -0.9328,
+    0.9385,
+    -0.2553
+   ]
+  ],
+  "new": [
+   [
+    0,
+    0,
+    4
+   ],
+   [
+    -0.9158,
+    0.9156,
+    -0.1364
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 27,
+  "label": "at 1,000 counts: sets at or above it jointly, and with stage",
+  "kind": "statement",
+  "old_printed": "both exceed them again, and CytoTRACE then runs in its authors' direction on all three",
+  "old_recomputed": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    -0.9122,
+    -0.9202,
+    -0.6331
+   ]
+  ],
+  "new": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    -0.9115,
+    -0.9289,
+    -0.6272
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 63,
+  "label": "with stage, GSE106474 and GSE112294: 1,000 counts, then the same cells at raw depth",
+  "kind": "statement",
+  "old_printed": "That is what Table~\\ref{tab:spec-depth} shows.",
+  "old_recomputed": [
+   -0.9122,
+   -0.9202,
+   -0.9372,
+   0.9385
+  ],
+  "new": [
+   -0.9115,
+   -0.9289,
+   -0.9161,
+   0.9156
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 100,
+  "label": "mouse, CytoTRACE jointly: value and sets at or above it",
+  "kind": "statement",
+  "old_printed": "both inside the controls, whose 97.5th percentile is \\mouJointHi",
+  "old_recomputed": [
+   0.03200063089157341,
+   454
+  ],
+  "new": [
+   -0.0804255224790916,
+   1000
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "on the R steps the value lies below every set, so inside is the wrong word"
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 100,
+  "label": "mouse, CytoTRACE's trend: tau and p, and the sign of its conditional skill",
+  "kind": "statement",
+  "old_printed": "Over the embryos no residual trend is supported at that depth",
+  "old_recomputed": [
+   -0.04225352112676056,
+   0.5770542294577055,
+   1.0
+  ],
+  "new": [
+   -0.28075117370892017,
+   0.00012999870001299986,
+   1.0
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "not supported by the rule, because the trend runs against the sign of the conditional skill; the p is small, so the sentence needs that reason"
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 100,
+  "label": "mouse at 1,000 counts: sets at or above it, p, with stage",
+  "kind": "statement",
+  "old_printed": "At that depth it lies above all \\ctlSets{} unsmoothed controls, on gene count and jointly, and its residual trend over the embryos is supported, all against its authors' direction",
+  "old_recomputed": [
+   0,
+   0,
+   9.99990000099999e-06,
+   0.5634144059843625
+  ],
+  "new": [
+   0,
+   0,
+   9.99990000099999e-06,
+   0.5449955784897655
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "GSE223922, CytoTRACE jointly: value, sets at or above it",
+  "kind": "statement",
+  "old_printed": "at the boundary of the unsmoothed controls, whose 97.5th percentile is \\surJointHi",
+  "old_recomputed": [
+   0.11737537551113655,
+   20
+  ],
+  "new": [
+   0.07799388146429191,
+   124
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "GSE223922, p of CytoTRACE's trend",
+  "kind": "statement",
+  "old_printed": "and its residual trend holds over the \\surUnits{} pools",
+  "old_recomputed": 9.99990000099999e-06,
+  "new": 0.0033799662003379965,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "GSE223922, CytoTRACE with stage: all cells, kept cells, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "so the selection does not account for the change at equal depth",
+  "old_recomputed": [
+   -0.3643,
+   -0.3083,
+   -0.0957
+  ],
+  "new": [
+   -0.2794,
+   -0.3333,
+   -0.0944
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "both draws at 1,000 counts: sets at or above it, p",
+  "kind": "statement",
+  "old_printed": "At that depth it lies inside the controls on both draws, on gene count and jointly, and its residual trend over the pools is not supported",
+  "old_recomputed": [
+   [
+    91,
+    149,
+    121,
+    187
+   ],
+   [
+    0.6206837931620683,
+    0.3747462525374746
+   ]
+  ],
+  "new": [
+   [
+    91,
+    163,
+    128,
+    237
+   ],
+   [
+    0.5714142858571414,
+    0.5637843621563784
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "both draws, kept cells at raw depth, sets at or above it jointly",
+  "kind": "statement",
+  "old_printed": "Jointly it lies inside them on these cells at raw depth as well",
+  "old_recomputed": [
+   144,
+   45
+  ],
+  "new": [
+   53,
+   43
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 109,
+  "label": "second draw, CytoTRACE jointly: value, percentile, p of the trend",
+  "kind": "statement",
+  "old_printed": "against a 97.5th percentile of \\surbJointHi, and holds over the pools",
+  "old_recomputed": [
+   0.1280793648222353,
+   0.1182338404336449,
+   9.99990000099999e-06
+  ],
+  "new": [
+   0.08046660498113092,
+   0.1182338404336449,
+   0.0006399936000639994
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature: sets at or above it on gene count, jointly, on both draws",
+  "kind": "statement",
+  "old_printed": "At raw depth on the later zebrafish series it exceeds the random sets on gene count, and with four primitives removed it lies below every one of them on both draws",
+  "old_recomputed": [
+   14,
+   9,
+   1000,
+   1000
+  ],
+  "new": [
+   5,
+   5,
+   1000,
+   1000
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "CytoTRACE jointly on both draws, sets at or above it",
+  "kind": "statement",
+  "old_printed": "where CytoTRACE lies just above their 97.5th percentile",
+  "old_recomputed": [
+   20,
+   20
+  ],
+  "new": [
+   124,
+   110
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature on mouse, sets at or above it on gene count and jointly",
+  "kind": "statement",
+  "old_printed": "On mouse it lies inside them on both comparisons",
+  "old_recomputed": [
+   32,
+   514
+  ],
+  "new": [
+   95,
+   1000
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature at 1,000 counts, both draws, gene count and jointly",
+  "kind": "statement",
+  "old_printed": "At 1,000 counts the signature lies inside the sets on both draws of the later zebrafish series",
+  "old_recomputed": [
+   103,
+   107,
+   117,
+   116
+  ],
+  "new": [
+   73,
+   77,
+   105,
+   92
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature on the kept cells at raw depth, both draws, on gene count",
+  "kind": "statement",
+  "old_printed": "With gene count removed it already does on the same cells at raw depth, so that change comes with the dropped cells",
+  "old_recomputed": [
+   133,
+   62
+  ],
+  "new": [
+   14,
+   11
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature on the kept cells at raw depth, both draws, jointly",
+  "kind": "statement",
+  "old_printed": "Jointly it still lies below nearly all of the sets there",
+  "old_recomputed": [
+   1000,
+   998
+  ],
+  "new": [
+   1000,
+   1000
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 118,
+  "label": "signature on mouse at 1,000 counts: sets at or above it, with time",
+  "kind": "statement",
+  "old_printed": "On mouse it lies above all of them at 1,000 counts, where it rises with time",
+  "old_recomputed": [
+   0,
+   0,
+   0.5259532803747877
+  ],
+  "new": [
+   0,
+   0,
+   0.4769534433267123
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 122,
+  "label": "signature on mouse: conditional skill on gene count, tau and p of its trend",
+  "kind": "statement",
+  "old_printed": "which fails for the signature on mouse",
+  "old_recomputed": [
+   0.1432607340599156,
+   -0.1755868544600939,
+   0.01789982100178998
+  ],
+  "new": [
+   0.11496414851337482,
+   -0.12863849765258217,
+   0.08470915290847092
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/specificity/breadth_analyse.py",
+  "note": "the signs still differ; on the R steps p is above 0.05 as well"
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 159,
+  "label": "share of the controls through its own pipeline below it, on gene count and jointly, GSE106474 then GSE112294",
+  "kind": "statement",
+  "old_printed": "CytoTRACE lies above all \\ablSets{} random-gene controls on both early zebrafish series",
+  "old_recomputed": [
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "new": [
+   1.0,
+   1.0,
+   0.99,
+   0.98
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/specificity/analyse.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 161,
+  "label": "CytoTRACE with stage on the shared hours, GSE106474 and GSE112294: raw depth, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "and the shared hours do not account for the reversal",
+  "old_recomputed": [
+   -0.9320508420653395,
+   0.9421548736883794,
+   -0.9117790347282294,
+   -0.9518401321605859
+  ],
+  "new": [
+   -0.9068149272980269,
+   0.9216413127631509,
+   -0.9114690968537085,
+   -0.9523307847797984
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/specificity/analyse.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 5,
+  "label": "largest difference, GSE106474 and GSE112294",
+  "kind": "statement",
+  "old_printed": "that code returns the audit's CytoTRACE values exactly on both series",
+  "old_recomputed": [
+   0.0,
+   0.0
+  ],
+  "new": [
+   0.0,
+   0.0
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/specificity/analyse.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 158,
+  "label": "CytoTRACE on GSE106474, sets at or above it on gene count and jointly",
+  "kind": "statement",
+  "old_printed": "at raw depth all six rows that clear exceed the unsmoothed controls jointly",
+  "old_recomputed": [
+   0,
+   0
+  ],
+  "new": [
+   0,
+   0
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 165,
+  "label": "mouse: CytoTRACE jointly, sets at or above it, p of its trend",
+  "kind": "statement",
+  "old_printed": "at raw depth the joint increments of CytoTRACE and signalling entropy lie inside the controls and no trend holds over embryos",
+  "old_recomputed": [
+   454,
+   0.5770542294577055
+  ],
+  "new": [
+   1000,
+   0.00012999870001299986
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "holds as a verdict; on the R steps the joint value is below every set and the trend has a small p in the other direction"
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 166,
+  "label": "both draws: sets at or above it on gene count, jointly, p",
+  "kind": "statement",
+  "old_printed": "at raw depth CytoTRACE exceeds the unsmoothed controls and holds over hashed pools",
+  "old_recomputed": [
+   [
+    0,
+    0,
+    20,
+    20
+   ],
+   [
+    9.99990000099999e-06,
+    9.99990000099999e-06
+   ]
+  ],
+  "new": [
+   [
+    2,
+    4,
+    124,
+    110
+   ],
+   [
+    0.0033799662003379965,
+    0.0006399936000639994
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 166,
+  "label": "both draws jointly, sets at or above it: all cells, kept cells",
+  "kind": "statement",
+  "old_printed": "though on those cells it has lost the joint place at raw depth already",
+  "old_recomputed": [
+   20,
+   20,
+   144,
+   45
+  ],
+  "new": [
+   124,
+   110,
+   53,
+   43
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 166,
+  "label": "CytoTRACE with stage at 1,000 counts, both draws",
+  "kind": "statement",
+  "old_printed": "at 1,000 counts neither gene count nor CytoTRACE reaches a Spearman of 0.1 with stage",
+  "old_recomputed": [
+   -0.0957073771568107,
+   -0.09167347405827099
+  ],
+  "new": [
+   -0.09444280675460892,
+   -0.08702395303555188
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 161,
+  "label": "CytoTRACE with stage at 1,000 counts",
+  "kind": "statement",
+  "old_printed": "at 1,000 counts per cell CytoTRACE runs in its authors' direction on both early zebrafish series",
+  "old_recomputed": [
+   -0.912187628603403,
+   -0.9202161773235933
+  ],
+  "new": [
+   -0.9114501135548125,
+   -0.9288879446001266
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_l.tex",
+  "line": 29,
+  "label": "CytoTRACE's comparisons at raw depth within half a point of the 97.5th percentile (20 to 30 of 1,000 sets)",
+  "kind": "statement",
+  "old_printed": "CytoTRACE on gene count on mouse, and CytoTRACE and MCE jointly on GSE223922",
+  "old_recomputed": {
+   "mouse, gene count": 23,
+   "GSE223922, joint": 20,
+   "second draw, joint": 20
+  },
+  "new": {},
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 17,
+  "label": "marginal gap",
+  "kind": "number",
+  "old_printed": "0.181",
+  "old_recomputed": "0.181",
+  "new": "0.016",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.18057863731019813,
+  "new_value": 0.01591887943485837,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "conditional skill",
+  "kind": "number",
+  "old_printed": "0.195",
+  "old_recomputed": "0.195",
+  "new": "0.031",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.1954788278073881,
+  "new_value": 0.03067042651100297,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "2.5%",
+  "kind": "number",
+  "old_printed": "0.182",
+  "old_recomputed": "0.182",
+  "new": "0.017",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.18152450388933464,
+  "new_value": 0.0174718594109244,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "97.5%",
+  "kind": "number",
+  "old_printed": "0.210",
+  "old_recomputed": "0.210",
+  "new": "0.044",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 0.21000997883046824,
+  "new_value": 0.04352805142223765,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "R's steps up to the signature (census, mean of log2) on the deposit's counts, merged gene names; then the functions of the run record"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "conditional skill against the largest floor",
+  "kind": "statement",
+  "old_printed": "it clears every floor this calibration measured under $\\tau_b$ below $\\rho = 1$, with alignment on or off, the largest of which is 0.0841",
+  "old_recomputed": [
+   0.1954788278073881,
+   0.0841
+  ],
+  "new": [
+   0.03067042651100297,
+   0.0841
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "gap, conditional skill, and a floor not in the manuscript: a design point at 12,354 cells, four levels and the signature's correlation",
+  "kind": "statement",
+  "old_printed": "The marginal gap and the conditional skill both read, taken alone, as skill beyond the primitive",
+  "old_recomputed": [
+   0.18057863731019813,
+   0.1954788278073881,
+   0.035357246506257635,
+   0.627
+  ],
+  "new": [
+   0.01591887943485837,
+   0.03067042651100297,
+   0.028421124066311528,
+   0.979
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py, experiments/null_calibration/run_missing_cells.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "AUROC of signature and gene count",
+  "kind": "statement",
+  "old_printed": "both below 0.5, so between the stem compartment and the bottom tier the ordering they agree on is the reversed one",
+  "old_recomputed": [
+   0.2691079934494005,
+   0.37831208452600984
+  ],
+  "new": [
+   0.4029095302355611,
+   0.37831208452600984
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "tau_b of signature and gene count over four tiers",
+  "kind": "statement",
+  "old_printed": "although it ranks stem cells below the bottom tier, because the primitive points the wrong way",
+  "old_recomputed": [
+   0.09150441367958795,
+   -0.08907422363061017
+  ],
+  "new": [
+   -0.0731553441957518,
+   -0.08907422363061017
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 17,
+  "label": "tau_b of signature and gene count over four tiers",
+  "kind": "statement",
+  "old_printed": "What it adds, in $\\tau_b$ over all four tiers, is a sign correction",
+  "old_recomputed": [
+   0.09150441367958795,
+   -0.08907422363061017
+  ],
+  "new": [
+   -0.0731553441957518,
+   -0.08907422363061017
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 17,
+  "label": "tau_b of the signature over four tiers; the plus is typed before the macro",
+  "kind": "statement",
+  "old_printed": "the score sits at $+$\\dtwoBloodGcsTauRaw{} in marginal skill",
+  "old_recomputed": 0.09150441367958795,
+  "new": -0.0731553441957518,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "the typed plus has to go, here and in line 19"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "signature: tau_b over four tiers, AUROC of the two ends",
+  "kind": "statement",
+  "old_printed": "the two measures part ways, $\\tau_b$ $+$\\dtwoBloodGcsTauRaw{} over all four tiers against AUROC",
+  "old_recomputed": [
+   0.09150441367958795,
+   0.2691079934494005
+  ],
+  "new": [
+   -0.0731553441957518,
+   0.4029095302355611
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/w4/scripts/w4_gate2_run.py",
+  "note": "on the R steps both point the wrong way"
+ },
+ {
+  "file": "p_appx_m.tex",
+  "line": 19,
+  "label": "the row with the largest conditional skill",
+  "kind": "statement",
+  "old_printed": "CytoTRACE is the strongest of the nine placed scores at raw depth",
+  "old_recomputed": "CytoTRACE",
+  "new": "CytoTRACE",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 5,
+  "label": "share of concordance that adjacent stages keep, CytoTRACE and SR; fine at 0.50 in both, coarse below 0.25 in either",
+  "kind": "statement",
+  "old_printed": "the result fell in the middle band",
+  "old_recomputed": [
+   0.45452198944815636,
+   0.5232189116166551
+  ],
+  "new": [
+   0.4718436983377649,
+   0.5232189116166551
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/stage_gap/stage_gap.py",
+  "note": "the bands are in the plan of 4 September in the author's notes"
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 9,
+  "label": "registered floor",
+  "kind": "number",
+  "old_printed": "0.0247",
+  "old_recomputed": "0.0247",
+  "new": "0.0247",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.024699989425226325,
+  "new_value": 0.024699989425226325,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 9,
+  "label": "joint floor",
+  "kind": "number",
+  "old_printed": "0.0171",
+  "old_recomputed": "0.0171",
+  "new": "0.0171",
+  "unchanged_digits": true,
+  "reproduced": true,
+  "old_value": 0.017087757564997804,
+  "new_value": 0.017087757564997804,
+  "source_script": "experiments/w6_direction/direction_check.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 9,
+  "label": "at 1,000 counts on gene count, sets at or above it",
+  "kind": "statement",
+  "old_printed": "above all \\ctlSets{} unsmoothed random sets on both",
+  "old_recomputed": [
+   0,
+   0
+  ],
+  "new": [
+   0,
+   0
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 11,
+  "label": "sets at or above it, p of its trend",
+  "kind": "statement",
+  "old_printed": "At raw depth CytoTRACE is the one row that clears under both directions, exceeds the random gene sets on its own primitive and jointly, and holds over samples",
+  "old_recomputed": [
+   0,
+   0,
+   0.00015999840001599985
+  ],
+  "new": [
+   0,
+   0,
+   9.99990000099999e-05
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 11,
+  "label": "sets at or above it jointly, tau and p of its trend",
+  "kind": "statement",
+  "old_printed": "On the mouse series at raw depth neither CytoTRACE nor signalling entropy exceeds the controls jointly or holds over embryos",
+  "old_recomputed": [
+   454,
+   -0.04225352112676056,
+   0.5770542294577055
+  ],
+  "new": [
+   1000,
+   -0.28075117370892017,
+   0.00012999870001299986
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "holds as a verdict; the small p belongs to a trend against the sign of the conditional skill"
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 11,
+  "label": "sets at or above it jointly on both draws, p",
+  "kind": "statement",
+  "old_printed": "CytoTRACE holds over the pools and lies at the boundary of the unsmoothed sets jointly",
+  "old_recomputed": [
+   [
+    20,
+    20
+   ],
+   [
+    9.99990000099999e-06,
+    9.99990000099999e-06
+   ]
+  ],
+  "new": [
+   [
+    124,
+    110
+   ],
+   [
+    0.0033799662003379965,
+    0.0006399936000639994
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_n.tex",
+  "line": 11,
+  "label": "both draws jointly, sets at or above it: all cells, kept cells",
+  "kind": "statement",
+  "old_printed": "where on the cells kept it has lost the joint place at raw depth already, and both on mouse, where it runs against its authors' direction",
+  "old_recomputed": [
+   20,
+   20,
+   144,
+   45
+  ],
+  "new": [
+   124,
+   110,
+   53,
+   43
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 51,
+  "label": "later series, first draw",
+  "kind": "number",
+  "old_printed": "20",
+  "old_recomputed": "20",
+  "new": "124",
+  "unchanged_digits": false,
+  "reproduced": true,
+  "old_value": 20,
+  "new_value": 124,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 51,
+  "label": "sets at or above it jointly, on each draw",
+  "kind": "statement",
+  "old_printed": "The November value was itself at the boundary, with 20 sets at or above it on each draw",
+  "old_recomputed": [
+   20,
+   20
+  ],
+  "new": [
+   124,
+   110
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 51,
+  "label": "both draws on gene count, sets at or above it: kept cells at raw depth, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "On the later zebrafish series the rule above credits the change on gene count to depth",
+  "old_recomputed": [
+   6,
+   4,
+   91,
+   121
+  ],
+  "new": [
+   1,
+   4,
+   91,
+   128
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 51,
+  "label": "both draws, p: kept cells at raw depth, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "The same holds for its trend over the pools, which the kept cells still show at raw depth",
+  "old_recomputed": [
+   0.0005099949000509995,
+   0.011979880201197989,
+   0.6206837931620683,
+   0.3747462525374746
+  ],
+  "new": [
+   0.025059749402505976,
+   0.00938990610093899,
+   0.5714142858571414,
+   0.5637843621563784
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 51,
+  "label": "both draws jointly, sets at or above it: all cells, kept cells, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "Jointly it already lies inside the sets on the kept cells at raw depth",
+  "old_recomputed": [
+   20,
+   20,
+   144,
+   45,
+   149,
+   187
+  ],
+  "new": [
+   124,
+   110,
+   53,
+   43,
+   163,
+   237
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "the sentence explains a change against November; on the R steps CytoTRACE is inside on all cells too, so there is none"
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 49,
+  "label": "GSE113074 on gene count, sets at or above it: kept cells at raw depth, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "E2 failed on GSE113074, where CytoTRACE exceeds the sets on gene count",
+  "old_recomputed": [
+   0,
+   0
+  ],
+  "new": [
+   4,
+   0
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 49,
+  "label": "mouse at 1,000 counts jointly, sets at or above it",
+  "kind": "statement",
+  "old_printed": "E3 failed on GSE169210, where CytoTRACE exceeds the sets jointly",
+  "old_recomputed": 0,
+  "new": 0,
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 49,
+  "label": "p of CytoTRACE's trend at 1,000 counts, both draws and mouse",
+  "kind": "statement",
+  "old_printed": "E7 failed on three data sets.",
+  "old_recomputed": [
+   0.6206837931620683,
+   0.3747462525374746,
+   9.99990000099999e-06
+  ],
+  "new": [
+   0.5714142858571414,
+   0.5637843621563784,
+   9.99990000099999e-06
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 53,
+  "label": "at 1,000 counts, series where the signature exceeds them on gene count and jointly",
+  "kind": "statement",
+  "old_printed": "CytoTRACE's unsmoothed signature exceeds the sets on the same series as the score does",
+  "old_recomputed": [
+   [
+    "GSE106474",
+    "GSE112294",
+    "GSE113074",
+    "GSE169210"
+   ],
+   [
+    "GSE106474",
+    "GSE112294",
+    "GSE113074",
+    "GSE169210"
+   ]
+  ],
+  "new": [
+   [
+    "GSE106474",
+    "GSE112294",
+    "GSE113074",
+    "GSE169210"
+   ],
+   [
+    "GSE106474",
+    "GSE112294",
+    "GSE113074",
+    "GSE169210"
+   ]
+  ],
+  "unchanged_digits": true,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 49,
+  "label": "trend over samples at 1,000 counts, p on GSE106474 and GSE112294",
+  "kind": "statement",
+  "old_printed": "CytoTRACE is supported there on GSE106474",
+  "old_recomputed": [
+   0.024469755302446976,
+   0.00033999660003399966
+  ],
+  "new": [
+   0.024519754802451974,
+   0.00024999750002499977
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ },
+ {
+  "file": "p_appx_k.tex",
+  "line": 165,
+  "label": "mouse, CytoTRACE with time: raw depth, 1,000 counts",
+  "kind": "statement",
+  "old_printed": "equal depth reverses CytoTRACE, which then exceeds the unsmoothed controls and holds over embryos against its authors' direction",
+  "old_recomputed": [
+   -0.20776434811677388,
+   0.5634144059843625
+  ],
+  "new": [
+   -0.08223819785072461,
+   0.5449955784897655
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "on the R steps the raw correlation is below 0.1 in size, so there is hardly a direction to reverse"
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 20,
+  "label": "mouse, prediction M12, held in November: CytoTRACE falls with time at raw depth, Spearman -0.1 or below",
+  "kind": "statement",
+  "old_printed": "CytoTRACE and signalling entropy do not exceed the random sets jointly; no trend over embryos for any of four scores",
+  "old_recomputed": -0.20776434811677388,
+  "new": -0.08223819785072461,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "M12 now fails: one more in this list, and the counts behind mouPredHeld and predMHeld change"
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 21,
+  "label": "GSE223922, prediction Z2, held in November: CytoTRACE exceeds the random sets jointly; sets at or above it",
+  "kind": "statement",
+  "old_printed": "signalling entropy does not exceed the random sets and MCE does; no trend over pools for three of four scores",
+  "old_recomputed": 20,
+  "new": 124,
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": false,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": "Z2 now fails: one more in this list, and the counts behind surPredHeld and predZHeld change"
+ },
+ {
+  "file": "p_appx_o.tex",
+  "line": 22,
+  "label": "CytoTRACE's four outcomes (jointly, trend, direction at raw depth, at 1,000 counts) on the two draws",
+  "kind": "statement",
+  "old_printed": "under half of 50 random sets pass on PCC(x, degree); CCAT's trend is supported",
+  "old_recomputed": [
+   [
+    true,
+    true,
+    true,
+    false
+   ],
+   [
+    true,
+    true,
+    true,
+    false
+   ]
+  ],
+  "new": [
+   [
+    false,
+    true,
+    true,
+    false
+   ],
+   [
+    false,
+    true,
+    true,
+    false
+   ]
+  ],
+  "unchanged_digits": false,
+  "reproduced": true,
+  "holds": true,
+  "source_script": "experiments/cytotrace_r_check/impact.py",
+  "note": ""
+ }
+]

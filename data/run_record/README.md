@@ -22,14 +22,14 @@ file and the field behind every number it draws.
 
 sha256:
 
-    1ad8f5eb3523939128b27bd06f03f8e762fb39089a0858ca34b64e2e2af3e852  track2/gate2_conditional_skill.json
+    fa45be580147f69eb2c982ff35eaff719b98b48a95907695e179164842d9e3f3  track2/gate2_conditional_skill.json
     885bbc365204f2e5a09a14ca9014310962798138f904d284307dbbb9518896ff  track4/fix1_mce_ncg_skill.json
     081f1577eb3890daab0ff2ae51da09d542fe7c0756070b13234f22189fb294a4  w4/c1_gse117498_results.json
     d7f03f7200799e5a15ba4920590e146b2f60a794c1895fe66e76f6de14961f5f  w4/c2_gse125970_results.json
     568fa45ed0384e3ca5cc590e125b6960a17318693791e9d409e0adf5138e67c8  stemsc/summary.json
     e5b3f5df607271096780708936672fa44d17a2da090b593efff6ef7248a5fb7f  atlas_run/per_dataset_results.json
     647c8ce574de589911ac2020600810e95b010a132e72c81cac714a0af0abc344  w5/summary.json
-    68d923e34e125c5582c056f52f0e65c7b733d0809e11508800ed1733521b4914  w6/direction.json
+    341a7ae206087c8521e1c242608f2f6fd001e340ba0e13b11ddbabeff5ed3363  w6/direction.json
 
 The two `w4` files were recomputed under Kendall tau_b at commit `702ed1a`; the
 weighted-tau versions they replaced are not used by any figure, because every
@@ -42,6 +42,15 @@ merge_names=True)`; `experiments/w4/DEVIATIONS.md`). The 2026-08-29 copy, sha256
 genes into two columns each; it is in git history, and
 `experiments/w4_name_split/NOTE.md` sets every value of the two side by side.
 `stemsc/summary.json` is unchanged: StemSC is identical per cell under the merge.
+
+CytoTRACE's rows of `track2/gate2_conditional_skill.json` and `w6/direction.json` were computed again on 20
+December 2026 on the steps of the authors' R function (`experiments/cytotrace_r_check`); every other value is the
+one of before. The same scripts on the score of the earlier port return the files of before byte for byte or value
+by value. Those files, sha256 `1ad8f5eb3523939128b27bd06f03f8e762fb39089a0858ca34b64e2e2af3e852` and
+`68d923e34e125c5582c056f52f0e65c7b733d0809e11508800ed1733521b4914`, are in git history. The wording of
+`score_provenance` for CytoTRACE in the first file was set by `refresh_appendix.py`, because the script describes the
+port. `w4/c1_gse117498_results.json` and `w4/c2_gse125970_results.json` still hold the port's gene-count signature in
+their `CT` rows; the corrected values for GSE117498 are in `experiments/cytotrace_r_check/results/sorted_blood.json`.
 
 `OWNBASELINE_RUN_RECORD` overrides this directory. `make_paper_a_figures.py
 --crosscheck` additionally re-reads the same fields from

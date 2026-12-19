@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Every CytoTRACE v1 number typed by hand in the appendices, with the port and with the R steps. See PLAN.md, part C.
 
-  python3 refresh_appendix.py compute <folder> [--procs 2]     the runs, kept in <folder>; a finished one is skipped
-  python3 refresh_appendix.py write <folder> --paper <folder>  compare with the manuscript, write the two result files
+  python3 refresh_appendix.py compute <folder> [--procs 1]        the runs, kept in <folder>; a finished one is skipped
+  python3 refresh_appendix.py write <folder> --paper <repository>  compare with the manuscript of 19 December, write the two result files
+  python3 refresh_appendix.py install <folder>                     CytoTRACE's rows into conditional_null.json and the run record of July
+  python3 refresh_appendix.py check <folder> --paper <repository>  the corrected numbers, looked up in the manuscript as it is now
 
 No statistic is written here. Each run calls the script that made the printed number, on two mirrors of its inputs in
 <folder>. One holds the port's scores, from the first version of the data deposit, the other the scores of rescore.py;
 every other file is a link. The port's run has to return the printed number before the other one is read.
 
-Writes results/appendix_typed.json and results/conditional_null_cytotrace.json. The manuscript is only read.
+`write` makes results/appendix_typed.json, conditional_null_cytotrace.json and sorted_blood.json. The manuscript is only read. The
+pictures, direction_check.py and stage_gap.py read what `install` writes and are run by hand after it.
 """
-import argparse, csv, gzip, importlib.util, json, os, re, subprocess, sys, time
+import argparse, csv, importlib.util, json, os, re, subprocess, sys, time
+from functools import lru_cache
 from multiprocessing import get_context
 from pathlib import Path
 
@@ -33,7 +37,10 @@ ARMS = ("port", "r_steps")
 NPZ = {"GSE106474": "track2/results/cytotrace_scores.npz", "GSE113074": "fix3/results/cytotrace_scores.npz",
        "GSE112294": "wagner2018/root/track2/results/cytotrace_scores.npz"}
 TABLE = {"GSE106474": "GSE106474_scores.csv.gz", "GSE113074": "GSE113074_audit_scores.csv.gz", "GSE112294": "GSE112294_scores.csv.gz"}
-BEFORE = "1620ab2"                              # the last commit with the port's results
+BEFORE, AFTER = "1620ab2", "9017e60"            # the last commit with the port's results, and the November analyses on the R steps
+PAPER = "3a7aad4"                               # the manuscript with the port's numbers
+OLD = "port_until_2026_12_20"                   # new_inputs.py keeps the port's files under this name
+RECORD = "data/run_record/track2/gate2_conditional_skill.json"
 CONTROL = "SR"                                  # a row that must not move
 
 
@@ -68,14 +75,20 @@ def mirror(src, dst, changed):
 
 
 def scores_of(arm, geo):
-    """CytoTRACE and its signature on all cells, for an arm."""
+    """CytoTRACE and its signature on all cells, for an arm. The second place they are kept in has to hold the same."""
     if arm == "r_steps":
-        z = np.load(scratch_root() / "cytotrace_r_check" / f"{geo}_all.npz")
-        assert np.array_equal(z["keep"], np.arange(len(z["keep"])))
-        return z["cytotrace"], z["gcs"]
+        from scipy.stats import rankdata
+        z, r = np.load(data_root() / NPZ[geo]), np.load(scratch_root() / "cytotrace_r_check" / f"{geo}_all.npz")
+        assert all(np.array_equal(rankdata(z[k]), rankdata(r[q])) for k, q in (("ct_v1", "cytotrace"), ("gcs", "gcs"))), geo
+        return z["ct_v1"], z["gcs"]
     import pandas as pd
     t = pd.read_csv(DEPOSIT / "scores" / TABLE[geo], float_precision="round_trip", usecols=["cytotrace_v1", "cytotrace_gene_count_signature"])
-    return t["cytotrace_v1"].to_numpy(), t["cytotrace_gene_count_signature"].to_numpy()
+    ct, gcs = t["cytotrace_v1"].to_numpy(), t["cytotrace_gene_count_signature"].to_numpy()
+    kept = (data_root() / NPZ[geo]).with_name(f"cytotrace_scores.{OLD}.npz")
+    if kept.exists():
+        z = np.load(kept)
+        assert np.array_equal(z["ct_v1"], ct) and np.array_equal(z["gcs"], gcs), geo
+    return ct, gcs
 
 
 def inputs(work, arm):
@@ -106,6 +119,11 @@ def inputs(work, arm):
 
 
 # ---------------------------------------------------------------- runs
+def workers(procs):
+    """A pool that gives every task a fresh process, so that nothing a task leaves in memory stays."""
+    return get_context("spawn").Pool(procs, maxtasksperchild=1)
+
+
 class RowsOf:
     """The pool of conditional_null.real, handed only the tasks of the named scores."""
 
@@ -113,7 +131,7 @@ class RowsOf:
         self.names = set(names)
 
     def __call__(self, procs):
-        self.pool = get_context("spawn").Pool(procs)
+        self.pool = workers(procs)
         return self
 
     def __enter__(self):
@@ -139,32 +157,55 @@ def run_conditional_null(work, arm, procs):
     cn.real(deposit, runs / "fix3/results", runs / "wagner2018/root", work / arm / "conditional_null", procs, cn.N_DRAWS, cn.N_BOOT)
 
 
-def decider_task(job):
-    """One bootstrap unit of own_baseline/conditional_skill.py, the decider of July, or one point value."""
-    from own_baseline import conditional_skill as cs
-    root, what = job
-    p = np.load(root / "track2/data/prepared/primitives.npz")
-    with open(root / "track2/data/prepared/cells.tsv") as fh:
-        loglib = np.log10(np.array([float(r["lib_size"]) for r in csv.DictReader(fh, delimiter="\t")]))
-    s = np.load(root / "track2/results/cytotrace_scores.npz")["ct_v1"]
-    late, locked = p["rank_kimmel"].astype(float), p["rank_gate1alt"].astype(float)
-    gc = p["gene_count"]
-    if what == "single":
-        return cs._unit((what, cs.align(s, late), [gc], late))
-    if what == "with_library_size":
-        return cs._unit((what, cs.align(s, late), [gc, loglib], late))
-    if what == "locked_order":
-        return what, cs.kang_taub(cs.rank_resid_multi(cs.align(s, locked), [gc]), locked)
-    four = [gc, p["pcc_string_v12"], p["shannon_H"], loglib]
-    origins = np.load(root / "track2/results/origins_scores.npz")["origins"]
-    return what, {n: cs.scipy_wtau(cs.rank_resid_multi(cs.align(v, late), four), late) for n, v in (("CytoTRACE", s), ("ORIGINS", origins))}
+class Units:
+    """
+    The pool of the July decider. One bootstrap unit at a time, each in a process of its own and kept on disk: weightedtau of
+    scipy 1.18 loses about 2 MB a call at 39,505 cells. A unit without CytoTRACE is taken from the port's run, which is the record.
+    """
+
+    def __init__(self, work, arm):
+        self.folder, self.known = work / arm / "units", {}
+        self.folder.mkdir(exist_ok=True)
+        if arm == "r_steps":
+            rec = json.loads((work / "port/gate2_conditional_skill.json").read_text())
+            rows = {v["unit"]: {k: x for k, x in v.items() if k != "unit"} for v in rec["conditional_skill"].values()}
+            self.known = {k: v for k, v in (rows | rec["depth_robustness_cond_given_primitive_AND_loglib"]).items() if not k.startswith("CytoTRACE")}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        pass
+
+    def file(self, label):
+        return self.folder / (re.sub(r"\W+", "_", label) + ".json")
+
+    def map(self, f, tasks):
+        for t in tasks:
+            if t[0] not in self.known and not self.file(t[0]).exists():
+                with workers(1) as pool:
+                    self.file(t[0]).write_text(json.dumps(pool.apply(f, (t,))[1]))
+        return [(t[0], self.known.get(t[0]) or json.loads(self.file(t[0]).read_text())) for t in tasks]
 
 
 def run_decider(work, arm, procs):
-    root = inputs(work, arm)[0]
-    with get_context("spawn").Pool(procs) as pool:
-        out = dict(pool.map(decider_task, [(root, w) for w in ("single", "with_library_size", "locked_order", "weighted_joint")], chunksize=1))
-    return out
+    """own_baseline/conditional_skill.py, the decider of July, as it stands: every row, both kernels, with its intervals."""
+    from own_baseline import conditional_skill as cs
+    root, out = inputs(work, arm)[0], work / arm / "gate2_conditional_skill.json"
+    cs.PREP, cs.RES, cs.OUT, cs.Pool = root / "track2/data/prepared", root / "track2/results", out, lambda _: Units(work, arm)
+    cs.main()
+    rec, row = json.loads(out.read_text()), "CytoTRACE_v1 | gene_count"
+    if arm == "r_steps":        # the script describes the port
+        rec["score_provenance"]["CytoTRACE_v1"] = "the steps of the authors' R function, version 0.3.3 (scores/cytotrace_full.py; experiments/cytotrace_r_check)"
+        out.write_text(json.dumps(rec, indent=2))
+    p = np.load(cs.PREP / "primitives.npz")
+    with open(cs.PREP / "cells.tsv") as fh:
+        loglib = np.log10(np.array([float(r["lib_size"]) for r in csv.DictReader(fh, delimiter="\t")]))
+    stage, four = p["rank_kimmel"].astype(float), [p["gene_count"], p["pcc_string_v12"], p["shannon_H"], loglib]
+    scores = {"CytoTRACE": np.load(cs.RES / "cytotrace_scores.npz")["ct_v1"], "ORIGINS": np.load(cs.RES / "origins_scores.npz")["origins"]}
+    return {"single": rec["conditional_skill"][row], "with_library_size": rec["depth_robustness_cond_given_primitive_AND_loglib"][f"{row} + log10(lib)"],
+            "locked_order": rec["conditional_skill_shield_sensitivity_pointest"][row]["kang_wdm_taub"],
+            "weighted_joint": {n: cs.scipy_wtau(cs.rank_resid_multi(cs.align(v, stage), four), stage) for n, v in scores.items()}}
 
 
 def rho_with_gene_count(work, arm, geo):
@@ -173,14 +214,24 @@ def rho_with_gene_count(work, arm, geo):
     return float(spearmanr(z["ct_v1"], z["gene_counts"]).statistic)
 
 
+def design_points(n, rho, levels, ks, procs):
+    """Floors of run_missing_cells.py --design: the largest 97.5th percentile over the coupling strengths, per k."""
+    tasks = [(f"n={n},rho={rho},levels={levels},k={k}", n, rho, levels, k, c, 200, design.design_id("B", n, rho, levels, c, k))
+             for k in ks for c in (design.NULLB_STRENGTH if k == 1 else (design.COV_STRENGTH,))]
+    with workers(procs) as pool:
+        rows = [r for rs in pool.imap_unordered(design.run_design, tasks) for r in rs if r["kernel"] == "kendalltau"]
+    return {"rho": rho, "floor": {str(k): max(r["p97.5"] for r in rows if r["k_covariates"] == k) for k in ks}, "rows": rows}
+
+
 def run_design(work, arm, procs):
     """The floors of GSE112294: design points at its cells, its seven levels and the score's own correlation with gene count."""
-    rho = round(rho_with_gene_count(work, arm, "GSE112294"), 3)
-    tasks = [(f"n=36749,rho={rho},levels=7,k={k}", 36749, rho, 7, k, c, 200, design.design_id("B", 36749, rho, 7, c, k))
-             for k, cs in ((1, design.NULLB_STRENGTH), (4, (design.COV_STRENGTH,))) for c in cs]
-    with get_context("spawn").Pool(procs) as pool:
-        rows = [r for rs in pool.imap_unordered(design.run_design, tasks) for r in rs if r["kernel"] == "kendalltau"]
-    return {"rho": rho, "floor": {str(k): max(r["p97.5"] for r in rows if r["k_covariates"] == k) for k in (1, 4)}, "rows": rows}
+    return design_points(36749, round(rho_with_gene_count(work, arm, "GSE112294"), 3), 7, (1, 4), procs)
+
+
+def run_sorted_floor(work, arm, procs):
+    """A floor the manuscript does not have: the sorted blood atlas at its ranked cells, four levels and the signature's correlation."""
+    r = json.loads((work / arm / "sorted.json").read_text())["GSE117498h"]
+    return design_points(r["n_ranked_cells"], round(r["spearman_with_gene_count"], 3), 4, (1,), procs)
 
 
 def fig2(work, arm):
@@ -201,9 +252,8 @@ def run_direction(work, arm, procs):
     d, root = direction(), inputs(work, arm)[0]
     d.HERE, d.data_root, d.FIG2_VALUES = work / arm / "direction", lambda: root, fig2(work, arm)
     d.HERE.mkdir(exist_ok=True)
-    if arm == "r_steps":
-        joint = json.loads((work / arm / "conditional_null/conditional_null.json").read_text())["gcm"]
-        d.JOINT_FROZEN["CytoTRACE v1"] = next(r["cs_linear"] for r in joint if r["row"] == "GSE106474 CytoTRACE joint")
+    joint = json.loads((work / arm / "conditional_null/conditional_null.json").read_text())["gcm"]
+    d.JOINT_FROZEN["CytoTRACE v1"] = next(r["cs_linear"] for r in joint if r["row"] == "GSE106474 CytoTRACE joint")
     d.main()
 
 
@@ -217,16 +267,12 @@ def run_report(work, arm, procs):
     """The tables of Appendix J by report.py, on the stored file with this arm's CytoTRACE rows in place."""
     r, d = module(EXP / "conditional_null/report.py", "conditional_null_report"), direction()
     runs, deposit = inputs(work, arm)
-    floors, des = r.design_floors, json.loads((work / arm / "design.json").read_text())
-    grid = d.cell(d.null_rows(), 39505, rho_with_gene_count(work, arm, "GSE106474"), True)
-    out = work / arm / "report"
+    des, stored, out = json.loads((work / arm / "design.json").read_text()), r.design_floors(), work / arm / "report"
+    assert {k: stored[des["rho"], int(k)] for k in des["floor"]} == des["floor"], "the stored design points are other ones"
     out.mkdir(exist_ok=True)
     (out / "conditional_null.json").write_text(json.dumps(merged(work, arm)))
-    r.design_floors = lambda: floors() | {(0.172, k): des["floor"][str(k)] for k in (1, 4)}    # report.py looks it up there
-    stored = r.RES
-    for f in ("wagner_design_points.csv", "wagner_design_points_mce.csv"):
-        (out / f).write_bytes((stored / f).read_bytes())
-    r.RES, r.REGISTERED_FLOOR["CytoTRACE"] = out, grid["p97_5_max"]
+    r.design_floors, r.RES = lambda: stored, out
+    r.REGISTERED_FLOOR["CytoTRACE"] = d.cell(d.null_rows(), 39505, rho_with_gene_count(work, arm, "GSE106474"), True)["p97_5_max"]
     argv, sys.argv = sys.argv, ["report.py", "--deposit", str(deposit), "--xenopus", str(runs / "fix3/results"), "--wagner", str(runs / "wagner2018/root")]
     try:
         r.main()
@@ -234,10 +280,18 @@ def run_report(work, arm, procs):
         sys.argv = argv
 
 
+@lru_cache(maxsize=None)
+def committed(commit, path):
+    return subprocess.run(["git", "-C", str(REPO), "show", f"{commit}:{path}"], capture_output=True, text=True, check=True).stdout
+
+
+def at_commit(commit, path):
+    return json.loads(committed(commit, path))
+
+
 def stored_null():
-    """conditional_null.json as November wrote it, from the commit before the correction."""
-    return json.loads(subprocess.run(["git", "-C", str(REPO), "show", f"{BEFORE}:experiments/conditional_null/results/conditional_null.json"],
-                                     capture_output=True, text=True, check=True).stdout)
+    """conditional_null.json as November wrote it."""
+    return at_commit(BEFORE, "experiments/conditional_null/results/conditional_null.json")
 
 
 def merged(work, arm):
@@ -278,11 +332,13 @@ def sorted_task(job):
     os.environ["OWNBASELINE_KERNEL"] = "kendalltau"        # the kernel of the run record
     sys.path[:0] = [str(EXP / "w4/scripts"), str(REPO / "own_baseline"), str(REPO / "own_baseline/atlas_run")]
     import w4_gate2_run as w4
+    from scipy.stats import spearmanr
     from own_baseline.conditional_skill import kang_taub, rank_resid_multi
     score, primitive, rank, top, bottom = job
-    m = np.isfinite(rank)
-    return w4.own_baseline_stats(score, primitive, rank, top, [bottom]) | {
-        "conditional_skill_multi_covariate": kang_taub(rank_resid_multi(score[m], [primitive[m]]), rank[m])}
+    m, r = np.isfinite(rank), w4.own_baseline_stats(score, primitive, rank, top, [bottom])
+    return r | {"verdict": w4.verdict_from_delta(r["marginal_delta"], *r["conditional_skill_CI95"]),
+                "spearman_with_gene_count": float(spearmanr(score[m], primitive[m]).statistic),
+                "conditional_skill_multi_covariate": kang_taub(rank_resid_multi(score[m], [primitive[m]]), rank[m])}
 
 
 def run_sorted(work, arm, procs):
@@ -303,12 +359,12 @@ def run_sorted(work, arm, procs):
                 x, genes = compare.without_spikes(x, genes)
             s = compare.r_steps(x, [])["gcs"]                 # no chunk: the steps up to the signature
         jobs.append((s, p, t["w4_rank"].to_numpy(float), 5, 2))
-    with get_context("spawn").Pool(procs) as pool:
+    with workers(procs) as pool:
         return dict(zip(names, pool.map(sorted_task, jobs, chunksize=1)))
 
 
 RUNS = {"conditional_null": run_conditional_null, "design": run_design, "decider": run_decider, "direction": run_direction,
-        "stage_gap": run_stage_gap, "report": run_report, "isotonic": run_isotonic, "sorted": run_sorted}
+        "stage_gap": run_stage_gap, "report": run_report, "isotonic": run_isotonic, "sorted": run_sorted, "sorted_floor": run_sorted_floor}
 
 
 def compute(work, procs, only=None):
@@ -332,6 +388,8 @@ NUM = r"(\$?[-+]?\$?\d+(?:\.\d+)?\$?)"
 FILES = ("p_appx", "p_appx_k", "p_appx_l", "p_appx_m", "p_appx_n", "p_appx_o")
 CN, DIR, GAP, DEC = ("experiments/conditional_null/conditional_null.py", "experiments/w6_direction/direction_check.py",
                      "experiments/stage_gap/stage_gap.py", "own_baseline/conditional_skill.py")
+BREADTH, SPEC = "experiments/specificity/breadth_analyse.py", "experiments/specificity/analyse.py"
+A3 = ("percentile", "joint_percentile")
 W4, IMPACT, DES = "experiments/w4/scripts/w4_gate2_run.py", "experiments/cytotrace_r_check/impact.py", "experiments/null_calibration/run_missing_cells.py"
 
 
@@ -349,8 +407,8 @@ def like(p, v):
 
 class Book:
     def __init__(self, paper):
-        self.lines = {f: (paper / f"{f}.tex").read_text().split("\n") for f in FILES}
-        self.rows = []
+        show = lambda f: subprocess.run(["git", "-C", str(paper), "show", f"{PAPER}:{f}.tex"], capture_output=True, text=True, check=True).stdout  # noqa: E731
+        self.lines, self.rows, self.texts = {f: show(f).split("\n") for f in FILES}, [], []
 
     def find(self, file, pattern):
         hits = [(i, m) for i, line in enumerate(self.lines[file], 1) for m in re.finditer(pattern, line)]
@@ -362,6 +420,7 @@ class Book:
         """One entry for every @ of `text`, which stands for a printed number."""
         line, m = self.find(file, re.escape(text).replace("@", NUM))
         assert len(m.groups()) == len(old) == len(new) == len(labels), text
+        self.texts.append((file, text, [like(p, v) for p, v in zip(m.groups(), new)]))
         for p, label, a, b in zip(m.groups(), labels, old, new):
             was, now = like(p, a), like(p, b)
             self.rows.append({"file": f"{file}.tex", "line": line, "label": label, "kind": "number", "old_printed": p, "old_recomputed": was,
@@ -393,13 +452,42 @@ def apart(a, b):
     return sum(n for n, _ in got), max((d for _, d in got), default=0.0)
 
 
-def write(work, paper):
+def check(work, paper):
+    """Every text with typed numbers, with the corrected ones in it, looked up in the manuscript as it is now."""
+    book, missing = write(work, paper, files=False), 0
+    for file, text, new in book.texts:
+        want = text
+        for v in new:
+            want = want.replace("@", v, 1)
+        n = (paper / f"{file}.tex").read_text().replace("$", "").count(want.replace("$", ""))
+        if n != 1:
+            missing += 1
+            print(f"{file}: {n} times: {want}")
+    print(f"{len(book.texts) - missing} of {len(book.texts)} texts with corrected numbers stand in the manuscript as written here")
+
+
+def install(work):
+    """CytoTRACE's rows into conditional_null.json and the decider's run into the record. Everything else has to be what it was."""
+    target, was, now = EXP / "conditional_null/results/conditional_null.json", stored_null(), merged(work, "r_steps")
+    others = lambda d: {k: [r for r in v if "CytoTRACE" not in r["row"].split()] if isinstance(v, list) else v for k, v in d.items()}  # noqa: E731
+    assert others(was) == others(now) and [[r["row"] for r in was[k]] for k in ("floors", "gcm")] == [[r["row"] for r in now[k]] for k in ("floors", "gcm")]
+    target.write_text(json.dumps(now, indent=1))
+    print(target, "entries kept:", sum(len(v) for v in others(now).values() if isinstance(v, list)), "replaced:", sum(len(now[k]) - len(others(now)[k]) for k in now if isinstance(now[k], list)))
+    was, port, now = at_commit(BEFORE, RECORD), json.loads((work / "port/gate2_conditional_skill.json").read_text()), json.loads((work / "r_steps/gate2_conditional_skill.json").read_text())
+    assert was == port, "the port's run is not the stored record"
+    other = lambda d: {k: {a: b for a, b in v.items() if not a.startswith("CytoTRACE")} if isinstance(v, dict) else v for k, v in d.items() if k != "K2_equivalence_check"}  # noqa: E731
+    assert other(was) == other(now)
+    (REPO / RECORD).write_text(json.dumps(now, indent=2))
+    print(REPO / RECORD, "written; every row but CytoTRACE's is the stored one")
+
+
+def write(work, paper, files=True):
     load = lambda arm, f: json.loads((work / arm / f).read_text())  # noqa: E731
     both = lambda f: ([*f("port")], [*f("r_steps")])  # noqa: E731
     full = {a: merged(work, a) for a in ARMS}
     gap = {a: {r["score"]: r for r in load(a, "stage_gap/stage_gap.json")["rows"]} for a in ARMS}
     dirs = {a: load(a, "direction/results/direction.json") for a in ARMS}
-    dec, des, iso, srt = ({a: load(a, f"{n}.json") for a in ARMS} for n in ("decider", "design", "isotonic", "sorted"))
+    dec, des, iso, srt, own = ({a: load(a, f"{n}.json") for a in ARMS} for n in ("decider", "design", "isotonic", "sorted", "sorted_floor"))
     marg = {a: load(a, "report/summary.json")["marginals"] for a in ARMS}
     imp = json.loads((HERE / "results/impact.json").read_text())["data_sets"]
     b, ct = Book(paper), "CytoTRACE"
@@ -488,6 +576,8 @@ def write(work, paper):
     note = "R's steps up to the signature (census, mean of log2) on the deposit's counts, " + "{} gene names; then the functions of the run record"
     b.numbers("p_appx", "then read @ for the marginal gap and @ for the conditional skill", ["gap, names not merged", "conditional skill, names not merged"],
               *both(lambda a: [srt[a][u]["marginal_delta"], srt[a][u]["conditional_skill"]]), W4, note.format("unmerged"))
+    b.sentence("p_appx", "for the conditional skill, and no verdict changes", "verdict of the run record, names merged and not",
+               lambda a: ([srt[a][k]["verdict"] for k in (h, u)], srt[a][h]["verdict"] == srt[a][u]["verdict"]), W4)
     b.numbers("p_appx", "The conditional skill of @ in Appendix", ["conditional skill"], *both(lambda a: [srt[a][h]["conditional_skill"]]), W4, note.format("merged"))
     b.numbers("p_appx", "and the @ was produced by the single-covariate", ["conditional skill"], *both(lambda a: [srt[a][h]["conditional_skill"]]), W4, note.format("merged"))
     b.numbers("p_appx", "On these cells both return @", ["both estimators"], *both(lambda a: [srt[a][h]["conditional_skill"]]), W4, note.format("merged"))
@@ -570,9 +660,9 @@ def write(work, paper):
         return {k for k, r in primary(a).items() if r[which]["clears"]}
     six = {ct, "SR", "ORIGINS", "NCG", "dpath", "StemFinder"}
     b.sentence("p_appx", "All six rows that clear the registered floor clear the permutation floor too, and it sits above the simulated one for CytoTRACE, signalling entropy and ORIGINS",
-               "rows whose permutation floor is the higher one",
-               lambda a: (sorted(k for k, r in primary(a).items() if r["linear"]["floor_perm"] > placed(a)[k]["floor_registered"]),
-                          clears(a) == six and {k for k, r in primary(a).items() if r["linear"]["floor_perm"] > placed(a)[k]["floor_registered"]} == {ct, "SR", "ORIGINS"}), CN)
+               "of the six, rows whose permutation floor is the higher one",
+               lambda a: (sorted(k for k in six if primary(a)[k]["linear"]["floor_perm"] > placed(a)[k]["floor_registered"]),
+                          clears(a) == six and {k for k in six if primary(a)[k]["linear"]["floor_perm"] > placed(a)[k]["floor_registered"]} == {ct, "SR", "ORIGINS"}), CN)
     b.sentence("p_appx", "stays above its own floor for the same six", "rows above the floor of the stratum mean",
                lambda a: (sorted(clears(a, "stratum_mean")), clears(a, "stratum_mean") == six), CN)
     batches = ("DS2", "DS3", "DS4", "DS5")
@@ -654,6 +744,9 @@ def write(work, paper):
                           {k for k in six if one_out(a, f"{F} {k}")["min"] <= placed(a)[k]["floor_registered"]} == {"dpath", "StemFinder"}), CN)
 
     # ---- Appendix K
+    def november(arm, file):
+        """A result file of the November plans, before and after the correction."""
+        return at_commit(BEFORE if arm == "port" else AFTER, f"experiments/specificity/results/{file}")
     ctl = np.load(EXP / "specificity/results/breadth_GSE223922b_control_values.npz")["full|a1_g200|joint"]
     b.sentence("p_appx_k", "The joint comparisons of CytoTRACE and MCE on the later zebrafish series are close calls", "sets at or above CytoTRACE jointly on the two draws; 97.5th percentile at 25",
                lambda a: ([reach(a, g, "all", J) for g in (S, T)], all(15 <= reach(a, g, "all", J) <= 40 for g in (S, T))), IMPACT)
@@ -714,8 +807,19 @@ def write(work, paper):
     b.sentence("p_appx_k", "On mouse it lies above all of them at 1,000 counts, where it rises with time", "signature on mouse at 1,000 counts: sets at or above it, with time",
                lambda a: ([reach(a, M, "thinned", GC, G), reach(a, M, "thinned", J, G), stage(a, M, "thinned", G)],
                           reach(a, M, "thinned", GC, G) == reach(a, M, "thinned", J, G) == 0 and stage(a, M, "thinned", G) > 0), IMPACT)
-    b.sentence("p_appx_k", "which fails for the signature on mouse", "signature on mouse, conditional skill on gene count (its trend is not in impact.json)",
-               lambda a: (sets(a, M, "all", G)[GC]["conditional_skill"], True), IMPACT, "the trend of the signature over the embryos has to be read again")
+    gcs = lambda a: november(a, "breadth_GSE169210.json")["rows"][G]  # noqa: E731
+    b.sentence("p_appx_k", "which fails for the signature on mouse", "signature on mouse: conditional skill on gene count, tau and p of its trend",
+               lambda a: ([gcs(a)["conditional_skill"], *(gcs(a)["sample_test"][q] for q in ("tau", "p_two_sided"))], gcs(a)["conditional_skill"] * gcs(a)["sample_test"]["tau"] < 0),
+               BREADTH, "the signs still differ; on the R steps p is above 0.05 as well")
+    early = lambda a, g: november(a, f"specificity_{g}.json")  # noqa: E731
+    b.sentence("p_appx_k", "CytoTRACE lies above all \\ablSets{} random-gene controls on both early zebrafish series", "share of the controls through its own pipeline below it, on gene count and jointly, GSE106474 then GSE112294",
+               lambda a: ([early(a, g)["rows"][ct]["vs_controls"]["a3"][k] for g in (F, W) for k in A3], all(early(a, g)["rows"][ct]["vs_controls"]["a3"][k] == 1 for g in (F, W) for k in A3)), SPEC)
+    hours = lambda a: [early(a, g)["depth"]["shared_window"][k]["spearman_cytotrace_with_stage"] for k in ("window", "window_thinned") for g in (F, W)]  # noqa: E731
+    b.sentence("p_appx_k", "and the shared hours do not account for the reversal", "CytoTRACE with stage on the shared hours, GSE106474 and GSE112294: raw depth, 1,000 counts",
+               lambda a: (hours(a), hours(a)[0] * hours(a)[1] < 0 and min(map(abs, hours(a))) >= 0.1), SPEC)
+    b.sentence("p_appx_k", "that code returns the audit's CytoTRACE values exactly on both series", "largest difference, GSE106474 and GSE112294",
+               lambda a: ([november(a, "blind_cytotrace.json")[g]["max_abs_diff_rerun_vs_deposit"] for g in (F, W)],
+                          max(november(a, "blind_cytotrace.json")[g]["max_abs_diff_rerun_vs_deposit"] for g in (F, W)) == 0), SPEC)
     b.sentence("p_appx_k", "at raw depth all six rows that clear exceed the unsmoothed controls jointly", "CytoTRACE on GSE106474, sets at or above it on gene count and jointly",
                lambda a: ([reach(a, F, "all", k) for k in (GC, J)], above(a, F, "all", GC) and above(a, F, "all", J)), IMPACT)
     b.sentence("p_appx_k", "at raw depth the joint increments of CytoTRACE and signalling entropy lie inside the controls and no trend holds over embryos", "mouse: CytoTRACE jointly, sets at or above it, p of its trend",
@@ -729,7 +833,7 @@ def write(work, paper):
     b.sentence("p_appx_k", "at 1,000 counts neither gene count nor CytoTRACE reaches a Spearman of 0.1 with stage", "CytoTRACE with stage at 1,000 counts, both draws",
                lambda a: ([stage(a, g, "thinned") for g in (S, T)], all(abs(stage(a, g, "thinned")) < 0.1 for g in (S, T))), IMPACT)
     b.sentence("p_appx_k", "at 1,000 counts per cell CytoTRACE runs in its authors' direction on both early zebrafish series", "CytoTRACE with stage at 1,000 counts",
-               lambda a: ([stage(a, g, "thinned") for g in (F, W)], all(stage(a, g, "thinned") < -0.1 for g in (F, W))), IMPACT, "S8, the shared hours, rests on window.py and is not read here")
+               lambda a: ([stage(a, g, "thinned") for g in (F, W)], all(stage(a, g, "thinned") < -0.1 for g in (F, W))), IMPACT)
 
     # ---- Appendix L
     near = {"mouse, gene count": (M, GC), "GSE223922, joint": (S, J), "second draw, joint": (T, J), "mouse, joint": (M, J), "GSE106474, gene count": (F, GC), "GSE106474, joint": (F, J),
@@ -747,6 +851,9 @@ def write(work, paper):
     ceiling = max(float(r["p97.5"]) for r in d.null_rows() if r["kernel"] == "kendalltau" and r["null"] == "B" and float(r["rho_target"]) < 1)
     b.sentence("p_appx_m", "it clears every floor this calibration measured under $\\tau_b$ below $\\rho = 1$, with alignment on or off, the largest of which is 0.0841",
                "conditional skill against the largest floor", lambda a: ([srt[a][h]["conditional_skill"], round(ceiling, 4)], srt[a][h]["conditional_skill"] > ceiling), W4)
+    b.sentence("p_appx_m", "The marginal gap and the conditional skill both read, taken alone, as skill beyond the primitive", "gap, conditional skill, and a floor not in the manuscript: a design point at 12,354 cells, four levels and the signature's correlation",
+               lambda a: ([srt[a][h]["marginal_delta"], srt[a][h]["conditional_skill"], own[a]["floor"]["1"], own[a]["rho"]],
+                          srt[a][h]["verdict"] == "SCORE-BEATS-PRIMITIVE" and srt[a][h]["conditional_skill"] > own[a]["floor"]["1"]), W4 + ", " + DES)
     ends = lambda a: [srt[a][h][k] for k in ("skill_score", "skill_primitive", "AUROC_score_top_vs_bot", "AUROC_primitive_top_vs_bot")]  # noqa: E731
     b.sentence("p_appx_m", "both below 0.5, so between the stem compartment and the bottom tier the ordering they agree on is the reversed one", "AUROC of signature and gene count",
                lambda a: (ends(a)[2:], max(ends(a)[2:]) < 0.5), W4)
@@ -754,10 +861,17 @@ def write(work, paper):
                lambda a: (ends(a)[:2], ends(a)[0] > ends(a)[1] and ends(a)[1] < 0), W4)
     b.sentence("p_appx_m", "What it adds, in $\\tau_b$ over all four tiers, is a sign correction", "tau_b of signature and gene count over four tiers",
                lambda a: (ends(a)[:2], ends(a)[0] > 0 > ends(a)[1]), W4)
+    b.sentence("p_appx_m", "the score sits at $+$\\dtwoBloodGcsTauRaw{} in marginal skill", "tau_b of the signature over four tiers; the plus is typed before the macro",
+               lambda a: (ends(a)[0], ends(a)[0] > 0), W4, "the typed plus has to go, here and in line 19")
+    b.sentence("p_appx_m", "the two measures part ways, $\\tau_b$ $+$\\dtwoBloodGcsTauRaw{} over all four tiers against AUROC", "signature: tau_b over four tiers, AUROC of the two ends",
+               lambda a: ([ends(a)[0], ends(a)[2]], ends(a)[0] > 0 and ends(a)[2] < 0.5), W4, "on the R steps both point the wrong way")
     b.sentence("p_appx_m", "CytoTRACE is the strongest of the nine placed scores at raw depth", "the row with the largest conditional skill",
                lambda a: (max(placed(a), key=lambda k: placed(a)[k]["cs_registered"]), max(placed(a), key=lambda k: placed(a)[k]["cs_registered"]) == ct), DIR)
 
     # ---- Appendix N
+    keep = lambda a: [gap[a][k]["retention"] for k in ("CytoTRACE v1", "SCENT SR")]  # noqa: E731
+    b.sentence("p_appx_n", "the result fell in the middle band", "share of concordance that adjacent stages keep, CytoTRACE and SR; fine at 0.50 in both, coarse below 0.25 in either",
+               lambda a: (keep(a), min(keep(a)) < 0.5 and min(keep(a)) >= 0.25), GAP, "the bands are in the plan of 4 September in the author's notes")
     b.numbers("p_appx_n", "keeps \\rowFCytoTRACECs{} against a floor of @, and \\rowFCytoTRACEJoint{} against @ after four", ["registered floor", "joint floor"],
               *both(lambda a: [placed(a)[ct]["floor_registered"], placed(a)[ct]["joint4"]["floor_registered_k4"]]), DIR)
     b.sentence("p_appx_n", "above all \\ctlSets{} unsmoothed random sets on both", "at 1,000 counts on gene count, sets at or above it", lambda a: ([reach(a, g, "thinned", GC) for g in (F, W)],
@@ -809,8 +923,10 @@ def write(work, paper):
                lambda a: ([[above(a, g, "all", J), trend(a, g)["supported"], stage(a, g) <= -0.1, stage(a, g, "thinned") <= -0.1] for g in (S, T)],
                           len({(above(a, g, "all", J), trend(a, g)["supported"], stage(a, g) <= -0.1, stage(a, g, "thinned") <= -0.1) for g in (S, T)}) == 1), IMPACT)
 
+    if not files:
+        return b
+
     # ---- files
-    commit = subprocess.run(["git", "-C", str(paper), "log", "-1", "--format=%H"], capture_output=True, text=True).stdout.strip()
     (HERE / "results/appendix_typed.json").write_text(json.dumps(b.rows, indent=1) + "\n")
     stored = stored_null()
     out, check = {k: stored[k] for k in ("n_draws", "n_boot", "seed")}, {}
@@ -823,8 +939,12 @@ def write(work, paper):
             c = check.setdefault(f"{name}, {'scores of the port' if arm == 'port' else 'run beside the R steps'}", {"entries": 0, "numbers": 0, "largest_difference": 0.0})
             c["entries"], c["numbers"], c["largest_difference"] = c["entries"] + len(was), c["numbers"] + sum(n), max(c["largest_difference"], *far)
     (HERE / "results/conditional_null_cytotrace.json").write_text(json.dumps({"made_by": "refresh_appendix.py", "returns_the_stored_entries": check} | out, indent=1) + "\n")
+    (HERE / "results/sorted_blood.json").write_text(json.dumps({
+        "made_by": "refresh_appendix.py", "what": "CytoTRACE's gene-count signature on the ranked cells of GSE117498, by the functions of experiments/w4/scripts/w4_gate2_run.py under Kendall's tau_b; "
+        "h: the gene names of the two groups of files merged", "floor": "not registered: a design point of run_missing_cells.py at these cells, four levels and the signature's correlation with gene count, run on "
+        "20 December 2026 after the value was known", "port": srt["port"] | {"floor": own["port"]}, "r_steps": srt["r_steps"] | {"floor": own["r_steps"]}}, indent=1) + "\n")
     bad = [r for r in b.rows if not r["reproduced"]]
-    print(f"manuscript {commit or paper}: {len(b.rows)} entries, {sum(r['kind'] == 'number' for r in b.rows)} numbers; not returned by the port: {len(bad)}")
+    print(f"manuscript {PAPER}: {len(b.rows)} entries, {sum(r['kind'] == 'number' for r in b.rows)} numbers; not returned by the port: {len(bad)}")
     print(json.dumps(check))
     for r in b.rows:
         if r in bad or not r["unchanged_digits"] or r.get("holds") is False:
@@ -833,13 +953,15 @@ def write(work, paper):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["compute", "write"])
+    ap.add_argument("mode", choices=["compute", "write", "install", "check"])
     ap.add_argument("work", type=Path)
-    ap.add_argument("--procs", type=int, default=2)
+    ap.add_argument("--procs", type=int, default=1)
     ap.add_argument("--only", help="comma-separated runs")
     ap.add_argument("--paper", type=Path)
     a = ap.parse_args()
     if a.mode == "compute":
         compute(a.work.resolve(), a.procs, a.only and a.only.split(","))
+    elif a.mode == "install":
+        install(a.work.resolve())
     else:
-        write(a.work.resolve(), a.paper.resolve())
+        {"write": write, "check": check}[a.mode](a.work.resolve(), a.paper.resolve())

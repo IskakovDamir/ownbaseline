@@ -348,6 +348,8 @@ MEASURED = [
          report_row="CytoTRACE_v1 | gene_count",
          ci="conditional_skill/CytoTRACE_v1 | gene_count/kang_wdm_taub/CI95",
          rho="spearman_score_vs_primitive/CytoTRACE_v1 | gene_count",
+         # from the record: the table of report.txt holds the score of the earlier port
+         wtau="conditional_skill/CytoTRACE_v1 | gene_count/scipy_weightedtau/tau",
          n="n_cells_full", subsample=False),
     dict(score="SCENT SR", primitive="PCC(x, degree)",
          art="track2/gate2_conditional_skill.json",

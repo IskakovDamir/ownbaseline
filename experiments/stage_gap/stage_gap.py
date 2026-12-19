@@ -83,10 +83,11 @@ ROWS = [  # name as in fig2_values.json, score file, key, primitive key, primiti
 
 # Values as printed in the preprint: Table A2 (three decimals) and the numbers
 # in the Appendix B text, transcribed from its source. The run's own output is
-# compared with them at the precision they were printed.
+# compared with them at the precision they were printed. CytoTRACE's are those of 20 December
+# 2026, on the steps of the authors' R function (experiments/cytotrace_r_check).
 PAPER = {
     "table_a2": {
-        "CytoTRACE v1": [+0.318, +0.575, +0.755, +0.896, +0.964, +0.982, +0.990, +0.997, +0.998, +0.999, +0.999],
+        "CytoTRACE v1": [+0.332, +0.578, +0.766, +0.892, +0.958, +0.964, +0.978, +0.989, +0.999, +1.000, +0.999],
         "SCENT SR": [+0.241, +0.331, +0.415, +0.544, +0.700, +0.694, +0.802, +0.796, +0.841, +0.866, +0.853],
         "ORIGINS": [+0.248, +0.318, +0.397, +0.449, +0.614, +0.659, +0.764, +0.822, +0.893, +0.964, +0.953],
         "NCG": [+0.224, +0.373, +0.499, +0.510, +0.604, +0.446, +0.638, +0.439, +0.417, +0.454, +0.537],
@@ -96,12 +97,12 @@ PAPER = {
     },
     "hpf": [3.3, 3.7, 4.3, 4.7, 5.3, 6.0, 6.7, 8.0, 9.0, 10.0, 11.0, 12.0],
     # CytoTRACE's negative transitions, keyed by (from hpf, to hpf)
-    "cytotrace_negative_transitions": {(3.3, 3.7): -0.163, (3.7, 4.3): -0.149, (5.3, 6.0): -0.252},
+    "cytotrace_negative_transitions": {(3.3, 3.7): -0.162, (3.7, 4.3): -0.245, (5.3, 6.0): -0.235},
     "negative_transition_counts": {"CytoTRACE v1": 3, "SCENT SR": 6, "ORIGINS": 3},
     "origins_smallest_reversal": 0.002,
-    "all_cross_stage": {"CytoTRACE v1": +0.700, "SCENT SR": +0.461},
-    "retention": {"CytoTRACE v1": 0.455, "SCENT SR": 0.523},
-    "retention_ci95": {"CytoTRACE v1": [0.448, 0.461], "SCENT SR": [0.511, 0.535]},
+    "all_cross_stage": {"CytoTRACE v1": +0.703, "SCENT SR": +0.461},
+    "retention": {"CytoTRACE v1": 0.472, "SCENT SR": 0.523},
+    "retention_ci95": {"CytoTRACE v1": [0.466, 0.478], "SCENT SR": [0.511, 0.535]},
     "subsample_earliest_stage_cells": 28,
 }
 

@@ -279,5 +279,46 @@
    "gene_count": 105,
    "joint": 150
   }
+ },
+ "before_on_unregistered_checks": {
+  "library_size_removed_too": {
+   "GSE106474": 0,
+   "GSE112294": 0,
+   "GSE223922": 26,
+   "GSE223922b": 8
+  },
+  "sets_in_its_pipeline_at_1000_counts": {
+   "GSE106474": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE112294": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE169210": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE223922": {
+    "gene_count": 142,
+    "joint": 136
+   },
+   "GSE223922b": {
+    "gene_count": 139,
+    "joint": 146
+   },
+   "GSE113074": {
+    "gene_count": 3,
+    "joint": 0
+   }
+  }
+ },
+ "sets_at_or_above_its_trend_over_units_before": {
+  "GSE106474": 121,
+  "GSE112294": 0,
+  "GSE169210": 816,
+  "GSE223922": 0,
+  "GSE223922b": 1
  }
 }

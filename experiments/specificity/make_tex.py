@@ -1002,7 +1002,7 @@ def unit_level_table():
                          str(s["supported_in_either_direction"]["count"]), txt(s["tau"]["0.5"]), txt(s["tau"]["0.975"])]
                 for n in ("CytoTRACE", "SR", "CCAT", "MCE"):
                     x = r["scores"][n]
-                    cells.append(f"{txt(x['tau'])} ({x['at_or_above_the_score']})")
+                    cells.append(f"{txt(x['tau'])} ({x['at_or_above_the_score']:,}){boundary(x)}")
                 out.append(" & ".join(cells) + r" \\")
             out.append(r"\addlinespace")
         return "\n".join([r"\begin{tabular}{llrrrrrrrr}", r"\toprule",
@@ -1484,7 +1484,7 @@ def checks_of_equal_depth_controls():
             yield f"eqyMatch{tag}", lambda b, m, o: reach(m, g, "CytoTRACE", "gene_count")
             yield f"eqyMatch{tag}Joint", lambda b, m, o: reach(m, g, "CytoTRACE", "joint")
     yield "eqyMatchXSig", lambda b, m, o: reach(m, "GSE113074", "signature", "gene_count")
-    yield "eqyMatchBalance", lambda b, m, o: f"{max(abs(x['balance'][k]['difference_percent']) for g, x in m['data_sets'].items() if g != "GSE169210" for k in ('detection_rate', 'mean_expression')):.1f}"
+    yield "eqyMatchBalance", lambda b, m, o: f"{max(abs(x['balance'][k]['difference_percent']) for g, x in m['data_sets'].items() if g != 'GSE169210' for k in ('detection_rate', 'mean_expression')):.1f}"
     left = lambda o: o["data_sets"]["GSE106474"]["without_sample"].values()  # noqa: E731
     yield "eqyLooMin", lambda b, m, o: f"{min(t['p_two_sided'] for t in left(o)):.3f}"
     yield "eqyLooMax", lambda b, m, o: f"{max(t['p_two_sided'] for t in left(o)):.3f}"
@@ -1547,7 +1547,7 @@ def correction_rows(d):
     """Before and after, for the values of CytoTRACE that the main text rests on. Bold: above the 97.5th percentile of the 1,000 random sets."""
     def cell(r):
         v = f"{sgn(r['conditional_skill'])} ({r['at_or_above_the_score']:,})"
-        return f"\\textbf{{{v}}}" if r["exceeds"] else v
+        return (f"\\textbf{{{v}}}" if r["exceeds"] else v) + boundary(r)
     out, last = [], None
     for g, arm in R_ORDER:
         x = d["data_sets"][g][arm]["CytoTRACE"]
@@ -1581,17 +1581,21 @@ def random_sets_that_reach_cytotrace():
 @results(R_CHECK + "changed_outcomes.json")
 def outcomes_the_correction_turned():
     """rckTurned: predictions of 22 November that had held on the port and fail on the corrected score. rckMtc: matched sets that had reached CytoTRACE."""
+    yield "rckLibSurNotBelow", lambda d: str(d["before_on_unregistered_checks"]["library_size_removed_too"]["GSE223922"])
+    yield "rckEqzXNotBelow", lambda d: str(d["before_on_unregistered_checks"]["sets_in_its_pipeline_at_1000_counts"]["GSE113074"]["gene_count"])
     yield "rckMtcSurNotBelow", lambda d: str(d["matched_sets_at_or_above_cytotrace_before"]["GSE223922"]["gene_count"])
     yield "rckTurnedWord", lambda d: word(sum(v == ["held", "failed"] for f, rows in d["files"].items() if "specificity" in f for k, v in rows.items() if k.endswith("/outcome")))
 
 
-@results(R_CHECK + "supplement.json")
+@results(R_CHECK + "supplement.json", "specificity_GSE106474.json")
 def exact_p_and_the_best_match():
     """rckExact: the exact permutation p of CytoTRACE's trend over the samples of GSE106474. rckCeil: by how many percent the 200 most expressed genes
     outside the signature fall short of its mean expression, over the data sets whose matched sets the plan calls inadequate."""
-    yield "rckExactF", lambda d: pval(d["exact_p"]["GSE106474"]["exact_p"])
+    yield "rckExactF", lambda d, z: pval(d["exact_p"]["GSE106474"]["exact_p"])
+    ps = lambda d, z: [d["exact_p"]["GSE106474"]["exact_p"] if n == "CytoTRACE" else z["rows"][n]["sample_test"]["p_two_sided"] for n in ORDER]  # noqa: E731
+    yield "rckExactFHolm", lambda d, z: pval(dict(zip(ORDER, holm(ps(d, z))))["CytoTRACE"])
     for end, pick in (("Min", min), ("Max", max)):
-        yield f"rckCeil{end}", lambda d: f"{pick(x['best_falls_short_percent'] for x in d['ceiling'].values()):.0f}"
+        yield f"rckCeil{end}", lambda d, z: f"{pick(x['best_falls_short_percent'] for x in d['ceiling'].values()):.0f}"
 
 
 @results(R_CHECK + "inside_batches.json")

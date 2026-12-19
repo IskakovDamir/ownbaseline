@@ -6224,6 +6224,18 @@
    "../../cytotrace_r_check/results/impact.json"
   ]
  },
+ "rckLibSurNotBelow": {
+  "value": "26",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
+ "rckEqzXNotBelow": {
+  "value": "3",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
  "rckMtcSurNotBelow": {
   "value": "105",
   "files": [
@@ -6239,19 +6251,29 @@
  "rckExactF": {
   "value": "0.0002",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json"
+   "../../cytotrace_r_check/results/supplement.json",
+   "specificity_GSE106474.json"
+  ]
+ },
+ "rckExactFHolm": {
+  "value": "0.0015",
+  "files": [
+   "../../cytotrace_r_check/results/supplement.json",
+   "specificity_GSE106474.json"
   ]
  },
  "rckCeilMin": {
   "value": "26",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json"
+   "../../cytotrace_r_check/results/supplement.json",
+   "specificity_GSE106474.json"
   ]
  },
  "rckCeilMax": {
   "value": "51",
   "files": [
-   "../../cytotrace_r_check/results/supplement.json"
+   "../../cytotrace_r_check/results/supplement.json",
+   "specificity_GSE106474.json"
   ]
  },
  "rckInsideF": {

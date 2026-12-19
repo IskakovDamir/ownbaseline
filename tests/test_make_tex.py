@@ -277,3 +277,36 @@ def test_the_december_total_is_the_sum_of_its_plans():
     for o in ("Held", "Failed"):
         assert int(record[f"decPred{o}"]) == sum(int(v) for k, v in record.items() if re.fullmatch(rf"(unit|eqs|eqd|mtc|ctt|flr)Pred{o}", k))
     assert int(record["decPredAll"]) == int(record["decPredHeld"]) + int(record["decPredFailed"])
+
+
+def test_the_shares_on_all_sets_follow_from_their_counts():
+    d, record = plan(make_tex.FLOOR_ALL), {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    readings = []
+    for g, tag in make_tex.TAGS.items():
+        for q, c in make_tex.COVARIATES.items():
+            every, new = (d["data_sets"][g]["by_primitive"][q][part] for part in ("all", "new"))
+            lo, hi = make_tex.wilson(every["above"], every["sets"])
+            assert [record[f"flr{tag}{c}{end}"] for end in ("Count", "Pct", "Lo", "Hi")] == [
+                str(every["above"]), f"{100 * every['above'] / every['sets']:.1f}", f"{100 * lo:.1f}", f"{100 * hi:.1f}"], (g, q)
+            assert every["above"] >= new["above"] and every["sets"] - new["sets"] == (20 if g == "GSE113074" else 200)
+            readings.append((g, "Above" if lo > 0.5 else "Below" if hi < 0.5 else "Undecided"))
+    for tag, cells in (("", readings), ("NoMouse", [r for r in readings if r[0] != "GSE169210"])):
+        assert record[f"flr{tag}Cells"] == str(len(cells))
+        assert [record[f"flr{tag}{k}"] for k in ("Above", "Undecided", "Below")] == [str([r[1] for r in cells].count(k)) for k in ("Above", "Undecided", "Below")]
+    rows = make_tex.floor_on_all_sets_rows(d)
+    assert rows.count("GSE") == 5 and rows.count("second draw") == 1
+    marks = [x[part]["reading"] for v in d["data_sets"].values() for x in v["by_primitive"].values() for part in ("all", "new")]
+    assert rows.count(r"$^\dagger$") >= marks.count("below one half") and rows.count(r"$^\ddagger$") >= marks.count("undecided")
+    assert [rows.count(f"& {k} &") for k in ("November", "new", "all")] == [6, 6, 6]
+
+
+def test_the_floor_over_cells_is_crossed_with_the_test_over_units():
+    units, crossed, floors = plan(make_tex.UNIT_LEVEL), plan(make_tex.CELL_FLOOR), plan(make_tex.FLOOR_ALL)
+    assert crossed["sha256"]["experiments/floor_all_sets/results/floor_all_sets.json"] == hashlib.sha256(
+        (make_tex.HERE / "results" / make_tex.FLOOR_ALL).read_bytes()).hexdigest()
+    rows = make_tex.cells_against_units_rows(units, crossed)
+    for key, x in crossed["by_data_set_and_primitive"].items():
+        g, q = key.split("|")
+        assert x["above_the_floor_on_all_sets"] == floors["data_sets"][g]["by_primitive"][q]["all"]
+        both, passing = x["above_the_floor_and_pass"] + x["pass_only"], units["data_sets"][g]["by_primitive"][q]["sets"]["pass_over_units"]["count"]
+        assert both <= passing <= both + 150 and f"& {passing:,} & 850 &" in rows, key

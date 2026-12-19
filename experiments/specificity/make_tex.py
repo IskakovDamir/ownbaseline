@@ -1486,7 +1486,8 @@ def trained_score_table():
     yield "ctttable", trained_score_rows
 
 
-PLANS_OF_DECEMBER = (UNIT_LEVEL, EQUAL_DEPTH, CONTROLS_AT_DEPTH, MATCHED, TRAINED)          # those of 19 December 2026 that have run
+FLOOR_ALL = "../../floor_all_sets/results/floor_all_sets.json"
+PLANS_OF_DECEMBER = (UNIT_LEVEL, EQUAL_DEPTH, CONTROLS_AT_DEPTH, MATCHED, TRAINED, FLOOR_ALL)          # those of 19 December 2026
 
 
 @results(*PLANS_OF_DECEMBER)
@@ -1496,6 +1497,93 @@ def predictions_of_december():
     yield "decPredAll", lambda *d: str(len(outcomes(*d)))
     yield "decPredHeld", lambda *d: str(outcomes(*d).count(True))
     yield "decPredFailed", lambda *d: str(outcomes(*d).count(False))
+
+
+@results(FLOOR_ALL)
+def permutation_floor_on_all_sets():
+    """flr: PREREG_floor_all_sets.md, the share of random sets above their own permutation floor, one primitive at a time. Without a word
+    for all sets, with New for those that had no floor before, on which the predictions are scored. A cell is a data set and a primitive."""
+    yield from (m for m in prediction_counts("flr") if "Rows" not in m[0])
+    names = {"detected_genes": "gene count", "pcc_x_degree": "PCC(x, degree)", "shannon_entropy": "Shannon entropy", "log10_library_size": "library size"}
+    cell = lambda d, g, q, part="all": d["data_sets"][g]["by_primitive"][q][part]  # noqa: E731
+    for part, word_for in (("all", ""), ("new", "New")):
+        for g, tag in TAGS.items():
+            yield f"flr{tag}{word_for}Sets", lambda d: f"{one({cell(d, g, q, part)['sets'] for q in COVARIATES}):,}"
+            for q, c in COVARIATES.items():
+                yield f"flr{tag}{c}{word_for}Count", lambda d: str(cell(d, g, q, part)["above"])
+                yield f"flr{tag}{c}{word_for}Pct", lambda d: pc(cell(d, g, q, part)["share"])
+                yield f"flr{tag}{c}{word_for}Lo", lambda d: pc(cell(d, g, q, part)["wilson95"][0])
+                yield f"flr{tag}{c}{word_for}Hi", lambda d: pc(cell(d, g, q, part)["wilson95"][1])
+    groups = {**{tag: (g,) for g, tag in TAGS.items()}, "Zebra": ("GSE106474", "GSE112294", "GSE223922", "GSE223922b")}
+    for end, pick in (("Min", min), ("Max", max)):
+        for tag, series in groups.items():
+            yield f"flr{tag}{end}", lambda d: pc(pick(cell(d, g, q)["share"] for g in series for q in COVARIATES))
+        at = lambda d: pick(((g, q) for g in d["data_sets"] for q in COVARIATES), key=lambda k: cell(d, *k)["share"])  # noqa: E731
+        yield f"flr{end}Pct", lambda d: pc(cell(d, *at(d))["share"])
+        yield f"flr{end}Series", lambda d: at(d)[0]
+        yield f"flr{end}Covariate", lambda d: names[at(d)[1]]
+    for tag, key in (("", "all"), ("NoMouse", "without_the_mouse_series")):
+        kinds = lambda d: d["for_the_paper"][key]  # noqa: E731
+        yield f"flr{tag}Cells", lambda d: str(kinds(d)["cells"])
+        for name, reading in (("Above", "above one half"), ("Undecided", "undecided"), ("Below", "below one half")):
+            yield f"flr{tag}{name}", lambda d: str(kinds(d)[f"number {reading}"])
+            yield f"flr{tag}{name}Word", lambda d: word(kinds(d)[f"number {reading}"])
+    said = lambda cells: " and ".join(f"{names[q]} on {g}" for g, q in (x.split("|") for x in cells)) or "none"  # noqa: E731
+    yield "flrUndecidedCells", lambda d: said(d["for_the_paper"]["all"]["undecided"])
+    yield "flrBelowCells", lambda d: said(d["for_the_paper"]["all"]["below one half"])
+
+
+def floor_on_all_sets_rows(d):
+    """Three lines per data set: the sets that November read, the new ones and all. A double dagger: the interval contains one half.
+    A dagger: it lies below one half."""
+    mark = {"above one half": "", "undecided": r"\rlap{$^\ddagger$}", "below one half": r"\rlap{$^\dagger$}"}
+    rows = []
+    for g in ROW_ORDER:
+        x = d["data_sets"][g]
+        if not x["pooled_with_november"]:
+            raise SystemExit(f"{g}: the first floors did not return the November values, so its sets are not pooled and the table needs another form")
+        new, every = ({q: x["by_primitive"][q][part] for q in COVARIATES} for part in ("new", "all"))
+        first = {q: {"sets": every[q]["sets"] - new[q]["sets"], "above": every[q]["above"] - new[q]["above"]} for q in COVARIATES}
+        for said, part in (("November", first), ("new", new), ("all", every)):
+            cells = []
+            for r in part.values():
+                lo, hi = wilson(r["above"], r["sets"])
+                kind = "above one half" if lo > 0.5 else "below one half" if hi < 0.5 else "undecided"
+                if r.get("reading", kind) != kind:
+                    raise SystemExit(f"{g}: the reading in the file is not that of its interval")
+                cells.append(f"{pc(r['above'] / r['sets'])} ({pc(lo)} to {pc(hi)}){mark[kind]}")
+            rows.append(" & ".join([DRAW.get(g, g) if said == "November" else "", said, f"{one({r['sets'] for r in part.values()}):,}", *cells]) + r" \\")
+        rows.append(r"\addlinespace")
+    return tabular("llrllll", [r"series & \multicolumn{2}{l}{random sets} & gene count & PCC(x, degree) & Shannon entropy & library size \\"], rows[:-1])
+
+
+@results(FLOOR_ALL, into="tables")
+def floor_on_all_sets_table():
+    yield "flrtable", floor_on_all_sets_rows
+
+
+CELL_FLOOR = "../../unit_level_controls/results/unit_level_controls_cell_floor.json"
+
+
+@results(UNIT_LEVEL, CELL_FLOOR, into="tables")
+def cells_against_units_table():
+    """The table that PREREG_unit_level_controls.md asks for: above the floor over cells or not, by passing over units or not."""
+    yield "cellunittable", cells_against_units_rows
+
+
+def cells_against_units_rows(units, crossed):
+    rows = []
+    for g in UNIT_SERIES:
+        for q, name in (("detected_genes", "gene count"), ("pcc_x_degree", "PCC(x, degree)")):
+            x, sets = crossed["by_data_set_and_primitive"][f"{g}|{q}"], units["data_sets"][g]["by_primitive"][q]["sets"]
+            every = x["above_the_floor_on_all_sets"]
+            four = [x[k] for k in ("above_the_floor_and_pass", "above_the_floor_only", "pass_only", "neither")]
+            if not x["available"] or sum(four) != x["sets_with_a_stored_floor"]:
+                raise SystemExit(f"{g}, {q}: the two-by-two count does not add up to its sets")
+            rows.append(" & ".join([DRAW.get(g, g) if q == "detected_genes" else "", name, f"{every['sets']:,}", f"{every['above']:,}",
+                                    f"{sets['pass_over_units']['count']:,}", str(sum(four)), *map(str, four)]) + r" \\")
+    return tabular("llrrrrrrrr", [r"series & removed & sets & \shortstack[r]{above the\\floor over\\cells} & \shortstack[r]{pass\\over\\units} & "
+                                  r"\shortstack[r]{sets with\\a stored\\floor} & both & \shortstack[r]{cells\\only} & \shortstack[r]{units\\only} & neither \\"], rows)
 
 
 def main():

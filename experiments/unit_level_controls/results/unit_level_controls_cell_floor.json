@@ -1,0 +1,203 @@
+{
+ "plan": "unit_level_controls",
+ "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
+ "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392",
+ "head": "116a1c00e1c2911d9ddfbf8feca0a3ab28965434",
+ "reads": {
+  "experiments/unit_level_controls/results/unit_level_controls.json": "81c6ea7b06e3c867f2f7e6d22616cb64df756de9e334d5701e62488fd2be26fc",
+  "experiments/unit_level_controls/results/unit_level_controls_values.npz": "e62ea75ffe2b5b95c9fa7a38bb467a70afab42749f711966411283e5bd59da06"
+ },
+ "available": true,
+ "floor_all_sets": {
+  "dry_run": false,
+  "locked_at_commit": "61bf0144ed22e6f431b35ff52d80d372a2b92279",
+  "head": "61bf0144ed22e6f431b35ff52d80d372a2b92279",
+  "written": "2026-12-19T13:49:48+05:00"
+ },
+ "sha256": {
+  "experiments/floor_all_sets/results/floor_all_sets.json": "cc467eeef1e612ff29026c7a47deaf2789619fefb56a2b054a1ba81721b4ee63",
+  "experiments/floor_all_sets/results/floor_all_sets_values.npz": "e828896dff9314102d0d129b54c2cef159dc6773af1a7fa8129c8309bd6f5b60"
+ },
+ "by_data_set_and_primitive": {
+  "GSE106474|detected_genes": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 576,
+   "above_the_floor_only": 109,
+   "pass_only": 3,
+   "neither": 162,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 798,
+    "share": 0.798,
+    "wilson95": [
+     0.7719968299823364,
+     0.8217224219244299
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE106474|pcc_x_degree": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 820,
+   "above_the_floor_only": 3,
+   "pass_only": 0,
+   "neither": 27,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 966,
+    "share": 0.966,
+    "wilson95": [
+     0.9528648096352631,
+     0.9755686514001499
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE112294|detected_genes": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 661,
+   "above_the_floor_only": 74,
+   "pass_only": 24,
+   "neither": 91,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 865,
+    "share": 0.865,
+    "wilson95": [
+     0.8424178446080625,
+     0.8847886216535809
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE112294|pcc_x_degree": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 525,
+   "above_the_floor_only": 140,
+   "pass_only": 4,
+   "neither": 181,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 786,
+    "share": 0.786,
+    "wilson95": [
+     0.7595111791436029,
+     0.8102999149682601
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE169210|detected_genes": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 305,
+   "above_the_floor_only": 466,
+   "pass_only": 3,
+   "neither": 76,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 903,
+    "share": 0.903,
+    "wilson95": [
+     0.883084794281343,
+     0.9198308383308276
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE169210|pcc_x_degree": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 199,
+   "above_the_floor_only": 413,
+   "pass_only": 10,
+   "neither": 228,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 712,
+    "share": 0.712,
+    "wilson95": [
+     0.6831644883240577,
+     0.7392129660525679
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE223922|detected_genes": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 105,
+   "above_the_floor_only": 673,
+   "pass_only": 0,
+   "neither": 72,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 913,
+    "share": 0.913,
+    "wilson95": [
+     0.8939135187797911,
+     0.9289255786614656
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE223922|pcc_x_degree": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 97,
+   "above_the_floor_only": 364,
+   "pass_only": 0,
+   "neither": 389,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 549,
+    "share": 0.549,
+    "wilson95": [
+     0.5180304039507058,
+     0.5795945737118163
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE223922b|detected_genes": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 106,
+   "above_the_floor_only": 613,
+   "pass_only": 0,
+   "neither": 131,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 852,
+    "share": 0.852,
+    "wilson95": [
+     0.828644950507886,
+     0.8726610114759453
+    ],
+    "reading": "above one half"
+   }
+  },
+  "GSE223922b|pcc_x_degree": {
+   "available": true,
+   "sets_with_a_stored_floor": 850,
+   "above_the_floor_and_pass": 39,
+   "above_the_floor_only": 416,
+   "pass_only": 1,
+   "neither": 394,
+   "above_the_floor_on_all_sets": {
+    "sets": 1000,
+    "above": 548,
+    "share": 0.548,
+    "wilson95": [
+     0.5170282249589023,
+     0.5786044062207112
+    ],
+    "reading": "above one half"
+   }
+  }
+ }
+}

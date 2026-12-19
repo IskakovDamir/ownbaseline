@@ -208,6 +208,7 @@ class Run:
         self.out = self.dir / "results" / ("dryrun" if self.dry else "")
         self.manifest = (self.out if self.dry else self.dir) / "blind_manifest.json"
         self.t0, self.locked, self.own = time.time(), {}, {}
+        self.reuse = Path(args.reuse).resolve() if getattr(args, "reuse", None) else None
         self.extra = []                       # code of another folder that this plan runs through; locked with it
 
     def series(self, order):
@@ -306,7 +307,28 @@ class Run:
 
     def checkpoint(self, tag, shape):
         """Named after the code and the manifest, so a block computed under another lock is never picked up."""
-        return Checkpoint(self.out / "checkpoints" / self.code / f"{tag.replace('|', '_')}.npz", shape, None if self.dry else STOP)
+        out = Checkpoint(self.out / "checkpoints" / self.code / f"{tag.replace('|', '_')}.npz", shape, None if self.dry else STOP)
+        if self.reuse and np.isnan(out.v).all():
+            self.fill_from_earlier(tag, out)
+        return out
+
+    def fill_from_earlier(self, tag, out):
+        """
+        With --reuse: the values of the random sets from an earlier result of this plan, <folder>/<plan>_values.npz. They do not
+        depend on any score, so a correction of a score leaves them as they are. A tag the file does not hold is computed.
+        """
+        z = np.load(self.reuse / f"{self.name}_values.npz")
+        if tag.endswith("|units"):
+            keys = [f"{tag}|{f}" for f in ("tau", "p", "S", "sign", "conditional_skill")]
+        else:
+            keys = [tag if tag.endswith("|floor") else f"{tag}|skill"]
+        if not all(k in z for k in keys):
+            return
+        v = np.stack([z[k] for k in keys]) if len(keys) > 1 else z[keys[0]]
+        if v.shape != out.v.shape:
+            raise SystemExit(f"{self.reuse}: {tag} has shape {v.shape}, expected {out.v.shape}")
+        out.v[...] = v
+        self.reused = getattr(self, "reused", []) + [tag]
 
     def refuse_overwrite(self):
         if not self.dry and (self.out / f"{self.name}.json").exists():
@@ -318,7 +340,7 @@ class Run:
         save(self.out / f"{self.name}_values.npz", **arrays)
         head = {"plan": self.name, "dry_run": self.dry, **self.locked, "written": datetime.now().astimezone().isoformat(timespec="seconds"),
                 "versions": {"python": platform.python_version(), "numpy": np.__version__, "scipy": scipy.__version__},
-                "procs": self.procs, "seconds_this_call": round(time.time() - self.t0, 1), "seconds_in_blocks": round(Checkpoint.total, 1)}
+                "values_of_random_sets_reused": getattr(self, "reused", []), "procs": self.procs, "seconds_this_call": round(time.time() - self.t0, 1), "seconds_in_blocks": round(Checkpoint.total, 1)}
         verdicts = [p["verdict"] for p in res["predictions"]]
         head["tally"] = {v: verdicts.count(v) for v in ("held", "failed", "void")}
         (self.out / f"{self.name}.json").write_text(json.dumps(head | res, indent=1) + "\n")
@@ -478,6 +500,7 @@ def main(doc, plan_dir, blind, analyse, extra=()):
     ap.add_argument("--dry-run", action="store_true", help=f"both stages on the first {DRY_CELLS} cells, random labels, no lock")
     ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--series", help="dry run only: comma-separated data sets")
+    ap.add_argument("--reuse", help="a folder with an earlier result of this plan: take what does not depend on a score from it")
     a = ap.parse_args()
     if (a.mode is None) != a.dry_run or (a.series and not a.dry_run):
         ap.error("give one of: blind, analyse, --dry-run [--series ...]")

@@ -62,6 +62,7 @@ COVS = {**{q: (q,) for q in PRIMS}, "joint": PRIMS}
 SCORES = {"CytoTRACE": "detected_genes", "GCS": "detected_genes", "SR": "pcc_x_degree", "CCAT": "pcc_x_degree", "MCE": "pcc_x_degree"}
 Z1, Z2, XE, MM, S1, S2 = "GSE106474", "GSE112294", "GSE113074", "GSE169210", "GSE223922", "GSE223922b"
 ORDER = (Z1, Z2, MM, S1, S2, XE)                                         # the largest last
+EARLIER = "port_until_2026_12_20"                                      # blind files with CytoTRACE from the earlier port, see experiments/cytotrace_r_check
 K_STRATA, K_FLOOR, K_UNIT_STRATA, K_UNIT, K_CHECK, K_HALVES, K_UNIT_SETS = range(1210, 1217)       # random streams of this plan
 
 
@@ -150,6 +151,28 @@ def build(run, geo):
     yield "raw", {"keep": keep, **raw, "checks": json.dumps(chk)}
 
 
+def build_again(run, geo):
+    """
+    With --reuse: both arms from the blind files of the earlier run, in <work>/port_until_2026_12_20, with CytoTRACE and its
+    signature computed again. The primitives, the random sets and the other scores do not depend on them.
+    """
+    nov = np.load(c.sources(geo)["thinned"])
+    old = {a: np.load(run.work / EARLIER / f"{geo}_{a}.npz") for a in ("thinned", "raw")}
+    if "cytotrace_thinned" in nov:
+        new = {a: {"GCS": nov[f"gcs_{k}"], "CytoTRACE": nov[f"cytotrace_{k}"]} for a, k in (("thinned", "thinned"), ("raw", "kept_raw"))}
+    else:
+        x, genes = c.counts(geo)
+        keep, xt = thin_counts(x, DEPTH, (4, c.sid_of(geo), DEPTH))
+        gate(keep, np.asarray((xt > 0).sum(axis=1)).ravel(), nov, x.shape[0])
+        new = {"thinned": cytotrace(xt, genes, run.procs, f"{geo} thinned")}
+        del xt
+        new["raw"] = cytotrace(x[keep], genes, run.procs, f"{geo} raw")
+    for a, z in old.items():
+        if not np.array_equal(z["keep"], nov["keep_1000"]):
+            raise SystemExit(f"{geo}: the earlier {a} file holds other cells")
+        yield a, {k: z[k] for k in z.files if k != "code"} | new[a]
+
+
 def by_column(a, b):
     """Spearman correlation of every column of a with the same column of b."""
     ra, rb = (rankdata(v.astype(np.float64), axis=0) - (len(v) + 1) / 2 for v in (a, b))
@@ -171,6 +194,12 @@ def reliability(run, geo):
     deep = np.flatnonzero(np.asarray(x.sum(axis=1)).ravel() >= 2 * DEPTH)
     cells = np.sort(c.rng_for(K_HALVES, sid, 2).permutation(deep)[:300 if run.dry else HALVES_CELLS])
     x = x[cells]
+    if run.reuse:                                                      # the earlier values, and CytoTRACE with its signature again
+        old = np.load(run.work / EARLIER / f"{geo}_reliability.npz")
+        if not np.array_equal(old["cells"], cells):
+            raise SystemExit(f"{geo}: the earlier reliability file holds other cells")
+        one, two = (cytotrace(half, genes, run.procs, f"{geo} half") for half in two_halves(x, (K_HALVES, sid)))
+        return {k: old[k] for k in old.files if k != "code"} | {k: by_column(one[k][:, None], two[k][:, None])[0] for k in one}
     sets, net = np.load(c.sources(geo)["signatures"])["a1_g200_sets"][:12 if run.dry else None], network(geo, genes)
     every, halves = np.arange(len(cells)), []
     for half in two_halves(x, (K_HALVES, sid)):
@@ -192,7 +221,7 @@ def blind(run):
         inputs += [src[k] for k in ("counts", "cells", "thinned", "signatures", "scores", "pcc_depth2", "scores_depth3") if k in src]
         try:
             if not all([run.kept(geo, a) for a in ARMS]):
-                for name, arrays in build(run, geo):
+                for name, arrays in (build_again if run.reuse else build)(run, geo):
                     run.write_blind(geo, name, arrays)
         except GateFailed as e:
             checks[geo] = {"void": str(e)}

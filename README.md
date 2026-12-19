@@ -660,7 +660,7 @@ default inside the repository and all defaults are git-ignored:
 |---|---|---|
 | `OWNBASELINE_DATA_ROOT` | `<repo>/data/runs` | downloads, prepared matrices, results |
 | `OWNBASELINE_SCRATCH` | `<repo>/data/scratch` | the R ↔ Python handoff |
-| `OWNBASELINE_DEPOSIT` | `<repo>/data/deposit/ownbaseline-data-v1` | the data deposit, read by `reproduce.py --recompute` |
+| `OWNBASELINE_DEPOSIT` | `<repo>/data/deposit/ownbaseline-data-v2` | the data deposit, read by `reproduce.py --recompute` |
 
 The R score wrappers read the first two, so setting them once lines
 both halves up.

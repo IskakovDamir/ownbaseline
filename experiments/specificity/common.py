@@ -1,7 +1,7 @@
 """
 common.py: loaders and small helpers shared by the specificity experiments.
 
-Everything here reads the data deposit (data/deposit/ownbaseline-data-v1) and the
+Everything here reads the data deposit (data/deposit/ownbaseline-data-v2) and the
 package's own estimator. Nothing here reads a stage label except `load_cells`, which
 returns the cell table. controls.py never touches its `ordinal`, `label` or `hpf` columns;
 window.py reads `hpf` to select cells and nothing else.
@@ -22,7 +22,7 @@ REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO))
 from own_baseline.paths import scratch_root  # noqa: E402
 
-DEPOSIT = REPO / "data" / "deposit" / "ownbaseline-data-v1"
+DEPOSIT = REPO / "data" / "deposit" / "ownbaseline-data-v2"
 WORK = scratch_root() / "specificity"
 SEED = 20261122
 SERIES = ("GSE106474", "GSE112294", "GSE113074")

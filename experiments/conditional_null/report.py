@@ -85,7 +85,7 @@ def marginals(deposit, xdir, wroot):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v1"))
+    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v2"))
     ap.add_argument("--xenopus", default=str(data_root() / "fix3/results"))
     ap.add_argument("--wagner", default=str(data_root() / "wagner2018/root"))
     a = ap.parse_args()

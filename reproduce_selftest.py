@@ -69,15 +69,9 @@ def run_self_test() -> int:
 
     # --- CytoTRACE v1, the real port ----------------------------------------
     print("[self-test] CytoTRACE v1 (MVG -> GCS -> NNLS -> diffusion)")
-    from cytotrace_full import (DIFF_ALPHA, DIFF_MAX_ITER, DIFF_TOL,
-                                GCS_TOP_N, MVG_TOP_N, diffusion_smooth,
-                                most_variable_genes, nnls_regression,
-                                rank_and_scale_01, similarity_matrix_cleaned)
+    from cytotrace_full import cytotrace_v1
     Xs = sp.csr_matrix(X)
-    cts = _cytotrace_v1(Xs, most_variable_genes, similarity_matrix_cleaned,
-                        nnls_regression, diffusion_smooth, rank_and_scale_01,
-                        min(GCS_TOP_N, n_genes // 3), min(MVG_TOP_N, n_genes // 3),
-                        DIFF_ALPHA, DIFF_MAX_ITER, DIFF_TOL)
+    cts = cytotrace_v1(Xs, genes, gcs_top_n=min(200, n_genes // 3), mvg_top_n=min(1000, n_genes // 3))["ct_v1"]
     assert cts.shape == (X.shape[0],) and np.isfinite(cts).all()
     print(f"           CT v1 in [{cts.min():.3f}, {cts.max():.3f}]")
 
@@ -148,43 +142,5 @@ def _synthetic_ppi(genes, deg):
             a, b = sorted((genes[gi], genes[int(p)]))
             edges.add((a, b))
     return np.array(sorted(edges))
-
-
-def _cytotrace_v1(Xs, most_variable_genes, similarity_matrix_cleaned,
-                  nnls_regression, diffusion_smooth, rank_and_scale_01,
-                  gcs_top_n, mvg_top_n, alpha, max_iter, tol):
-    """
-    The CytoTRACE v1 chain, wired exactly as experiments/track2/code/
-    run_cytotrace.py wires it: gene counts -> CPM -> log1p -> GCS from the
-    top-N GC-correlated genes -> MVG -> cell-cell similarity -> NNLS ->
-    Markov diffusion -> rank to [0, 1].
-    """
-    import numpy as np
-    counts = np.asarray(Xs.todense(), dtype=np.float64)
-    gc = (counts > 0).sum(axis=1).astype(np.float64)
-    tot = counts.sum(axis=1, keepdims=True)
-    logn = np.log1p(counts / np.where(tot > 0, tot, 1.0) * 1e6)
-
-    r = _corr(logn, gc)
-    top = np.argsort(r)[-gcs_top_n:]
-    gcs = np.exp(logn[:, top].mean(axis=1))
-
-    mvg = most_variable_genes(logn, top_n=mvg_top_n)
-    D_stoch = similarity_matrix_cleaned(logn[:, mvg], variant="rfaithful")
-    nn = nnls_regression(D_stoch, gcs)
-    diffused, _n_iter = diffusion_smooth(D_stoch, nn, alpha=alpha,
-                                         max_iter=max_iter, tol=tol)
-    return np.asarray(rank_and_scale_01(diffused), dtype=np.float64).ravel()
-
-
-def _corr(M, v):
-    import numpy as np
-    Mc = M - M.mean(0, keepdims=True)
-    vc = v - v.mean()
-    den = np.sqrt((Mc ** 2).sum(0)) * np.sqrt((vc ** 2).sum())
-    out = np.zeros(M.shape[1])
-    ok = den > 0
-    out[ok] = (Mc.T @ vc)[ok] / den[ok]
-    return out
 
 

@@ -9,7 +9,7 @@ repository-relative default, and a third for the data deposit.
 
     OWNBASELINE_DATA_ROOT   run inputs and outputs   default <repo>/data/runs
     OWNBASELINE_SCRATCH     R <-> Python handoff     default <repo>/data/scratch
-    OWNBASELINE_DEPOSIT     the data deposit         default <repo>/data/deposit/ownbaseline-data-v1
+    OWNBASELINE_DEPOSIT     the data deposit         default <repo>/data/deposit/ownbaseline-data-v2
 
 All defaults are inside the repository and all are git-ignored, so a clone
 works out of the box and nothing large is ever committed by accident. The
@@ -85,9 +85,9 @@ def deposit_root() -> Path:
     """
     The data deposit: per-cell tables, scores, the scaffold and the counts.
 
-    $OWNBASELINE_DEPOSIT if set, else <repo>/data/deposit/ownbaseline-data-v1.
+    $OWNBASELINE_DEPOSIT if set, else <repo>/data/deposit/ownbaseline-data-v2.
     """
-    return _root("OWNBASELINE_DEPOSIT", "data/deposit/ownbaseline-data-v1")
+    return _root("OWNBASELINE_DEPOSIT", "data/deposit/ownbaseline-data-v2")
 
 
 def ensure(*paths: Path) -> None:

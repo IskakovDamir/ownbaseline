@@ -4,7 +4,7 @@ CS is the registered conditional skill on the declared primitive. Percentiles ar
 
 | score | primitive | CS | registered floor | clears | authors' direction | permutation floor | batches | sample tau | sample p | supported | controls with larger marginal tau | increment percentile | exceeds | joint CS | joint percentile | joint exceeds |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CytoTRACE | gene count | +0.653 | 0.0247 | yes | yes | yes | 4/4 | +0.618 | 0.0002 | yes | 0.0% | 100.0% | yes | +0.288 | 100.0% | yes |
+| CytoTRACE | gene count | +0.655 | 0.0247 | yes | yes | yes | 4/4 | +0.618 | 0.0001 | yes | 0.0% | 100.0% | yes | +0.296 | 100.0% | yes |
 | SR | PCC | +0.430 | 0.0311 | yes | no | yes | 4/4 | +0.303 | 0.0860 | no | 1.0% | 97.5% | yes | +0.183 | 100.0% | yes |
 | ORIGINS | PCC | +0.402 | 0.0247 | yes | no | yes | 4/4 | +0.618 | 0.0002 | yes | 0.3% | 93.2% | no | +0.156 | 99.7% | yes |
 | NCG | PCC | +0.402 | 0.0411 | yes | yes | yes | 4/4 | +0.625 | 0.0003 | yes | 70.2% | 89.2% | no | +0.148 | 99.5% | yes |

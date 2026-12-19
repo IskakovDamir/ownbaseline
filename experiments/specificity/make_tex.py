@@ -405,6 +405,8 @@ def numbers(d, rows, cal):
             N[f"abl{s}CtPct"] = pc(z["rows"]["CytoTRACE"]["vs_controls"]["a3"]["percentile"], 0)
             N[f"abl{s}CtJointPct"] = pc(z["rows"]["CytoTRACE"]["vs_controls"]["a3"]["joint_percentile"], 0)
             N[f"abl{s}GcsPct"] = pc(z["rows"]["GCS"]["vs_controls"]["a3_unsmoothed"]["percentile"], 0)
+            for end, key in (("", "percentile"), ("Joint", "joint_percentile")):
+                N[f"abl{s}Ct{end}Above"] = str(round(z["rows"]["CytoTRACE"]["vs_controls"]["a3"][key] * z["cytotrace_ablation"]["a3"]["detected_genes"]["n"]))
         dp = z["depth"]
         N[f"dep{s}Lib"] = txt(dp["spearman_library_size_with_stage"])
         N[f"dep{s}Gc"] = txt(dp["spearman_detected_genes_with_stage"])
@@ -1160,23 +1162,35 @@ def below(p):
     return pval(p).replace("$<$", "below ")
 
 
+# The commit that fixed plan, code and blind files before a label was read. The reruns of 20 December 2026 for CytoTRACE wrote their own into the result file.
+PLAN_LOCK = {"eqd": "f838378", "mtc": "f900fe3"}
+
+
 def prediction_outcomes(d):
-    """{id: held}. A plan scores a prediction once per data set, and one with a failed row counts as failed, so these are not the rows of `tally`."""
-    if {r["verdict"] for r in d["predictions"]} - {"held", "failed"}:
-        raise SystemExit(f"{d['plan']}: a void row, and no rule here for the prediction it belongs to")
-    return {r["id"]: all(s["verdict"] == "held" for s in d["predictions"] if s["id"] == r["id"]) for r in d["predictions"]}
+    """
+    {id: held, failed or part}. A plan scores a prediction once per data set, so these are not the rows of `tally`. The shared rules of December: one
+    failed row makes the prediction failed, whatever is void beside it; without one, void rows leave it held on the others only, which is `part`.
+    """
+    out = {}
+    for pid in dict.fromkeys(r["id"] for r in d["predictions"]):
+        seen = {r["verdict"] for r in d["predictions"] if r["id"] == pid}
+        if seen - {"held", "failed", "void"}:
+            raise SystemExit(f"{d['plan']}: no rule for a verdict of {pid}")
+        out[pid] = "failed" if "failed" in seen else "held" if seen == {"held"} else "part" if "held" in seen else "void"
+    return out
 
 
 def prediction_counts(pre):
     """Pred: predictions, by id. Rows: their rows, one per prediction and data set."""
     yield f"{pre}PredAllWord", lambda d, *_: word(len(prediction_outcomes(d)))
-    for o in (True, False):
-        name = f"{pre}Pred{'Held' if o else 'Failed'}"
+    for o in ("held", "failed", "part", "void"):
+        name = f"{pre}Pred{o.capitalize()}"
         yield name, lambda d, *_: str(list(prediction_outcomes(d).values()).count(o))
         yield f"{name}Word", lambda d, *_: word(list(prediction_outcomes(d).values()).count(o))
     yield f"{pre}Rows", lambda d, *_: str(len(d["predictions"]))
-    yield f"{pre}RowsHeld", lambda d, *_: str(d["tally"]["held"])
-    yield f"{pre}Commit", lambda d, *_: d["locked_at_commit"][:7]
+    for o in ("held", "failed", "void"):
+        yield f"{pre}Rows{o.capitalize()}", lambda d, *_: str(d["tally"][o])
+    yield f"{pre}Commit", lambda d, *_: PLAN_LOCK.get(pre, d["locked_at_commit"][:7])
 
 
 @results(CONTROLS_AT_DEPTH)
@@ -1394,17 +1408,24 @@ def sets_matched_to_the_signature():
         yield f"mtc{tag}SharePct", lambda d, m: pc(d["data_sets"][g]["above_floor"]["share"])
         yield f"mtc{tag}ShareLo", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][0])
         yield f"mtc{tag}ShareHi", lambda d, m: pc(d["data_sets"][g]["above_floor"]["wilson95"][1])
-    balance = lambda m: [c["balance"] for c in m["checks"].values()]  # noqa: E731
-    yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.2f}"
+    # The plan calls a data set adequately matched within 10 percent on both measures; the rows of the others are void. Good: the former, Poor: the latter.
+    good = lambda d: {g: x for g, x in d["data_sets"].items() if x["balance"]["adequate"]}  # noqa: E731
+    poor = lambda d: {g: x for g, x in d["data_sets"].items() if not x["balance"]["adequate"]}  # noqa: E731
+    balance = lambda m: [c["balance"] for c in m["checks"].values() if c["balance"]["adequate"]]  # noqa: E731
+    yield "mtcGoodWord", lambda d, m: word(len(good(d)))
+    yield "mtcPoorWord", lambda d, m: word(len(poor(d)))
+    yield "mtcBalanceMax", lambda d, m: f"{max(abs(b[k]['difference_percent']) for b in balance(m) for k in ('detection_rate', 'mean_expression')):.1f}"
     for end, pick in (("Min", min), ("Max", max)):
-        yield f"mtcShare{end}", lambda d, m: pc(pick(x["above_floor"]["share"] for x in d["data_sets"].values()))
-        yield f"mtcCommon{end}", lambda d, m: pc(pick(b["median_share_of_genes_two_sets_have_in_common"] for b in balance(m)))      # 59 and 91 of 200 genes
+        yield f"mtcPoorExpr{end}", lambda d, m: f"{pick(-x['balance']['mean_expression']['difference_percent'] for x in poor(d).values()):.0f}"
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"mtcShare{end}", lambda d, m: pc(pick(x["above_floor"]["share"] for x in good(d).values()))
+        yield f"mtcCommon{end}", lambda d, m: pc(pick(b["median_share_of_genes_two_sets_have_in_common"] for b in balance(m)))      # where the matching is adequate
     sets = lambda d, row: one(v["controls"] for x in d["data_sets"].values() for v in x["rows"][row].values())  # noqa: E731
     yield "mtcSets", lambda d, m: f"{sets(d, 'signature'):,}"
     yield "mtcPipelineSets", lambda d, m: str(sets(d, "CytoTRACE"))
     yield "mtcPipelineZeroUpper", lambda d, m: pc(1 - 0.025 ** (1 / sets(d, "CytoTRACE")))          # exact two-sided bound for no set among them
     for end, pick in (("Min", min), ("Max", max)):
-        yield f"mtcPool{end}", lambda d, m: f"{pick(x['balance']['distinct_genes_drawn'] for x in d['data_sets'].values()):,}"
+        yield f"mtcPool{end}", lambda d, m: f"{pick(x['balance']['distinct_genes_drawn'] for x in good(d).values()):,}"
     for i, end in enumerate(("Lo", "Hi")):
         yield f"mtcMouSigWilson{end}", lambda d, m: pc(d["data_sets"]["GSE169210"]["rows"]["signature"]["gene_count"]["wilson95"][i])
     yield from prediction_counts("mtc")
@@ -1430,7 +1451,7 @@ def matched_sets(d, *november):
                 cells += [among_sets(r, count=False), f"{r['at_or_above_the_score']:,} ({pc(lo)} to {pc(hi)})", txt(bar) if bar else "n/a"]
             against = "" if way["observed"] == way["authors"] else ", against"
             share = pc(x["above_floor"]["share"]) if row == "signature" else ""
-            lines.append(" & ".join([row if not lines else "", DRAW.get(g, g), sgn(way["spearman_with_stage"]) + against, *cells, share]) + r" \\")
+            lines.append(" & ".join([row if not lines else "", DRAW.get(g, g) + ("" if x["balance"]["adequate"] else r"$\dagger$"), sgn(way["spearman_with_stage"]) + against, *cells, share]) + r" \\")
         blocks.append(lines)
     three = r" & CS / 97.5th & sets at or above & \shortstack{all\\genes}"
     return tabular("lllllrllrr", [
@@ -1463,7 +1484,7 @@ def checks_of_equal_depth_controls():
             yield f"eqyMatch{tag}", lambda b, m, o: reach(m, g, "CytoTRACE", "gene_count")
             yield f"eqyMatch{tag}Joint", lambda b, m, o: reach(m, g, "CytoTRACE", "joint")
     yield "eqyMatchXSig", lambda b, m, o: reach(m, "GSE113074", "signature", "gene_count")
-    yield "eqyMatchBalance", lambda b, m, o: f"{max(abs(x['balance'][k]['difference_percent']) for x in m['data_sets'].values() for k in ('detection_rate', 'mean_expression')):.1f}"
+    yield "eqyMatchBalance", lambda b, m, o: f"{max(abs(x['balance'][k]['difference_percent']) for g, x in m['data_sets'].items() if g != "GSE169210" for k in ('detection_rate', 'mean_expression')):.1f}"
     left = lambda o: o["data_sets"]["GSE106474"]["without_sample"].values()  # noqa: E731
     yield "eqyLooMin", lambda b, m, o: f"{min(t['p_two_sided'] for t in left(o)):.3f}"
     yield "eqyLooMax", lambda b, m, o: f"{max(t['p_two_sided'] for t in left(o)):.3f}"
@@ -1502,6 +1523,86 @@ def smoothed_sets_rows(d):
 @results(THROUGH_PIPELINE, into="tables")
 def smoothed_sets_table():
     yield "eqztable", smoothed_sets_rows
+
+
+R_CHECK = "../../cytotrace_r_check/results/"
+
+
+@results(R_CHECK + "compare.json")
+def port_against_the_r_function():
+    """rck: CytoTRACE as the paper computed it until 20 December 2026, and as it computes it now, against the authors' R function on the same cells."""
+    yield "rckChunks", lambda d: str(len(d["rows"]))
+    yield "rckDataSets", lambda d: word(len({r["series"] for r in d["rows"]}))
+    for name, key in (("Old", "port"), ("Now", "corrected"), ("OldGcs", "port_gcs"), ("NoCensus", "without_census"), ("ExpMean", "exponential_mean")):
+        yield f"rck{name}Min", lambda d, k=key: f"{min(r[k] for r in d['rows']):.2f}" if k != "corrected" else f"{min(r[k] for r in d['rows']):.5f}"
+        yield f"rck{name}Max", lambda d, k=key: f"{max(r[k] for r in d['rows']):.2f}" if k != "corrected" else f"{max(r[k] for r in d['rows']):.5f}"
+        yield f"rck{name}Median", lambda d, k=key: f"{d['median'][k]:.2f}" if k != "corrected" else f"{d['median'][k]:.5f}"
+
+
+R_ORDER = (("GSE106474", "all"), ("GSE112294", "all"), ("GSE223922", "all"), ("GSE223922b", "all"), ("GSE113074", "all"), ("GSE169210", "all"),
+           ("GSE106474", "thinned"), ("GSE112294", "thinned"), ("GSE223922", "thinned"), ("GSE223922b", "thinned"), ("GSE113074", "thinned"), ("GSE169210", "thinned"))
+
+
+def correction_rows(d):
+    """Before and after, for the values of CytoTRACE that the main text rests on. Bold: above the 97.5th percentile of the 1,000 random sets."""
+    def cell(r):
+        v = f"{sgn(r['conditional_skill'])} ({r['at_or_above_the_score']:,})"
+        return f"\\textbf{{{v}}}" if r["exceeds"] else v
+    out, last = [], None
+    for g, arm in R_ORDER:
+        x = d["data_sets"][g][arm]["CytoTRACE"]
+        if arm != last:
+            out.append((r"\multicolumn{9}{l}{\emph{" + ("raw depth, all cells" if arm == "all" else "1,000 counts per cell") + r"}} \\"))
+            last = arm
+        o, n = x["port"], x["r_steps"]
+        p = [pval(r["trend_over_units"]["p_two_sided"]) if "trend_over_units" in r else "n/a" for r in (o, n)]
+        name = r"\quad second draw" if g.endswith("b") else g
+        out.append(f"{name} & {x['spearman_port_with_r_steps']:.2f} & {sgn(o['spearman_with_stage'])} & {sgn(n['spearman_with_stage'])} & "
+                   f"{cell(o['on_gene_count'])} & {cell(n['on_gene_count'])} & {cell(o['jointly'])} & {cell(n['jointly'])} & {p[0]} / {p[1]} \\\\")
+    head = (r" & same & \multicolumn{2}{c}{Spearman with stage} & \multicolumn{2}{c}{on gene count} & \multicolumn{2}{c}{jointly} & trend over \\" "\n"
+            r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}" "\n"
+            r"series & order & before & now & before & now & before & now & units, $p$ \\")
+    return "%\n\\begin{tabular}{lrrrrrrrr}\n\\toprule\n" + head + "\n\\midrule\n" + "\n".join(out) + "\n\\bottomrule\n\\end{tabular}"
+
+
+@results(R_CHECK + "impact.json")
+def random_sets_that_reach_cytotrace():
+    """rck, then the series: random sets at or above CytoTRACE at raw depth on all cells, with gene count removed, and after Joint with the four
+    primitives removed; after Old the same for the port of before."""
+    for g, tag in TAGS.items():
+        for end, where in (("", "on_gene_count"), ("Joint", "jointly")):
+            for old, who in (("", "r_steps"), ("Old", "port")):
+                yield f"rck{tag}{end}{old}NotBelow", lambda d, g=g, w=where, k=who: f"{d['data_sets'][g]['all']['CytoTRACE'][k][w]['at_or_above_the_score']:,}"
+    for end, arm in (("", "all"), ("Thin", "thinned")):
+        yield f"rckSame{end}Min", lambda d, a=arm: f"{min(x[a]['CytoTRACE']['spearman_port_with_r_steps'] for x in d['data_sets'].values()):.2f}"
+        yield f"rckSame{end}Max", lambda d, a=arm: f"{max(x[a]['CytoTRACE']['spearman_port_with_r_steps'] for x in d['data_sets'].values()):.2f}"
+
+
+@results(R_CHECK + "changed_outcomes.json")
+def outcomes_the_correction_turned():
+    """rckTurned: predictions of 22 November that had held on the port and fail on the corrected score. rckMtc: matched sets that had reached CytoTRACE."""
+    yield "rckMtcSurNotBelow", lambda d: str(d["matched_sets_at_or_above_cytotrace_before"]["GSE223922"]["gene_count"])
+    yield "rckTurnedWord", lambda d: word(sum(v == ["held", "failed"] for f, rows in d["files"].items() if "specificity" in f for k, v in rows.items() if k.endswith("/outcome")))
+
+
+@results(R_CHECK + "supplement.json")
+def exact_p_and_the_best_match():
+    """rckExact: the exact permutation p of CytoTRACE's trend over the samples of GSE106474. rckCeil: by how many percent the 200 most expressed genes
+    outside the signature fall short of its mean expression, over the data sets whose matched sets the plan calls inadequate."""
+    yield "rckExactF", lambda d: pval(d["exact_p"]["GSE106474"]["exact_p"])
+    for end, pick in (("Min", min), ("Max", max)):
+        yield f"rckCeil{end}", lambda d: f"{pick(x['best_falls_short_percent'] for x in d['ceiling'].values()):.0f}"
+
+
+@results(R_CHECK + "inside_batches.json")
+def matched_sets_inside_batches():
+    """rckInsideF: the most matched sets, over the batches of GSE106474 and both conditions, that reach CytoTRACE on the cells of one batch alone."""
+    yield "rckInsideF", lambda d: str(max(g[c]["at_or_above_the_score"] for g in d["inside"]["GSE106474"]["groups"].values() if g["read"] for c in ("gene_count", "joint")))
+
+
+@results(R_CHECK + "impact.json", into="tables")
+def correction_table():
+    yield "rcktable", correction_rows
 
 
 TRAINED = "../../cytotrace2_staged/results/cytotrace2_staged.json"
@@ -1553,7 +1654,7 @@ def plans_of_december():
     """decPlan: the plans of 19 December, not their predictions: the shared rules say that held and failed predictions are counted per plan
     and are not added up across plans."""
     yield "decPlanAllWord", lambda *d: word(len(d))
-    yield "decPlanFailedWord", lambda *d: word(sum(False in prediction_outcomes(x).values() for x in d))
+    yield "decPlanFailedWord", lambda *d: word(sum("failed" in prediction_outcomes(x).values() for x in d))
 
 
 @results(FLOOR_ALL)

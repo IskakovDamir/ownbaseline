@@ -988,6 +988,7 @@ EQUAL_DEPTH = "../../equal_depth_scores_2/results/equal_depth_scores_2.json"
 EQUAL_DEPTH_BLIND = "../../equal_depth_scores_2/blind_manifest.json"
 SMOOTHING = "../../exploratory_2026_12/results/stemfinder_smoothing.json"          # not registered, see that script
 SCORED_IN_DECEMBER = (("GSE106474", "origins", "ORIGINS"), ("GSE106474", "stemfinder", "StemFinder"), ("GSE113074", "origins", "ORIGINS"))
+DRAWS = "../../exploratory_2026_12/results/origins_draws_batches.json"                # not registered, see that script
 # score -> (macro tag, reading in EQUAL_DEPTH, what is removed in words, the same covariates in SMOOTHING)
 READINGS = {"origins": (("", "on_primitive", "PCC", None), ("Joint", "jointly", "three primitives", None)),
             "stemfinder": (("", "on_primitive", "cell cycle", "cell_cycle"), ("Three", "three_primitives", "three primitives", "three"),
@@ -1053,6 +1054,21 @@ def sets_pooled_over_the_neighbours():
     yield "eqxORIGINSKept", lambda d: txt(kept(d)["conditional_skill"])
     yield "eqxORIGINSKeptHi", lambda d: txt(kept(d)["controls_p975"])
     yield "eqxORIGINSKeptNotBelow", lambda d: str(kept(d)["at_or_above_the_score"])
+
+
+@results(DRAWS)
+def origins_on_further_draws():
+    """eqx: not registered. ORIGINS over the samples on new draws of 1,000 counts, and inside the one batch where it falls below its floor."""
+    new = lambda d: [v for k, v in d["draws"].items() if k.startswith("new")]  # noqa: E731
+    yield "eqxDraws", lambda d: str(len(new(d)))
+    yield "eqxDrawsSupported", lambda d: str(sum(v["supported"] for v in new(d)))
+    yield "eqxDrawPMin", lambda d: f"{min(v['p_two_sided'] for v in new(d)):.3f}"
+    yield "eqxDrawPMax", lambda d: f"{max(v['p_two_sided'] for v in new(d)):.3f}"
+    below = lambda d, s: [b for b, v in d["batches"][s].items() if not v["clears"]]  # noqa: E731
+    yield "eqxBatchesORIGINSBelow", lambda d: ", ".join(below(d, "origins"))
+    yield "eqxBatchesStemFinderBelow", lambda d: str(len(below(d, "stemfinder")))
+    yield "eqxBatchORIGINSLow", lambda d: txt(d["batches"]["origins"][below(d, "origins")[0]]["conditional_skill"])
+    yield "eqxBatchORIGINSLowFloor", lambda d: f"{d['batches']['origins'][below(d, 'origins')[0]]['permutation_floor']:.3f}"
 
 
 def equal_depth_rows(november, december, smoothing):

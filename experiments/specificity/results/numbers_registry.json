@@ -4011,5 +4011,53 @@
   "files": [
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
+ },
+ "eqxDraws": {
+  "value": "20",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxDrawsSupported": {
+  "value": "5",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxDrawPMin": {
+  "value": "0.023",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxDrawPMax": {
+  "value": "0.152",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxBatchesORIGINSBelow": {
+  "value": "DS2",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxBatchesStemFinderBelow": {
+  "value": "0",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxBatchORIGINSLow": {
+  "value": "$-$0.025",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
+ },
+ "eqxBatchORIGINSLowFloor": {
+  "value": "0.020",
+  "files": [
+   "../../exploratory_2026_12/results/origins_draws_batches.json"
+  ]
  }
 }

@@ -69,11 +69,12 @@ def test_the_equal_depth_table_keeps_every_row_of_november():
     assert all((r"\dagger" in line) == (line not in old) for line in new)        # the later rows hold one number from the unregistered check
 
 
-def test_numbers_of_the_unregistered_check_keep_a_prefix_of_their_own():
+def test_numbers_of_the_unregistered_checks_keep_a_prefix_of_their_own():
     record = make_tex.registered("numbers", set())[1]
-    assert all((make_tex.SMOOTHING in r["files"]) == name.startswith("eqx") for name, r in record.items())
+    unregistered = {make_tex.SMOOTHING, make_tex.DRAWS}
+    assert all(bool(unregistered & set(r["files"])) == name.startswith("eqx") for name, r in record.items())
+    assert all(json.loads((SPECIFICITY / "results" / f).read_text())["registered"] is False for f in unregistered)
     d = json.loads((SPECIFICITY / "results" / make_tex.SMOOTHING).read_text())
-    assert d["registered"] is False
     # The text says "at the boundary" by hand. These are the rows it has to say it of, and what they show.
     rows = {(depth, family, k): r for depth in ("at_1000_counts", "at_raw_depth") for family in ("averaged_sets", "formula_on_sets")
             for k, r in d[depth][family].items()}

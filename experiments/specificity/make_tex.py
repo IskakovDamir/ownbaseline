@@ -1436,6 +1436,45 @@ def checks_of_equal_depth_controls():
     yield "eqyLooSamples", lambda b, m, o: str(len(left(o)))
 
 
+TRAINED = "../../cytotrace2_staged/results/cytotrace2_staged.json"
+
+
+@results(TRAINED)
+def trained_score_on_mouse():
+    """ctt: PREREG_cytotrace2_staged.md, GSE169210, the one series in species. The other four carry no prediction and stand in the table only."""
+    yield from prediction_counts("ctt")
+    m = lambda d: d["data_sets"]["GSE169210"]  # noqa: E731
+    yield "cttMouGenes", lambda d: f"{m(d)['blind']['matched_genes']:,}"
+    yield "cttMouCounts", lambda d: pc(m(d)["blind"]["share_of_counts_reaching_the_model"])
+    yield "cttMouStage", lambda d: txt(m(d)["score"]["spearman_with_stage"])
+    yield "cttMouFloor", lambda d: f"{m(d)['score']['permutation_floor']:.3f}"
+    for tag, reading in (("", "gene_count"), ("Joint", "joint")):
+        yield f"cttMou{tag}Cs", lambda d: txt(m(d)["score"][reading]["conditional_skill"])
+        yield f"cttMou{tag}Hi", lambda d: txt(m(d)["score"][reading]["controls_p975"])
+        yield f"cttMou{tag}NotBelow", lambda d: f"{m(d)['score'][reading]['at_or_above_the_score']:,}"
+    yield "cttMouTau", lambda d: txt(m(d)["score"]["trend"]["tau"])
+    yield "cttMouP", lambda d: pval(m(d)["score"]["trend"]["p_two_sided"]).replace("$<$", "below ")
+    yield "cttMouPreJointCs", lambda d: txt(m(d)["pre_knn"]["joint"]["conditional_skill"])
+
+
+def trained_score_rows(d):
+    """The series in species above the line, the four others below it."""
+    def row(g):
+        x = d["data_sets"][g]
+        s = x["score"]
+        return " & ".join([g, f"{x['blind']['matched_genes']:,}", pc(x["blind"]["share_of_counts_reaching_the_model"]), sgn(s["spearman_with_stage"]),
+                           among_sets(s["gene_count"]), among_sets(s["joint"]), pval(s["trend"]["p_two_sided"]) if s.get("trend") else "n/a"]) + r" \\"
+    inside = [g for g, x in d["data_sets"].items() if x["family"] == "in species"]
+    others = [g for g in ROW_ORDER if g in d["data_sets"] and g not in inside]
+    return tabular("lrrrllr", [r"series & genes & counts, \% & with stage & gene count removed & four primitives removed & trend, $p$ \\"],
+                   [*map(row, inside), r"\midrule", *map(row, others)])
+
+
+@results(TRAINED, into="tables")
+def trained_score_table():
+    yield "ctttable", trained_score_rows
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)

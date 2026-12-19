@@ -144,7 +144,8 @@ def new_tables():
 def test_a_prediction_with_one_failed_row_counts_as_failed():
     """The tally of a plan counts rows, one per data set. The text counts predictions."""
     record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
-    for pre, file, failed, rows in (("eqd", make_tex.CONTROLS_AT_DEPTH, {"E2", "E3", "E7", "E8"}, ("42", "34")), ("mtc", make_tex.MATCHED, {"K2", "K4"}, ("24", "22"))):
+    for pre, file, failed, rows in (("eqd", make_tex.CONTROLS_AT_DEPTH, {"E2", "E3", "E7", "E8"}, ("42", "34")), ("mtc", make_tex.MATCHED, {"K2", "K4"}, ("24", "22")),
+                                    ("ctt", make_tex.TRAINED, set(), ("4", "4"))):
         d = plan(file)
         assert {r["id"] for r in d["predictions"] if r["verdict"] == "failed"} == failed
         every = {r["id"] for r in d["predictions"]}
@@ -243,3 +244,12 @@ def test_the_unit_table_may_print_one_tau_for_both_tests_of_cytotrace():
 
 def test_words():
     assert [make_tex.word(n) for n in (0, 11, 20, 24, 99)] == ["zero", "eleven", "twenty", "twenty-four", "ninety-nine"]
+
+
+def test_the_trained_score_prints_its_mouse_row_and_no_other_series_as_a_number():
+    d, record = plan(make_tex.TRAINED), make_tex.registered("numbers", set())[1]
+    mouse = d["data_sets"]["GSE169210"]["score"]
+    assert record["cttMouJointCs"]["value"] == f"{mouse['joint']['conditional_skill']:.3f}" and record["cttMouJointNotBelow"]["value"] == "0"
+    assert all(name.startswith(("cttMou", "cttPred", "cttRows", "cttCommit")) for name in record if name.startswith("ctt"))
+    above, below = make_tex.trained_score_rows(d).split(r"\midrule")[1:]
+    assert "GSE169210" in above and "GSE169210" not in below and below.count("GSE") == 4

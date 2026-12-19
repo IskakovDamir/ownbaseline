@@ -5372,5 +5372,131 @@
    "../../exploratory_2026_12/results/equal_depth_matched.json",
    "../../exploratory_2026_12/results/equal_depth_leave_one_out.json"
   ]
+ },
+ "cttPredAllWord": {
+  "value": "four",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredHeld": {
+  "value": "4",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredHeldWord": {
+  "value": "four",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredFailed": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredFailedWord": {
+  "value": "zero",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttRows": {
+  "value": "4",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttRowsHeld": {
+  "value": "4",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttCommit": {
+  "value": "e0e0673",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouGenes": {
+  "value": "13,275",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouCounts": {
+  "value": "80.8",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouStage": {
+  "value": "$-$0.531",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouFloor": {
+  "value": "0.009",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouCs": {
+  "value": "0.371",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouHi": {
+  "value": "0.147",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouJointCs": {
+  "value": "0.321",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouJointHi": {
+  "value": "0.105",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouJointNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouTau": {
+  "value": "0.592",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouP": {
+  "value": "below 0.0001",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttMouPreJointCs": {
+  "value": "0.248",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
  }
 }

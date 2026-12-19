@@ -709,7 +709,7 @@ def build_rows(grid: NullGrid):
                 f"({', '.join(species)}), "
                 + (f"and ALSO on {ORDINAL_ACCESSION} — this row's premise is wrong, check it"
                    if here else
-                   f"never on {ORDINAL_ACCESSION}"))
+                   "here out of species"))
         rows.append(row)
 
     for spec in BY_CONSTRUCTION:

@@ -1474,7 +1474,7 @@ def trained_score_rows(d):
                            *cells, f"{txt(s['trend']['tau'])} ({pval(s['trend']['p_two_sided'])})" if s.get("trend") else "n/a"]) + r" \\"
     inside = [g for g, x in d["data_sets"].items() if x["family"] == "in species"]
     others = [g for g in ROW_ORDER if g in d["data_sets"] and g not in inside]
-    return tabular("lrrrllr", [r"series & genes & counts, \% & with stage & gene count removed & four primitives removed & trend, $\\tau$ ($p$) \\"],
+    return tabular("lrrrllr", [r"series & genes & counts, \% & with stage & gene count removed & four primitives removed & trend, $\tau$ ($p$) \\"],
                    [*map(row, inside), r"\midrule", *map(row, others)])
 
 

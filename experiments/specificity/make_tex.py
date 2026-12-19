@@ -1199,6 +1199,9 @@ def random_sets_at_equal_depth():
         yield f"eqd{tag}{a}CytoTRACEUnitAbove", lambda d: str(units(d, tag, a)["scores"]["CytoTRACE"]["at_or_above_the_score"])
     for tag in ("F", "W"):
         yield f"eqd{tag}UnitPass", lambda d: str(units(d, tag, "")["sets"]["pass_over_units"]["count"])
+    zebrafish = ("GSE106474", "GSE112294", "GSE223922", "GSE223922b")
+    ccat = lambda d: [d["data_sets"][g][a]["rows"]["CCAT"]["on_the_other_primitives"]["detected_genes"] for g in zebrafish for a in ("raw", "thinned")]  # noqa: E731
+    yield "eqdCCATGcNotBelowMax", lambda d: str(max(r["at_or_above_the_score"] for r in ccat(d)))     # either depth, gene count in place of its own primitive
 
 
 def lost(kept):

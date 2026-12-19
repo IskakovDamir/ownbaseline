@@ -8,6 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 SPECIFICITY = ROOT / "experiments" / "specificity"
 sys.path.insert(0, str(ROOT))
@@ -257,3 +259,17 @@ def test_the_trained_score_prints_its_mouse_row_and_no_other_series_as_a_number(
     assert "GSE169210" in above and "GSE169210" not in below and below.count("GSE") == 4
     assert r"$\tau$ ($p$)" in make_tex.trained_score_rows(d) and r"\\tau" not in make_tex.trained_score_rows(d)
     assert r"\textbf" in above and r"\textbf" not in below                                                 # no prediction, so no mark of success
+
+
+def test_cytotrace_is_not_the_only_score_above_the_random_sets_once_gene_count_is_removed():
+    """Section 6 says that on its own primitive no other score exceeds them on all three zebrafish series, and that with gene count removed
+    CCAT does at both depths and MCE at raw depth."""
+    d, units = plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"], plan(make_tex.UNIT_LEVEL)["data_sets"]
+    zebrafish = ("GSE106474", "GSE112294", "GSE223922", "GSE223922b")
+    rows = {s: [d[g][a]["rows"][s] for g in zebrafish for a in ("raw", "thinned")] for s in ("SR", "CCAT")}
+    assert all(r["on_the_other_primitives"]["detected_genes"]["exceeds"] for r in rows["CCAT"])
+    assert not any(r["on_primitive"]["exceeds"] for r in rows["CCAT"]) and not all(r["on_primitive"]["exceeds"] for r in rows["SR"])
+    for g in zebrafish:
+        r = units[g]["by_primitive"]["detected_genes"]
+        sets = np.load(SPECIFICITY.parents[1] / r["conditional_skill_of_the_sets"]["file"])["full|a1_g200|detected_genes"]
+        assert r["scores"]["MCE"]["conditional_skill"] > np.quantile(sets, 0.975), g

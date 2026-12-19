@@ -4462,6 +4462,12 @@
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
+ "eqdCCATGcNotBelowMax": {
+  "value": "4",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
  "mtcFSigCs": {
   "value": "0.693",
   "files": [

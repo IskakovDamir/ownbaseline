@@ -1050,6 +1050,8 @@ def sets_pooled_over_the_neighbours():
     yield "eqxRebuildRhoRaw", lambda d: txt(d["rebuild"]["stemfinder_raw"]["spearman_with_the_r_score"])
     yield "eqxSwapMarkers", lambda d: txt(d["spearman_with_stage_after_exchange"]["raw graph, 1,000-count markers"])
     yield "eqxSwapGraph", lambda d: txt(d["spearman_with_stage_after_exchange"]["1,000-count graph, raw markers"])
+    yield "eqxSwapBothRaw", lambda d: txt(d["spearman_with_stage_after_exchange"]["raw graph, raw markers"])
+    yield "eqxSwapBothThin", lambda d: txt(d["spearman_with_stage_after_exchange"]["1,000-count graph, 1,000-count markers"])
     kept = lambda d: d["origins_at_raw_depth_on_the_kept_cells"]["three"]  # noqa: E731
     yield "eqxORIGINSKept", lambda d: txt(kept(d)["conditional_skill"])
     yield "eqxORIGINSKeptHi", lambda d: txt(kept(d)["controls_p975"])
@@ -1099,7 +1101,7 @@ def equal_depth_table():
 
 @results(EQUAL_DEPTH, SMOOTHING, into="tables")
 def december_scores_among_the_sets():
-    """Appendix O: ORIGINS and StemFinder among the random sets at 1,000 counts. The last column, with a dagger, is not registered."""
+    """Appendix O: ORIGINS and StemFinder among the random sets at 1,000 counts. The last two columns, with a dagger, are not registered."""
     def table(d, smoothing):
         out = []
         for g, s, n in SCORED_IN_DECEMBER:
@@ -1108,12 +1110,12 @@ def december_scores_among_the_sets():
             for i, (_, reading, removed, pooled) in enumerate(READINGS[s]):
                 a = r[reading]
                 lo, hi = a["wilson95"]
-                averaged = f"{smoothing['at_1000_counts']['averaged_sets'][pooled]['at_or_above_the_score']}$^\\dagger$" if pooled else ""
+                later = [f"{smoothing['at_1000_counts'][k][pooled]['at_or_above_the_score']}$^\\dagger$" if pooled else "" for k in ("averaged_sets", "formula_on_sets")]
                 out.append(" & ".join([*((g, n, with_authors) if i == 0 else ("", "", "")), removed, txt(a["conditional_skill"]), txt(a["controls_p975"]),
-                                       f"{a['at_or_above_the_score']} ({pc(lo)} to {pc(hi)})", yes(a["exceeds"]), averaged]) + r" \\")
+                                       f"{a['at_or_above_the_score']} ({pc(lo)} to {pc(hi)})", yes(a["exceeds"]), *later]) + r" \\")
             out.append(r"\addlinespace")
-        return "\n".join([r"\begin{tabular}{llllrrlcr}", r"\toprule",
-                          r"series & score & direction & removed & CS & 97.5th & sets at or above & exceeds & \shortstack{averaged sets\\at or above} \\",
+        return "\n".join([r"\begin{tabular}{llllrrlcrr}", r"\toprule",
+                          r"series & score & direction & removed & CS & 97.5th & sets at or above & exceeds & \shortstack{averaged\\sets} & \shortstack{sets through\\the formula} \\",
                           r"\midrule", *out[:-1], r"\bottomrule", r"\end{tabular}"])
     yield "depthscorestable", table
 

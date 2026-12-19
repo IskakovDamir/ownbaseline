@@ -3994,6 +3994,18 @@
    "../../exploratory_2026_12/results/stemfinder_smoothing.json"
   ]
  },
+ "eqxSwapBothRaw": {
+  "value": "0.436",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSwapBothThin": {
+  "value": "0.852",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
  "eqxORIGINSKept": {
   "value": "0.179",
   "files": [

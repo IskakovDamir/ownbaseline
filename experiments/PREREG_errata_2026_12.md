@@ -58,3 +58,13 @@ Written on 19 December 2026 after the run of 04:33. Nothing here was registered 
 4. **Settings of StemFinder.** The plan says "with its raw-depth settings". The rules of the runner were kept. The numbers they return moved from 7 components and 199 neighbours to 10 and 198.
 5. **Checks made by reviewers whose scripts are not kept here.** On three further draws ORIGINS exceeded the random sets jointly on none, with 100 to 122 of 1,000 sets at or above it, and its trend over samples had p of 0.065, 0.034 and 0.065. With every cell thinned by the same fraction, so that library sizes stay unequal, ORIGINS does not exceed the sets either (0.085 against 0.098, one draw). The paper therefore writes "at 1,000 counts" and does not credit the loss to equal depth as such.
 6. **Labels read early.** In these checks the stage labels of GSE106474 were read against the raw arm of `equal_depth_controls` (ORIGINS and the random sets) between 04:35 and 05:07, before the registered analysis of that plan. Its code was fixed at `ab376b9` and its blind files at `f838378`, and neither was changed afterwards.
+
+## Correction of the section on `equal_depth_scores_2`, 2026-12-19
+
+Two readers of the paper's text found these. No verdict changes.
+
+1. **Item 1 misstates the shared rule.** The rule says that CytoTRACE and CytoTRACE 2 are smoothed and that sentences comparing them with the random sets have to say "unsmoothed random gene sets". It asks for no comparison with smoothed sets. It leaves StemFinder out of that wording. The comparison with smoothed sets is an addition of ours.
+2. **Item 1 is too broad.** With only the three primitives removed, StemFinder still exceeds the sets passed through its own formula, at 0.215 against 0.202, with 17 of 1,000 sets at or above it. That row is at the boundary, as is the joint one with 27 sets, where it does not exceed them.
+3. **Item 2 applies to ORIGINS as well.** On PCC(x, degree) 963 of the 1,000 sets pass over the samples at raw depth (`unit_level_controls`), more than the 694 on StemFinder's cell-cycle score.
+4. **Item 6 gives too short a window.** The kept script `stemfinder_smoothing.py` read the same raw arm against the stage labels again, in runs that ended at 05:22:03 and 05:50:46. The registered analysis of `equal_depth_controls` started at 05:21:44.
+5. **The judge's script is not in this repository.** Its recomputation covers the statistics of the result file. It did not rerun the scores.

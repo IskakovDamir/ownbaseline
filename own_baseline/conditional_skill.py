@@ -404,7 +404,7 @@ def main():
     full = dict(prims)
     prov = {}
     full["CytoTRACE_v1"] = np.load(RES / "cytotrace_scores.npz")["ct_v1"]
-    prov["CytoTRACE_v1"] = "full R-faithful port (MVG→GCS→NNLS→Markov diffusion), verbatim Gulati 2020 core fns"
+    prov["CytoTRACE_v1"] = "steps of the authors' R function CytoTRACE() 0.3.3, scores/cytotrace_full.py"
     if (RES / "scent_scores.npz").exists():
         sc = np.load(RES / "scent_scores.npz")
         full["SR"], full["CCAT"] = sc["sr"], sc["ccat"]

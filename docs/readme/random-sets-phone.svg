@@ -130,9 +130,9 @@ g,rect,text,path{transform-box:fill-box}
 <rect class="l975" x="239.60" y="587" width="2" height="22" fill="#C7F23C"/>
 <g class="a160r30"><rect x="23" y="118" width="2" height="12" fill="#C7F23C"/><text x="36.00" y="128.00" font-size="10.56">97.5th percentile of the sets, +0.118</text></g>
 <text x="18.00" y="156.00" class="b" font-size="12.0">CytoTRACE v1</text>
-<rect class="st0" x="158.00" y="181.00" width="201.60" height="2" fill="#A855F7" fill-opacity=".7"/>
-<circle class="a235r0" cx="359.60" cy="182.00" r="5" fill="#A855F7"/>
-<g class="a245r30"><text x="245.20" y="156.00" font-size="12.0">0.288</text><text x="295.60" y="156.00" class="vo b" font-size="12.0">beats random</text><text x="18.00" y="170.00" class="d" font-size="10.56">holds over 28 samples</text></g>
+<rect class="st0" x="158.00" y="181.00" width="207.20" height="2" fill="#A855F7" fill-opacity=".7"/>
+<circle class="a235r0" cx="365.20" cy="182.00" r="5" fill="#A855F7"/>
+<g class="a245r30"><text x="245.20" y="156.00" font-size="12.0">0.296</text><text x="295.60" y="156.00" class="vo b" font-size="12.0">beats random</text><text x="18.00" y="170.00" class="d" font-size="10.56">holds over 28 samples</text></g>
 <text x="18.00" y="208.00" class="b" font-size="12.0">SCENT SR</text>
 <rect class="st1" x="158.00" y="233.00" width="128.10" height="2" fill="#A855F7" fill-opacity=".7"/>
 <circle class="a244r0" cx="286.10" cy="234.00" r="5" fill="#A855F7"/>

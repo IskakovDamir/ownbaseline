@@ -102,9 +102,9 @@ LEDGER = [
      "paper's claim ledger traces them by hand."),
     ("gene count / PCC(x,degree) / Shannon primitives", "RUNS",
      "pure Python in own_baseline/potency_metrics.py; needs GSE106474 + STRING v12"),
-    ("CytoTRACE v1  (tau_b 0.653 | gene count)", "RUNS",
-     "R-faithful port in scores/cytotrace_full.py; MVG -> GCS -> NNLS -> Markov "
-     "diffusion, no R needed"),
+    ("CytoTRACE v1  (tau_b 0.655 | gene count)", "RUNS",
+     "the steps of the authors' R function in scores/cytotrace_full.py, compared with it in "
+     "experiments/cytotrace_r_check; no R needed"),
     ("SCENT SR      (tau_b 0.430 | PCC(x,degree))", "RUNS",
      "Python implementation in potency_metrics.scent_sr. The R cross-check "
      "against aet21/SCENT does NOT run here: it needs CompSRana.R, DoIntegPPI.R "
@@ -124,7 +124,7 @@ LEDGER = [
     ("NCG           (tau_b 0.402, n=3,000, GO connectome)", "BLOCKED",
      "needs the NCG repo (Xinzhe-Ni/NCG) cloned WITH Git-LFS: a plain clone "
      "yields pointer files, not the HPRD and GO matrices"),
-    ("joint-4 residuals (0.288 / 0.183 / 0.156 / 0.134)", "BLOCKED",
+    ("joint-4 residuals (0.296 / 0.183 / 0.156 / 0.134)", "BLOCKED",
      "fix2_joint_primitive.py is here, two of its four score inputs are not: "
      "origins_scores.npz and dpath_scores.npz are absent for the reasons those "
      "two rows give, and no output JSON of this step ships. The four values in "
@@ -455,7 +455,7 @@ STAGES = [
     ("scaffold", stage_scaffold, "build the thr700 largest-connected-component scaffold"),
     ("fetch-zebrafish", stage_fetch_zebrafish, "download GSE106474 UMI counts (61 MB)"),
     ("prep", stage_prep, "QC, stage ordinal, and the three primitives"),
-    ("cytotrace", stage_cytotrace, "CytoTRACE v1, full R-faithful port"),
+    ("cytotrace", stage_cytotrace, "CytoTRACE v1, the steps of the authors' R function"),
     ("scent", stage_scent, "SCENT SR and CCAT, Python implementation"),
     ("skill", stage_skill, "conditional skill, both kernels, bootstrap CI"),
     ("table", stage_table, "write reproduction/table.md + table.json"),

@@ -33,6 +33,7 @@ ARMS = ("port", "r_steps")
 NPZ = {"GSE106474": "track2/results/cytotrace_scores.npz", "GSE113074": "fix3/results/cytotrace_scores.npz",
        "GSE112294": "wagner2018/root/track2/results/cytotrace_scores.npz"}
 TABLE = {"GSE106474": "GSE106474_scores.csv.gz", "GSE113074": "GSE113074_audit_scores.csv.gz", "GSE112294": "GSE112294_scores.csv.gz"}
+BEFORE = "1620ab2"                              # the last commit with the port's results
 CONTROL = "SR"                                  # a row that must not move
 
 
@@ -233,9 +234,15 @@ def run_report(work, arm, procs):
         sys.argv = argv
 
 
+def stored_null():
+    """conditional_null.json as November wrote it, from the commit before the correction."""
+    return json.loads(subprocess.run(["git", "-C", str(REPO), "show", f"{BEFORE}:experiments/conditional_null/results/conditional_null.json"],
+                                     capture_output=True, text=True, check=True).stdout)
+
+
 def merged(work, arm):
     """conditional_null.json with the CytoTRACE rows of an arm in the places of the stored ones."""
-    old = json.loads((EXP / "conditional_null/results/conditional_null.json").read_text())
+    old = stored_null()
     new = json.loads((work / arm / "conditional_null/conditional_null.json").read_text())
     key = lambda r: (r["row"], r.get("m"))  # noqa: E731
     for part in ("floors", "gcm", "leave_one_stage_out", "sample_bootstrap"):
@@ -788,10 +795,24 @@ def write(work, paper):
                lambda a: ([[g for g in imp if above(a, g, "thinned", k, G)] for k in (GC, J)],
                           all([above(a, g, "thinned", k, G) for g in imp] == [above(a, g, "thinned", k) for g in imp] for k in (GC, J))), IMPACT)
 
+    b.sentence("p_appx_k", "CytoTRACE is supported there on GSE106474", "trend over samples at 1,000 counts, p on GSE106474 and GSE112294",
+               lambda a: ([trend(a, g, "thinned")["p_two_sided"] for g in (F, W)], all(trend(a, g, "thinned")["supported"] for g in (F, W))), IMPACT)
+    b.sentence("p_appx_k", "equal depth reverses CytoTRACE, which then exceeds the unsmoothed controls and holds over embryos against its authors' direction", "mouse, CytoTRACE with time: raw depth, 1,000 counts",
+               lambda a: ([stage(a, M), stage(a, M, "thinned")], stage(a, M) < -0.1 and stage(a, M, "thinned") > 0.1), IMPACT, "on the R steps the raw correlation is below 0.1 in size, so there is hardly a direction to reverse")
+    b.sentence("p_appx_o", "CytoTRACE and signalling entropy do not exceed the random sets jointly; no trend over embryos for any of four scores",
+               "mouse, prediction M12, held in November: CytoTRACE falls with time at raw depth, Spearman -0.1 or below", lambda a: (stage(a, M), stage(a, M) <= -0.1), IMPACT,
+               "M12 now fails: one more in this list, and the counts behind mouPredHeld and predMHeld change")
+    b.sentence("p_appx_o", "signalling entropy does not exceed the random sets and MCE does; no trend over pools for three of four scores",
+               "GSE223922, prediction Z2, held in November: CytoTRACE exceeds the random sets jointly; sets at or above it", lambda a: (reach(a, S, "all", J), above(a, S, "all", J)), IMPACT,
+               "Z2 now fails: one more in this list, and the counts behind surPredHeld and predZHeld change")
+    b.sentence("p_appx_o", "under half of 50 random sets pass on PCC(x, degree); CCAT's trend is supported", "CytoTRACE's four outcomes (jointly, trend, direction at raw depth, at 1,000 counts) on the two draws",
+               lambda a: ([[above(a, g, "all", J), trend(a, g)["supported"], stage(a, g) <= -0.1, stage(a, g, "thinned") <= -0.1] for g in (S, T)],
+                          len({(above(a, g, "all", J), trend(a, g)["supported"], stage(a, g) <= -0.1, stage(a, g, "thinned") <= -0.1) for g in (S, T)}) == 1), IMPACT)
+
     # ---- files
     commit = subprocess.run(["git", "-C", str(paper), "log", "-1", "--format=%H"], capture_output=True, text=True).stdout.strip()
     (HERE / "results/appendix_typed.json").write_text(json.dumps(b.rows, indent=1) + "\n")
-    stored = json.loads((EXP / "conditional_null/results/conditional_null.json").read_text())
+    stored = stored_null()
     out, check = {k: stored[k] for k in ("n_draws", "n_boot", "seed")}, {}
     for part in ("floors", "gcm", "leave_one_stage_out", "sample_bootstrap"):
         out[part] = [r for r in full["r_steps"][part] if ct in r["row"].split()]

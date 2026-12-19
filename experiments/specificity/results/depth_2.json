@@ -1,5 +1,5 @@
 {
- "locked_at_commit": "4f8304be3b89d90507e109a7ce778e73b978fd20",
+ "locked_at_commit": "ae6efd17fd4c9c8c645152303a61baa11935c8ff",
  "atlases": {
   "GSE117498h": {
    "deposit_detected_genes": {
@@ -18,8 +18,8 @@
      "ranked_cells": 12354
     },
     "gene_count_signature": {
-     "auroc_top_vs_bottom": 0.2691079934494005,
-     "tau_b_all_ranked": 0.09150441367958795,
+     "auroc_top_vs_bottom": 0.4029095302355611,
+     "tau_b_all_ranked": -0.0731553441957518,
      "top_cells": 1282,
      "bottom_cells": 2815,
      "ranked_cells": 12354
@@ -34,8 +34,8 @@
      "ranked_cells": 12073
     },
     "gene_count_signature": {
-     "auroc_top_vs_bottom": 0.2530027306655747,
-     "tau_b_all_ranked": 0.08619661672972752,
+     "auroc_top_vs_bottom": 0.39905077658170524,
+     "tau_b_all_ranked": -0.06766393119726438,
      "top_cells": 1282,
      "bottom_cells": 2804,
      "ranked_cells": 12073
@@ -51,8 +51,8 @@
       "ranked_cells": 12073
      },
      "gene_count_signature": {
-      "auroc_top_vs_bottom": 0.3410057728985336,
-      "tau_b_all_ranked": 0.20874383905868715,
+      "auroc_top_vs_bottom": 0.24143662608130573,
+      "tau_b_all_ranked": 0.20797042584614744,
       "top_cells": 1282,
       "bottom_cells": 2804,
       "ranked_cells": 12073
@@ -161,8 +161,8 @@
      "ranked_cells": 14537
     },
     "gene_count_signature": {
-     "auroc_top_vs_bottom": 0.9280414580588494,
-     "tau_b_all_ranked": 0.5467583156303074,
+     "auroc_top_vs_bottom": 0.8986343434343435,
+     "tau_b_all_ranked": 0.5290372854315779,
      "top_cells": 660,
      "bottom_cells": 8625,
      "ranked_cells": 14537
@@ -177,8 +177,8 @@
      "ranked_cells": 14537
     },
     "gene_count_signature": {
-     "auroc_top_vs_bottom": 0.9280414580588494,
-     "tau_b_all_ranked": 0.5467583156303074,
+     "auroc_top_vs_bottom": 0.8986343434343435,
+     "tau_b_all_ranked": 0.5290372854315779,
      "top_cells": 660,
      "bottom_cells": 8625,
      "ranked_cells": 14537
@@ -194,8 +194,8 @@
       "ranked_cells": 14537
      },
      "gene_count_signature": {
-      "auroc_top_vs_bottom": 0.2513223539745279,
-      "tau_b_all_ranked": 0.12089019866740394,
+      "auroc_top_vs_bottom": 0.5620490118577075,
+      "tau_b_all_ranked": 0.3632850872735529,
       "top_cells": 660,
       "bottom_cells": 8625,
       "ranked_cells": 14537

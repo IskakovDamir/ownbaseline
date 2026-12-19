@@ -7,9 +7,9 @@
    "500": 39505,
    "2000": 33186
   },
-  "seconds": 75.5,
+  "seconds": 44.1,
   "file": "GSE106474_thinned.npz",
-  "sha256": "bc4df0d76ffd9744134b1b276cca4cd8336a04e11a0010dbb6e4e68e63be7575"
+  "sha256": "a1ad64693105d8b6e22335b1325c485c6035780adfda30f68cce84913287cc62"
  },
  "GSE112294": {
   "series": "GSE112294",
@@ -19,9 +19,9 @@
    "500": 36749,
    "2000": 34435
   },
-  "seconds": 93.6,
+  "seconds": 66.4,
   "file": "GSE112294_thinned.npz",
-  "sha256": "694e6b679ac65264c8e37ab2b9e4ce443aea96a1b80feaa993c42340433e5ee8"
+  "sha256": "ed5c04c8e75aa99b196d243b8d1c0cd5ce2ed5e7f208e728c66fb442e7ba83ee"
  },
  "GSE113074": {
   "series": "GSE113074",
@@ -31,7 +31,7 @@
    "500": 123237,
    "2000": 52365
   },
-  "seconds": 58.1,
+  "seconds": 68.1,
   "file": "GSE113074_thinned.npz",
   "sha256": "7b4b31a5c112b4806d1c2632420cae5c62c150f38e8ed898616f1a39cb9a0968"
  }

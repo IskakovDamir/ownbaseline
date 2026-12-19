@@ -961,6 +961,30 @@ def november_run_times():
     yield "secondsSmoothW", lambda x, b: f"{round(b['GSE112294']['seconds']):,}"
 
 
+MCE_LOGS = ("breadth_blind_GSE169210_mce.stdout", "breadth_blind_GSE223922b.stdout")
+
+
+def mce_run(log):
+    """(seconds, processes) of the one MCE run that a blind stage printed."""
+    return one(set(re.findall(r"^MCE \S+ \d+ cells in (\d+) s on (\d+) processes", log, flags=re.M)))
+
+
+@results(*MCE_LOGS, read=str)
+def november_run_times_of_mce():
+    """The two longest logged runs of 22 November. score_mce.py prints the name GSE106474 whatever it scores, so the file
+    and the number of cells name the series."""
+    for i, tag in enumerate(("Mou", "Surb")):
+        yield f"secondsMce{tag}", lambda *logs: f"{int(mce_run(logs[i])[0]):,}"
+        yield f"procsMce{tag}Word", lambda *logs: word(int(mce_run(logs[i])[1]))
+
+
+@results("../../floor_all_sets/results/floor_all_sets.json", "../../equal_depth_controls/results/equal_depth_controls.json")
+def december_run_times():
+    for i, tag in enumerate(("FloorAll", "EqualDepth")):
+        yield f"seconds{tag}", lambda *d: f"{round(d[i]['seconds_this_call']):,}"
+        yield f"procs{tag}Word", lambda *d: word(d[i]["procs"])
+
+
 @results(UNIT_LEVEL, into="tables")
 def unit_level_table():
     """Appendix O: random sets and scores over units, per data set and primitive."""

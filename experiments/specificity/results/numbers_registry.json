@@ -3333,6 +3333,62 @@
    "blind_cytotrace.json"
   ]
  },
+ "secondsMceMou": {
+  "value": "7,692",
+  "files": [
+   "breadth_blind_GSE169210_mce.stdout",
+   "breadth_blind_GSE223922b.stdout"
+  ]
+ },
+ "procsMceMouWord": {
+  "value": "four",
+  "files": [
+   "breadth_blind_GSE169210_mce.stdout",
+   "breadth_blind_GSE223922b.stdout"
+  ]
+ },
+ "secondsMceSurb": {
+  "value": "6,194",
+  "files": [
+   "breadth_blind_GSE169210_mce.stdout",
+   "breadth_blind_GSE223922b.stdout"
+  ]
+ },
+ "procsMceSurbWord": {
+  "value": "five",
+  "files": [
+   "breadth_blind_GSE169210_mce.stdout",
+   "breadth_blind_GSE223922b.stdout"
+  ]
+ },
+ "secondsFloorAll": {
+  "value": "17,309",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "procsFloorAllWord": {
+  "value": "eight",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "secondsEqualDepth": {
+  "value": "6,805",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "procsEqualDepthWord": {
+  "value": "eight",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json",
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
  "eqsFORIGINSCells": {
   "value": "39,315",
   "files": [

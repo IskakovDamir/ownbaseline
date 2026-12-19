@@ -312,3 +312,15 @@ def test_the_floor_over_cells_is_crossed_with_the_test_over_units():
         assert x["above_the_floor_on_all_sets"] == floors["data_sets"][g]["by_primitive"][q]["all"]
         both, passing = x["above_the_floor_and_pass"] + x["pass_only"], units["data_sets"][g]["by_primitive"][q]["sets"]["pass_over_units"]["count"]
         assert both <= passing <= both + 150 and f"& {passing:,} & 850 &" in rows, key
+
+
+def test_the_longest_runs_are_read_from_their_own_records():
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    seconds = {k: int(record[k].replace(",", "")) for k in record if k.startswith("seconds")}
+    assert (record["secondsMceMou"], record["procsMceMouWord"]) == ("7,692", "four") and (record["secondsMceSurb"], record["procsMceSurbWord"]) == ("6,194", "five")
+    for log, g in zip(make_tex.MCE_LOGS, ("GSE169210", "GSE223922b")):                # the log prints another series' name, so the cells decide
+        cells = re.search(r"^MCE \S+ (\d+) cells in", (make_tex.HERE / "results" / log).read_text(), flags=re.M)[1]
+        assert int(cells) == plan(f"breadth_{g}.json")["n"]
+    november = ("secondsMceMou", "secondsMceSurb", "secondsXenopus", "secondsSmoothF", "secondsSmoothW")
+    assert [seconds[k] for k in november] == sorted((seconds[k] for k in november), reverse=True)              # the order in which the text names them
+    assert seconds["secondsFloorAll"] == max(seconds.values())

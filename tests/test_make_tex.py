@@ -8,8 +8,6 @@ import sys
 import tempfile
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[1]
 SPECIFICITY = ROOT / "experiments" / "specificity"
 sys.path.insert(0, str(ROOT))
@@ -270,6 +268,5 @@ def test_cytotrace_is_not_the_only_score_above_the_random_sets_once_gene_count_i
     assert all(r["on_the_other_primitives"]["detected_genes"]["exceeds"] for r in rows["CCAT"])
     assert not any(r["on_primitive"]["exceeds"] for r in rows["CCAT"]) and not all(r["on_primitive"]["exceeds"] for r in rows["SR"])
     for g in zebrafish:
-        r = units[g]["by_primitive"]["detected_genes"]
-        sets = np.load(SPECIFICITY.parents[1] / r["conditional_skill_of_the_sets"]["file"])["full|a1_g200|detected_genes"]
-        assert r["scores"]["MCE"]["conditional_skill"] > np.quantile(sets, 0.975), g
+        november = plan(dict(zip(make_tex.ROW_ORDER, make_tex.NOVEMBER))[g])["controls"]["a1_g200"]["detected_genes"]["conditional_skill"]
+        assert units[g]["by_primitive"]["detected_genes"]["scores"]["MCE"]["conditional_skill"] > november["quantiles"]["0.975"], g

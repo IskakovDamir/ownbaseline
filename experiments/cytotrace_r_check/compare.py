@@ -80,6 +80,12 @@ def smooth(d, score, alpha=0.9):
     return v
 
 
+def without_spikes(x, genes):
+    """R drops every gene whose name holds "ERCC-" before it normalizes. The genes that stay, and their columns."""
+    keep = np.array(["ERCC-" not in g for g in genes])
+    return x[:, np.flatnonzero(keep)], np.asarray(genes)[keep]
+
+
 def r_steps(x, chunks, census=True, log_mean=True, rank_in_chunk=True):
     """The R function on sparse raw counts (cells by genes), with the cells split as `chunks` says.
 
@@ -109,31 +115,38 @@ def r_steps(x, chunks, census=True, log_mean=True, rank_in_chunk=True):
     return {"score": out if rank_in_chunk else plain, "gcs": gcs, "top": top}
 
 
-def compare(folder):
+def one_chunk(job):
+    folder, geo, k = job
     from cytotrace_full import cytotrace_v1_full
     rho = lambda a, b: float(spearmanr(a, b).statistic)
-    rows = []
-    for geo, k in names():
-        f = folder / f"{geo}_{k}"
-        x = sp.load_npz(f"{f}.npz")
-        t = np.genfromtxt(f"{f}.r.csv", delimiter=",", names=True)
-        assert len(t) == x.shape[0] and np.isfinite(t["cytotrace"]).all(), f"{f}: R dropped cells"
-        genes = np.array(Path(f"{f}.genes").read_text().split("\n")[:-1])
-        one = [np.arange(x.shape[0])]
-        port = cytotrace_v1_full(SimpleNamespace(X=x.toarray(), layers={}))
-        row = {"series": geo, "chunk": k, "port": rho(port["ct_v1"], t["cytotrace"]), "port_gcs": rho(port["gcs"], t["gcs"]),
-               "gene_count_equal": bool(np.array_equal(port["gene_counts"], t["counts"]))}
-        for name, kw in {"transcription": {}, "without_census": {"census": False}, "exponential_mean": {"log_mean": False},
-                         "both": {"census": False, "log_mean": False}}.items():
-            s = r_steps(x, one, **kw)
-            row[name] = rho(s["score"], t["cytotrace"])
-            if not kw:
-                row["transcription_gcs"] = rho(s["gcs"], t["gcs"])
-                row["same_signature_genes"] = len(set(genes[s["top"]]) & set(Path(f"{f}.r.genes").read_text().split()))
-        row["port_vs_both"] = rho(port["ct_v1"], r_steps(x, one, census=False, log_mean=False)["score"])
-        rows.append(row)
-        print(" ".join(f"{a}={b:.5f}" if isinstance(b, float) else f"{a}={b}" for a, b in row.items()), flush=True)
-    low = {c: min(r[c] for r in rows) for c in ("port", "port_gcs", "transcription", "transcription_gcs", "without_census", "exponential_mean", "both", "port_vs_both")}
+    f = folder / f"{geo}_{k}"
+    x = sp.load_npz(f"{f}.npz")
+    t = np.genfromtxt(f"{f}.r.csv", delimiter=",", names=True)
+    assert len(t) == x.shape[0] and np.isfinite(t["cytotrace"]).all(), f"{f}: R dropped cells"
+    genes = np.array(Path(f"{f}.genes").read_text().split("\n")[:-1])
+    one = [np.arange(x.shape[0])]
+    port = cytotrace_v1_full(SimpleNamespace(X=x.toarray(), layers={}))
+    row = {"series": geo, "chunk": k, "port": rho(port["ct_v1"], t["cytotrace"]), "port_gcs": rho(port["gcs"], t["gcs"]),
+           "gene_count_equal": bool(np.array_equal(port["gene_counts"], t["counts"]))}
+    y, kept = without_spikes(x, genes)
+    row["port_without_spikes"] = rho(cytotrace_v1_full(SimpleNamespace(X=y.toarray(), layers={}))["ct_v1"], t["cytotrace"])
+    for name, kw in {"transcription": {}, "without_census": {"census": False}, "exponential_mean": {"log_mean": False},
+                     "both": {"census": False, "log_mean": False}}.items():
+        s = r_steps(y, one, **kw)
+        row[name] = rho(s["score"], t["cytotrace"])
+        if not kw:
+            row["transcription_gcs"] = rho(s["gcs"], t["gcs"])
+            row["same_signature_genes"] = len(set(kept[s["top"]]) & set(Path(f"{f}.r.genes").read_text().split()))
+    row["port_vs_both"] = rho(port["ct_v1"], r_steps(x, one, census=False, log_mean=False)["score"])
+    print(" ".join(f"{a}={b:.5f}" if isinstance(b, float) else f"{a}={b}" for a, b in row.items()), flush=True)
+    return row
+
+
+def compare(folder):
+    from multiprocessing import get_context
+    with get_context("spawn").Pool(4) as pool:              # one thread each; the order of the rows is kept
+        rows = pool.map(one_chunk, [(folder, g, k) for g, k in names()], chunksize=1)
+    low = {c: min(r[c] for r in rows) for c in ("port", "port_without_spikes", "port_gcs", "transcription", "transcription_gcs", "without_census", "exponential_mean", "both", "port_vs_both")}
     out = {"plan": "PLAN.md", "line": 0.99, "passes": low["port"] >= 0.99, "transcription_faithful": low["transcription"] >= 0.9999,
            "lowest": low, "median": {c: float(np.median([r[c] for r in rows])) for c in low}, "rows": rows}
     (HERE / "results").mkdir(exist_ok=True)

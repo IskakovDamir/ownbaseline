@@ -37,3 +37,7 @@ So I expect the comparison to fail the line below.
 The transcription runs on all cells of the six data sets, in the same chunks as the port (seed 42), at raw depth and at 1,000 counts on the thinned counts of the November and December plans. Every CytoTRACE value the main text uses is computed again with the code that made it: conditional skill on gene count and on the joint set, the number of the same 1,000 random sets at or above it, direction, and the trend over units. Old and new values stand side by side, whatever they say. Random sets, floors, seeds and thresholds stay as they are. Sets that went through the port's own smoothing are comparisons with the port and are marked as such until they are run again.
 
 The manuscript is not changed before the author has seen the table.
+
+## Added after the first run of part A, 20 December 2026
+
+The first run left the transcription at 0.935 to 0.954 on the five mouse chunks and at 1.00000 on the other 25. The cause is a fourth step of the R function that the list above misses: it drops every gene whose name holds "ERCC-" before it normalizes. The mouse matrix holds 92 such spike-in genes with 0.8 to 0.9 percent of the counts; the other matrices hold none. `compare.py` now drops them for the transcription, and the column `port_without_spikes` shows the port on the same genes. The port's own column did not change, and neither did any row of another series.

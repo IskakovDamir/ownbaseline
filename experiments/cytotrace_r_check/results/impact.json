@@ -1,0 +1,2849 @@
+{
+ "plan": "PLAN.md",
+ "data_sets": {
+  "GSE106474": {
+   "series": "GSE106474",
+   "all": {
+    "cells": 39505,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9058710209624463,
+     "port": {
+      "spearman_with_stage": -0.9328459390006424,
+      "spearman_with_gene_count": 0.48435464052856564,
+      "on_gene_count": {
+       "conditional_skill": 0.6530681030073291,
+       "controls_p975": 0.349788547444876,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.1389480043082051,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.28811998409761913,
+       "controls_p975": 0.11778668783902946,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.026322092524784943,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.8092852744922946,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.6179775280898876,
+       "p_two_sided": 0.00015999840001599985,
+       "supported": true,
+       "samples": 28
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.9157674676668822,
+      "spearman_with_gene_count": 0.6209845053617935,
+      "on_gene_count": {
+       "conditional_skill": 0.6554723452985008,
+       "controls_p975": 0.349788547444876,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.1389480043082051,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.29599913813576967,
+       "controls_p975": 0.11778668783902946,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.026322092524784943,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.7847614261635888,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.6179775280898876,
+       "p_two_sided": 9.99990000099999e-05,
+       "supported": true,
+       "samples": 28
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8619047919726874,
+     "port": {
+      "spearman_with_stage": -0.9517603848144113,
+      "spearman_with_gene_count": 0.6023390622056916,
+      "on_gene_count": {
+       "conditional_skill": 0.6927042613306521,
+       "controls_p975": 0.349788547444876,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.1389480043082051,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.3343500018651585,
+       "controls_p975": 0.11778668783902946,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.026322092524784943,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.8399768847453637,
+      "sets_with_larger_abs_marginal_tau": 0
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.7541983927659165,
+      "spearman_with_gene_count": 0.9005086428074363,
+      "on_gene_count": {
+       "conditional_skill": 0.6574050268064519,
+       "controls_p975": 0.349788547444876,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.1389480043082051,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.31570777525360216,
+       "controls_p975": 0.11778668783902946,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.026322092524784943,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.5820926634084825,
+      "sets_with_larger_abs_marginal_tau": 0
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.6179775280898876,
+      "p_two_sided": 0.00015999840001599985
+     }
+    }
+   },
+   "kept": {
+    "cells": 39315,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9106397023145485,
+     "port": {
+      "spearman_with_stage": -0.9372314744544759,
+      "spearman_with_gene_count": 0.4818828360653526,
+      "on_gene_count": {
+       "conditional_skill": 0.6598954117432826,
+       "controls_p975": 0.350834636893434,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.13963793502690652,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.30577706899603285,
+       "controls_p975": 0.1326340106293039,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024385359159222054,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.6629213483146067,
+       "p_two_sided": 3.999960000399996e-05,
+       "supported": true,
+       "samples": 28
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.9160950196981846,
+      "spearman_with_gene_count": 0.617769806988377,
+      "on_gene_count": {
+       "conditional_skill": 0.6564580925642238,
+       "controls_p975": 0.350834636893434,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.13963793502690652,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.3118621852938412,
+       "controls_p975": 0.1326340106293039,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024385359159222054,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.6179775280898876,
+       "p_two_sided": 0.0002599974000259997,
+       "supported": true,
+       "samples": 28
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.861964674982302,
+     "port": {
+      "spearman_with_stage": -0.9520274883045738,
+      "spearman_with_gene_count": 0.5999461726890132,
+      "on_gene_count": {
+       "conditional_skill": 0.6939124884768972,
+       "controls_p975": 0.350834636893434,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.13963793502690652,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.347155985220175,
+       "controls_p975": 0.1326340106293039,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024385359159222054,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.7547535245342553,
+      "spearman_with_gene_count": 0.8991993751479884,
+      "on_gene_count": {
+       "conditional_skill": 0.6587869757341146,
+       "controls_p975": 0.350834636893434,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.13963793502690652,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.35401956603013995,
+       "controls_p975": 0.1326340106293039,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024385359159222054,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.6629213483146067,
+      "p_two_sided": 3.999960000399996e-05
+     }
+    }
+   },
+   "thinned": {
+    "cells": 39315,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9164947379581779,
+     "port": {
+      "spearman_with_stage": -0.912187628603403,
+      "spearman_with_gene_count": 0.72782509950603,
+      "on_gene_count": {
+       "conditional_skill": 0.39287912075628556,
+       "controls_p975": 0.14493058006673135,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04025167305587302,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.22731663963998616,
+       "controls_p975": 0.07742992725837987,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0179348655542756,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.39325842696629215,
+       "p_two_sided": 0.024469755302446976,
+       "supported": true,
+       "samples": 28
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.9114501135548125,
+      "spearman_with_gene_count": 0.7345459846241053,
+      "on_gene_count": {
+       "conditional_skill": 0.39440330004203294,
+       "controls_p975": 0.14493058006673135,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04025167305587302,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2340000037111935,
+       "controls_p975": 0.07742992725837987,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0179348655542756,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.39325842696629215,
+       "p_two_sided": 0.024519754802451974,
+       "supported": true,
+       "samples": 28
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.9907501515948488,
+     "port": {
+      "spearman_with_stage": -0.9427814912287544,
+      "spearman_with_gene_count": 0.7730083486454314,
+      "on_gene_count": {
+       "conditional_skill": 0.42345603294234685,
+       "controls_p975": 0.14493058006673135,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04025167305587302,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.24440158819504862,
+       "controls_p975": 0.07742992725837987,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0179348655542756,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.9524102041218233,
+      "spearman_with_gene_count": 0.8017817930434785,
+      "on_gene_count": {
+       "conditional_skill": 0.43762694188010604,
+       "controls_p975": 0.14493058006673135,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04025167305587302,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.25714418697789654,
+       "controls_p975": 0.07742992725837987,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0179348655542756,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.39325842696629215,
+      "p_two_sided": 0.024469755302446976
+     }
+    }
+   }
+  },
+  "GSE112294": {
+   "series": "GSE112294",
+   "all": {
+    "cells": 36749,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9519848325170654,
+     "port": {
+      "spearman_with_stage": 0.9385271304409328,
+      "spearman_with_gene_count": 0.17228431197428373,
+      "on_gene_count": {
+       "conditional_skill": 0.8233786825878363,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.4143193558675493,
+       "controls_p975": 0.1364312238739791,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.03743251048612367,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": 0.8331903899310915,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.958041958041958,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 32
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.915564094630066,
+      "spearman_with_gene_count": 0.24946213386319055,
+      "on_gene_count": {
+       "conditional_skill": 0.7826330384559296,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.39595445164451093,
+       "controls_p975": 0.1364312238739791,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.03743251048612367,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": 0.7977638637379276,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.958041958041958,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 32
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.906322188576584,
+     "port": {
+      "spearman_with_stage": 0.8040414770450528,
+      "spearman_with_gene_count": 0.29733593182270057,
+      "on_gene_count": {
+       "conditional_skill": 0.6457436481860251,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2431883562197476,
+       "controls_p975": 0.1364312238739791,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.03743251048612367,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": 0.6573605515751781,
+      "sets_with_larger_abs_marginal_tau": 0
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.7020699769902808,
+      "spearman_with_gene_count": 0.5801816538173269,
+      "on_gene_count": {
+       "conditional_skill": 0.5749728596368381,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.21218249823185498,
+       "controls_p975": 0.1364312238739791,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.03743251048612367,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": 0.5477920276769785,
+      "sets_with_larger_abs_marginal_tau": 0
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.958041958041958,
+      "p_two_sided": 9.99990000099999e-06
+     }
+    }
+   },
+   "kept": {
+    "cells": 36749,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9519848325170654,
+     "port": {
+      "spearman_with_stage": 0.9385271304409328,
+      "spearman_with_gene_count": 0.17228431197428373,
+      "on_gene_count": {
+       "conditional_skill": 0.8233786825878363,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.42009998746246496,
+       "controls_p975": 0.13726024399098208,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.037700843524995795,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.958041958041958,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 32
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.915564094630066,
+      "spearman_with_gene_count": 0.24946213386319055,
+      "on_gene_count": {
+       "conditional_skill": 0.7826330384559296,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.4032848617932776,
+       "controls_p975": 0.13726024399098208,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.037700843524995795,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.958041958041958,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 32
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.906322188576584,
+     "port": {
+      "spearman_with_stage": 0.8040414770450528,
+      "spearman_with_gene_count": 0.29733593182270057,
+      "on_gene_count": {
+       "conditional_skill": 0.6457436481860251,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.25505271911339655,
+       "controls_p975": 0.13726024399098208,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.037700843524995795,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.7020699769902808,
+      "spearman_with_gene_count": 0.5801816538173269,
+      "on_gene_count": {
+       "conditional_skill": 0.5749728596368381,
+       "controls_p975": 0.3962837523699662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.16070870654423336,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.20122610346776937,
+       "controls_p975": 0.13726024399098208,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.037700843524995795,
+       "at_or_above_the_score": 1,
+       "wilson95": [
+        0.00017654636867653708,
+        0.005642558659926144
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.958041958041958,
+      "p_two_sided": 9.99990000099999e-06
+     }
+    }
+   },
+   "thinned": {
+    "cells": 36749,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9653756313347042,
+     "port": {
+      "spearman_with_stage": -0.9202161773235933,
+      "spearman_with_gene_count": 0.6964427078432237,
+      "on_gene_count": {
+       "conditional_skill": 0.4021760415576619,
+       "controls_p975": 0.1408785431850521,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.042215496183100984,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.27409740702852486,
+       "controls_p975": 0.07889261470932238,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021339515003036567,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.49184149184149184,
+       "p_two_sided": 0.00033999660003399966,
+       "supported": true,
+       "samples": 32
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.9288879446001266,
+      "spearman_with_gene_count": 0.7034713571790598,
+      "on_gene_count": {
+       "conditional_skill": 0.40876978962156635,
+       "controls_p975": 0.1408785431850521,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.042215496183100984,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2845183248972323,
+       "controls_p975": 0.07889261470932238,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021339515003036567,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.5058275058275058,
+       "p_two_sided": 0.00024999750002499977,
+       "supported": true,
+       "samples": 32
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.9776471678398836,
+     "port": {
+      "spearman_with_stage": -0.8704511681559318,
+      "spearman_with_gene_count": 0.7366596720846885,
+      "on_gene_count": {
+       "conditional_skill": 0.3429636426373504,
+       "controls_p975": 0.1408785431850521,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.042215496183100984,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2083861092621,
+       "controls_p975": 0.07889261470932238,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021339515003036567,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.8951766024284912,
+      "spearman_with_gene_count": 0.7728527320214637,
+      "on_gene_count": {
+       "conditional_skill": 0.36019143446178825,
+       "controls_p975": 0.1408785431850521,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.042215496183100984,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.21094496545107588,
+       "controls_p975": 0.07889261470932238,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021339515003036567,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.49184149184149184,
+      "p_two_sided": 0.00033999660003399966
+     }
+    }
+   }
+  },
+  "GSE113074": {
+   "series": "GSE113074",
+   "all": {
+    "cells": 127607,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8256856548110063,
+     "port": {
+      "spearman_with_stage": -0.25529625915017135,
+      "spearman_with_gene_count": 0.6361551159954462,
+      "on_gene_count": {
+       "conditional_skill": 0.2681704924073048,
+       "controls_p975": 0.2909066122969096,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.11754648323961628,
+       "at_or_above_the_score": 51,
+       "wilson95": [
+        0.039000942692792036,
+        0.06643548648124123
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.10878701307758826,
+       "controls_p975": 0.09036449450445415,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021904127991092724,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.18316725914686596,
+      "sets_with_larger_abs_marginal_tau": 128
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.13644109275792207,
+      "spearman_with_gene_count": 0.7303228187700815,
+      "on_gene_count": {
+       "conditional_skill": 0.18016477761969005,
+       "controls_p975": 0.2909066122969096,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.11754648323961628,
+       "at_or_above_the_score": 232,
+       "wilson95": [
+        0.2068934392090521,
+        0.2591577033714399
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.10832078478655266,
+       "controls_p975": 0.09036449450445415,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021904127991092724,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.09802269228149314,
+      "sets_with_larger_abs_marginal_tau": 492
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8696622975128597,
+     "port": {
+      "spearman_with_stage": -0.1625419220470369,
+      "spearman_with_gene_count": 0.7919155476643872,
+      "on_gene_count": {
+       "conditional_skill": 0.23738873359350765,
+       "controls_p975": 0.2909066122969096,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.11754648323961628,
+       "at_or_above_the_score": 88,
+       "wilson95": [
+        0.0719809978277271,
+        0.1071722512139248
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.11584966139995548,
+       "controls_p975": 0.09036449450445415,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021904127991092724,
+       "at_or_above_the_score": 1,
+       "wilson95": [
+        0.00017654636867653708,
+        0.005642558659926144
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.11567530318198739,
+      "sets_with_larger_abs_marginal_tau": 393
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.010784305509627237,
+      "spearman_with_gene_count": 0.953836142747034,
+      "on_gene_count": {
+       "conditional_skill": -0.08202238067881931,
+       "controls_p975": 0.2909066122969096,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.11754648323961628,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.1955784672456455,
+       "controls_p975": 0.09036449450445415,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.021904127991092724,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": 0.006025527949364808,
+      "sets_with_larger_abs_marginal_tau": 970
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true
+    }
+   },
+   "kept": {
+    "cells": 89755,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9068389775098891,
+     "port": {
+      "spearman_with_stage": -0.5193946284941707,
+      "spearman_with_gene_count": 0.5463159693740735,
+      "on_gene_count": {
+       "conditional_skill": 0.386193301661134,
+       "controls_p975": 0.28260054209373175,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.11421596773979364,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.17961209330271033,
+       "controls_p975": 0.10196679694502048,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024178199594585968,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.4559524754992011,
+      "spearman_with_gene_count": 0.569824974636027,
+      "on_gene_count": {
+       "conditional_skill": 0.3431059223588252,
+       "controls_p975": 0.28260054209373175,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.11421596773979364,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.17601408550549483,
+       "controls_p975": 0.10196679694502048,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024178199594585968,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8310892686141201,
+     "port": {
+      "spearman_with_stage": -0.5078822352088083,
+      "spearman_with_gene_count": 0.7146005789639626,
+      "on_gene_count": {
+       "conditional_skill": 0.42983611770026703,
+       "controls_p975": 0.28260054209373175,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.11421596773979364,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.19076001381779153,
+       "controls_p975": 0.10196679694502048,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024178199594585968,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.27407542768380944,
+      "spearman_with_gene_count": 0.9235419399501347,
+      "on_gene_count": {
+       "conditional_skill": 0.2691460196586573,
+       "controls_p975": 0.28260054209373175,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.11421596773979364,
+       "at_or_above_the_score": 42,
+       "wilson95": [
+        0.031220885473312265,
+        0.056284425354543505
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2036012765345366,
+       "controls_p975": 0.10196679694502048,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.024178199594585968,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true
+    }
+   },
+   "thinned": {
+    "cells": 89755,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9523084265555456,
+     "port": {
+      "spearman_with_stage": -0.6331055804998534,
+      "spearman_with_gene_count": 0.6787536265466337,
+      "on_gene_count": {
+       "conditional_skill": 0.2577727335420985,
+       "controls_p975": 0.15548066119254425,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.043325743161799574,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.2070112377445979,
+       "controls_p975": 0.09093228864531662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021633949860651813,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.6272101400607732,
+      "spearman_with_gene_count": 0.6808251678079048,
+      "on_gene_count": {
+       "conditional_skill": 0.2517531072821386,
+       "controls_p975": 0.15548066119254425,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.043325743161799574,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.21385579887729156,
+       "controls_p975": 0.09093228864531662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021633949860651813,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.9888965593378228,
+     "port": {
+      "spearman_with_stage": -0.6931678539221114,
+      "spearman_with_gene_count": 0.7620688223665097,
+      "on_gene_count": {
+       "conditional_skill": 0.3067819278513781,
+       "controls_p975": 0.15548066119254425,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.043325743161799574,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.24475388986731983,
+       "controls_p975": 0.09093228864531662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021633949860651813,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.6939191713105954,
+      "spearman_with_gene_count": 0.8107707514140311,
+      "on_gene_count": {
+       "conditional_skill": 0.3047076023644503,
+       "controls_p975": 0.15548066119254425,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.043325743161799574,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.24511503660460535,
+       "controls_p975": 0.09093228864531662,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.021633949860651813,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true
+    }
+   }
+  },
+  "GSE169210": {
+   "series": "GSE169210",
+   "all": {
+    "cells": 33700,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8255145949097719,
+     "port": {
+      "spearman_with_stage": -0.20776434811677388,
+      "spearman_with_gene_count": 0.5012574590989874,
+      "on_gene_count": {
+       "conditional_skill": 0.14986334397505116,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 23,
+       "wilson95": [
+        0.015374276884645302,
+        0.03427645076794684
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "jointly": {
+       "conditional_skill": 0.03200063089157341,
+       "controls_p975": 0.10489446529821285,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.028652839958788666,
+       "at_or_above_the_score": 454,
+       "wilson95": [
+        0.42337630358560524,
+        0.4849757582005986
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.13466229928608228,
+      "sets_with_larger_abs_marginal_tau": 16,
+      "trend_over_units": {
+       "tau": -0.04225352112676056,
+       "p_two_sided": 0.5770542294577055,
+       "supported": false,
+       "samples": 153
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.08223819785072461,
+      "spearman_with_gene_count": 0.6124731308781686,
+      "on_gene_count": {
+       "conditional_skill": 0.06699995370588069,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 345,
+       "wilson95": [
+        0.3161805042658207,
+        0.3750057908833443
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.0804255224790916,
+       "controls_p975": 0.10489446529821285,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.028652839958788666,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.051740478474791685,
+      "sets_with_larger_abs_marginal_tau": 323,
+      "trend_over_units": {
+       "tau": -0.28075117370892017,
+       "p_two_sided": 0.00012999870001299986,
+       "supported": false,
+       "samples": 153
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8612341287250379,
+     "port": {
+      "spearman_with_stage": -0.1670618782198997,
+      "spearman_with_gene_count": 0.7128647735751771,
+      "on_gene_count": {
+       "conditional_skill": 0.1432607340599156,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 32,
+       "wilson95": [
+        0.022757107797871566,
+        0.04482473820089808
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "jointly": {
+       "conditional_skill": 0.027000688206318034,
+       "controls_p975": 0.10489446529821285,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.028652839958788666,
+       "at_or_above_the_score": 514,
+       "wilson95": [
+        0.4830281061830231,
+        0.5448647445776975
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.10957039562283973,
+      "sets_with_larger_abs_marginal_tau": 29
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.06530625640967214,
+      "spearman_with_gene_count": 0.9476542833027095,
+      "on_gene_count": {
+       "conditional_skill": 0.11496414851337482,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 95,
+       "wilson95": [
+        0.07834523445932083,
+        0.11475443996269136
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.06328375733793998,
+       "controls_p975": 0.10489446529821285,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.028652839958788666,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.043816656621324196,
+      "sets_with_larger_abs_marginal_tau": 401
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": -0.04225352112676056,
+      "p_two_sided": 0.5770542294577055
+     }
+    }
+   },
+   "kept": {
+    "cells": 33700,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8255145949097719,
+     "port": {
+      "spearman_with_stage": -0.20776434811677388,
+      "spearman_with_gene_count": 0.5012574590989874,
+      "on_gene_count": {
+       "conditional_skill": 0.14986334397505116,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 23,
+       "wilson95": [
+        0.015374276884645302,
+        0.03427645076794684
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "jointly": {
+       "conditional_skill": 0.030850039103942007,
+       "controls_p975": 0.1047291670694419,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02836278549835517,
+       "at_or_above_the_score": 470,
+       "wilson95": [
+        0.4392399143613455,
+        0.5009896911513959
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": -0.038497652582159626,
+       "p_two_sided": 0.6137538624613754,
+       "supported": false,
+       "samples": 153
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.08223819785072461,
+      "spearman_with_gene_count": 0.6124731308781686,
+      "on_gene_count": {
+       "conditional_skill": 0.06699995370588069,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 345,
+       "wilson95": [
+        0.3161805042658207,
+        0.3750057908833443
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.08066188022152017,
+       "controls_p975": 0.1047291670694419,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02836278549835517,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": -0.27887323943661974,
+       "p_two_sided": 0.00012999870001299986,
+       "supported": false,
+       "samples": 153
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8612341287250379,
+     "port": {
+      "spearman_with_stage": -0.1670618782198997,
+      "spearman_with_gene_count": 0.7128647735751771,
+      "on_gene_count": {
+       "conditional_skill": 0.1432607340599156,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 32,
+       "wilson95": [
+        0.022757107797871566,
+        0.04482473820089808
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "jointly": {
+       "conditional_skill": 0.027242750671048997,
+       "controls_p975": 0.1047291670694419,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02836278549835517,
+       "at_or_above_the_score": 512,
+       "wilson95": [
+        0.481032554162397,
+        0.5428756036325063
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.06530625640967214,
+      "spearman_with_gene_count": 0.9476542833027095,
+      "on_gene_count": {
+       "conditional_skill": 0.11496414851337482,
+       "controls_p975": 0.14713835081062313,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.04913533160812121,
+       "at_or_above_the_score": 95,
+       "wilson95": [
+        0.07834523445932083,
+        0.11475443996269136
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.06421500273031927,
+       "controls_p975": 0.1047291670694419,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02836278549835517,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": -0.038497652582159626,
+      "p_two_sided": 0.6137538624613754
+     }
+    }
+   },
+   "thinned": {
+    "cells": 33700,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8533524599172709,
+     "port": {
+      "spearman_with_stage": 0.5634144059843625,
+      "spearman_with_gene_count": 0.3919649904313376,
+      "on_gene_count": {
+       "conditional_skill": 0.33090382403695845,
+       "controls_p975": 0.07951518520188748,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0193709837006993,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.33679706522365976,
+       "controls_p975": 0.07606485641739848,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.018827023074168378,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.4591549295774648,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 153
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.5449955784897655,
+      "spearman_with_gene_count": 0.39720006186348644,
+      "on_gene_count": {
+       "conditional_skill": 0.3175729744414616,
+       "controls_p975": 0.07951518520188748,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0193709837006993,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.32881171620112476,
+       "controls_p975": 0.07606485641739848,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.018827023074168378,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.49107981220657276,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 153
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.9420201932092834,
+     "port": {
+      "spearman_with_stage": 0.5259532803747877,
+      "spearman_with_gene_count": 0.4643833670748245,
+      "on_gene_count": {
+       "conditional_skill": 0.2978138617111986,
+       "controls_p975": 0.07951518520188748,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0193709837006993,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.328625949311731,
+       "controls_p975": 0.07606485641739848,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.018827023074168378,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": 0.4769534433267123,
+      "spearman_with_gene_count": 0.5473774727729139,
+      "on_gene_count": {
+       "conditional_skill": 0.2549726980353133,
+       "controls_p975": 0.07951518520188748,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0193709837006993,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.31026787993847765,
+       "controls_p975": 0.07606485641739848,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.018827023074168378,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.4591549295774648,
+      "p_two_sided": 9.99990000099999e-06
+     }
+    }
+   }
+  },
+  "GSE223922": {
+   "series": "GSE223922",
+   "all": {
+    "cells": 40108,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8066594630198627,
+     "port": {
+      "spearman_with_stage": -0.36426149697718097,
+      "spearman_with_gene_count": 0.30320766432989105,
+      "on_gene_count": {
+       "conditional_skill": 0.247654225845796,
+       "controls_p975": 0.160033755922076,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04786005427512127,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.11737537551113655,
+       "controls_p975": 0.11526723320058259,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.030177902601177073,
+       "at_or_above_the_score": 20,
+       "wilson95": [
+        0.01298368287272184,
+        0.030690005331144465
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "marginal_tau": -0.25270329106277656,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.3172043010752688,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 184
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.2793780621530154,
+      "spearman_with_gene_count": 0.4982312607637879,
+      "on_gene_count": {
+       "conditional_skill": 0.20301556169529192,
+       "controls_p975": 0.160033755922076,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04786005427512127,
+       "at_or_above_the_score": 2,
+       "wilson95": [
+        0.000548643583190341,
+        0.007262807928320951
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.07799388146429191,
+       "controls_p975": 0.11526723320058259,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030177902601177073,
+       "at_or_above_the_score": 124,
+       "wilson95": [
+        0.10499997323319855,
+        0.14587774919316338
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.19965446128715789,
+      "sets_with_larger_abs_marginal_tau": 1,
+      "trend_over_units": {
+       "tau": 0.20967741935483872,
+       "p_two_sided": 0.0033799662003379965,
+       "supported": true,
+       "samples": 184
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8919696540805955,
+     "port": {
+      "spearman_with_stage": -0.22281837250752445,
+      "spearman_with_gene_count": 0.6952669614056367,
+      "on_gene_count": {
+       "conditional_skill": 0.1723621638826555,
+       "controls_p975": 0.160033755922076,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04786005427512127,
+       "at_or_above_the_score": 14,
+       "wilson95": [
+        0.008357575097078516,
+        0.023362034209336115
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.10325521315135365,
+       "controls_p975": 0.11526723320058259,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030177902601177073,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.15216871268120818,
+      "sets_with_larger_abs_marginal_tau": 18
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.17647884830357605,
+      "spearman_with_gene_count": 0.9183294333031179,
+      "on_gene_count": {
+       "conditional_skill": 0.196573428019541,
+       "controls_p975": 0.160033755922076,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04786005427512127,
+       "at_or_above_the_score": 5,
+       "wilson95": [
+        0.002137535513789147,
+        0.01165095544644798
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.09414975558117993,
+       "controls_p975": 0.11526723320058259,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030177902601177073,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.12171314605505286,
+      "sets_with_larger_abs_marginal_tau": 63
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.3172043010752688,
+      "p_two_sided": 9.99990000099999e-06
+     }
+    }
+   },
+   "kept": {
+    "cells": 33955,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8301382909243121,
+     "port": {
+      "spearman_with_stage": -0.3082826227213515,
+      "spearman_with_gene_count": 0.3394394549638468,
+      "on_gene_count": {
+       "conditional_skill": 0.19488902804156244,
+       "controls_p975": 0.16851620576257498,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.054349520019209646,
+       "at_or_above_the_score": 6,
+       "wilson95": [
+        0.0027526691257485827,
+        0.013028168317397155
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.07948340047727698,
+       "controls_p975": 0.12314804561758566,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.03223816747589034,
+       "at_or_above_the_score": 144,
+       "wilson95": [
+        0.1236009497617587,
+        0.16712370232277546
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.24731182795698925,
+       "p_two_sided": 0.0005099949000509995,
+       "supported": true,
+       "samples": 184
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.33325894694528335,
+      "spearman_with_gene_count": 0.408733743840194,
+      "on_gene_count": {
+       "conditional_skill": 0.22376964826436926,
+       "controls_p975": 0.16851620576257498,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.054349520019209646,
+       "at_or_above_the_score": 1,
+       "wilson95": [
+        0.00017654636867653708,
+        0.005642558659926144
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.1083824656426513,
+       "controls_p975": 0.12314804561758566,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.03223816747589034,
+       "at_or_above_the_score": 53,
+       "wilson95": [
+        0.04074650516410494,
+        0.06867461697574555
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.16129032258064516,
+       "p_two_sided": 0.025059749402505976,
+       "supported": true,
+       "samples": 184
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8731659222118549,
+     "port": {
+      "spearman_with_stage": -0.20576122582864761,
+      "spearman_with_gene_count": 0.6628473546245194,
+      "on_gene_count": {
+       "conditional_skill": 0.11576665313828166,
+       "controls_p975": 0.16851620576257498,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.054349520019209646,
+       "at_or_above_the_score": 133,
+       "wilson95": [
+        0.11335116051317884,
+        0.1554576802593606
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.09567112441214827,
+       "controls_p975": 0.12314804561758566,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.03223816747589034,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.21729563575163383,
+      "spearman_with_gene_count": 0.8858856093297885,
+      "on_gene_count": {
+       "conditional_skill": 0.1832092706647832,
+       "controls_p975": 0.16851620576257498,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.054349520019209646,
+       "at_or_above_the_score": 14,
+       "wilson95": [
+        0.008357575097078516,
+        0.023362034209336115
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.11114591740923706,
+       "controls_p975": 0.12314804561758566,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.03223816747589034,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.24731182795698925,
+      "p_two_sided": 0.0005099949000509995
+     }
+    }
+   },
+   "thinned": {
+    "cells": 33955,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.972297295102643,
+     "port": {
+      "spearman_with_stage": -0.0957073771568107,
+      "spearman_with_gene_count": 0.7205232085411466,
+      "on_gene_count": {
+       "conditional_skill": 0.12417218157353034,
+       "controls_p975": 0.15859085936562967,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.048792471387122005,
+       "at_or_above_the_score": 91,
+       "wilson95": [
+        0.07470470425482145,
+        0.11042558423555628
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.06305335406605116,
+       "controls_p975": 0.1064699712472118,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.025057409093835907,
+       "at_or_above_the_score": 149,
+       "wilson95": [
+        0.12827436078399237,
+        0.17241202371508482
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": -0.03763440860215054,
+       "p_two_sided": 0.6206837931620683,
+       "supported": false,
+       "samples": 184
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.09444280675460892,
+      "spearman_with_gene_count": 0.7293060849734516,
+      "on_gene_count": {
+       "conditional_skill": 0.12409156077804068,
+       "controls_p975": 0.15859085936562967,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.048792471387122005,
+       "at_or_above_the_score": 91,
+       "wilson95": [
+        0.07470470425482145,
+        0.11042558423555628
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.05944351240258195,
+       "controls_p975": 0.1064699712472118,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.025057409093835907,
+       "at_or_above_the_score": 163,
+       "wilson95": [
+        0.14140399749893165,
+        0.18717523776086617
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": -0.043010752688172046,
+       "p_two_sided": 0.5714142858571414,
+       "supported": false,
+       "samples": 184
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.9882575677589378,
+     "port": {
+      "spearman_with_stage": -0.06388083577149138,
+      "spearman_with_gene_count": 0.8107895536140601,
+      "on_gene_count": {
+       "conditional_skill": 0.1198851079479346,
+       "controls_p975": 0.15859085936562967,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.048792471387122005,
+       "at_or_above_the_score": 103,
+       "wilson95": [
+        0.08565480987977027,
+        0.1233836364055108
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.07312851941466002,
+       "controls_p975": 0.1064699712472118,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.025057409093835907,
+       "at_or_above_the_score": 107,
+       "wilson95": [
+        0.08932287418000943,
+        0.12768495803690608
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.052222719020948605,
+      "spearman_with_gene_count": 0.8703159170184902,
+      "on_gene_count": {
+       "conditional_skill": 0.1304328601317637,
+       "controls_p975": 0.15859085936562967,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.048792471387122005,
+       "at_or_above_the_score": 73,
+       "wilson95": [
+        0.05845902610969751,
+        0.0908090256883252
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.08345924716002436,
+       "controls_p975": 0.1064699712472118,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.025057409093835907,
+       "at_or_above_the_score": 77,
+       "wilson95": [
+        0.06204790695459392,
+        0.09518953077506326
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": -0.03763440860215054,
+      "p_two_sided": 0.6206837931620683
+     }
+    }
+   }
+  },
+  "GSE223922b": {
+   "series": "GSE223922b",
+   "all": {
+    "cells": 39279,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8190262105669149,
+     "port": {
+      "spearman_with_stage": -0.38518677031562026,
+      "spearman_with_gene_count": 0.31001221814013674,
+      "on_gene_count": {
+       "conditional_skill": 0.25862805592596055,
+       "controls_p975": 0.1594747171781829,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04952310411136952,
+       "at_or_above_the_score": 0,
+       "wilson95": [
+        2.1601063851133708e-19,
+        0.0038267585456940676
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.1280793648222353,
+       "controls_p975": 0.1182338404336449,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.029411759442515888,
+       "at_or_above_the_score": 20,
+       "wilson95": [
+        0.01298368287272184,
+        0.030690005331144465
+       ],
+       "depends_on_the_sets_drawn": true,
+       "label": "at the boundary"
+      },
+      "marginal_tau": -0.2681866749642208,
+      "sets_with_larger_abs_marginal_tau": 0,
+      "trend_over_units": {
+       "tau": 0.34806629834254144,
+       "p_two_sided": 9.99990000099999e-06,
+       "supported": true,
+       "samples": 182
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.2965709079400875,
+      "spearman_with_gene_count": 0.5055161406830249,
+      "on_gene_count": {
+       "conditional_skill": 0.20878580458256282,
+       "controls_p975": 0.1594747171781829,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04952310411136952,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.08046660498113092,
+       "controls_p975": 0.1182338404336449,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.029411759442515888,
+       "at_or_above_the_score": 110,
+       "wilson95": [
+        0.09207937254186796,
+        0.13090549912377342
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.21226975672680298,
+      "sets_with_larger_abs_marginal_tau": 2,
+      "trend_over_units": {
+       "tau": 0.24861878453038674,
+       "p_two_sided": 0.0006399936000639994,
+       "supported": true,
+       "samples": 182
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.8916153573420282,
+     "port": {
+      "spearman_with_stage": -0.24747885351569185,
+      "spearman_with_gene_count": 0.693364745294028,
+      "on_gene_count": {
+       "conditional_skill": 0.18289545779002442,
+       "controls_p975": 0.1594747171781829,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04952310411136952,
+       "at_or_above_the_score": 9,
+       "wilson95": [
+        0.004742060644263263,
+        0.017015816247608312
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.09237749498433506,
+       "controls_p975": 0.1182338404336449,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.029411759442515888,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.17036210066934254,
+      "sets_with_larger_abs_marginal_tau": 13
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.19954171269839502,
+      "spearman_with_gene_count": 0.9161691599479425,
+      "on_gene_count": {
+       "conditional_skill": 0.20183957460803587,
+       "controls_p975": 0.1594747171781829,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.04952310411136952,
+       "at_or_above_the_score": 5,
+       "wilson95": [
+        0.002137535513789147,
+        0.01165095544644798
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.0937393051986499,
+       "controls_p975": 0.1182338404336449,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.029411759442515888,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "marginal_tau": -0.1384402058978008,
+      "sets_with_larger_abs_marginal_tau": 46
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.34806629834254144,
+      "p_two_sided": 9.99990000099999e-06
+     }
+    }
+   },
+   "kept": {
+    "cells": 33566,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.8489501819807258,
+     "port": {
+      "spearman_with_stage": -0.35641211068835577,
+      "spearman_with_gene_count": 0.32019341977073174,
+      "on_gene_count": {
+       "conditional_skill": 0.22660306760566604,
+       "controls_p975": 0.16188466872703794,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0538568425207727,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.11016705912506268,
+       "controls_p975": 0.13079763700091135,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030906716211563816,
+       "at_or_above_the_score": 45,
+       "wilson95": [
+        0.03379951220946265,
+        0.05968283806711894
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.18232044198895028,
+       "p_two_sided": 0.011979880201197989,
+       "supported": true,
+       "samples": 182
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.3450729555180554,
+      "spearman_with_gene_count": 0.40888958671889347,
+      "on_gene_count": {
+       "conditional_skill": 0.2278567918560106,
+       "controls_p975": 0.16188466872703794,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0538568425207727,
+       "at_or_above_the_score": 4,
+       "wilson95": [
+        0.001556588129602806,
+        0.010239556347725711
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.11165222139060801,
+       "controls_p975": 0.13079763700091135,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030906716211563816,
+       "at_or_above_the_score": 43,
+       "wilson95": [
+        0.03207865333774185,
+        0.05741900397302252
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.1878453038674033,
+       "p_two_sided": 0.00938990610093899,
+       "supported": true,
+       "samples": 182
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.870480171162949,
+     "port": {
+      "spearman_with_stage": -0.24226110822646404,
+      "spearman_with_gene_count": 0.6575705663434579,
+      "on_gene_count": {
+       "conditional_skill": 0.14333639284228752,
+       "controls_p975": 0.16188466872703794,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.0538568425207727,
+       "at_or_above_the_score": 62,
+       "wilson95": [
+        0.04866418002689185,
+        0.07868806045913615
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.07296673176129094,
+       "controls_p975": 0.13079763700091135,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030906716211563816,
+       "at_or_above_the_score": 998,
+       "wilson95": [
+        0.9927371920716791,
+        0.9994513564168097
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.23253610104323086,
+      "spearman_with_gene_count": 0.8858593279599533,
+      "on_gene_count": {
+       "conditional_skill": 0.1853207389043664,
+       "controls_p975": 0.16188466872703794,
+       "exceeds": true,
+       "controls": 1000,
+       "controls_median": 0.0538568425207727,
+       "at_or_above_the_score": 11,
+       "wilson95": [
+        0.0061531740706100724,
+        0.019589395787078724
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": -0.11572378778621471,
+       "controls_p975": 0.13079763700091135,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.030906716211563816,
+       "at_or_above_the_score": 1000,
+       "wilson95": [
+        0.9961732414543059,
+        1.0
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.18232044198895028,
+      "p_two_sided": 0.011979880201197989
+     }
+    }
+   },
+   "thinned": {
+    "cells": 33566,
+    "CytoTRACE": {
+     "spearman_port_with_r_steps": 0.9715059820497296,
+     "port": {
+      "spearman_with_stage": -0.09167347405827099,
+      "spearman_with_gene_count": 0.7192718969289845,
+      "on_gene_count": {
+       "conditional_skill": 0.11731431588313737,
+       "controls_p975": 0.17101869748492166,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.050149428061133663,
+       "at_or_above_the_score": 121,
+       "wilson95": [
+        0.10222378215225113,
+        0.14267690082538495
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.056402335118489,
+       "controls_p975": 0.11550358699176314,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02626524794059998,
+       "at_or_above_the_score": 187,
+       "wilson95": [
+        0.1640478148776569,
+        0.21234773597194756
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": 0.06629834254143646,
+       "p_two_sided": 0.3747462525374746,
+       "supported": false,
+       "samples": 182
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.08702395303555188,
+      "spearman_with_gene_count": 0.7287053367255646,
+      "on_gene_count": {
+       "conditional_skill": 0.11435638078111186,
+       "controls_p975": 0.17101869748492166,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.050149428061133663,
+       "at_or_above_the_score": 128,
+       "wilson95": [
+        0.10870752202183227,
+        0.15013958633616412
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.049563803471153106,
+       "controls_p975": 0.11550358699176314,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02626524794059998,
+       "at_or_above_the_score": 237,
+       "wilson95": [
+        0.21168136406907645,
+        0.2643315109259586
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "trend_over_units": {
+       "tau": -0.04419889502762431,
+       "p_two_sided": 0.5637843621563784,
+       "supported": false,
+       "samples": 182
+      }
+     }
+    },
+    "GCS": {
+     "spearman_port_with_r_steps": 0.987918909481408,
+     "port": {
+      "spearman_with_stage": -0.06569215291744682,
+      "spearman_with_gene_count": 0.8081960165812487,
+      "on_gene_count": {
+       "conditional_skill": 0.11880102419614846,
+       "controls_p975": 0.17101869748492166,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.050149428061133663,
+       "at_or_above_the_score": 117,
+       "wilson95": [
+        0.09852838748475452,
+        0.13840290956124712
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.06781707715068917,
+       "controls_p975": 0.11550358699176314,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02626524794059998,
+       "at_or_above_the_score": 116,
+       "wilson95": [
+        0.09760567690578946,
+        0.13733327365730358
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     },
+     "r_steps": {
+      "spearman_with_stage": -0.04807253864194255,
+      "spearman_with_gene_count": 0.8695646174460746,
+      "on_gene_count": {
+       "conditional_skill": 0.1219711278724281,
+       "controls_p975": 0.17101869748492166,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.050149428061133663,
+       "at_or_above_the_score": 105,
+       "wilson95": [
+        0.087487782487745,
+        0.1255353567633533
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      },
+      "jointly": {
+       "conditional_skill": 0.0764696907745077,
+       "controls_p975": 0.11550358699176314,
+       "exceeds": false,
+       "controls": 1000,
+       "controls_median": 0.02626524794059998,
+       "at_or_above_the_score": 92,
+       "wilson95": [
+        0.07561389945041308,
+        0.11150873552287327
+       ],
+       "depends_on_the_sets_drawn": false,
+       "label": null
+      }
+     }
+    },
+    "port_returns_the_stored_values": {
+     "largest_difference": 0.0,
+     "yes": true,
+     "stored_trend": {
+      "tau": 0.06629834254143646,
+      "p_two_sided": 0.3747462525374746
+     }
+    }
+   }
+  }
+ }
+}

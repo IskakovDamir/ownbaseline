@@ -3320,5 +3320,600 @@
    "specificity_GSE113074.json",
    "blind_cytotrace.json"
   ]
+ },
+ "eqsFORIGINSCells": {
+  "value": "39,315",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSStageRaw": {
+  "value": "0.712",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSStage": {
+  "value": "0.547",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSFloor": {
+  "value": "0.029",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSCs": {
+  "value": "0.056",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSHi": {
+  "value": "0.078",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSNotBelow": {
+  "value": "116",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSNotBelowLo": {
+  "value": "9.8",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSNotBelowHi": {
+  "value": "13.7",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSJoint": {
+  "value": "0.052",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSJointHi": {
+  "value": "0.077",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSJointNotBelow": {
+  "value": "112",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSJointNotBelowLo": {
+  "value": "9.4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSJointNotBelowHi": {
+  "value": "13.3",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSSampleTau": {
+  "value": "0.303",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFORIGINSSampleP": {
+  "value": "0.0870",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderCells": {
+  "value": "39,315",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderStageRaw": {
+  "value": "0.445",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderStage": {
+  "value": "0.853",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderFloor": {
+  "value": "0.041",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderCs": {
+  "value": "0.534",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderHi": {
+  "value": "0.267",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderNotBelow": {
+  "value": "0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderNotBelowLo": {
+  "value": "0.0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderNotBelowHi": {
+  "value": "0.4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderThree": {
+  "value": "0.215",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderThreeHi": {
+  "value": "0.077",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderThreeNotBelow": {
+  "value": "0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderThreeNotBelowLo": {
+  "value": "0.0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderThreeNotBelowHi": {
+  "value": "0.4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderJoint": {
+  "value": "0.194",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderJointHi": {
+  "value": "0.073",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderJointNotBelow": {
+  "value": "0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderJointNotBelowLo": {
+  "value": "0.0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderJointNotBelowHi": {
+  "value": "0.4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderSampleTau": {
+  "value": "0.843",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderSampleP": {
+  "value": "below 0.0001",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSCells": {
+  "value": "89,755",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSStageRaw": {
+  "value": "0.239",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSStage": {
+  "value": "0.271",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSFloor": {
+  "value": "0.027",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSCs": {
+  "value": "0.082",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSHi": {
+  "value": "0.123",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSNotBelow": {
+  "value": "144",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSNotBelowLo": {
+  "value": "12.4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSNotBelowHi": {
+  "value": "16.7",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSJoint": {
+  "value": "0.057",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSJointHi": {
+  "value": "0.091",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSJointNotBelow": {
+  "value": "151",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSJointNotBelowLo": {
+  "value": "13.0",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsXORIGINSJointNotBelowHi": {
+  "value": "17.5",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderPcs": {
+  "value": "10",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderPcsRaw": {
+  "value": "7",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderK": {
+  "value": "198",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFStemFinderMarkers": {
+  "value": "81",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsFidelity": {
+  "value": "1.000",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsPredHeld": {
+  "value": "4",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsPredHeldWord": {
+  "value": "four",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsPredFailed": {
+  "value": "2",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsPredFailedWord": {
+  "value": "two",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqsCommit": {
+  "value": "b1de472",
+  "files": [
+   "../../equal_depth_scores_2/results/equal_depth_scores_2.json",
+   "../../equal_depth_scores_2/blind_manifest.json"
+  ]
+ },
+ "eqxSmoothOwn": {
+  "value": "237",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothOwnHi": {
+  "value": "0.632",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothThree": {
+  "value": "136",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothThreeHi": {
+  "value": "0.252",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothJoint": {
+  "value": "195",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothJointHi": {
+  "value": "0.241",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaOwn": {
+  "value": "169",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaOwnHi": {
+  "value": "0.597",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaThree": {
+  "value": "17",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaThreeHi": {
+  "value": "0.202",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaJoint": {
+  "value": "27",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxFormulaJointHi": {
+  "value": "0.196",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawSmoothJoint": {
+  "value": "512",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawSmoothJointHi": {
+  "value": "0.293",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawFormulaJoint": {
+  "value": "78",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRawFormulaJointHi": {
+  "value": "0.181",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSetsPass": {
+  "value": "694",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSmoothSetsPass": {
+  "value": "742",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxAvgPrimCs": {
+  "value": "0.032",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxAvgPrimFloor": {
+  "value": "0.072",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxAvgPrimP": {
+  "value": "0.6983",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRebuildRho": {
+  "value": "0.998",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxRebuildRhoRaw": {
+  "value": "0.999",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSwapMarkers": {
+  "value": "0.854",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxSwapGraph": {
+  "value": "0.513",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxORIGINSKept": {
+  "value": "0.179",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxORIGINSKeptHi": {
+  "value": "0.133",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
+ },
+ "eqxORIGINSKeptNotBelow": {
+  "value": "3",
+  "files": [
+   "../../exploratory_2026_12/results/stemfinder_smoothing.json"
+  ]
  }
 }

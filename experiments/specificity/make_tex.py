@@ -984,6 +984,118 @@ def unit_level_table():
     yield "unitleveltable", table
 
 
+EQUAL_DEPTH = "../../equal_depth_scores_2/results/equal_depth_scores_2.json"
+EQUAL_DEPTH_BLIND = "../../equal_depth_scores_2/blind_manifest.json"
+SMOOTHING = "../../exploratory_2026_12/results/stemfinder_smoothing.json"          # not registered, see that script
+SCORED_IN_DECEMBER = (("GSE106474", "origins", "ORIGINS"), ("GSE106474", "stemfinder", "StemFinder"), ("GSE113074", "origins", "ORIGINS"))
+# score -> (macro tag, reading in EQUAL_DEPTH, what is removed in words, the same covariates in SMOOTHING)
+READINGS = {"origins": (("", "on_primitive", "PCC", None), ("Joint", "jointly", "three primitives", None)),
+            "stemfinder": (("", "on_primitive", "cell cycle", "cell_cycle"), ("Three", "three_primitives", "three primitives", "three"),
+                           ("Joint", "jointly", "three and cell cycle", "three_and_cell_cycle"))}
+
+
+@results(EQUAL_DEPTH, EQUAL_DEPTH_BLIND)
+def origins_and_stemfinder_at_equal_depth():
+    """eqs: PREREG_equal_depth_scores_2.md. Cs is on the declared primitive. Hi is the 97.5th percentile of the random sets,
+    NotBelow the number of them at or above the score, Lo and Hi after it its Wilson interval in percent."""
+    for g, s, n in SCORED_IN_DECEMBER:
+        key, row = f"eqs{LETTERS[g]}{n}", lambda d: d["rows"][f"{g}|{s}"]
+        yield key + "Cells", lambda d, m: f"{row(d)['cells']:,}"
+        yield key + "StageRaw", lambda d, m: txt(row(d)["spearman_with_stage_at_raw_depth"])
+        yield key + "Stage", lambda d, m: txt(row(d)["spearman_with_stage"])
+        yield key + "Floor", lambda d, m: f"{row(d)['permutation_floor']:.3f}"
+        for tag, reading, _, _ in READINGS[s]:
+            yield key + (tag or "Cs"), lambda d, m: txt(row(d)[reading]["conditional_skill"])
+            yield key + tag + "Hi", lambda d, m: txt(row(d)[reading]["controls_p975"])
+            yield key + tag + "NotBelow", lambda d, m: str(row(d)[reading]["at_or_above_the_score"])
+            yield key + tag + "NotBelowLo", lambda d, m: pc(row(d)[reading]["wilson95"][0])
+            yield key + tag + "NotBelowHi", lambda d, m: pc(row(d)[reading]["wilson95"][1])
+        if g == "GSE106474":                                  # the Xenopus series names no unit
+            yield key + "SampleTau", lambda d, m: txt(row(d)["trend_over_units"]["tau"])
+            yield key + "SampleP", lambda d, m: pval(row(d)["trend_over_units"]["p_two_sided"]).replace("$<$", "below ")
+    run = lambda m, part: m["checks"][f"GSE106474_{part}"]["run"]  # noqa: E731
+    yield "eqsFStemFinderPcs", lambda d, m: run(m, "stemfinder")["pcs"]
+    yield "eqsFStemFinderPcsRaw", lambda d, m: run(m, "stemfinder_raw")["pcs"]
+    yield "eqsFStemFinderK", lambda d, m: run(m, "stemfinder")["k"]
+    yield "eqsFStemFinderMarkers", lambda d, m: run(m, "stemfinder")["n_markers_unique"]
+    yield "eqsFidelity", lambda d, m: f"{min(r['blind_checks']['fidelity']['spearman_vs_deposit'] for r in d['rows'].values()):.3f}"
+    for o in ("held", "failed"):
+        count = lambda d: sum(p["verdict"] == o for p in d["predictions"])  # noqa: E731
+        yield f"eqsPred{o.capitalize()}", lambda d, m: str(count(d))
+        yield f"eqsPred{o.capitalize()}Word", lambda d, m: word(count(d))
+    yield "eqsCommit", lambda d, m: d["locked_at_commit"][:7]
+
+
+@results(SMOOTHING)
+def sets_pooled_over_the_neighbours():
+    """eqx: not registered, computed after the result of equal_depth_scores_2 was known, and to be named so in the text. Smooth:
+    the sets averaged over StemFinder's neighbours. Formula: the sets in the place of its markers. Raw: at raw depth, four primitives."""
+    for pre, depth, covs in (("", "at_1000_counts", (("Own", "cell_cycle"), ("Three", "three"), ("Joint", "three_and_cell_cycle"))),
+                             ("Raw", "at_raw_depth", (("Joint", "four"),))):
+        for name, family in (("Smooth", "averaged_sets"), ("Formula", "formula_on_sets")):
+            for tag, cov in covs:
+                yield f"eqx{pre}{name}{tag}", lambda d: str(d[depth][family][cov]["at_or_above_the_score"])
+                yield f"eqx{pre}{name}{tag}Hi", lambda d: txt(d[depth][family][cov]["controls_p975"])
+    yield "eqxSetsPass", lambda d: str(d["trend_over_samples_on_the_cell_cycle_score"]["unsmoothed_sets"]["pass"])
+    yield "eqxSmoothSetsPass", lambda d: str(d["trend_over_samples_on_the_cell_cycle_score"]["averaged_sets"]["pass"])
+    yield "eqxAvgPrimCs", lambda d: txt(d["on_the_averaged_cell_cycle_score"]["conditional_skill"])
+    yield "eqxAvgPrimFloor", lambda d: f"{d['on_the_averaged_cell_cycle_score']['permutation_floor']:.3f}"
+    yield "eqxAvgPrimP", lambda d: pval(d["on_the_averaged_cell_cycle_score"]["trend_over_units"]["p_two_sided"]).replace("$<$", "below ")
+    yield "eqxRebuildRho", lambda d: txt(d["rebuild"]["stemfinder"]["spearman_with_the_r_score"])
+    yield "eqxRebuildRhoRaw", lambda d: txt(d["rebuild"]["stemfinder_raw"]["spearman_with_the_r_score"])
+    yield "eqxSwapMarkers", lambda d: txt(d["spearman_with_stage_after_exchange"]["raw graph, 1,000-count markers"])
+    yield "eqxSwapGraph", lambda d: txt(d["spearman_with_stage_after_exchange"]["1,000-count graph, raw markers"])
+    kept = lambda d: d["origins_at_raw_depth_on_the_kept_cells"]["three"]  # noqa: E731
+    yield "eqxORIGINSKept", lambda d: txt(kept(d)["conditional_skill"])
+    yield "eqxORIGINSKeptHi", lambda d: txt(kept(d)["controls_p975"])
+    yield "eqxORIGINSKeptNotBelow", lambda d: str(kept(d)["at_or_above_the_score"])
+
+
+def equal_depth_rows(november, december, smoothing):
+    """The rows of depththreetable as they are, and those of equal_depth_scores_2, series by series. `raw against 1,000` of the
+    later rows is in no plan: it comes from the unregistered file."""
+    T = [r"\begin{tabular}{llrrrrrrc}", r"\toprule",
+         r"series & score & cells & \shortstack{with stage,\\raw} & \shortstack{with stage,\\1,000} & \shortstack{raw against\\1,000} & "
+         r"\shortstack{CS,\\1,000} & \shortstack{permutation\\floor} & clears \\", r"\midrule"]
+    for g in SERIES:
+        rows = [(n, r["cells"], r["spearman_with_stage_raw"], r["spearman_with_stage_at_1000"], r["spearman_raw_score_with_score_at_1000"],
+                 r["conditional_skill_at_1000"], r["permutation_floor"], r["clears"]) for n, r in november["series"][g].items()]
+        for geo, s, n in SCORED_IN_DECEMBER:
+            if geo == g:
+                r = december["rows"][f"{g}|{s}"]
+                rows.append((n, r["cells"], r["spearman_with_stage_at_raw_depth"], r["spearman_with_stage"],
+                             smoothing["raw_score_with_score_at_1000"][f"{g}|{s}"], r["conditional_skill"], r["permutation_floor"], r["clears"]))
+        T += [f"{g} & {n} & {cells:,} & {sgn(raw)} & {sgn(thin)} & {agree:.2f} & {sgn(cs)} & {floor:.4f} & {yes(clears)} \\\\"
+              for n, cells, raw, thin, agree, cs, floor, clears in rows]
+    return "\n".join(T + [r"\bottomrule", r"\end{tabular}"])
+
+
+@results("depth_3.json", EQUAL_DEPTH, SMOOTHING, into="tables")
+def equal_depth_table():
+    yield "equaldepthtable", equal_depth_rows
+
+
+@results(EQUAL_DEPTH, SMOOTHING, into="tables")
+def december_scores_among_the_sets():
+    """Appendix O: ORIGINS and StemFinder among the random sets at 1,000 counts. The last column, with a dagger, is not registered."""
+    def table(d, smoothing):
+        out = []
+        for g, s, n in SCORED_IN_DECEMBER:
+            r = d["rows"][f"{g}|{s}"]
+            with_authors = "with" if r["direction"]["observed"] == r["direction"]["authors"] else "against"
+            for i, (_, reading, removed, pooled) in enumerate(READINGS[s]):
+                a = r[reading]
+                lo, hi = a["wilson95"]
+                averaged = f"{smoothing['at_1000_counts']['averaged_sets'][pooled]['at_or_above_the_score']}$^\\dagger$" if pooled else ""
+                out.append(" & ".join([*((g, n, with_authors) if i == 0 else ("", "", "")), removed, txt(a["conditional_skill"]), txt(a["controls_p975"]),
+                                       f"{a['at_or_above_the_score']} ({pc(lo)} to {pc(hi)})", yes(a["exceeds"]), averaged]) + r" \\")
+            out.append(r"\addlinespace")
+        return "\n".join([r"\begin{tabular}{llllrrlcr}", r"\toprule",
+                          r"series & score & direction & removed & CS & 97.5th & sets at or above & exceeds & \shortstack{averaged sets\\at or above} \\",
+                          r"\midrule", *out[:-1], r"\bottomrule", r"\end{tabular}"])
+    yield "depthscorestable", table
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)

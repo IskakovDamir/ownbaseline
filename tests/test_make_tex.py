@@ -61,6 +61,19 @@ def test_the_registry_reads_files_that_exist_and_collides_with_nothing():
     assert json.loads((SPECIFICITY / "results" / "numbers_registry.json").read_text()) == record
 
 
+def test_the_equal_depth_table_keeps_every_row_of_november():
+    tables = november()[2] + make_tex.registered("tables", set())[0]
+    old, new = ([line for line in tables.split(r"\newcommand{\%s}{" % name)[1].split(r"\bottomrule")[0].splitlines() if line.startswith("GSE")]
+                for name in ("depththreetable", "equaldepthtable"))
+    assert (len(old), len(new)) == (8, 11) and [line for line in new if line in old] == old
+
+
+def test_numbers_of_the_unregistered_check_keep_a_prefix_of_their_own():
+    record = make_tex.registered("numbers", set())[1]
+    assert all((make_tex.SMOOTHING in r["files"]) == name.startswith("eqx") for name, r in record.items())
+    assert json.loads((SPECIFICITY / "results" / make_tex.SMOOTHING).read_text())["registered"] is False
+
+
 def test_a_missing_file_gives_an_error_that_names_it_and_leaves_other_macros_alone():
     def entry():
         yield "newShare1", lambda d: d["no such key"]

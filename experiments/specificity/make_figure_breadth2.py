@@ -80,7 +80,7 @@ def survival(out):
         pos += 2.6
     ax.axhline(0, color="#57606a", lw=0.6)
     ax.set_xticks([t for t, _ in ticks]); ax.set_xticklabels([l for _, l in ticks], fontsize=PT)
-    ax.set_ylabel("conditional skill on gene count", fontsize=PT + 0.2); ax.set_ylim(-0.2, 1.22); ax.set_yticks(np.arange(-1, 6) / 5)
+    ax.set_ylabel("conditional skill on gene count", fontsize=PT + 0.2); ax.set_ylim(-0.4, 1.22); ax.set_yticks(np.arange(-2, 6) / 5)
     ax.tick_params(axis="y", labelsize=PT)
     ax.set_title("(a) 100 random gene sets through\nCytoTRACE's pipeline", fontsize=PT + 0.7, loc="left")
     ax.legend(fontsize=PT, frameon=False, loc="upper left", bbox_to_anchor=(-0.1, -0.2), handletextpad=0.2)

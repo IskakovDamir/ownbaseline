@@ -1,7 +1,7 @@
 {
  "GSE106474_cytotrace_controls.npz": {
   "bytes": 32399200,
-  "sha256": "f2074bc39da7556908066e1651b63ea99e79c1b87cd858d7f17017a7670ced0c",
+  "sha256": "14d8a71c8adcafc7cce079d92abad2c7d464a27d51bd5ec6cc917b6352766957",
   "shapes": {
    "a3": [
     39505,
@@ -68,7 +68,7 @@
  },
  "GSE106474_thinned.npz": {
   "bytes": 3052744,
-  "sha256": "bc4df0d76ffd9744134b1b276cca4cd8336a04e11a0010dbb6e4e68e63be7575",
+  "sha256": "a1ad64693105d8b6e22335b1325c485c6035780adfda30f68cce84913287cc62",
   "shapes": {
    "cytotrace_kept_raw": [
     39315
@@ -104,7 +104,7 @@
  },
  "GSE106474_window.npz": {
   "bytes": 2491678,
-  "sha256": "4da76fab6f8d3c93a97b413553e64082d239e22638c66cec10607d7cd74bc165",
+  "sha256": "f3d9458931f9f23641112e5beb9e636d1f7290f80018e053b2fe375d1ff2b5e4",
   "shapes": {
    "cytotrace_window": [
     38994
@@ -134,7 +134,7 @@
  },
  "GSE112294_cytotrace_controls.npz": {
   "bytes": 30150304,
-  "sha256": "196eb538e7f810ca37642485b24e0ecf406ae090176b7c00caa21259e3103433",
+  "sha256": "b05f3fd77479415f88219b46f45f190997ff2d877a9049641e043e951b9ba0dc",
   "shapes": {
    "a3": [
     36749,
@@ -201,7 +201,7 @@
  },
  "GSE112294_thinned.npz": {
   "bytes": 2905464,
-  "sha256": "694e6b679ac65264c8e37ab2b9e4ce443aea96a1b80feaa993c42340433e5ee8",
+  "sha256": "ed5c04c8e75aa99b196d243b8d1c0cd5ce2ed5e7f208e728c66fb442e7ba83ee",
   "shapes": {
    "cytotrace_kept_raw": [
     36749
@@ -237,7 +237,7 @@
  },
  "GSE112294_window.npz": {
   "bytes": 1142430,
-  "sha256": "10fd2eeda6644a191793b2fcd5446c592417309f8724363e6a8e24ad9961783f",
+  "sha256": "0d9553ec207477ed1cacd9d9785c4e3dd80ee9f446352eb64e83e063dc1fd1ea",
   "shapes": {
    "cytotrace_window": [
     17817

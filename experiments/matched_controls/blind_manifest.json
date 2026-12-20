@@ -1,21 +1,21 @@
 {
  "plan": "matched_controls",
- "code": "3d4117e201ed",
+ "code": "c3e9c80710c6",
  "locked": {
   "ratified": "2026-12-19 02:02 Almaty time (UTC+5), in writing, on a summary in Russian of all six plans. The full texts were sent with the summary; whether the author read them is not recorded here. The text ratified is that of commit `b94dc90`.",
-  "locked_at_commit": "ab376b915294c3b705cc86fdf0b840518a01e392",
-  "head": "b1de4726e305e9f280a9f68c45d578248098d0de"
+  "locked_at_commit": "ae6efd17fd4c9c8c645152303a61baa11935c8ff",
+  "head": "132e99c81bb31766a27960f605aa9e040c4fd35e"
  },
  "plan_and_code": {
   "experiments/matched_controls/PREREG_matched_controls.md": "03f3d472c428015e4e11054724cc381d3c6f76e7376d00dd0c0714ec14e36188",
   "experiments/PREREG_common_rules_2026_12.md": "4354ed0752e8c60686c2df8e7a3e79b33d6ae1ec57d22ed2eba83835bc5afc3f",
-  "experiments/matched_controls/matched_controls.py": "92f2d8132766bc45b1f653755c963a2b05bf2e3c6be2435d3932e4ffc7eeb2d5",
-  "experiments/sprint12_common.py": "04096749bdfc0e72f380323366d310e6ce5f573447fc90a27ffcfaf1c03e9ff5"
+  "experiments/matched_controls/matched_controls.py": "0710616cfde85f2e635fcb961e6688d7acfe7f1355d9844067fa65c96a67c81d",
+  "experiments/sprint12_common.py": "b815fe96e6fd29392406e9d1235d207ad2587a90d625440324b77d2009b35b90"
  },
  "files": {
   "GSE106474_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE106474_matched.npz",
-   "sha256": "a59d9fac7ea6a678b703b8a0fc2e73f6596b4d5b4dff1a91e1f762c8784cde5c",
+   "sha256": "fff5d3ebe72d7aca48eba00ca612c89244e3af7280ad8d42b14c1795fcdc8612",
    "shapes": {
     "code": [],
     "signature": [
@@ -41,7 +41,7 @@
   },
   "GSE112294_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE112294_matched.npz",
-   "sha256": "afdbf5f99ec75632d0bf5de9370a00cb667e218eef22af192fcfa0ce774eb9e5",
+   "sha256": "333bd0c3a92e0c4ceef9d2418653c74d29c082b0d81a15aec29a2fac98905ac0",
    "shapes": {
     "code": [],
     "signature": [
@@ -67,7 +67,7 @@
   },
   "GSE113074_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE113074_matched.npz",
-   "sha256": "9c734de12747cd63f91950144d94fbe9e428d99f574611e0fd1c6fffb4626ed1",
+   "sha256": "6d56b7db83f1928a16b673c776fb6ff90a657d884f45e0ca68633a0877f18c06",
    "shapes": {
     "code": [],
     "signature": [
@@ -89,7 +89,7 @@
   },
   "GSE169210_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE169210_matched.npz",
-   "sha256": "ad30bc076b9c58e9e54eea5b5e1452837f3702e9451be064de2c7822dc79f22f",
+   "sha256": "a7a1fdf89472889c4de74f235c839a4c511ccab8672a88a0ab6d35ee249d9693",
    "shapes": {
     "code": [],
     "signature": [
@@ -111,7 +111,7 @@
   },
   "GSE223922_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE223922_matched.npz",
-   "sha256": "ebe7a19429a9ed4122030ab51e7ef2c58ee421578dd065ebf2bc107002b45d6a",
+   "sha256": "743729069d771bb922e3a29bae156fffd0280da9ceb9d8737c947ffdb0b4347f",
    "shapes": {
     "code": [],
     "signature": [
@@ -137,7 +137,7 @@
   },
   "GSE223922b_matched.npz": {
    "path": "data/scratch/sprint12/matched_controls/GSE223922b_matched.npz",
-   "sha256": "4a8bab15c60d594138e947091c8c0da8d66905701824e52971ab21e05f1bc803",
+   "sha256": "ff41b551687cb612a32e2eab5e566723895f26b89c6428c5b295239762aa3e83",
    "shapes": {
     "code": [],
     "signature": [
@@ -159,27 +159,27 @@
   }
  },
  "reads": {
-  "data/deposit/ownbaseline-data-v1/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
-  "data/deposit/ownbaseline-data-v1/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
-  "data/deposit/ownbaseline-data-v1/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
-  "data/deposit/ownbaseline-data-v1/scores/GSE106474_scores.csv.gz": "257c3456ae5ae28aa9228b27d665b2fed1828ba151b450ae69b137906de32a2b",
-  "data/deposit/ownbaseline-data-v1/scores/GSE112294_scores.csv.gz": "b05558fb69bb1b34548623845e624488c1eee1f30e0d5b8f346e93f9693d43ae",
-  "data/deposit/ownbaseline-data-v1/scores/GSE113074_audit_scores.csv.gz": "3f8e3541fb001187d5e55371b4ef80b5068d0880d2368280d74c329a50619751",
-  "data/runs/breadth/GSE169210/blind/scores.npz": "fe71fae305243706fe3ba638bf571bb53ba22a480001891af3bd2aa35c289edd",
+  "data/deposit/ownbaseline-data-v2/datasets/GSE106474/cells.csv.gz": "989df53975e1cb76596f5c7db9d8c9ac707f5cb77e14c3becbb92fe0b7a30548",
+  "data/deposit/ownbaseline-data-v2/datasets/GSE112294/cells.csv.gz": "0cf1fe351f4919191feea9de49db67aaa87078bad6ffb2f4020ae380a5e93a2e",
+  "data/deposit/ownbaseline-data-v2/datasets/GSE113074/cells.csv.gz": "717fffd641ee5c391aab8b1615369d8b15b55401a2c4f96b884788324a822139",
+  "data/deposit/ownbaseline-data-v2/scores/GSE106474_scores.csv.gz": "f72d8d51d042a3a8bea6f31165b1333d0895900ecb75c2d745417e82d3e40a38",
+  "data/deposit/ownbaseline-data-v2/scores/GSE112294_scores.csv.gz": "ac448c6e69b92a510c8af776fea2ed64bfc3badd53feb958f0c9daac52585ea0",
+  "data/deposit/ownbaseline-data-v2/scores/GSE113074_audit_scores.csv.gz": "ca0f8b2c2da4ace6ceb333fad89be20be2d4588ae614f483967cb9d91f962da4",
+  "data/runs/breadth/GSE169210/blind/scores.npz": "059729fd91e4231d2538f1293221729fa24552dcc7fbbc3363359a20685805f8",
   "data/runs/breadth/GSE169210/labels/labels.tsv": "48a95175eb71bf60516b3edccd3f8262a3d7c1ae4d89d0800b123832bce601d6",
   "data/runs/breadth/GSE169210/root/track2/data/prepared/primitives.npz": "d41b1461a5a75324f46e92295d124081d4172c4f43bfe30450eff897af9369ab",
-  "data/runs/breadth/GSE223922/blind/scores.npz": "eb86f6a218e439367f0756de12dadceefbe7025b33f9b0366c9a0e75caa53d6a",
+  "data/runs/breadth/GSE223922/blind/scores.npz": "820f955930daa6f6fd01a03cc1efd841ca5e13a232e742f4ab9b959125f101b0",
   "data/runs/breadth/GSE223922/labels/labels.tsv": "490df64f60c39d2865178f01946cd1ab267cc4b300155b7d1f50ff455f67d575",
   "data/runs/breadth/GSE223922/root/track2/data/prepared/primitives.npz": "958d01c7d2531010f635ecd7cff10833616c22ed30c5458387eb7df64de629ec",
-  "data/runs/breadth/GSE223922b/blind/scores.npz": "9eeb0b7a00422abb6e4a72932cba1a5e0ca2454d59df919c573fbd27be3a09ea",
+  "data/runs/breadth/GSE223922b/blind/scores.npz": "9e711deb2df6328671ccb1e6393b5008c73f2ac14e6cfea3df10532d811de75e",
   "data/runs/breadth/GSE223922b/labels/labels.tsv": "0753645b06338e40f2a79fdbececdff069f12056f26098bc9229bae9e4f9002d",
   "data/runs/breadth/GSE223922b/root/track2/data/prepared/primitives.npz": "d67001dc5ad04d42086441ee19d7478a39246c628ebfeedd5eb22321a849f3da",
-  "experiments/specificity/results/breadth_GSE169210.json": "6c7340a3e77d3df05394be8a66c124602324281fb3fead70023b7612aac25a8e",
-  "experiments/specificity/results/breadth_GSE223922.json": "132923ba817f86520f393973ee5d12476edcf8f0e7fdfdbba192a22f37aaf38a",
-  "experiments/specificity/results/breadth_GSE223922b.json": "81170e2f039773f9a83eca29106f714d84e114a9467b724bab73ee14b36b4f41",
-  "experiments/specificity/results/specificity_GSE106474.json": "c173c1e3d2b0cafa9a553fd6f9bad51707cb3d4f56846cd643ab2d1a5d54de5b",
-  "experiments/specificity/results/specificity_GSE112294.json": "18599eb45e80b1d224494e245009230b941e5766311cde80118ee52a3d81c4f1",
-  "experiments/specificity/results/specificity_GSE113074.json": "88e2e58f7071fff05598c6142112fdc7905c2158d0aa8b6581075d7a99194bed"
+  "experiments/specificity/results/breadth_GSE169210.json": "42f9c6b0f0a40351ecddbed74d22a273f3adeb468adb3a48246a463b548384df",
+  "experiments/specificity/results/breadth_GSE223922.json": "c08446861d878191d247aab7f3f9931dcd01ec3341e0a18880a4e9d3c1a7670a",
+  "experiments/specificity/results/breadth_GSE223922b.json": "6ba253c9d288121d0c7e699064decf58f1375194c75e3ec3b85c7391a6c03970",
+  "experiments/specificity/results/specificity_GSE106474.json": "de706be709a8e8ad6abeeab770fbc3338ebb8b5a86f9f696bf1187cefefd8436",
+  "experiments/specificity/results/specificity_GSE112294.json": "bdc9a4fa525377eda4532e240c4e880b33b0e6b72370cfc27f2d4b9a5f75cb62",
+  "experiments/specificity/results/specificity_GSE113074.json": "e2a56044b62a41352195eb40428c451b2964d84162d197615fcdf8e25299a9d8"
  },
  "blind_inputs": {
   "data/runs/breadth/GSE169210/root/track2/data/prepared/X_cells_genes.npz": "e9d478777f4d03dc46bec089c7097def8248f5b1f877df3b2121dce891552a16",
@@ -208,19 +208,19 @@
    "cells": 39505,
    "balance": {
     "detection_rate": {
-     "signature": 0.49798759650677127,
-     "median_matched_set": 0.5085783445133527,
-     "difference_percent": 2.126709195343879
+     "signature": 0.8210258195165169,
+     "median_matched_set": 0.8248959625363878,
+     "difference_percent": 0.47137896615114805
     },
     "mean_expression": {
-     "signature": 0.6320090493001235,
-     "median_matched_set": 0.61970549757252,
-     "difference_percent": -1.9467366394877117
+     "signature": 1.3217502219938322,
+     "median_matched_set": 1.2764060945284177,
+     "difference_percent": -3.4306124342475153
     },
     "adequate": true,
-    "distinct_candidates": 918,
-    "distinct_genes_drawn": 1047,
-    "median_share_of_genes_two_sets_have_in_common": 0.29499998688697815
+    "distinct_candidates": 359,
+    "distinct_genes_drawn": 391,
+    "median_share_of_genes_two_sets_have_in_common": 0.7200000286102295
    },
    "signature_max_abs_diff_vs_november": 0.0,
    "cytotrace_max_abs_diff_vs_november": 0.0
@@ -229,19 +229,19 @@
    "cells": 36749,
    "balance": {
     "detection_rate": {
-     "signature": 0.6311001659909112,
-     "median_matched_set": 0.6390634439032354,
-     "difference_percent": 1.2618088762218704
+     "signature": 0.8427924569376037,
+     "median_matched_set": 0.7808158725407494,
+     "difference_percent": -7.353718449504687
     },
     "mean_expression": {
-     "signature": 1.2190475477508564,
-     "median_matched_set": 1.1999619324997595,
-     "difference_percent": -1.5656169676326326
+     "signature": 1.8309146942179655,
+     "median_matched_set": 1.2900297615663345,
+     "difference_percent": -29.541787739196558
     },
-    "adequate": true,
-    "distinct_candidates": 992,
-    "distinct_genes_drawn": 1031,
-    "median_share_of_genes_two_sets_have_in_common": 0.45500001311302185
+    "adequate": false,
+    "distinct_candidates": 398,
+    "distinct_genes_drawn": 435,
+    "median_share_of_genes_two_sets_have_in_common": 0.8349999785423279
    },
    "signature_max_abs_diff_vs_november": 0.0,
    "cytotrace_max_abs_diff_vs_november": 0.0
@@ -250,19 +250,19 @@
    "cells": 127607,
    "balance": {
     "detection_rate": {
-     "signature": 0.22550095214212384,
-     "median_matched_set": 0.22770085105049098,
-     "difference_percent": 0.9755608069364818
+     "signature": 0.5879395330977141,
+     "median_matched_set": 0.5828733141598815,
+     "difference_percent": -0.8616904720014085
     },
     "mean_expression": {
-     "signature": 0.20070474765872448,
-     "median_matched_set": 0.19960842409651275,
-     "difference_percent": -0.5462369849246973
+     "signature": 0.7209444059702187,
+     "median_matched_set": 0.6772881464268566,
+     "difference_percent": -6.055426629548666
     },
     "adequate": true,
-    "distinct_candidates": 984,
-    "distinct_genes_drawn": 1127,
-    "median_share_of_genes_two_sets_have_in_common": 0.3149999976158142
+    "distinct_candidates": 607,
+    "distinct_genes_drawn": 644,
+    "median_share_of_genes_two_sets_have_in_common": 0.5950000286102295
    },
    "signature_max_abs_diff_vs_november": 0.0
   },
@@ -270,19 +270,19 @@
    "cells": 33700,
    "balance": {
     "detection_rate": {
-     "signature": 0.7200952522255193,
-     "median_matched_set": 0.7257505192878339,
-     "difference_percent": 0.7853498609852627
+     "signature": 0.8835805637982196,
+     "median_matched_set": 0.8044301186943621,
+     "difference_percent": -8.957920573039313
     },
     "mean_expression": {
-     "signature": 0.940211262880278,
-     "median_matched_set": 0.9294426382264991,
-     "difference_percent": -1.1453409546265059
+     "signature": 1.4448227263920443,
+     "median_matched_set": 1.0297421594857532,
+     "difference_percent": -28.72882321991255
     },
-    "adequate": true,
-    "distinct_candidates": 883,
-    "distinct_genes_drawn": 955,
-    "median_share_of_genes_two_sets_have_in_common": 0.33000001311302185
+    "adequate": false,
+    "distinct_candidates": 252,
+    "distinct_genes_drawn": 286,
+    "median_share_of_genes_two_sets_have_in_common": 0.925000011920929
    },
    "signature_max_abs_diff_vs_november": 0.0
   },
@@ -290,19 +290,19 @@
    "cells": 40108,
    "balance": {
     "detection_rate": {
-     "signature": 0.5956863967288322,
-     "median_matched_set": 0.5965945696619128,
-     "difference_percent": 0.15245822937501874
+     "signature": 0.7954921711379277,
+     "median_matched_set": 0.5956466291014262,
+     "difference_percent": -25.122251266235395
     },
     "mean_expression": {
-     "signature": 0.9319932189913487,
-     "median_matched_set": 0.9266556891692939,
-     "difference_percent": -0.5727004996700868
+     "signature": 1.607696909901651,
+     "median_matched_set": 0.7820360921900336,
+     "difference_percent": -51.35674595294994
     },
-    "adequate": true,
-    "distinct_candidates": 705,
-    "distinct_genes_drawn": 751,
-    "median_share_of_genes_two_sets_have_in_common": 0.45500001311302185
+    "adequate": false,
+    "distinct_candidates": 175,
+    "distinct_genes_drawn": 247,
+    "median_share_of_genes_two_sets_have_in_common": 0.949999988079071
    },
    "signature_max_abs_diff_vs_november": 0.0,
    "cytotrace_max_abs_diff_vs_november": 0.0
@@ -311,22 +311,22 @@
    "cells": 39279,
    "balance": {
     "detection_rate": {
-     "signature": 0.5960088087782275,
-     "median_matched_set": 0.5969344942590187,
-     "difference_percent": 0.15531406032216477
+     "signature": 0.7968004531683597,
+     "median_matched_set": 0.5994738282542834,
+     "difference_percent": -24.76487358025915
     },
     "mean_expression": {
-     "signature": 0.926899762121691,
-     "median_matched_set": 0.921565037108123,
-     "difference_percent": -0.5755449760130205
+     "signature": 1.604029593694461,
+     "median_matched_set": 0.7967192142176058,
+     "difference_percent": -50.33014245188754
     },
-    "adequate": true,
-    "distinct_candidates": 697,
-    "distinct_genes_drawn": 744,
-    "median_share_of_genes_two_sets_have_in_common": 0.44999998807907104
+    "adequate": false,
+    "distinct_candidates": 164,
+    "distinct_genes_drawn": 241,
+    "median_share_of_genes_two_sets_have_in_common": 0.9599999785423279
    },
    "signature_max_abs_diff_vs_november": 0.0
   }
  },
- "seconds": 2859.3
+ "seconds": 562.8
 }

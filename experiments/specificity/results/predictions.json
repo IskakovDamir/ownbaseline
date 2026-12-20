@@ -25,11 +25,11 @@
  },
  "S7": {
   "held": true,
-  "observed": "gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.912 and -0.920"
+  "observed": "gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.911 and -0.929"
  },
  "S8": {
   "held": true,
-  "observed": "CytoTRACE on the shared window, raw depth: -0.932 and +0.942"
+  "observed": "CytoTRACE on the shared window, raw depth: -0.907 and +0.922"
  },
  "S9": {
   "held": true,

@@ -23,8 +23,7 @@ the clone that holds them, if it is not this one.
 
 Each stage writes results/equal_depth_<stage>.json after every data set. A data set that is in the file is
 skipped, so the same line goes on where it stopped; delete the file to start over. One process, except for
-the pipeline with its --procs workers. The pipeline takes about 1.3 CPU seconds per set and 1,000 cells,
-which is 30 CPU hours for all six data sets, and keeps every ten finished sets under results/checkpoints.
+the pipeline with its --procs workers. The pipeline keeps every fifty finished sets under results/checkpoints.
 """
 import argparse
 import json
@@ -45,7 +44,7 @@ import matched_controls as matching  # noqa: E402
 import numpy as np  # noqa: E402
 import scipy  # noqa: E402
 import scipy.sparse as sp  # noqa: E402
-from cytotrace_full import GCS_TOP_N  # noqa: E402
+from cytotrace_full import census, gene_count_signature, gene_set_mean  # noqa: E402
 
 NOTE = "Not registered: made after the registered result of equal_depth_controls was known. It changes no verdict of that plan."
 Z1, Z2, S1, S2 = plan.Z1, plan.Z2, plan.S1, plan.S2
@@ -143,30 +142,23 @@ def draw(blocks, keep, detected, depth, rng):
     return sp.csr_matrix((data, indices, ptr), shape=(len(keep), genes))
 
 
-def signature_of(x, detected, rows=8192):
-    """controls.gene_count_signature with its sums taken over blocks of cells, because it squares the whole matrix.
-    Returns the signature's value per cell, its genes, and for every gene the number of cells that hold it and its mean expression."""
-    (total, square, cross, cells), n = np.zeros((4, x.shape[1])), x.shape[0]
-    for a in range(0, n, rows):
-        b = x[a:a + rows]                                                # a copy
-        cells += np.bincount(b.indices, minlength=x.shape[1])
-        total += np.asarray(b.sum(axis=0)).ravel()
-        cross += b.T @ detected[a:a + rows]
-        b.data **= 2
-        square += np.asarray(b.sum(axis=0)).ravel()
-    spread = np.sqrt((n * square - total ** 2) * (n * (detected @ detected) - detected.sum() ** 2))
-    r = np.where(spread > 0, (n * cross - total * detected.sum()) / np.where(spread > 0, spread, 1), 0)
-    top = np.argsort(r)[-GCS_TOP_N:]
-    return np.exp(x[:, top].toarray().mean(axis=1)), top, cells, total / n
-
-
 def thinned(geo, z):
-    """The log-normalised matrix of the thinned arm, what signature_of finds in it, and how far that signature is from the stored one."""
+    """The thinned counts as the matrix of CytoTRACE and as the one of the random sets, the signature with its genes, the number of
+    cells that hold each gene and its mean expression, and how far the signature is from the stored one."""
     x = draw(blocks_of(checked(c.sources(geo)["counts"])), z["keep"], z["detected_genes"], plan.DEPTH, c.rng_for(4, c.sid_of(geo), plan.DEPTH))
+    a, expressed = census(x, gene_names(geo)[:x.shape[1]])
+    value, top = gene_count_signature(a, expressed)
+    cells = np.bincount(x.indices, minlength=x.shape[1])
     x.data = np.log1p(x.data, dtype=np.float64)                          # common.lognorm: every library is the median one, so its factor is 1
-    found = signature_of(x, z["detected_genes"])
     say(geo, "thinned", x.shape, x.nnz)
-    return x, found, matching.rerun(geo, "signature", found[0], z["GCS"])
+    return x, a, (value, top, cells, np.bincount(x.indices, x.data, x.shape[1]) / x.shape[0]), matching.rerun(geo, "signature", value, z["GCS"])
+
+
+def gene_names(geo):
+    """The gene names without the counts, read as sprint12_common.counts reads them."""
+    if geo in c.SID:
+        return (c.paths(geo)["prep"] / "genes.txt").read_text().split("\n")
+    return c.load_genes(geo)
 
 
 def scores_of(x, sets, dtype=np.float32, rows=2048):
@@ -196,7 +188,8 @@ def library_size(geo, _):
 def matched(geo, _):
     """CytoTRACE and its unsmoothed signature at 1,000 counts among 1,000 unsmoothed sets matched to the signature on detection rate and mean expression in the thinned matrix."""
     z, (rows, _) = blind(geo, "thinned"), registered(geo, "thinned")
-    x, (_, signature, detected_in, expression), gap = thinned(geo, z)
+    x, a, (_, signature, detected_in, expression), gap = thinned(geo, z)
+    del a
     detection = detected_in / x.shape[0]
     near = matching.neighbours(detection, expression, np.flatnonzero(detected_in >= matching.MIN_CELLS), signature)
     genes = matching.matched_sets(near, SETS, (K_SETS, c.sid_of(geo)))
@@ -237,17 +230,19 @@ def leave_one_out(geo, _):
     return {"cells": len(o), "all_samples": whole, "without_sample": without_each(sample, trend), "without_batch": without_each(batch, trend)}
 
 
-def pipeline(geo, a):
+def pipeline(geo, args):
     """CytoTRACE at 1,000 counts among random sets that took the place of its signature and passed through its pipeline: similarity matrix, non-negative least squares, diffusion, chunk seed."""
     z, (rows, stored) = blind(geo, "thinned"), registered(geo, "thinned")
-    x, (value, *_), gap = thinned(geo, z)
-    sets = scores_of(x, np.load(checked(c.sources(geo)["signatures"]))["a1_g200_sets"][:a.sets], np.float64)
-    out = {"signature_max_abs_diff_vs_stored": gap, "sets_max_abs_diff_vs_stored": matching.rerun(geo, "random sets", sets, z["a1_g200"][:, :a.sets])}
-    through = np.column_stack([value, np.exp(sets)])                     # column 0 is the signature: its way through the pipeline is CytoTRACE
+    x, a, (value, *_), gap = thinned(geo, z)
+    genes = np.load(checked(c.sources(geo)["signatures"]))["a1_g200_sets"][:args.sets]
+    sets = scores_of(x, genes, np.float64)
+    del x
+    out = {"signature_max_abs_diff_vs_stored": gap, "sets_max_abs_diff_vs_stored": matching.rerun(geo, "random sets", sets, z["a1_g200"][:, :args.sets])}
+    through = np.column_stack([value, gene_set_mean(a, genes)])          # column 0 is the signature: its way through the pipeline is CytoTRACE
     del sets
-    ckpt = c.Checkpoint(a.out / "checkpoints" / f"equal_depth_pipeline_{geo}_{a.sets}_{c.sha256(__file__)[:12]}.npz", through.shape)
-    done = matching.through_pipeline(x, through, a.procs, ckpt, f"{geo} pipeline")
-    del x, through
+    ckpt = c.Checkpoint(args.out / "checkpoints" / f"equal_depth_pipeline_{geo}_{args.sets}_{c.sha256(__file__)[:12]}.npz", through.shape)
+    done = matching.through_pipeline(a, through, args.procs, ckpt, f"{geo} pipeline")
+    del a, through
     out["cytotrace_max_abs_diff_vs_stored"] = matching.rerun(geo, "CytoTRACE", done[:, 0], z["CytoTRACE"])
     o = stages(geo, z["keep"])[0]
     out |= {"cells": len(o), "in_its_pipeline": {}, "same_sets_unsmoothed": {}}
@@ -256,7 +251,7 @@ def pipeline(geo, a):
         ours = plan.conditional_skill(z["CytoTRACE"], covs, o)
         same(ours, rows["CytoTRACE"][reading]["conditional_skill"], f"{geo}: CytoTRACE, {cond}")
         out["in_its_pipeline"][cond] = c.against(ours, skills(done[:, 1:], covs, o))
-        out["same_sets_unsmoothed"][cond] = c.against(ours, stored(covariates)[:a.sets])
+        out["same_sets_unsmoothed"][cond] = c.against(ours, stored(covariates)[:args.sets])
     return out
 
 

@@ -3,7 +3,7 @@
 conditional_null.py: floors measured on the real cells, without the simulator.
 
     python3 experiments/conditional_null/conditional_null.py synthetic
-    python3 experiments/conditional_null/conditional_null.py real --deposit data/deposit/ownbaseline-data-v1
+    python3 experiments/conditional_null/conditional_null.py real --deposit data/deposit/ownbaseline-data-v2
 
 The audit's floor is read from a simulated null (Appendix D). Two objections go
 to it: the floor is only as good as the simulator, and a least-squares fit on
@@ -371,7 +371,7 @@ def power(out_dir, procs, reps, n_draws, n):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["synthetic", "gcm", "power", "real"])
-    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v1"))
+    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v2"))
     ap.add_argument("--xenopus", default=str(data_root() / "fix3/results"))
     ap.add_argument("--wagner", default=str(data_root() / "wagner2018/root"))
     ap.add_argument("--out", default=str(HERE / "results"))

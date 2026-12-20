@@ -7,6 +7,11 @@ report.py: the tables and the marginal correlations of experiments/conditional_n
 Reads results/conditional_null.json and the score tables, writes results/summary.json
 and results/tables.tex, the rows printed in preprint Appendix J. Nothing is typed by
 hand: every number in those tables comes from the run.
+
+The CytoTRACE entries of conditional_null.json were replaced on 20 December 2026, when the
+port gave way to the steps of the authors' R function: experiments/cytotrace_r_check/
+refresh_appendix.py ran the rows again with conditional_null.py and merged them. The floors of
+GSE112294 are design points at each score's own correlation with its primitive.
 """
 from __future__ import annotations
 
@@ -47,7 +52,7 @@ def fl4(v, d=4):
 
 def design_floors():
     best = {}
-    for f in ("wagner_design_points.csv", "wagner_design_points_mce.csv"):
+    for f in ("wagner_design_points.csv", "wagner_design_points_mce.csv", "wagner_design_points_cytotrace.csv"):
         for r in csv.DictReader(open(RES / f)):
             if r["kernel"] == "kendalltau":
                 k = (float(r["rho_target"]), int(r["k_covariates"]))
@@ -55,17 +60,26 @@ def design_floors():
     return best
 
 
+def primitive_correlations(wroot):
+    """Spearman of each score of GSE112294 with its declared primitive, to three decimals, as the design points are run."""
+    p = np.load(wroot / "track2/data/prepared/primitives.npz")
+    ct, sc = (np.load(wroot / f"track2/results/{n}_scores.npz") for n in ("cytotrace", "scent"))
+    mce = pd.read_csv(wroot / "w5_new_rows/scores/GSE106474/mce.csv", float_precision="round_trip")["mce"].to_numpy()
+    pairs = {"CytoTRACE": (ct["ct_v1"], "gene_count"), "SR": (sc["sr"], "pcc_string_v12"), "CCAT": (sc["ccat"], "pcc_string_v12"), "MCE": (mce, "pcc_string_v12")}
+    return {k: round(float(spearmanr(s, p[q]).statistic), 3) for k, (s, q) in pairs.items()}
+
+
 def marginals(deposit, xdir, wroot):
     out = {}
-    z = pd.read_csv(deposit / "datasets/GSE106474/cells.csv.gz")
-    s = pd.read_csv(deposit / "scores/GSE106474_scores.csv.gz")
+    z = pd.read_csv(deposit / "datasets/GSE106474/cells.csv.gz", float_precision="round_trip")
+    s = pd.read_csv(deposit / "scores/GSE106474_scores.csv.gz", float_precision="round_trip")
     o = z["ordinal"].to_numpy(float)
     rho = lambda v, oo: float(spearmanr(v, oo).statistic)  # noqa: E731
     out["GSE106474"] = {"gene count": rho(z["detected_genes"], o), "PCC(x, degree)": rho(z["pcc_x_degree"], o),
                         "Shannon entropy": rho(z["shannon_entropy"], o), "CytoTRACE": rho(s["cytotrace_v1"], o),
                         "gene-count signature": rho(s["cytotrace_gene_count_signature"], o), "SR": rho(s["scent_sr"], o),
                         "CCAT": rho(s["scent_ccat"], o), "MCE": rho(s["mce"], o), "ORIGINS": rho(s["origins"], o)}
-    x = pd.read_csv(deposit / "datasets/GSE113074/cells.csv.gz")
+    x = pd.read_csv(deposit / "datasets/GSE113074/cells.csv.gz", float_precision="round_trip")
     ox = x["ordinal"].to_numpy(float)
     ct, sc, og = (np.load(xdir / f"{n}_scores.npz") for n in ("cytotrace", "scent", "origins"))
     out["GSE113074"] = {"gene count": rho(x["detected_genes"], ox), "PCC(x, degree)": rho(x["pcc_x_degree"], ox),
@@ -75,7 +89,7 @@ def marginals(deposit, xdir, wroot):
     p = np.load(wroot / "track2/data/prepared/primitives.npz")
     ow = p["ordinal"]
     ct, sc = (np.load(wroot / f"track2/results/{n}_scores.npz") for n in ("cytotrace", "scent"))
-    m = pd.read_csv(wroot / "w5_new_rows/scores/GSE106474/mce.csv")["mce"].to_numpy()
+    m = pd.read_csv(wroot / "w5_new_rows/scores/GSE106474/mce.csv", float_precision="round_trip")["mce"].to_numpy()
     out["GSE112294"] = {"gene count": rho(p["gene_count"], ow), "PCC(x, degree)": rho(p["pcc_string_v12"], ow),
                         "Shannon entropy": rho(p["shannon_H"], ow), "CytoTRACE": rho(ct["ct_v1"], ow),
                         "gene-count signature": rho(ct["gcs"], ow), "SR": rho(sc["sr"], ow), "CCAT": rho(sc["ccat"], ow),
@@ -85,7 +99,7 @@ def marginals(deposit, xdir, wroot):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v1"))
+    ap.add_argument("--deposit", default=str(REPO / "data/deposit/ownbaseline-data-v2"))
     ap.add_argument("--xenopus", default=str(data_root() / "fix3/results"))
     ap.add_argument("--wagner", default=str(data_root() / "wagner2018/root"))
     a = ap.parse_args()
@@ -116,7 +130,11 @@ def main():
         lines.append(" & ".join([name, *cells]) + r" \\")
     lines.append("% Table A8: the other two series")
     df = design_floors()
-    marg = marginals(Path(a.deposit), Path(a.xenopus), Path(a.wagner))
+    marg, rhos = marginals(Path(a.deposit), Path(a.xenopus), Path(a.wagner)), primitive_correlations(Path(a.wagner))
+    for name, r in rhos.items():
+        if (r, 1) not in df:
+            raise SystemExit(f"no design point for {name} at rho {r}: run experiments/null_calibration/run_missing_cells.py "
+                             f"--design n=36749,rho={r},levels=7,k=1 --design n=36749,rho={r},levels=7,k=4 and add its rows to results/")
     summary = {"marginals": marg, "rows": []}
     series = [("GSE112294", ["CytoTRACE", "SR", "CCAT", "MCE"], 7), ("GSE113074", ["CytoTRACE", "SR", "ORIGINS", "CCAT", "dpath", "SLICE"], 10)]
     for acc, names, L in series:
@@ -126,7 +144,7 @@ def main():
             j = gcm.get(f"{acc} {name} joint")
             rho = None
             if acc == "GSE112294":
-                rho = {"CytoTRACE": 0.172, "SR": 0.923, "CCAT": 0.998, "MCE": 0.89}[name]
+                rho = rhos[name]
                 fl = df[(rho, 1)]
                 jfl = df.get((rho, 4))
             else:

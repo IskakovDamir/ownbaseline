@@ -9,8 +9,8 @@
    "scent_ccat",
    "scent_sr"
   ],
-  "seconds": 34.0,
-  "sha256": "fe71fae305243706fe3ba638bf571bb53ba22a480001891af3bd2aa35c289edd"
+  "seconds": 25.2,
+  "sha256": "059729fd91e4231d2538f1293221729fa24552dcc7fbbc3363359a20685805f8"
  },
  "GSE223922": {
   "series": "GSE223922",
@@ -22,8 +22,8 @@
    "scent_ccat",
    "scent_sr"
   ],
-  "seconds": 6.7,
-  "sha256": "eb86f6a218e439367f0756de12dadceefbe7025b33f9b0366c9a0e75caa53d6a"
+  "seconds": 19.1,
+  "sha256": "820f955930daa6f6fd01a03cc1efd841ca5e13a232e742f4ab9b959125f101b0"
  },
  "GSE223922b": {
   "series": "GSE223922b",
@@ -35,7 +35,7 @@
    "scent_ccat",
    "scent_sr"
   ],
-  "seconds": 57.3,
-  "sha256": "9eeb0b7a00422abb6e4a72932cba1a5e0ca2454d59df919c573fbd27be3a09ea"
+  "seconds": 11.9,
+  "sha256": "9e711deb2df6328671ccb1e6393b5008c73f2ac14e6cfea3df10532d811de75e"
  }
 }

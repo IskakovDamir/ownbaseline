@@ -1115,7 +1115,7 @@
   ]
  },
  "dirFRaw": {
-  "value": "$-$0.933",
+  "value": "$-$0.916",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1126,7 +1126,7 @@
   ]
  },
  "dirFThin": {
-  "value": "$-$0.912",
+  "value": "$-$0.911",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1137,7 +1137,7 @@
   ]
  },
  "dirWRaw": {
-  "value": "+0.939",
+  "value": "+0.916",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1148,7 +1148,7 @@
   ]
  },
  "dirWThin": {
-  "value": "$-$0.920",
+  "value": "$-$0.929",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1159,7 +1159,7 @@
   ]
  },
  "dirXRaw": {
-  "value": "$-$0.255",
+  "value": "$-$0.136",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1170,7 +1170,7 @@
   ]
  },
  "dirSurRaw": {
-  "value": "$-$0.364",
+  "value": "$-$0.279",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1181,7 +1181,7 @@
   ]
  },
  "dirSurThin": {
-  "value": "$-$0.096",
+  "value": "$-$0.094",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1192,7 +1192,7 @@
   ]
  },
  "dirSurbRaw": {
-  "value": "$-$0.385",
+  "value": "$-$0.297",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1203,7 +1203,7 @@
   ]
  },
  "dirSurbThin": {
-  "value": "$-$0.092",
+  "value": "$-$0.087",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1214,7 +1214,7 @@
   ]
  },
  "dirMouRaw": {
-  "value": "$-$0.208",
+  "value": "$-$0.082",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1225,7 +1225,7 @@
   ]
  },
  "dirMouThin": {
-  "value": "+0.563",
+  "value": "+0.545",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1236,7 +1236,7 @@
   ]
  },
  "marginFCt": {
-  "value": "0.2881",
+  "value": "0.2960",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1258,7 +1258,7 @@
   ]
  },
  "marginF": {
-  "value": "0.170",
+  "value": "0.178",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1269,7 +1269,7 @@
   ]
  },
  "marginWCt": {
-  "value": "0.4143",
+  "value": "0.3960",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1291,7 +1291,7 @@
   ]
  },
  "marginW": {
-  "value": "0.278",
+  "value": "0.260",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1302,7 +1302,7 @@
   ]
  },
  "marginXCt": {
-  "value": "0.1088",
+  "value": "0.1083",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1335,7 +1335,7 @@
   ]
  },
  "marginSurCt": {
-  "value": "0.1174",
+  "value": "0.0780",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1357,7 +1357,7 @@
   ]
  },
  "marginSur": {
-  "value": "0.002",
+  "value": "$-$0.037",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1368,7 +1368,7 @@
   ]
  },
  "marginSurbCt": {
-  "value": "0.1281",
+  "value": "0.0805",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1390,7 +1390,7 @@
   ]
  },
  "marginSurb": {
-  "value": "0.010",
+  "value": "$-$0.038",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1401,7 +1401,7 @@
   ]
  },
  "marginMouCt": {
-  "value": "0.0320",
+  "value": "$-$0.0804",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1423,7 +1423,7 @@
   ]
  },
  "marginMou": {
-  "value": "$-$0.073",
+  "value": "$-$0.185",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json",
@@ -1530,7 +1530,7 @@
   ]
  },
  "rowFCytoTRACESampleJointP": {
-  "value": "0.0075",
+  "value": "0.0245",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json"
@@ -1593,7 +1593,7 @@
   ]
  },
  "rowWCytoTRACESampleJointP": {
-  "value": "0.0068",
+  "value": "0.0025",
   "files": [
    "specificity_GSE106474.json",
    "specificity_GSE112294.json"
@@ -1621,7 +1621,7 @@
   ]
  },
  "dtwoBloodTauGap": {
-  "value": "0.181",
+  "value": "0.016",
   "files": [
    "depth_2.json"
   ]
@@ -1831,7 +1831,7 @@
   ]
  },
  "mouPredHeldWord": {
-  "value": "four",
+  "value": "three",
   "files": [
    "predictions_breadth.json"
   ]
@@ -1843,7 +1843,7 @@
   ]
  },
  "surPredHeldWord": {
-  "value": "five",
+  "value": "four",
   "files": [
    "predictions_breadth.json"
   ]
@@ -1855,7 +1855,7 @@
   ]
  },
  "surbPredHeldWord": {
-  "value": "eleven",
+  "value": "ten",
   "files": [
    "predictions_breadth.json"
   ]
@@ -1869,7 +1869,7 @@
   ]
  },
  "predHeld": {
-  "value": "32",
+  "value": "29",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -1877,7 +1877,7 @@
   ]
  },
  "predFailed": {
-  "value": "25",
+  "value": "28",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -1965,7 +1965,7 @@
   ]
  },
  "predMHeld": {
-  "value": "4",
+  "value": "3",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -1973,7 +1973,7 @@
   ]
  },
  "predMFailed": {
-  "value": "9",
+  "value": "10",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -1989,7 +1989,7 @@
   ]
  },
  "predZHeld": {
-  "value": "5",
+  "value": "4",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -1997,7 +1997,7 @@
   ]
  },
  "predZFailed": {
-  "value": "8",
+  "value": "9",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -2013,7 +2013,7 @@
   ]
  },
  "predRHeld": {
-  "value": "11",
+  "value": "10",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -2021,7 +2021,7 @@
   ]
  },
  "predRFailed": {
-  "value": "2",
+  "value": "3",
   "files": [
    "predictions.json",
    "predictions_breadth.json",
@@ -2095,7 +2095,7 @@
   ]
  },
  "unitFGcCytoTRACEP": {
-  "value": "0.0005",
+  "value": "0.0002",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2215,7 +2215,7 @@
   ]
  },
  "unitFPccCytoTRACETau": {
-  "value": "0.640",
+  "value": "0.798",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2227,7 +2227,7 @@
   ]
  },
  "unitFPccCytoTRACEAbove": {
-  "value": "920",
+  "value": "735",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2449,19 +2449,19 @@
   ]
  },
  "unitWPccCytoTRACETau": {
-  "value": "0.576",
+  "value": "0.469",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitWPccCytoTRACEP": {
-  "value": "below 0.0001",
+  "value": "0.0010",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitWPccCytoTRACEAbove": {
-  "value": "106",
+  "value": "325",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2557,19 +2557,19 @@
   ]
  },
  "unitSurGcCytoTRACETau": {
-  "value": "0.323",
+  "value": "0.215",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurGcCytoTRACEP": {
-  "value": "below 0.0001",
+  "value": "0.0026",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurGcCytoTRACEAbove": {
-  "value": "0",
+  "value": "35",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2665,19 +2665,19 @@
   ]
  },
  "unitSurPccCytoTRACETau": {
-  "value": "0.215",
+  "value": "0.027",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurPccCytoTRACEP": {
-  "value": "0.0028",
+  "value": "0.7299",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurPccCytoTRACEAbove": {
-  "value": "34",
+  "value": "364",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2773,19 +2773,19 @@
   ]
  },
  "unitSurbGcCytoTRACETau": {
-  "value": "0.326",
+  "value": "0.254",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurbGcCytoTRACEP": {
-  "value": "below 0.0001",
+  "value": "0.0006",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurbGcCytoTRACEAbove": {
-  "value": "1",
+  "value": "12",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2881,19 +2881,19 @@
   ]
  },
  "unitSurbPccCytoTRACETau": {
-  "value": "0.249",
+  "value": "0.044",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurbPccCytoTRACEP": {
-  "value": "0.0009",
+  "value": "0.5601",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitSurbPccCytoTRACEAbove": {
-  "value": "0",
+  "value": "290",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -2989,19 +2989,19 @@
   ]
  },
  "unitMouGcCytoTRACETau": {
-  "value": "$-$0.040",
+  "value": "$-$0.281",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitMouGcCytoTRACEP": {
-  "value": "0.5956",
+  "value": "below 0.0001",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitMouGcCytoTRACEAbove": {
-  "value": "816",
+  "value": "993",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -3097,19 +3097,19 @@
   ]
  },
  "unitMouPccCytoTRACETau": {
-  "value": "$-$0.044",
+  "value": "$-$0.269",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitMouPccCytoTRACEP": {
-  "value": "0.5614",
+  "value": "0.0003",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitMouPccCytoTRACEAbove": {
-  "value": "840",
+  "value": "997",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -3187,13 +3187,13 @@
   ]
  },
  "unitUtwoHeld": {
-  "value": "4",
+  "value": "3",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
  },
  "unitUtwoFailed": {
-  "value": "1",
+  "value": "2",
   "files": [
    "../../unit_level_controls/results/unit_level_controls.json"
   ]
@@ -3313,21 +3313,21 @@
   ]
  },
  "secondsXenopus": {
-  "value": "4,862",
+  "value": "90",
   "files": [
    "specificity_GSE113074.json",
    "blind_cytotrace.json"
   ]
  },
  "secondsSmoothF": {
-  "value": "2,403",
+  "value": "58",
   "files": [
    "specificity_GSE113074.json",
    "blind_cytotrace.json"
   ]
  },
  "secondsSmoothW": {
-  "value": "1,374",
+  "value": "74",
   "files": [
    "specificity_GSE113074.json",
    "blind_cytotrace.json"
@@ -3376,14 +3376,14 @@
   ]
  },
  "secondsEqualDepth": {
-  "value": "6,805",
+  "value": "105",
   "files": [
    "../../floor_all_sets/results/floor_all_sets.json",
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "procsEqualDepthWord": {
-  "value": "eight",
+  "value": "three",
   "files": [
    "../../floor_all_sets/results/floor_all_sets.json",
    "../../equal_depth_controls/results/equal_depth_controls.json"
@@ -4170,6 +4170,30 @@
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
+ "eqdPredPart": {
+  "value": "0",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "eqdPredPartWord": {
+  "value": "zero",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "eqdPredVoid": {
+  "value": "0",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "eqdPredVoidWord": {
+  "value": "zero",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
  "eqdRows": {
   "value": "42",
   "files": [
@@ -4178,6 +4202,18 @@
  },
  "eqdRowsHeld": {
   "value": "34",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "eqdRowsFailed": {
+  "value": "8",
+  "files": [
+   "../../equal_depth_controls/results/equal_depth_controls.json"
+  ]
+ },
+ "eqdRowsVoid": {
+  "value": "0",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4267,13 +4303,13 @@
   ]
  },
  "eqdFCytoTRACERel": {
-  "value": "0.95",
+  "value": "0.94",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdWCytoTRACERel": {
-  "value": "0.95",
+  "value": "0.94",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4285,7 +4321,7 @@
   ]
  },
  "eqdSurCytoTRACERel": {
-  "value": "0.99",
+  "value": "0.98",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4327,25 +4363,25 @@
   ]
  },
  "eqdXDir": {
-  "value": "$-$0.633",
+  "value": "$-$0.627",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdXRawDir": {
-  "value": "$-$0.519",
+  "value": "$-$0.456",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdMouDir": {
-  "value": "+0.563",
+  "value": "+0.545",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdXCytoTRACECs": {
-  "value": "0.258",
+  "value": "0.252",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4357,7 +4393,7 @@
   ]
  },
  "eqdMouCytoTRACEJoint": {
-  "value": "0.337",
+  "value": "0.329",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4381,13 +4417,13 @@
   ]
  },
  "eqdFGCSCs": {
-  "value": "0.423",
+  "value": "0.438",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdWGCSCs": {
-  "value": "0.343",
+  "value": "0.360",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4405,19 +4441,19 @@
   ]
  },
  "eqdSurbCytoTRACENotBelow": {
-  "value": "121",
+  "value": "128",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdSurRawCytoTRACENotBelow": {
-  "value": "6",
+  "value": "1",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdSurRawCytoTRACEJointNotBelow": {
-  "value": "144",
+  "value": "53",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4429,7 +4465,7 @@
   ]
  },
  "eqdSurbRawCytoTRACEJointNotBelow": {
-  "value": "45",
+  "value": "43",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4441,7 +4477,7 @@
   ]
  },
  "eqdWCytoTRACESampleTau": {
-  "value": "0.492",
+  "value": "0.506",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4453,19 +4489,19 @@
   ]
  },
  "eqdWCytoTRACESampleP": {
-  "value": "0.0003",
+  "value": "0.0002",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdSurCytoTRACESampleP": {
-  "value": "0.6207",
+  "value": "0.5714",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdSurbCytoTRACESampleP": {
-  "value": "0.3747",
+  "value": "0.5638",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4477,13 +4513,13 @@
   ]
  },
  "eqdSurRawCytoTRACESampleP": {
-  "value": "0.0005",
+  "value": "0.0251",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
  },
  "eqdSurbRawCytoTRACESampleP": {
-  "value": "0.0120",
+  "value": "0.0094",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4495,7 +4531,7 @@
   ]
  },
  "eqdWCytoTRACEUnitAbove": {
-  "value": "261",
+  "value": "233",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4507,7 +4543,7 @@
   ]
  },
  "eqdFRawCytoTRACEUnitAbove": {
-  "value": "44",
+  "value": "121",
   "files": [
    "../../equal_depth_controls/results/equal_depth_controls.json"
   ]
@@ -4537,21 +4573,21 @@
   ]
  },
  "mtcFSigCs": {
-  "value": "0.693",
+  "value": "0.657",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFSigHi": {
-  "value": "0.270",
+  "value": "0.542",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFSigMed": {
-  "value": "0.096",
+  "value": "0.514",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4565,21 +4601,21 @@
   ]
  },
  "mtcFSigJointCs": {
-  "value": "0.334",
+  "value": "0.316",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFSigJointHi": {
-  "value": "0.157",
+  "value": "0.135",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFSigJointMed": {
-  "value": "0.094",
+  "value": "0.103",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4593,21 +4629,21 @@
   ]
  },
  "mtcWSigCs": {
-  "value": "0.646",
+  "value": "0.575",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWSigHi": {
-  "value": "0.251",
+  "value": "0.367",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWSigMed": {
-  "value": "0.190",
+  "value": "0.354",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4621,21 +4657,21 @@
   ]
  },
  "mtcWSigJointCs": {
-  "value": "0.243",
+  "value": "0.212",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWSigJointHi": {
-  "value": "0.187",
+  "value": "0.209",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWSigJointMed": {
-  "value": "0.162",
+  "value": "0.205",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4649,105 +4685,105 @@
   ]
  },
  "mtcXSigCs": {
-  "value": "0.237",
+  "value": "$-$0.082",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcXSigHi": {
-  "value": "0.382",
+  "value": "0.544",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcXSigMed": {
-  "value": "0.216",
+  "value": "0.525",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcXSigNotBelow": {
-  "value": "404",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcXSigJointCs": {
-  "value": "0.116",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcXSigJointHi": {
-  "value": "0.051",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcXSigJointMed": {
-  "value": "$-$0.041",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcXSigJointNotBelow": {
-  "value": "8",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcSurSigCs": {
-  "value": "0.172",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcSurSigHi": {
-  "value": "0.257",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcSurSigMed": {
-  "value": "0.231",
-  "files": [
-   "../../matched_controls/results/matched_controls.json",
-   "../../matched_controls/blind_manifest.json"
-  ]
- },
- "mtcSurSigNotBelow": {
   "value": "1,000",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
+ "mtcXSigJointCs": {
+  "value": "$-$0.196",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcXSigJointHi": {
+  "value": "0.088",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcXSigJointMed": {
+  "value": "0.069",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcXSigJointNotBelow": {
+  "value": "1,000",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcSurSigCs": {
+  "value": "0.197",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcSurSigHi": {
+  "value": "0.162",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcSurSigMed": {
+  "value": "0.154",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcSurSigNotBelow": {
+  "value": "0",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
  "mtcSurSigJointCs": {
-  "value": "$-$0.103",
+  "value": "$-$0.094",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurSigJointHi": {
-  "value": "0.168",
+  "value": "0.148",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurSigJointMed": {
-  "value": "0.129",
+  "value": "0.140",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4761,49 +4797,49 @@
   ]
  },
  "mtcSurbSigCs": {
-  "value": "0.183",
+  "value": "0.202",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigHi": {
-  "value": "0.260",
+  "value": "0.158",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigMed": {
-  "value": "0.230",
+  "value": "0.150",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigNotBelow": {
-  "value": "998",
+  "value": "0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigJointCs": {
-  "value": "$-$0.092",
+  "value": "$-$0.094",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigJointHi": {
-  "value": "0.156",
+  "value": "0.138",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurbSigJointMed": {
-  "value": "0.116",
+  "value": "0.131",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4817,77 +4853,77 @@
   ]
  },
  "mtcMouSigCs": {
-  "value": "0.143",
+  "value": "0.115",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigHi": {
-  "value": "0.138",
+  "value": "0.065",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigMed": {
-  "value": "0.049",
+  "value": "0.031",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigNotBelow": {
-  "value": "13",
+  "value": "0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigJointCs": {
-  "value": "0.027",
+  "value": "$-$0.063",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigJointHi": {
-  "value": "0.129",
+  "value": "0.052",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigJointMed": {
-  "value": "0.051",
+  "value": "0.027",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigJointNotBelow": {
-  "value": "725",
+  "value": "1,000",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFCtCs": {
-  "value": "0.653",
+  "value": "0.655",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFCtHi": {
-  "value": "0.507",
+  "value": "0.384",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFCtMed": {
-  "value": "0.250",
+  "value": "0.344",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4901,21 +4937,21 @@
   ]
  },
  "mtcFCtJointCs": {
-  "value": "0.288",
+  "value": "0.296",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFCtJointHi": {
-  "value": "0.246",
+  "value": "0.058",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFCtJointMed": {
-  "value": "0.178",
+  "value": "0.039",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4929,21 +4965,21 @@
   ]
  },
  "mtcWCtCs": {
-  "value": "0.823",
+  "value": "0.783",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWCtHi": {
-  "value": "0.440",
+  "value": "0.578",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWCtMed": {
-  "value": "0.293",
+  "value": "0.558",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4957,21 +4993,21 @@
   ]
  },
  "mtcWCtJointCs": {
-  "value": "0.414",
+  "value": "0.396",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWCtJointHi": {
-  "value": "0.242",
+  "value": "0.269",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcWCtJointMed": {
-  "value": "0.207",
+  "value": "0.263",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -4985,49 +5021,49 @@
   ]
  },
  "mtcSurCtCs": {
-  "value": "0.248",
+  "value": "0.203",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtHi": {
-  "value": "0.280",
+  "value": "0.221",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtMed": {
-  "value": "0.258",
+  "value": "0.214",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtNotBelow": {
-  "value": "105",
+  "value": "147",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtJointCs": {
-  "value": "0.117",
+  "value": "0.078",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtJointHi": {
-  "value": "0.198",
+  "value": "0.149",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcSurCtJointMed": {
-  "value": "0.183",
+  "value": "0.144",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5041,21 +5077,21 @@
   ]
  },
  "mtcFSharePct": {
-  "value": "77.0",
+  "value": "100.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFShareLo": {
-  "value": "70.7",
+  "value": "98.1",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcFShareHi": {
-  "value": "82.3",
+  "value": "100.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5083,21 +5119,21 @@
   ]
  },
  "mtcXSharePct": {
-  "value": "97.5",
+  "value": "100.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcXShareLo": {
-  "value": "94.3",
+  "value": "98.1",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcXShareHi": {
-  "value": "98.9",
+  "value": "100.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5146,42 +5182,70 @@
   ]
  },
  "mtcMouSharePct": {
-  "value": "89.5",
+  "value": "81.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouShareLo": {
-  "value": "84.5",
+  "value": "75.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouShareHi": {
-  "value": "93.0",
+  "value": "85.8",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcGoodWord": {
+  "value": "two",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPoorWord": {
+  "value": "four",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcBalanceMax": {
-  "value": "2.13",
+  "value": "6.1",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPoorExprMin": {
+  "value": "29",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPoorExprMax": {
+  "value": "51",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcShareMin": {
-  "value": "77.0",
+  "value": "100.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcCommonMin": {
-  "value": "29.5",
+  "value": "59.5",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5195,7 +5259,7 @@
   ]
  },
  "mtcCommonMax": {
-  "value": "45.5",
+  "value": "72.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5223,28 +5287,28 @@
   ]
  },
  "mtcPoolMin": {
-  "value": "744",
+  "value": "391",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcPoolMax": {
-  "value": "1,127",
+  "value": "644",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigWilsonLo": {
-  "value": "0.8",
+  "value": "0.0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcMouSigWilsonHi": {
-  "value": "2.2",
+  "value": "0.4",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5258,28 +5322,56 @@
   ]
  },
  "mtcPredHeld": {
-  "value": "3",
+  "value": "0",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcPredHeldWord": {
-  "value": "three",
+  "value": "zero",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcPredFailed": {
-  "value": "2",
+  "value": "1",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
   ]
  },
  "mtcPredFailedWord": {
-  "value": "two",
+  "value": "one",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPredPart": {
+  "value": "4",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPredPartWord": {
+  "value": "four",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPredVoid": {
+  "value": "0",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcPredVoidWord": {
+  "value": "zero",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5293,7 +5385,21 @@
   ]
  },
  "mtcRowsHeld": {
-  "value": "22",
+  "value": "7",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcRowsFailed": {
+  "value": "1",
+  "files": [
+   "../../matched_controls/results/matched_controls.json",
+   "../../matched_controls/blind_manifest.json"
+  ]
+ },
+ "mtcRowsVoid": {
+  "value": "16",
   "files": [
    "../../matched_controls/results/matched_controls.json",
    "../../matched_controls/blind_manifest.json"
@@ -5307,7 +5413,7 @@
   ]
  },
  "eqyLibSur": {
-  "value": "26",
+  "value": "6",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5315,7 +5421,7 @@
   ]
  },
  "eqyLibSurLo": {
-  "value": "1.8",
+  "value": "0.3",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5323,7 +5429,7 @@
   ]
  },
  "eqyLibSurHi": {
-  "value": "3.8",
+  "value": "1.3",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5387,7 +5493,7 @@
   ]
  },
  "eqyMatchX": {
-  "value": "881",
+  "value": "1,000",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5403,7 +5509,7 @@
   ]
  },
  "eqyMatchSur": {
-  "value": "997",
+  "value": "1,000",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5411,7 +5517,7 @@
   ]
  },
  "eqyMatchSurJoint": {
-  "value": "737",
+  "value": "806",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5419,7 +5525,7 @@
   ]
  },
  "eqyMatchSurb": {
-  "value": "998",
+  "value": "1,000",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5427,7 +5533,7 @@
   ]
  },
  "eqyMatchSurbJoint": {
-  "value": "809",
+  "value": "891",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5435,7 +5541,7 @@
   ]
  },
  "eqyMatchXSig": {
-  "value": "241",
+  "value": "948",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5443,7 +5549,7 @@
   ]
  },
  "eqyMatchBalance": {
-  "value": "5.3",
+  "value": "4.8",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5459,7 +5565,7 @@
   ]
  },
  "eqyLooMax": {
-  "value": "0.084",
+  "value": "0.072",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_library_size.json",
    "../../exploratory_2026_12/results/equal_depth_matched.json",
@@ -5495,7 +5601,7 @@
   ]
  },
  "eqzFHi": {
-  "value": "0.269",
+  "value": "0.365",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5507,7 +5613,7 @@
   ]
  },
  "eqzFCs": {
-  "value": "0.393",
+  "value": "0.394",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5525,7 +5631,7 @@
   ]
  },
  "eqzFJointHi": {
-  "value": "0.142",
+  "value": "0.222",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5537,7 +5643,7 @@
   ]
  },
  "eqzFJointCs": {
-  "value": "0.227",
+  "value": "0.234",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5549,13 +5655,13 @@
   ]
  },
  "eqzW": {
-  "value": "0",
+  "value": "2",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzWHi": {
-  "value": "0.335",
+  "value": "0.403",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5567,7 +5673,7 @@
   ]
  },
  "eqzWCs": {
-  "value": "0.402",
+  "value": "0.409",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5579,13 +5685,13 @@
   ]
  },
  "eqzWJoint": {
-  "value": "0",
+  "value": "2",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzWJointHi": {
-  "value": "0.204",
+  "value": "0.278",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5597,7 +5703,7 @@
   ]
  },
  "eqzWJointCs": {
-  "value": "0.274",
+  "value": "0.285",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5609,13 +5715,13 @@
   ]
  },
  "eqzX": {
-  "value": "3",
+  "value": "56",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzXHi": {
-  "value": "0.231",
+  "value": "0.326",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5627,7 +5733,7 @@
   ]
  },
  "eqzXCs": {
-  "value": "0.258",
+  "value": "0.252",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5639,13 +5745,13 @@
   ]
  },
  "eqzXJoint": {
-  "value": "0",
+  "value": "8",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzXJointHi": {
-  "value": "0.129",
+  "value": "0.213",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5657,7 +5763,7 @@
   ]
  },
  "eqzXJointCs": {
-  "value": "0.207",
+  "value": "0.214",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5669,13 +5775,13 @@
   ]
  },
  "eqzSur": {
-  "value": "142",
+  "value": "132",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurHi": {
-  "value": "0.259",
+  "value": "0.307",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5699,25 +5805,25 @@
   ]
  },
  "eqzSurJoint": {
-  "value": "136",
+  "value": "154",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurJointHi": {
-  "value": "0.176",
+  "value": "0.240",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurJointRaw": {
-  "value": "45",
+  "value": "50",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurJointCs": {
-  "value": "0.063",
+  "value": "0.059",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5729,25 +5835,25 @@
   ]
  },
  "eqzSurb": {
-  "value": "139",
+  "value": "141",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbHi": {
-  "value": "0.270",
+  "value": "0.309",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbRaw": {
-  "value": "32",
+  "value": "35",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbCs": {
-  "value": "0.117",
+  "value": "0.114",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5759,25 +5865,25 @@
   ]
  },
  "eqzSurbJoint": {
-  "value": "146",
+  "value": "186",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbJointHi": {
-  "value": "0.183",
+  "value": "0.238",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbJointRaw": {
-  "value": "58",
+  "value": "71",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzSurbJointCs": {
-  "value": "0.056",
+  "value": "0.050",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5789,13 +5895,13 @@
   ]
  },
  "eqzMou": {
-  "value": "0",
+  "value": "1",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzMouHi": {
-  "value": "0.137",
+  "value": "0.272",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5807,7 +5913,7 @@
   ]
  },
  "eqzMouCs": {
-  "value": "0.331",
+  "value": "0.318",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5819,13 +5925,13 @@
   ]
  },
  "eqzMouJoint": {
-  "value": "0",
+  "value": "1",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
  },
  "eqzMouJointHi": {
-  "value": "0.117",
+  "value": "0.256",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5837,7 +5943,7 @@
   ]
  },
  "eqzMouJointCs": {
-  "value": "0.337",
+  "value": "0.329",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
   ]
@@ -5846,6 +5952,324 @@
   "value": "0.073",
   "files": [
    "../../exploratory_2026_12/results/equal_depth_pipeline.json"
+  ]
+ },
+ "rckChunks": {
+  "value": "30",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckDataSets": {
+  "value": "six",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldMin": {
+  "value": "0.80",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldMax": {
+  "value": "0.97",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldMedian": {
+  "value": "0.87",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNowMin": {
+  "value": "1.00000",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNowMax": {
+  "value": "1.00000",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNowMedian": {
+  "value": "1.00000",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldGcsMin": {
+  "value": "0.81",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldGcsMax": {
+  "value": "0.92",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckOldGcsMedian": {
+  "value": "0.90",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNoCensusMin": {
+  "value": "0.80",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNoCensusMax": {
+  "value": "0.97",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckNoCensusMedian": {
+  "value": "0.86",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckExpMeanMin": {
+  "value": "0.98",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckExpMeanMax": {
+  "value": "1.00",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckExpMeanMedian": {
+  "value": "1.00",
+  "files": [
+   "../../cytotrace_r_check/results/compare.json"
+  ]
+ },
+ "rckFNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckFOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckFJointNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckFJointOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckWNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckWOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckWJointNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckWJointOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckXNotBelow": {
+  "value": "232",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckXOldNotBelow": {
+  "value": "51",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckXJointNotBelow": {
+  "value": "4",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckXJointOldNotBelow": {
+  "value": "4",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurNotBelow": {
+  "value": "2",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurJointNotBelow": {
+  "value": "124",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurJointOldNotBelow": {
+  "value": "20",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurbNotBelow": {
+  "value": "4",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurbOldNotBelow": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurbJointNotBelow": {
+  "value": "110",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSurbJointOldNotBelow": {
+  "value": "20",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckMouNotBelow": {
+  "value": "345",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckMouOldNotBelow": {
+  "value": "23",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckMouJointNotBelow": {
+  "value": "1,000",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckMouJointOldNotBelow": {
+  "value": "454",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSameMin": {
+  "value": "0.81",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSameMax": {
+  "value": "0.95",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSameThinMin": {
+  "value": "0.85",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckSameThinMax": {
+  "value": "0.97",
+  "files": [
+   "../../cytotrace_r_check/results/impact.json"
+  ]
+ },
+ "rckLibSurNotBelow": {
+  "value": "26",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
+ "rckEqzXNotBelow": {
+  "value": "3",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
+ "rckMtcSurNotBelow": {
+  "value": "105",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
+ "rckTurnedWord": {
+  "value": "three",
+  "files": [
+   "../../cytotrace_r_check/results/changed_outcomes.json"
+  ]
+ },
+ "rckExactF": {
+  "value": "0.0002",
+  "files": [
+   "../../cytotrace_r_check/results/supplement.json"
+  ]
+ },
+ "rckCeilMin": {
+  "value": "26",
+  "files": [
+   "../../cytotrace_r_check/results/supplement.json"
+  ]
+ },
+ "rckCeilMax": {
+  "value": "51",
+  "files": [
+   "../../cytotrace_r_check/results/supplement.json"
+  ]
+ },
+ "rckInsideF": {
+  "value": "0",
+  "files": [
+   "../../cytotrace_r_check/results/inside_batches.json"
   ]
  },
  "cttPredAllWord": {
@@ -5878,6 +6302,30 @@
    "../../cytotrace2_staged/results/cytotrace2_staged.json"
   ]
  },
+ "cttPredPart": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredPartWord": {
+  "value": "zero",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredVoid": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttPredVoidWord": {
+  "value": "zero",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
  "cttRows": {
   "value": "4",
   "files": [
@@ -5886,6 +6334,18 @@
  },
  "cttRowsHeld": {
   "value": "4",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttRowsFailed": {
+  "value": "0",
+  "files": [
+   "../../cytotrace2_staged/results/cytotrace2_staged.json"
+  ]
+ },
+ "cttRowsVoid": {
+  "value": "0",
   "files": [
    "../../cytotrace2_staged/results/cytotrace2_staged.json"
   ]
@@ -6021,6 +6481,30 @@
   ]
  },
  "flrPredFailedWord": {
+  "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredPart": {
+  "value": "0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredPartWord": {
+  "value": "zero",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredVoid": {
+  "value": "0",
+  "files": [
+   "../../floor_all_sets/results/floor_all_sets.json"
+  ]
+ },
+ "flrPredVoidWord": {
   "value": "zero",
   "files": [
    "../../floor_all_sets/results/floor_all_sets.json"

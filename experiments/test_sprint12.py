@@ -26,7 +26,7 @@ import _harness  # noqa: E402
 import sprint12_common as c  # noqa: E402
 from analyse import perm_floor_block, summarise  # noqa: E402
 from common import lognorm  # noqa: E402
-from controls import cytotrace_pipeline, gene_count_signature, gene_set_scores, pcc_degree, thin_counts  # noqa: E402
+from controls import census, cytotrace_pipeline, cytotrace_v1, gene_set_scores, pcc_degree, thin_counts  # noqa: E402
 from own_baseline.conditional_null import m_for, strata_1d  # noqa: E402
 from stats import conditional_skill  # noqa: E402
 
@@ -181,10 +181,10 @@ def test_rescoring_given_sets_equals_the_november_function():
 
 
 def test_the_pipeline_by_columns_is_the_pipeline_at_once():
-    xn, _ = lognorm(counts())
+    a, _ = census(counts())
     vals = np.random.default_rng(3).random((1300, 5)) + 1
     ckpt = c.Checkpoint(scratch() / "p.npz", vals.shape)
-    assert np.array_equal(matched.through_pipeline(xn, vals, 2, ckpt, "test", size=2), cytotrace_pipeline(xn, vals, 2))
+    assert np.array_equal(matched.through_pipeline(a, vals, 2, ckpt, "test", size=2), cytotrace_pipeline(a, vals, 2))
 
 
 def test_shannon_entropy_is_the_per_cell_formula():
@@ -517,8 +517,7 @@ def equal_files():
     keep, xt = thin_counts(x, 1000, (4, 0, 1000))
     tn, _ = lognorm(xt)
     genes = np.asarray((xt > 0).sum(axis=1)).ravel().astype(float)
-    gcs, raw = gene_count_signature(tn, genes)[0], gene_count_signature(xn, frame["detected_genes"])[0]
-    ct = cytotrace_pipeline(tn, gcs[:, None], 2)[:, 0]
+    raw, (gcs, ct) = cytotrace_v1(x)["gcs"], (cytotrace_v1(xt, procs=2)[k] for k in ("gcs", "ct_v1"))
     rng = np.random.default_rng(7)
     noise = {k: rng.standard_normal(1300) for k in ("SR", "CCAT", "MCE", "CytoTRACE")} | {"GCS": raw}
     row = lambda s, q: {"conditional_skill": conditional_skill(s, [frame[q]], stage), "conditional_skill_joint": 0.0, "vs_controls": {"a1_g200": {  # noqa: E731
@@ -604,9 +603,8 @@ def test_rehearsal_of_the_equal_depth_plan_returns_the_november_values_where_it_
 
 
 def test_rehearsal_of_the_matched_plan():
-    _, xn, stage, _, _, frame, _, _ = world()
-    gcs, _ = gene_count_signature(xn, frame["detected_genes"])
-    ct = cytotrace_pipeline(xn, gcs[:, None], 2)[:, 0]
+    x, _, stage, _, _, frame, _, _ = world()
+    gcs, ct = (cytotrace_v1(x, procs=2)[k] for k in ("gcs", "ct_v1"))
     files = {"november": {"rows": {"GCS": {"conditional_skill": conditional_skill(gcs, [frame["detected_genes"]], stage), "conditional_skill_joint": 0.0},
                                    "CytoTRACE": {"conditional_skill": 0.0, "conditional_skill_joint": 0.0}}}}
     small = [(matched, {"SETS": 30, "PIPELINE_SETS": 4})]

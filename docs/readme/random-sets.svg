@@ -107,9 +107,9 @@ g,rect,text,path{transform-box:fill-box}
 <text x="554.00" y="110.00" class="d" font-size="11.00">beats random</text>
 <text x="666.50" y="110.00" class="d" font-size="11.00">holds over 28 samples</text>
 <text x="24.00" y="136.00" class="b" font-size="12.5">CytoTRACE v1</text>
-<rect class="st0" x="304.62" y="131.00" width="193.85" height="2" fill="#A855F7" fill-opacity=".7"/>
-<circle class="a235r0" cx="498.46" cy="132.00" r="5" fill="#A855F7"/>
-<g class="a245r30"><text x="508.46" y="136.00" font-size="11.00">0.288</text><text x="554.00" y="136.00" class="vo b" font-size="12.5">yes</text><text x="666.50" y="136.00" class="vo b" font-size="12.5">yes</text></g>
+<rect class="st0" x="304.62" y="131.00" width="199.23" height="2" fill="#A855F7" fill-opacity=".7"/>
+<circle class="a235r0" cx="503.85" cy="132.00" r="5" fill="#A855F7"/>
+<g class="a245r30"><text x="513.85" y="136.00" font-size="11.00">0.296</text><text x="554.00" y="136.00" class="vo b" font-size="12.5">yes</text><text x="666.50" y="136.00" class="vo b" font-size="12.5">yes</text></g>
 <text x="24.00" y="166.00" class="b" font-size="12.5">SCENT SR</text>
 <rect class="st1" x="304.62" y="161.00" width="123.17" height="2" fill="#A855F7" fill-opacity=".7"/>
 <circle class="a244r0" cx="427.79" cy="162.00" r="5" fill="#A855F7"/>

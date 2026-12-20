@@ -31,7 +31,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import sprint12_common as c  # noqa: E402
 from common import lognorm  # noqa: E402
-from controls import MIN_CELLS, cytotrace_pipeline, gene_count_signature  # noqa: E402
+from controls import MIN_CELLS, census, cytotrace_pipeline, gene_count_signature, gene_set_mean  # noqa: E402
 from own_baseline.conditional_null import m_for, strata_1d  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 from stats import conditional_skill  # noqa: E402
@@ -85,12 +85,12 @@ def balance(detection, expression, signature, genes, near):
                   "median_share_of_genes_two_sets_have_in_common": float(np.median(shared))}
 
 
-def through_pipeline(xn, vals, procs, ckpt, tag, size=10):
-    """controls.cytotrace_pipeline on every column, ten at a time; each column is regressed and diffused on its own."""
+def through_pipeline(a, vals, procs, ckpt, tag, size=50):
+    """cytotrace_pipeline on every column, fifty at a time; each column is regressed and diffused on its own."""
     todo, t0 = ckpt.todo(size), time.time()
     for k, sl in enumerate(todo, 1):
         ckpt.t = time.time()
-        ckpt.v[:, sl] = cytotrace_pipeline(xn, vals[:, sl], procs, tag)
+        ckpt.v[:, sl] = cytotrace_pipeline(a, vals[:, sl], procs)
         ckpt.save()
         print(f"  {tag}: sets {sl.start} to {sl.stop - 1}, {time.time() - t0:.0f} s, {(time.time() - t0) / k * (len(todo) - k) / 60:.1f} min left here", flush=True)
     return ckpt.v
@@ -105,12 +105,13 @@ def rerun(geo, name, now, stored):
 
 
 def build(run, geo):
-    x, _ = c.counts(geo, run.n)
+    x, names = c.counts(geo, run.n)
     detected_in = np.asarray((x > 0).sum(axis=0)).ravel()
     gc = np.asarray((x > 0).sum(axis=1)).ravel().astype(np.float64)
+    a, expressed = census(x, list(names)[:x.shape[1]])          # the matrix of CytoTRACE; the sets are scored on the one of the primitives
+    gcs, signature = gene_count_signature(a, expressed)
     xn, _ = lognorm(x)
     del x
-    gcs, signature = gene_count_signature(xn, gc)
     detection, expression = detected_in / len(gc), np.asarray(xn.mean(axis=0)).ravel()
     near = neighbours(detection, expression, np.flatnonzero(detected_in >= MIN_CELLS), signature)
     genes = matched_sets(near, 12 if run.dry else SETS, (K_SETS, c.sid_of(geo)))
@@ -121,9 +122,9 @@ def build(run, geo):
         chk["signature_max_abs_diff_vs_november"] = rerun(geo, "signature", gcs, stored["GCS"])
     if geo in PIPELINE:                          # column 0 is the signature itself, to check the rerun against the stored score
         some = genes[:3 if run.dry else PIPELINE_SETS]
-        vals = np.column_stack([gcs, np.exp(c.score_sets(xn, some, np.float64))])
+        vals = np.column_stack([gcs, gene_set_mean(a, some)])
         ckpt = c.Checkpoint(run.work / "checkpoints" / f"{geo}_{run.code}.npz", vals.shape)
-        done = through_pipeline(xn, vals, run.procs, ckpt, f"{geo} pipeline")
+        done = through_pipeline(a, vals, run.procs, ckpt, f"{geo} pipeline")
         out["pipeline"] = done[:, 1:].astype(np.float32)
         if not run.dry:
             chk["cytotrace_max_abs_diff_vs_november"] = rerun(geo, "CytoTRACE", done[:, 0], stored["CytoTRACE"])

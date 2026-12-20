@@ -46,9 +46,7 @@ from common import (REPO, SERIES, WORK, load_cells, load_degree, load_genes, loa
                     num, rng_for, scaffold_columns, sha256, table, DEPOSIT)
 
 sys.path.insert(0, str(REPO / "scores"))
-from cytotrace_full import (DIFF_ALPHA, DIFF_MAX_ITER, DIFF_TOL, GCS_TOP_N, MVG_TOP_N,  # noqa: E402
-                            SUBSAMPLE_SEED, SUBSAMPLE_SIZE, diffusion_smooth, most_variable_genes,
-                            nnls_regression, rank_and_scale_01, similarity_matrix_cleaned)
+from cytotrace_full import GCS_TOP_N, census, cytotrace_pipeline, cytotrace_v1, gene_count_signature, gene_set_mean  # noqa: E402,F401
 
 M_PRIMARY, G_PRIMARY = 1000, 200
 SENS = ((20, 200), (2000, 200))          # (genes per set, number of sets)
@@ -111,62 +109,18 @@ def signatures(geo):
 # ---------------------------------------------------------------------------------------
 # A3: CytoTRACE v1 with the gene-count signature swapped for a random 200-gene signature
 # ---------------------------------------------------------------------------------------
-def _ct_chunk(args):
-    idx, xsub, vals = args
-    logn = np.asarray(xsub.todense(), dtype=np.float64)
-    mvg = most_variable_genes(logn, top_n=MVG_TOP_N)
-    d = similarity_matrix_cleaned(logn[:, mvg], variant="rfaithful")
-    del logn                                   # the regression loop below needs only d
-    out = np.empty(vals.shape)
-    for j in range(vals.shape[1]):
-        nn = nnls_regression(d, vals[:, j])
-        out[:, j], _ = diffusion_smooth(d, nn, alpha=DIFF_ALPHA, max_iter=DIFF_MAX_ITER, tol=DIFF_TOL)
-    return idx, out
-
-
-def cytotrace_pipeline(xn, vals, procs, tag=None):
-    """Steps 3 and 4 of CytoTRACE v1 for each column of vals, chunked exactly as the audit's runner."""
-    n = xn.shape[0]
-    perm = np.random.default_rng(SUBSAMPLE_SEED).permutation(n)
-    chunks = np.array_split(perm, max(1, int(round(n / SUBSAMPLE_SIZE))))
-    xn = xn.tocsr()
-    diffused = np.full((n, vals.shape[1]), np.nan)
-    jobs = ((idx, xn[idx, :], vals[idx]) for idx in chunks)     # each worker gets only its own chunk
-    with Pool(procs) as pool:
-        for done, (idx, out) in enumerate(pool.imap_unordered(_ct_chunk, jobs, chunksize=1), 1):
-            diffused[idx] = out
-            if done % 10 == 0:
-                print(f"  {tag}: chunk {done}/{len(chunks)}", file=sys.stderr, flush=True)
-    return np.column_stack([rank_and_scale_01(diffused[:, j]) for j in range(vals.shape[1])])
-
-
-def gene_count_signature(xn, gc):
-    """The 200 genes most correlated with the gene count, and exp of their mean log expression."""
-    n = xn.shape[0]
-    sum_x = np.asarray(xn.sum(axis=0)).ravel()
-    sum_x2 = np.asarray(xn.multiply(xn).sum(axis=0)).ravel()
-    sum_xy = np.asarray(xn.T @ gc).ravel()
-    sgc, sgc2 = gc.sum(), (gc * gc).sum()
-    numer = n * sum_xy - sum_x * sgc
-    den = np.sqrt((n * sum_x2 - sum_x ** 2) * (n * sgc2 - sgc ** 2))
-    r = np.where(den > 0, numer / np.where(den > 0, den, 1.0), 0.0)
-    top = np.argsort(r)[-GCS_TOP_N:]
-    return np.exp(np.asarray(xn[:, top].todense()).mean(axis=1)).ravel(), top
-
-
 def cytotrace(geo, procs, b):
     t0 = time.time()
-    x = load_matrix(geo).astype(np.float64)
-    xn, _ = lognorm(x)
-    gc = np.asarray((x > 0).sum(axis=1)).ravel().astype(np.float64)
-    gcs, top = gene_count_signature(xn, gc)
+    x = load_matrix(geo)
+    a, expressed = census(x, load_genes(geo))
+    gcs, top = gene_count_signature(a, expressed)
     universe = np.flatnonzero(np.asarray((x > 0).sum(axis=0)).ravel() >= MIN_CELLS)
     sid = SERIES.index(geo)
     sets = np.stack([rng_for(3, sid, j).choice(universe, GCS_TOP_N, replace=False) for j in range(b)])
-    raw = np.column_stack([np.exp(np.asarray(xn[:, s].todense()).mean(axis=1)).ravel() for s in sets])
+    raw = gene_set_mean(a, sets)                  # on the scale of the signature they stand in for
     vals = np.column_stack([gcs, raw])
     del x
-    scored = cytotrace_pipeline(xn, vals, procs, geo)
+    scored = cytotrace_pipeline(a, vals, procs, geo)
     stored = num(table(DEPOSIT / "scores" / (f"{geo}_audit_scores.csv.gz" if geo == "GSE113074" else f"{geo}_scores.csv.gz"))["cytotrace_v1"])
     from scipy.stats import spearmanr
     agree = float(spearmanr(scored[:, 0], stored).statistic)
@@ -215,17 +169,10 @@ def thin(geo, procs):
         out[f"genes_{depth}"] = np.asarray((xt > 0).sum(axis=1)).ravel().astype(np.float64)
         meta["kept"][depth] = int(len(keep))
         if depth == THIN_PRIMARY and geo != "GSE113074":
-            xn, _ = lognorm(xt)
-            gcs, _ = gene_count_signature(xn, out[f"genes_{depth}"])
-            out["gcs_thinned"] = gcs
-            out["cytotrace_thinned"] = cytotrace_pipeline(xn, gcs[:, None], procs, f"{geo}_thin")[:, 0]
-            # the same cells at raw depth, so that dropping the shallow cells is not mistaken for thinning
-            xk = x.tocsr()[keep].astype(np.float64)
-            xn, _ = lognorm(xk)
-            gck = np.asarray((xk > 0).sum(axis=1)).ravel().astype(np.float64)
-            gcs, _ = gene_count_signature(xn, gck)
-            out["gcs_kept_raw"] = gcs
-            out["cytotrace_kept_raw"] = cytotrace_pipeline(xn, gcs[:, None], procs, f"{geo}_kept")[:, 0]
+            # on the thinned counts, and on the same cells at raw depth, so that dropping the shallow cells is not mistaken for thinning
+            for name, m in (("thinned", xt), ("kept_raw", x.tocsr()[keep])):
+                r = cytotrace_v1(m, load_genes(geo), procs, tag=f"{geo}_{name}")
+                out[f"gcs_{name}"], out[f"cytotrace_{name}"] = r["gcs"], r["ct_v1"]
     path = WORK / f"{geo}_thinned.npz"
     np.savez(path, **out)
     meta.update({"seconds": round(time.time() - t0, 1), "file": path.name, "sha256": sha256(path)})

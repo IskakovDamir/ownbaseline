@@ -7,8 +7,8 @@
    "500": 33700,
    "2000": 31593
   },
-  "seconds": 219.8,
-  "sha256": "d10732c94f5ad659f2ea2bbb4449e8432500207fb4a23bd5d8274565083bade3"
+  "seconds": 67.7,
+  "sha256": "b51efa0fdc638c80971e71c5e420eda6b2eaf282a6b3f7ee71d03241fc43fe97"
  },
  "GSE223922": {
   "series": "GSE223922",
@@ -18,8 +18,8 @@
    "500": 39139,
    "2000": 28351
   },
-  "seconds": 115.0,
-  "sha256": "48a7a97c7c9ae484ec9301a349f72e471ef0acb5d3f8f35e84eff860c8c37de4"
+  "seconds": 36.8,
+  "sha256": "37aa4637a138e10850cbc2a274890b737f662b2a59d82f2b4a2464d5994864dc"
  },
  "GSE223922b": {
   "series": "GSE223922b",
@@ -29,7 +29,7 @@
    "500": 38470,
    "2000": 27994
   },
-  "seconds": 153.4,
-  "sha256": "c2d1a9421f7a02a9859777a2feeab7cd45209191b45b77b701ddb094f6316787"
+  "seconds": 55.1,
+  "sha256": "57419b7b725128ea924dd09ffca8408d3af3c9eef858efeceec865eff2e5bcc3"
  }
 }

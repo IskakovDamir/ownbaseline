@@ -37,26 +37,26 @@ CS: registered conditional skill on the declared primitive, the row's increment 
 
 | series | row | primitive | rho, row / controls | CS | A1 97.5th | percentile | exceeds | joint CS | joint A1 97.5th | exceeds | controls with larger marginal tau | exceeds A1 at 20 / 2,000 genes | exceeds A2 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| GSE106474 | CytoTRACE | gene count | 0.48 / 0.58 | +0.653 | +0.350 | 100.0% | yes | +0.288 | +0.118 | yes | 0.0% | yes/yes | yes |
+| GSE106474 | CytoTRACE | gene count | 0.62 / 0.58 | +0.655 | +0.350 | 100.0% | yes | +0.296 | +0.118 | yes | 0.0% | yes/yes | yes |
 | GSE106474 | SR | PCC(x, degree) | 0.93 / 0.09 | +0.430 | +0.429 | 97.5% | yes | +0.183 | +0.118 | yes | 1.0% | yes/no | yes |
 | GSE106474 | ORIGINS | PCC(x, degree) | 0.43 / 0.09 | +0.402 | +0.429 | 93.2% | no | +0.156 | +0.118 | yes | 0.3% | yes/no | yes |
 | GSE106474 | StemFinder | cell-cycle score | 0.57 / 0.49 | +0.098 | +0.273 | 46.3% | no | +0.167 | +0.118 | yes | 48.9% | no/no | no |
 | GSE106474 | CCAT | PCC(x, degree) | 1.00 / 0.09 | -0.221 | +0.429 | 0.0% | no | -0.029 | +0.118 | no | 24.7% | no/no | no |
 | GSE106474 | MCE | PCC(x, degree) | 0.80 / 0.09 | -0.490 | +0.429 | 0.0% | no | -0.131 | +0.118 | no | 97.7% | no/no | no |
-| GSE106474 | GCS | gene count | 0.60 / 0.58 | +0.693 | +0.350 | 100.0% | yes | +0.334 | +0.118 | yes | 0.0% | yes/yes | yes |
+| GSE106474 | GCS | gene count | 0.90 / 0.58 | +0.657 | +0.350 | 100.0% | yes | +0.316 | +0.118 | yes | 0.0% | yes/yes | yes |
 | GSE106474 | NCG | PCC(x, degree) | 0.38 / 0.09 | +0.402 | +0.442 | 89.2% | no | +0.148 | +0.120 | yes | 70.2% | n/a | yes |
 | GSE106474 | dpath | Shannon entropy | 0.48 / 0.62 | +0.120 | +0.229 | 78.8% | no | +0.134 | +0.120 | yes | 42.0% | n/a | no |
 | GSE106474 | SLICE | Shannon entropy | 0.93 / 0.62 | -0.113 | +0.229 | 5.5% | no | +0.105 | +0.120 | no | 22.9% | n/a | no |
-| GSE112294 | CytoTRACE | gene count | 0.17 / 0.41 | +0.823 | +0.396 | 100.0% | yes | +0.414 | +0.136 | yes | 0.0% | yes/yes | yes |
+| GSE112294 | CytoTRACE | gene count | 0.25 / 0.41 | +0.783 | +0.396 | 100.0% | yes | +0.396 | +0.136 | yes | 0.0% | yes/yes | yes |
 | GSE112294 | SR | PCC(x, degree) | 0.92 / 0.14 | +0.214 | +0.216 | 97.2% | no | +0.191 | +0.136 | yes | 0.0% | yes/no | yes |
 | GSE112294 | CCAT | PCC(x, degree) | 1.00 / 0.14 | -0.190 | +0.216 | 0.0% | no | -0.174 | +0.136 | no | 0.0% | no/no | no |
 | GSE112294 | MCE | PCC(x, degree) | 0.89 / 0.14 | -0.219 | +0.216 | 0.0% | no | -0.258 | +0.136 | no | 1.3% | no/no | no |
-| GSE112294 | GCS | gene count | 0.30 / 0.41 | +0.646 | +0.396 | 100.0% | yes | +0.243 | +0.136 | yes | 0.0% | yes/yes | yes |
-| GSE113074 | CytoTRACE | gene count | 0.64 / 0.48 | +0.268 | +0.291 | 94.9% | no | +0.109 | +0.090 | yes | 12.8% | no/no | no |
+| GSE112294 | GCS | gene count | 0.58 / 0.41 | +0.575 | +0.396 | 100.0% | yes | +0.212 | +0.136 | yes | 0.0% | yes/yes | yes |
+| GSE113074 | CytoTRACE | gene count | 0.73 / 0.48 | +0.180 | +0.291 | 76.8% | no | +0.108 | +0.090 | yes | 49.2% | no/no | no |
 | GSE113074 | SR | PCC(x, degree) | 0.97 / 0.14 | +0.208 | +0.208 | 97.5% | yes | +0.124 | +0.090 | yes | 0.0% | no/no | yes |
 | GSE113074 | ORIGINS | PCC(x, degree) | 0.15 / 0.14 | +0.104 | +0.208 | 44.0% | no | +0.038 | +0.090 | no | 15.9% | no/no | no |
 | GSE113074 | CCAT | PCC(x, degree) | 1.00 / 0.14 | -0.200 | +0.208 | 0.0% | no | -0.070 | +0.090 | no | 0.0% | no/no | no |
-| GSE113074 | GCS | gene count | 0.79 / 0.48 | +0.237 | +0.291 | 91.2% | no | +0.116 | +0.090 | yes | 39.3% | no/no | no |
+| GSE113074 | GCS | gene count | 0.95 / 0.48 | -0.082 | +0.291 | 0.0% | no | -0.196 | +0.090 | no | 97.0% | no/no | no |
 | GSE113074 | dpath | Shannon entropy | 0.32 / 0.51 | +0.189 | +0.289 | 85.5% | no | +0.088 | +0.090 | no | 11.6% | n/a | no |
 | GSE113074 | SLICE | Shannon entropy | 0.88 / 0.51 | +0.216 | +0.289 | 90.5% | no | +0.077 | +0.090 | no | 19.4% | n/a | no |
 
@@ -69,16 +69,16 @@ Conditional skill on gene count. Random: 100 random 200-gene sets in place of th
 
 | series | genes | smoothing | value or median | 2.5th | 97.5th | CytoTRACE row exceeds 97.5th |
 |---|---|---|---|---|---|---|
-| GSE106474 | chosen by gene count | off | +0.693 | | | yes |
-| GSE106474 | random | off | +0.158 | -0.108 | +0.369 | |
-| GSE106474 | chosen by gene count | on | +0.653 | | | yes |
-| GSE106474 | random | on | +0.423 | -0.066 | +0.571 | |
-| GSE106474 | joint residual, smoothing on: CytoTRACE +0.288, random median +0.135, 97.5th +0.229 | | | | | yes |
-| GSE112294 | chosen by gene count | off | +0.646 | | | yes |
-| GSE112294 | random | off | +0.177 | +0.009 | +0.422 | |
-| GSE112294 | chosen by gene count | on | +0.823 | | | yes |
-| GSE112294 | random | on | +0.574 | +0.077 | +0.790 | |
-| GSE112294 | joint residual, smoothing on: CytoTRACE +0.414, random median +0.262, 97.5th +0.381 | | | | | yes |
+| GSE106474 | chosen by gene count | off | +0.657 | | | yes |
+| GSE106474 | random | off | +0.143 | -0.207 | +0.400 | |
+| GSE106474 | chosen by gene count | on | +0.655 | | | yes |
+| GSE106474 | random | on | +0.565 | +0.220 | +0.641 | |
+| GSE106474 | joint residual, smoothing on: CytoTRACE +0.296, random median +0.216, 97.5th +0.274 | | | | | yes |
+| GSE112294 | chosen by gene count | off | +0.575 | | | yes |
+| GSE112294 | random | off | +0.199 | -0.025 | +0.442 | |
+| GSE112294 | chosen by gene count | on | +0.783 | | | yes |
+| GSE112294 | random | on | +0.497 | +0.041 | +0.761 | |
+| GSE112294 | joint residual, smoothing on: CytoTRACE +0.396, random median +0.214, 97.5th +0.381 | | | | | yes |
 
 ## B. The trend over samples
 
@@ -86,7 +86,7 @@ Kendall's tau between the per-sample mean of the stratum-mean residual and the s
 
 | series | row | samples | tau | p | Holm p | sign agrees with CS | supported | no batch strata p | least-squares p | joint p |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GSE106474 | CytoTRACE | 28 | +0.618 | 0.0002 | 0.0013 | yes | yes | 0.0000 | 0.0001 | 0.0075 |
+| GSE106474 | CytoTRACE | 28 | +0.618 | 0.0001 | 0.0008 | yes | yes | 0.0000 | 0.0001 | 0.0245 |
 | GSE106474 | SR | 28 | +0.303 | 0.0860 | 0.2854 | yes | no | 0.0144 | 0.0471 | 0.0884 |
 | GSE106474 | ORIGINS | 28 | +0.618 | 0.0002 | 0.0013 | yes | yes | 0.0014 | 0.0000 | 0.0163 |
 | GSE106474 | StemFinder | 28 | -0.236 | 0.1923 | 0.3847 | no | no | 0.0871 | 0.1166 | 0.1898 |
@@ -95,7 +95,7 @@ Kendall's tau between the per-sample mean of the stratum-mean residual and the s
 | GSE106474 | NCG | 27 | +0.625 | 0.0003 | 0.0016 | yes | yes | 0.0023 | 0.0016 | 0.4335 |
 | GSE106474 | dpath | 27 | +0.150 | 0.4346 | 0.4346 | yes | no | 0.5895 | 0.4359 | 0.1726 |
 | GSE106474 | SLICE | 27 | -0.325 | 0.0713 | 0.2854 | yes | no | 0.0034 | 0.0977 | 0.9428 |
-| GSE112294 | CytoTRACE | 32 | +0.958 | 0.0000 | 0.0000 | yes | yes | n/a | 0.0000 | 0.0068 |
+| GSE112294 | CytoTRACE | 32 | +0.958 | 0.0000 | 0.0000 | yes | yes | n/a | 0.0000 | 0.0025 |
 | GSE112294 | SR | 32 | +0.483 | 0.0005 | 0.0005 | yes | yes | n/a | 0.0000 | 0.0176 |
 | GSE112294 | CCAT | 32 | -0.515 | 0.0001 | 0.0003 | yes | yes | n/a | 0.0001 | 0.0004 |
 | GSE112294 | MCE | 32 | -0.585 | 0.0000 | 0.0001 | yes | yes | n/a | 0.0000 | 0.0024 |
@@ -112,21 +112,21 @@ Spearman correlation with stage, early to late.
 
 | series | cells | depth | cells kept | gene count | gene-count signature | CytoTRACE |
 |---|---|---|---|---|---|---|
-| GSE106474 | all hours | raw | 39,505 | -0.454 | -0.952 | -0.933 |
-| GSE106474 | all hours | 1,000 counts | 39,315 | -0.747 | -0.943 | -0.912 |
-| GSE106474 | all hours, cells with 1,000 counts | raw | 39,315 | -0.453 | -0.952 | -0.937 |
+| GSE106474 | all hours | raw | 39,505 | -0.454 | -0.754 | -0.916 |
+| GSE106474 | all hours | 1,000 counts | 39,315 | -0.747 | -0.952 | -0.911 |
+| GSE106474 | all hours, cells with 1,000 counts | raw | 39,315 | -0.453 | -0.755 | -0.916 |
 | GSE106474 | all hours | 500 counts | 39,505 | -0.691 | n/a | n/a |
 | GSE106474 | all hours | 2,000 counts | 33,186 | -0.740 | n/a | n/a |
-| GSE106474 | 4 to 12 hours | raw | 38,994 | -0.441 | -0.952 | -0.932 |
-| GSE106474 | 4 to 12 hours | 1,000 counts | 38,804 | -0.737 | -0.952 | -0.912 |
-| GSE112294 | all hours | raw | 36,749 | +0.085 | +0.804 | +0.939 |
-| GSE112294 | all hours | 1,000 counts | 36,749 | -0.771 | -0.870 | -0.920 |
-| GSE112294 | all hours, cells with 1,000 counts | raw | 36,749 | +0.085 | +0.804 | +0.939 |
+| GSE106474 | 4 to 12 hours | raw | 38,994 | -0.441 | -0.742 | -0.907 |
+| GSE106474 | 4 to 12 hours | 1,000 counts | 38,804 | -0.737 | -0.952 | -0.911 |
+| GSE112294 | all hours | raw | 36,749 | +0.085 | +0.702 | +0.916 |
+| GSE112294 | all hours | 1,000 counts | 36,749 | -0.771 | -0.895 | -0.929 |
+| GSE112294 | all hours, cells with 1,000 counts | raw | 36,749 | +0.085 | +0.702 | +0.916 |
 | GSE112294 | all hours | 500 counts | 36,749 | -0.730 | n/a | n/a |
 | GSE112294 | all hours | 2,000 counts | 34,435 | -0.726 | n/a | n/a |
-| GSE112294 | 4 to 12 hours | raw | 17,817 | +0.444 | +0.919 | +0.942 |
-| GSE112294 | 4 to 12 hours | 1,000 counts | 17,817 | -0.914 | -0.960 | -0.952 |
-| GSE113074 | all hours | raw | 127,607 | +0.040 | -0.163 | -0.255 |
+| GSE112294 | 4 to 12 hours | raw | 17,817 | +0.444 | +0.695 | +0.922 |
+| GSE112294 | 4 to 12 hours | 1,000 counts | 17,817 | -0.914 | -0.961 | -0.952 |
+| GSE113074 | all hours | raw | 127,607 | +0.040 | +0.011 | -0.136 |
 | GSE113074 | all hours | 1,000 counts | 89,755 | -0.564 | n/a | n/a |
 | GSE113074 | all hours | 500 counts | 123,237 | -0.563 | n/a | n/a |
 | GSE113074 | all hours | 2,000 counts | 52,365 | -0.567 | n/a | n/a |
@@ -149,26 +149,26 @@ Kendall's tau over pairs of cells in the same stratum of the declared primitive 
 
 | series | row | value | null mean | null 97.5th | z | above |
 |---|---|---|---|---|---|---|
-| GSE106474 | CytoTRACE | +0.836 | +0.0001 | +0.0068 | 217.9 | yes |
+| GSE106474 | CytoTRACE | +0.839 | -0.0001 | +0.0073 | 220.2 | yes |
 | GSE106474 | SR | +0.533 | +0.0006 | +0.0074 | 126.8 | yes |
 | GSE106474 | ORIGINS | +0.516 | -0.0002 | +0.0074 | 128.3 | yes |
 | GSE106474 | StemFinder | +0.052 | -0.0004 | +0.0075 | 12.2 | yes |
 | GSE106474 | CCAT | -0.329 | +0.0003 | +0.0074 | -84.5 | no |
 | GSE106474 | MCE | -0.756 | +0.0002 | +0.0089 | -179.6 | no |
-| GSE106474 | GCS | +0.905 | -0.0002 | +0.0080 | 224.5 | yes |
+| GSE106474 | GCS | +0.833 | -0.0003 | +0.0077 | 212.1 | yes |
 | GSE106474 | NCG | +0.545 | -0.0003 | +0.0266 | 34.7 | yes |
 | GSE106474 | dpath | +0.163 | -0.0014 | +0.0233 | 11.4 | yes |
 | GSE106474 | SLICE | -0.186 | -0.0020 | +0.0279 | -12.2 | no |
-| GSE112294 | CytoTRACE | +0.915 | -0.0004 | +0.0082 | 215.7 | yes |
+| GSE112294 | CytoTRACE | +0.893 | -0.0002 | +0.0085 | 206.2 | yes |
 | GSE112294 | SR | +0.390 | -0.0003 | +0.0111 | 74.7 | yes |
 | GSE112294 | CCAT | -0.459 | -0.0001 | +0.0092 | -91.9 | no |
 | GSE112294 | MCE | -0.557 | +0.0001 | +0.0086 | -111.4 | no |
-| GSE112294 | GCS | +0.719 | -0.0003 | +0.0073 | 172.2 | yes |
-| GSE113074 | CytoTRACE | +0.287 | +0.0002 | +0.0045 | 124.1 | yes |
+| GSE112294 | GCS | +0.734 | -0.0003 | +0.0061 | 175.7 | yes |
+| GSE113074 | CytoTRACE | +0.218 | +0.0001 | +0.0047 | 94.2 | yes |
 | GSE113074 | SR | +0.242 | +0.0002 | +0.0045 | 96.2 | yes |
 | GSE113074 | ORIGINS | +0.181 | +0.0000 | +0.0046 | 77.2 | yes |
 | GSE113074 | CCAT | -0.342 | -0.0003 | +0.0042 | -133.3 | no |
-| GSE113074 | GCS | +0.256 | -0.0001 | +0.0039 | 120.7 | yes |
+| GSE113074 | GCS | -0.082 | -0.0001 | +0.0037 | -37.6 | no |
 | GSE113074 | dpath | +0.220 | +0.0014 | +0.0310 | 14.2 | yes |
 | GSE113074 | SLICE | +0.193 | +0.0008 | +0.0303 | 12.6 | yes |
 
@@ -182,8 +182,8 @@ Kendall's tau over pairs of cells in the same stratum of the declared primitive 
 | S4 | held | dpath does not exceed, StemFinder does not exceed |
 | S5 | failed | exceed: SR |
 | S6 | failed | supported on GSE106474: CytoTRACE, ORIGINS, NCG, CCAT, MCE |
-| S7 | held | gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.912 and -0.920 |
-| S8 | held | CytoTRACE on the shared window, raw depth: -0.932 and +0.942 |
+| S7 | held | gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.911 and -0.929 |
+| S8 | held | CytoTRACE on the shared window, raw depth: -0.907 and +0.922 |
 | S9 | held | above on GSE106474: CytoTRACE, SR, ORIGINS, NCG, dpath, StemFinder |
 
 ## Second plan (PREREG_depth_2.md): predictions

@@ -241,7 +241,7 @@ def _prepare(work):
         shutil.rmtree(clone)
     (scratch / "specificity").mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "clone", "--quiet", "--no-tags", str(REPO), str(clone)], check=True)
-    for target, link in ((deposit_root(), clone / "data/deposit/ownbaseline-data-v1"), (data_root() / "breadth", clone / "data/runs/breadth")):
+    for target, link in ((deposit_root(), clone / "data/deposit/ownbaseline-data-v2"), (data_root() / "breadth", clone / "data/runs/breadth")):
         if target.is_dir():
             link.parent.mkdir(parents=True, exist_ok=True)
             link.symlink_to(target, target_is_directory=True)
@@ -249,7 +249,7 @@ def _prepare(work):
 
 
 def _missing(step, geo, clone):
-    places = {"deposit": "data/deposit/ownbaseline-data-v1"}
+    places = {"deposit": "data/deposit/ownbaseline-data-v2"}
     out = []
     for need in step.needs:
         need = need.format(geo=geo)

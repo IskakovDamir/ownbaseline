@@ -10,7 +10,7 @@
    "id": "M2",
    "prediction": "CytoTRACE: joint increment above the 97.5th percentile of the random gene sets",
    "outcome": "failed",
-   "observed": "joint CS +0.032, controls' 97.5th +0.105"
+   "observed": "joint CS -0.080, controls' 97.5th +0.105"
   },
   {
    "id": "M3",
@@ -34,7 +34,7 @@
    "id": "M6",
    "prediction": "CytoTRACE: residual trend supported over the replicated unit",
    "outcome": "failed",
-   "observed": "tau -0.042, p 0.5771, 152 units in 17 strata, CS +0.150"
+   "observed": "tau -0.281, p 0.0001, 152 units in 17 strata, CS +0.067"
   },
   {
    "id": "M7",
@@ -69,14 +69,14 @@
   {
    "id": "M12",
    "prediction": "CytoTRACE falls with stage at raw depth, Spearman -0.1 or below",
-   "outcome": "held",
-   "observed": "Spearman -0.208"
+   "outcome": "failed",
+   "observed": "Spearman -0.082"
   },
   {
    "id": "M13",
    "prediction": "CytoTRACE falls with stage at 1,000 counts, Spearman -0.1 or below",
    "outcome": "failed",
-   "observed": "Spearman +0.563"
+   "observed": "Spearman +0.545"
   }
  ],
  "GSE223922": [
@@ -89,8 +89,8 @@
   {
    "id": "Z2",
    "prediction": "CytoTRACE: joint increment above the 97.5th percentile of the random gene sets",
-   "outcome": "held",
-   "observed": "joint CS +0.117, controls' 97.5th +0.115"
+   "outcome": "failed",
+   "observed": "joint CS +0.078, controls' 97.5th +0.115"
   },
   {
    "id": "Z3",
@@ -114,7 +114,7 @@
    "id": "Z6",
    "prediction": "CytoTRACE: residual trend supported over the replicated unit",
    "outcome": "held",
-   "observed": "tau +0.317, p 0.0000, 152 units in 26 strata, CS +0.248"
+   "observed": "tau +0.210, p 0.0034, 152 units in 26 strata, CS +0.203"
   },
   {
    "id": "Z7",
@@ -150,13 +150,13 @@
    "id": "Z12",
    "prediction": "CytoTRACE falls with stage at raw depth, Spearman -0.1 or below",
    "outcome": "held",
-   "observed": "Spearman -0.364"
+   "observed": "Spearman -0.279"
   },
   {
    "id": "Z13",
    "prediction": "CytoTRACE falls with stage at 1,000 counts, Spearman -0.1 or below",
    "outcome": "failed",
-   "observed": "Spearman -0.096"
+   "observed": "Spearman -0.094"
   }
  ],
  "GSE223922b": [
@@ -169,8 +169,8 @@
   {
    "id": "R2",
    "prediction": "CytoTRACE: joint increment above the 97.5th percentile of the random gene sets",
-   "outcome": "held",
-   "observed": "joint CS +0.128, controls' 97.5th +0.118"
+   "outcome": "failed",
+   "observed": "joint CS +0.080, controls' 97.5th +0.118"
   },
   {
    "id": "R3",
@@ -194,7 +194,7 @@
    "id": "R6",
    "prediction": "CytoTRACE: residual trend supported over the replicated unit",
    "outcome": "held",
-   "observed": "tau +0.348, p 0.0000, 150 units in 26 strata, CS +0.259"
+   "observed": "tau +0.249, p 0.0006, 150 units in 26 strata, CS +0.209"
   },
   {
    "id": "R7",
@@ -230,13 +230,13 @@
    "id": "R12",
    "prediction": "CytoTRACE falls with stage at raw depth, Spearman -0.1 or below",
    "outcome": "held",
-   "observed": "Spearman -0.385"
+   "observed": "Spearman -0.297"
   },
   {
    "id": "R13",
    "prediction": "CytoTRACE does not fall with stage at 1,000 counts, Spearman above -0.1",
    "outcome": "held",
-   "observed": "Spearman -0.092"
+   "observed": "Spearman -0.087"
   }
  ]
 }

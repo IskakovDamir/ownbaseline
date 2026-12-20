@@ -1,7 +1,7 @@
 # Changelog
 
-Versions of `own-baseline` on PyPI. A version's files never change after its tag, and no
-registered number of the paper changed in any of them.
+Versions of `own-baseline` on PyPI. A version's files never change after its tag. No
+registered number of the paper changed up to 0.2.4. In 0.3.0 those of CytoTRACE did.
 
 ## 0.3.0, DAY-OF-TAG
 
@@ -21,6 +21,18 @@ Added
   result files, compared with what is committed. CI runs it.
 - `reproduce.py --recompute`: those result files again, from the data deposit.
 - `OWNBASELINE_DEPOSIT`, the place of the data deposit.
+
+Corrected
+
+- CytoTRACE. `scores/cytotrace_full.py` now follows the steps of the authors' R function
+  `CytoTRACE()` 0.3.3. The port used until 20 December 2026 left out its Census step,
+  averaged the signature genes in another way, ranked over all cells where the function ranks
+  inside chunks, and kept spike-ins. It agreed with the function at a Spearman of 0.80 to 0.97
+  on 30 chunks of 1,000 cells, below the line of 0.99 set before the comparison. Every
+  CytoTRACE number of the paper was computed again, and some registered predictions that had
+  held now fail. `experiments/cytotrace_r_check` has the plan, the comparison and both sets of
+  values; `experiments/PREREG_errata_2026_12.md` lists the changed outcomes. The package never
+  held this code, so no wheel is affected.
 
 Changed
 

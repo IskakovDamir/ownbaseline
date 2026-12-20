@@ -1,0 +1,619 @@
+{
+ "made_by": "refresh_appendix.py",
+ "returns_the_stored_entries": {
+  "CytoTRACE, scores of the port": {
+   "entries": 24,
+   "numbers": 264,
+   "largest_difference": 0.0
+  },
+  "SR, run beside the R steps": {
+   "entries": 24,
+   "numbers": 264,
+   "largest_difference": 0.0
+  }
+ },
+ "n_draws": 200,
+ "n_boot": 1000,
+ "seed": 42,
+ "floors": [
+  {
+   "row": "GSE106474 CytoTRACE",
+   "n": 39505,
+   "k": 1,
+   "m": 100,
+   "strata": 395,
+   "registered": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.03402745547861901,
+     "null_mean": 0.028755154038310984,
+     "clears": true
+    },
+    "isotonic": {
+     "value": 0.6474922123963437,
+     "floor_perm": 0.021388324291288677,
+     "null_mean": 0.016100204112052867,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6439487962036164,
+     "floor_perm": 0.017512921915143493,
+     "null_mean": 0.012030568454720517,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.03402745547861901,
+     "clears": true
+    },
+    "isotonic": {
+     "value": 0.6474922123963437,
+     "floor_perm": 0.02138831766111737,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6439490261592984,
+     "floor_perm": 0.0175129237429944,
+     "clears": true
+    }
+   },
+   "seconds": 28.2
+  },
+  {
+   "row": "GSE106474 CytoTRACE",
+   "n": 39505,
+   "k": 1,
+   "m": 50,
+   "strata": 790,
+   "registered": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.04014317102615829,
+     "null_mean": 0.034743870972907924,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6397084946948964,
+     "floor_perm": 0.018426927479317345,
+     "null_mean": 0.013019881412758894,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.04014317102615829,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6397087068929093,
+     "floor_perm": 0.018426801441706463,
+     "clears": true
+    }
+   },
+   "seconds": 13.5
+  },
+  {
+   "row": "GSE106474 CytoTRACE",
+   "n": 39505,
+   "k": 1,
+   "m": 200,
+   "strata": 197,
+   "registered": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.032824690120798694,
+     "null_mean": 0.026340242856160292,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6467710289598511,
+     "floor_perm": 0.019336227099551948,
+     "null_mean": 0.012805590260168023,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.6554723452985008,
+     "floor_perm": 0.032824690120798694,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6467711652086633,
+     "floor_perm": 0.01933625236004487,
+     "clears": true
+    }
+   },
+   "seconds": 14.4
+  },
+  {
+   "row": "GSE113074 CytoTRACE",
+   "n": 127607,
+   "k": 1,
+   "m": 100,
+   "strata": 1276,
+   "registered": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": -0.0010327622975507317,
+     "null_mean": -0.004786183189402443,
+     "clears": true
+    },
+    "isotonic": {
+     "value": 0.1702854049500453,
+     "floor_perm": 0.007295677152867072,
+     "null_mean": 0.0036225618984290185,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.1693958618781499,
+     "floor_perm": 0.008781369468714717,
+     "null_mean": 0.0050479590201766445,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": 0.008878645564881677,
+     "clears": true
+    },
+    "isotonic": {
+     "value": 0.1702854049500453,
+     "floor_perm": 0.0004848721913622469,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.16939591685904948,
+     "floor_perm": -0.0009252331241832534,
+     "clears": true
+    }
+   },
+   "seconds": 84.5
+  },
+  {
+   "row": "GSE113074 CytoTRACE",
+   "n": 127607,
+   "k": 1,
+   "m": 50,
+   "strata": 2552,
+   "registered": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": -0.002407824593205954,
+     "null_mean": -0.006522132999497078,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.1681732023629634,
+     "floor_perm": 0.00925706591305627,
+     "null_mean": 0.004951434363812737,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": 0.010980173061264637,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.16817322651531513,
+     "floor_perm": -0.00042330040467689447,
+     "clears": true
+    }
+   },
+   "seconds": 45.4
+  },
+  {
+   "row": "GSE113074 CytoTRACE",
+   "n": 127607,
+   "k": 1,
+   "m": 200,
+   "strata": 638,
+   "registered": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": -0.0005729108122107917,
+     "null_mean": -0.004136333906272472,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.16994097225311455,
+     "floor_perm": 0.008387156375616165,
+     "null_mean": 0.004865974780214494,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": 0.18016477761969005,
+     "floor_perm": 0.007968930814196269,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.16994097695446067,
+     "floor_perm": -0.0010439528214397165,
+     "clears": true
+    }
+   },
+   "seconds": 40.8
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "n": 36749,
+   "k": 1,
+   "m": 100,
+   "strata": 367,
+   "registered": {
+    "linear": {
+     "value": 0.7826330384559296,
+     "floor_perm": 0.11963001340412807,
+     "null_mean": 0.11366536018945776,
+     "clears": true
+    },
+    "isotonic": {
+     "value": 0.7208663689960652,
+     "floor_perm": 0.021792474917522942,
+     "null_mean": 0.015854563801649884,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.7074999297601186,
+     "floor_perm": 0.012957747740571903,
+     "null_mean": 0.006998317449554683,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": -0.7826330384559296,
+     "floor_perm": -0.1074142232363565,
+     "clears": false
+    },
+    "isotonic": {
+     "value": -0.7208663689960652,
+     "floor_perm": -0.009463695792851876,
+     "clears": false
+    },
+    "stratum_mean": {
+     "value": -0.7074999297601186,
+     "floor_perm": -0.0005865852633050271,
+     "clears": false
+    }
+   },
+   "seconds": 21.2
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "n": 36749,
+   "k": 1,
+   "m": 50,
+   "strata": 734,
+   "registered": {
+    "linear": {
+     "value": 0.7826330384559296,
+     "floor_perm": 0.1259646113174605,
+     "null_mean": 0.11938609809984517,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.7007851094111126,
+     "floor_perm": 0.014919735977892964,
+     "null_mean": 0.007579229521215378,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": -0.7826330384559296,
+     "floor_perm": -0.11246347448116262,
+     "clears": false
+    },
+    "stratum_mean": {
+     "value": -0.7007851094111126,
+     "floor_perm": 5.64148262144394e-05,
+     "clears": false
+    }
+   },
+   "seconds": 10.2
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "n": 36749,
+   "k": 1,
+   "m": 200,
+   "strata": 183,
+   "registered": {
+    "linear": {
+     "value": 0.7826330384559296,
+     "floor_perm": 0.11710149214213281,
+     "null_mean": 0.11039104218522372,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.7111180294546243,
+     "floor_perm": 0.013929698455006507,
+     "null_mean": 0.00669400478624529,
+     "clears": true
+    }
+   },
+   "authors": {
+    "linear": {
+     "value": -0.7826330384559296,
+     "floor_perm": -0.10353310594623755,
+     "clears": false
+    },
+    "stratum_mean": {
+     "value": -0.7111180294546243,
+     "floor_perm": 0.0005072660896384668,
+     "clears": false
+    }
+   },
+   "seconds": 11.5
+  },
+  {
+   "row": "GSE106474 DS2 CytoTRACE",
+   "n": 6731,
+   "k": 1,
+   "m": 100,
+   "strata": 67,
+   "registered": {
+    "linear": {
+     "value": 0.7330783829202825,
+     "floor_perm": 0.03961297209310814,
+     "null_mean": 0.022292459485289046,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.7178850749137272,
+     "floor_perm": 0.020200995562642873,
+     "null_mean": 0.00255560451127825,
+     "clears": true
+    }
+   },
+   "authors": {},
+   "seconds": 1.4
+  },
+  {
+   "row": "GSE106474 DS3 CytoTRACE",
+   "n": 13276,
+   "k": 1,
+   "m": 100,
+   "strata": 132,
+   "registered": {
+    "linear": {
+     "value": 0.608931004976933,
+     "floor_perm": 0.03775616838988682,
+     "null_mean": 0.02558778798859028,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6015182802942799,
+     "floor_perm": 0.026301718672956404,
+     "null_mean": 0.014096510854197124,
+     "clears": true
+    }
+   },
+   "authors": {},
+   "seconds": 2.6
+  },
+  {
+   "row": "GSE106474 DS4 CytoTRACE",
+   "n": 9170,
+   "k": 1,
+   "m": 100,
+   "strata": 91,
+   "registered": {
+    "linear": {
+     "value": 0.6938859600797541,
+     "floor_perm": 0.03314977132619035,
+     "null_mean": 0.020774499033435666,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.6869474582900552,
+     "floor_perm": 0.0214715045217997,
+     "null_mean": 0.009089480245054187,
+     "clears": true
+    }
+   },
+   "authors": {},
+   "seconds": 1.9
+  },
+  {
+   "row": "GSE106474 DS5 CytoTRACE",
+   "n": 10328,
+   "k": 1,
+   "m": 100,
+   "strata": 103,
+   "registered": {
+    "linear": {
+     "value": 0.5565867074618188,
+     "floor_perm": 0.06005265349037383,
+     "null_mean": 0.04991194822296516,
+     "clears": true
+    },
+    "stratum_mean": {
+     "value": 0.5256769343463158,
+     "floor_perm": 0.029145147899879046,
+     "null_mean": 0.018729191742110234,
+     "clears": true
+    }
+   },
+   "authors": {},
+   "seconds": 2.1
+  }
+ ],
+ "gcm": [
+  {
+   "row": "GSE106474 CytoTRACE",
+   "n": 39505,
+   "k": 1,
+   "cs_linear": 0.6554723452985008,
+   "registered": {
+    "T": 161.11940701294037,
+    "partial_rank_correlation": 0.9063715184452171,
+    "clears": true
+   },
+   "authors": {
+    "T": 161.1194070129404,
+    "partial_rank_correlation": 0.9063715184452169,
+    "clears": true
+   }
+  },
+  {
+   "row": "GSE106474 CytoTRACE joint",
+   "n": 39505,
+   "k": 4,
+   "cs_linear": 0.29599913813576967,
+   "registered": {
+    "T": 80.9434448061674,
+    "partial_rank_correlation": 0.7288416585541533,
+    "clears": true
+   },
+   "authors": {
+    "T": 80.94344480616671,
+    "partial_rank_correlation": 0.7288416585541523,
+    "clears": true
+   }
+  },
+  {
+   "row": "GSE113074 CytoTRACE",
+   "n": 127607,
+   "k": 1,
+   "cs_linear": 0.18016477761969005,
+   "registered": {
+    "T": 86.25797300071632,
+    "partial_rank_correlation": 0.23648721435106404,
+    "clears": true
+   },
+   "authors": {
+    "T": 86.25797300071629,
+    "partial_rank_correlation": 0.23648721435106404,
+    "clears": true
+   }
+  },
+  {
+   "row": "GSE113074 CytoTRACE joint",
+   "n": 127607,
+   "k": 4,
+   "cs_linear": 0.10832078478655266,
+   "registered": {
+    "T": 52.70859332227517,
+    "partial_rank_correlation": 0.16649936423600328,
+    "clears": true
+   },
+   "authors": {
+    "T": 52.70859332227524,
+    "partial_rank_correlation": 0.16649936423600334,
+    "clears": true
+   }
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "n": 36749,
+   "k": 1,
+   "cs_linear": 0.7826330384559296,
+   "registered": {
+    "T": 174.22062263956371,
+    "partial_rank_correlation": 0.9214396494327047,
+    "clears": true
+   },
+   "authors": {
+    "T": -174.22062263956371,
+    "partial_rank_correlation": -0.921439649432705,
+    "clears": false
+   }
+  },
+  {
+   "row": "GSE112294 CytoTRACE joint",
+   "n": 36749,
+   "k": 4,
+   "cs_linear": 0.39595445164451093,
+   "registered": {
+    "T": 84.34829013274539,
+    "partial_rank_correlation": 0.7459038128847914,
+    "clears": true
+   },
+   "authors": {
+    "T": -84.34829013274539,
+    "partial_rank_correlation": -0.7459038128847908,
+    "clears": false
+   }
+  }
+ ],
+ "leave_one_stage_out": [
+  {
+   "row": "GSE106474 CytoTRACE",
+   "by_stage_left_out": {
+    "1": 0.6602915415176523,
+    "2": 0.6571969946133864,
+    "3": 0.657091317513625,
+    "4": 0.6445261386285134,
+    "5": 0.6674604838317749,
+    "6": 0.644446068756312,
+    "7": 0.648073859428515,
+    "8": 0.6309240431371851,
+    "9": 0.6461047732346988,
+    "10": 0.663746581196884,
+    "11": 0.6666934855170764,
+    "12": 0.6721408679863131
+   },
+   "min": 0.6309240431371851,
+   "max": 0.6721408679863131
+  },
+  {
+   "row": "GSE113074 CytoTRACE",
+   "by_stage_left_out": {
+    "1": 0.1764651711094533,
+    "2": 0.11359251071679384,
+    "3": 0.1784308823866635,
+    "4": 0.13938529631962115,
+    "5": 0.19510508441931684,
+    "6": 0.1886712168405958,
+    "7": 0.1941032476637509,
+    "8": 0.19571189835268146,
+    "9": 0.20112889772018275,
+    "10": 0.22187452137534883
+   },
+   "min": 0.11359251071679384,
+   "max": 0.22187452137534883
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "by_stage_left_out": {
+    "1": 0.7468839118694942,
+    "2": 0.7089313388886641,
+    "3": 0.7400022281991822,
+    "4": 0.7355334623472807,
+    "5": 0.7608753165289204,
+    "6": 0.8706379409228402,
+    "7": 0.749784173549812
+   },
+   "min": 0.7089313388886641,
+   "max": 0.8706379409228402
+  }
+ ],
+ "sample_bootstrap": [
+  {
+   "row": "GSE106474 CytoTRACE",
+   "samples": 28,
+   "CI95": [
+    0.5729466639579476,
+    0.7179299429259014
+   ]
+  },
+  {
+   "row": "GSE112294 CytoTRACE",
+   "samples": 32,
+   "CI95": [
+    0.6503304271004468,
+    0.8464453945134227
+   ]
+  }
+ ]
+}

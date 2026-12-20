@@ -138,8 +138,10 @@ def rho(a, b):
     return float(spearmanr(a, b).statistic)
 
 
-def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
+def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None, reuse=None):
+    """reuse: as in analyse.series, a folder with an earlier result from which everything but CytoTRACE, its signature and depth is taken."""
     t0 = time.time()
+    was = json.loads((Path(reuse) / f"breadth_{geo}.json").read_text()) if reuse else None
     sid, p = SID[geo], paths(geo)
     lab = read_labels(locked(geo, "labels.tsv", p["labels"], dry_run))
     o = lab["ordinal"].astype(float)
@@ -163,16 +165,24 @@ def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
            "batches": 1 if batch is None else int(len(np.unique(batch))), "dry_run": bool(dry_run), "locked_at_commit": _LOCK["head"]}
 
     # ---- the control distributions, with the audit's grid floor read at 12 levels and the nearest n
-    out["controls"], raw = control_distributions(pool, geo, mats, o, "full", FAMILIES, conds, True)
+    if was:
+        stored = np.load(Path(reuse) / f"breadth_{geo}_control_values.npz")
+        raw = {k: stored[k] for k in stored.files}
+        out |= {k: was[k] for k in ("controls", "controls_permutation_floor")}
+    else:
+        out["controls"], raw = control_distributions(pool, geo, mats, o, "full", FAMILIES, conds, True)
 
     # ---- permutation floors: the first controls of A1 on each primitive
     m = m_for(n)
     n_sub = PERM_CONTROLS if max_controls is None else min(PERM_CONTROLS, 4)
-    out["controls_permutation_floor"] = {"m": m, "controls": n_sub, "n_draws": n_draws, "by_primitive": {}}
+    if not was:
+        out["controls_permutation_floor"] = {"m": m, "controls": n_sub, "n_draws": n_draws, "by_primitive": {}}
     sub = mats["a1_g200"][:, :n_sub]
     strata = {}
     for pi, q in enumerate(JOINT):
         strata[q] = strata_1d(frame[q], m, rng_for(5, sid, pi))
+        if was:
+            continue
         jobs = [(sub[:, sl], frame[q], o, strata[q], (6, sid, pi, sl.start), n_draws) for sl in chunks(sub.shape[1], 2)]
         fl = np.concatenate(pool.map(perm_floor_block, jobs, chunksize=1))
         cs = raw[f"full|a1_g200|{q}"][:n_sub]
@@ -185,6 +195,9 @@ def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
     joint = [frame[q] for q in JOINT]
     for ri, (name, col, pname) in enumerate(ROWS):
         if col not in sc.files:
+            continue
+        if was and name not in ("CytoTRACE", "GCS"):
+            rows[name] = was["rows"][name]
             continue
         s, pv = sc[col].astype(np.float64), frame[pname]
         cs = conditional_skill(s, [pv], o)
@@ -380,6 +393,8 @@ def main():
     ap.add_argument("--n-perm", type=int, default=N_PERM)
     ap.add_argument("--max-controls", type=int, default=None, help="dry run only: truncate every control family")
     ap.add_argument("--dry-run", action="store_true", help="shuffle the stage labels between cells; writes to results/dryrun")
+    ap.add_argument("--out", help="another folder than results, without the report")
+    ap.add_argument("--reuse", help="a folder with an earlier result: take from it whatever does not depend on CytoTRACE")
     a = ap.parse_args()
     if a.series == "report":
         return report()
@@ -387,13 +402,13 @@ def main():
         raise SystemExit("--max-controls is for --dry-run only")
     if not a.dry_run:
         _LOCK["head"], _LOCK["manifest"] = check_lock()
-    out_dir = HERE / "results" / "dryrun" if a.dry_run else HERE / "results"
+    out_dir = HERE / "results" / "dryrun" if a.dry_run else Path(a.out) if a.out else HERE / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     with Pool(a.procs) as pool:
-        res, raw = series(pool, a.series, a.n_draws, a.n_perm, a.dry_run, a.max_controls)
+        res, raw = series(pool, a.series, a.n_draws, a.n_perm, a.dry_run, a.max_controls, a.reuse)
     (out_dir / f"breadth_{a.series}.json").write_text(json.dumps(res, indent=1))
     np.savez(out_dir / f"breadth_{a.series}_control_values.npz", **raw)
-    if not a.dry_run:
+    if not a.dry_run and not a.out:
         report()
 
 

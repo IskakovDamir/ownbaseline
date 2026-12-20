@@ -1,0 +1,324 @@
+{
+ "before": "1620ab2",
+ "files": {
+  "experiments/specificity/results/predictions.json": {
+   "S7/observed": [
+    "gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.912 and -0.920",
+    "gene count at 1,000 counts: -0.747 and -0.771; CytoTRACE at 1,000 counts: -0.911 and -0.929"
+   ],
+   "S8/observed": [
+    "CytoTRACE on the shared window, raw depth: -0.932 and +0.942",
+    "CytoTRACE on the shared window, raw depth: -0.907 and +0.922"
+   ]
+  },
+  "experiments/specificity/results/predictions_breadth.json": {
+   "GSE169210/M12|CytoTRACE falls with stage at raw depth, Spearman -0.1 or below/observed": [
+    "Spearman -0.208",
+    "Spearman -0.082"
+   ],
+   "GSE169210/M12|CytoTRACE falls with stage at raw depth, Spearman -0.1 or below/outcome": [
+    "held",
+    "failed"
+   ],
+   "GSE169210/M13|CytoTRACE falls with stage at 1,000 counts, Spearman -0.1 or below/observed": [
+    "Spearman +0.563",
+    "Spearman +0.545"
+   ],
+   "GSE169210/M2|CytoTRACE: joint increment above the 97.5th percentile of the random gene sets/observed": [
+    "joint CS +0.032, controls' 97.5th +0.105",
+    "joint CS -0.080, controls' 97.5th +0.105"
+   ],
+   "GSE169210/M6|CytoTRACE: residual trend supported over the replicated unit/observed": [
+    "tau -0.042, p 0.5771, 152 units in 17 strata, CS +0.150",
+    "tau -0.281, p 0.0001, 152 units in 17 strata, CS +0.067"
+   ],
+   "GSE223922/Z12|CytoTRACE falls with stage at raw depth, Spearman -0.1 or below/observed": [
+    "Spearman -0.364",
+    "Spearman -0.279"
+   ],
+   "GSE223922/Z13|CytoTRACE falls with stage at 1,000 counts, Spearman -0.1 or below/observed": [
+    "Spearman -0.096",
+    "Spearman -0.094"
+   ],
+   "GSE223922/Z2|CytoTRACE: joint increment above the 97.5th percentile of the random gene sets/observed": [
+    "joint CS +0.117, controls' 97.5th +0.115",
+    "joint CS +0.078, controls' 97.5th +0.115"
+   ],
+   "GSE223922/Z2|CytoTRACE: joint increment above the 97.5th percentile of the random gene sets/outcome": [
+    "held",
+    "failed"
+   ],
+   "GSE223922/Z6|CytoTRACE: residual trend supported over the replicated unit/observed": [
+    "tau +0.317, p 0.0000, 152 units in 26 strata, CS +0.248",
+    "tau +0.210, p 0.0034, 152 units in 26 strata, CS +0.203"
+   ],
+   "GSE223922b/R12|CytoTRACE falls with stage at raw depth, Spearman -0.1 or below/observed": [
+    "Spearman -0.385",
+    "Spearman -0.297"
+   ],
+   "GSE223922b/R13|CytoTRACE does not fall with stage at 1,000 counts, Spearman above -0.1/observed": [
+    "Spearman -0.092",
+    "Spearman -0.087"
+   ],
+   "GSE223922b/R2|CytoTRACE: joint increment above the 97.5th percentile of the random gene sets/observed": [
+    "joint CS +0.128, controls' 97.5th +0.118",
+    "joint CS +0.080, controls' 97.5th +0.118"
+   ],
+   "GSE223922b/R2|CytoTRACE: joint increment above the 97.5th percentile of the random gene sets/outcome": [
+    "held",
+    "failed"
+   ],
+   "GSE223922b/R6|CytoTRACE: residual trend supported over the replicated unit/observed": [
+    "tau +0.348, p 0.0000, 150 units in 26 strata, CS +0.259",
+    "tau +0.249, p 0.0006, 150 units in 26 strata, CS +0.209"
+   ]
+  },
+  "experiments/specificity/results/predictions_breadth_3.json": {},
+  "experiments/unit_level_controls/results/unit_level_controls.json": {
+   "predictions/U2|GSE223922/observed": [
+    true,
+    false
+   ],
+   "predictions/U2|GSE223922/verdict": [
+    "held",
+    "failed"
+   ],
+   "tally/failed": [
+    3,
+    4
+   ],
+   "tally/held": [
+    13,
+    12
+   ],
+   "verdicts/U2/GSE223922_held_on_both_draws": [
+    true,
+    false
+   ],
+   "verdicts/U2/failed": [
+    1,
+    2
+   ],
+   "verdicts/U2/held": [
+    4,
+    3
+   ]
+  },
+  "experiments/equal_depth_controls/results/equal_depth_controls.json": {},
+  "experiments/matched_controls/results/matched_controls.json": {
+   "data_sets/GSE113074/direction/signature/observed": [
+    "falls with stage",
+    "rises with stage"
+   ],
+   "predictions/K1|GSE112294/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K1|GSE112294/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K1|GSE169210/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K1|GSE169210/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K1|GSE223922/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K1|GSE223922/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K1|GSE223922b/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K1|GSE223922b/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K2|GSE112294/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K2|GSE112294/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K2|GSE169210/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K2|GSE169210/verdict": [
+    "failed",
+    "void"
+   ],
+   "predictions/K2|GSE223922/observed": [
+    false,
+    true
+   ],
+   "predictions/K2|GSE223922/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K2|GSE223922/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K2|GSE223922b/observed": [
+    false,
+    true
+   ],
+   "predictions/K2|GSE223922b/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K2|GSE223922b/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K3|GSE112294/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K3|GSE112294/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K3|GSE113074/observed": [
+    true,
+    false
+   ],
+   "predictions/K3|GSE113074/verdict": [
+    "held",
+    "failed"
+   ],
+   "predictions/K3|GSE169210/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K3|GSE169210/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K3|GSE223922/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K3|GSE223922/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K3|GSE223922b/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K3|GSE223922b/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K4|GSE112294/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K4|GSE112294/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K4|GSE223922/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K4|GSE223922/verdict": [
+    "failed",
+    "void"
+   ],
+   "predictions/K5|GSE112294/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K5|GSE112294/verdict": [
+    "held",
+    "void"
+   ],
+   "predictions/K5|GSE223922/reason": [
+    null,
+    "poorly matched"
+   ],
+   "predictions/K5|GSE223922/verdict": [
+    "held",
+    "void"
+   ],
+   "tally/failed": [
+    2,
+    1
+   ],
+   "tally/held": [
+    22,
+    7
+   ]
+  },
+  "experiments/equal_depth_scores_2/results/equal_depth_scores_2.json": {},
+  "experiments/floor_all_sets/results/floor_all_sets.json": {}
+ },
+ "matched_sets_at_or_above_cytotrace_before": {
+  "GSE106474": {
+   "gene_count": 0,
+   "joint": 0
+  },
+  "GSE112294": {
+   "gene_count": 0,
+   "joint": 0
+  },
+  "GSE223922": {
+   "gene_count": 105,
+   "joint": 150
+  }
+ },
+ "before_on_unregistered_checks": {
+  "library_size_removed_too": {
+   "GSE106474": 0,
+   "GSE112294": 0,
+   "GSE223922": 26,
+   "GSE223922b": 8
+  },
+  "sets_in_its_pipeline_at_1000_counts": {
+   "GSE106474": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE112294": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE169210": {
+    "gene_count": 0,
+    "joint": 0
+   },
+   "GSE223922": {
+    "gene_count": 142,
+    "joint": 136
+   },
+   "GSE223922b": {
+    "gene_count": 139,
+    "joint": 146
+   },
+   "GSE113074": {
+    "gene_count": 3,
+    "joint": 0
+   }
+  }
+ },
+ "sets_at_or_above_its_trend_over_units_before": {
+  "GSE106474": 121,
+  "GSE112294": 0,
+  "GSE169210": 816,
+  "GSE223922": 0,
+  "GSE223922b": 1
+ }
+}

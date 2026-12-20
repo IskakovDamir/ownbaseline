@@ -30,18 +30,16 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import SERIES, WORK, load_cells, load_matrix, lognorm, num, sha256  # noqa: E402
-from controls import THIN_PRIMARY, cytotrace_pipeline, gene_count_signature, thin_counts  # noqa: E402
+from common import SERIES, WORK, load_cells, load_genes, load_matrix, num, sha256  # noqa: E402
+from controls import THIN_PRIMARY, cytotrace_v1, thin_counts  # noqa: E402
 
 WINDOW = (4.0, 12.0)
 ZEBRAFISH = ("GSE106474", "GSE112294")
 
 
-def run(x, procs, tag):
-    xn, _ = lognorm(x)
-    gc = np.asarray((x > 0).sum(axis=1)).ravel().astype(np.float64)
-    gcs, _ = gene_count_signature(xn, gc)
-    return gc, gcs, cytotrace_pipeline(xn, gcs[:, None], procs, tag)[:, 0]
+def run(x, genes, procs, tag):
+    r = cytotrace_v1(x, genes, procs, tag=tag)
+    return r["gene_counts"], r["gcs"], r["ct_v1"]
 
 
 def main():
@@ -55,12 +53,12 @@ def main():
         hpf = num(load_cells(geo)["hpf"])
         inside = (hpf >= WINDOW[0]) & (hpf <= WINDOW[1])
         out = {"window_cells": np.flatnonzero(inside)}
-        out["genes_window"], out["gcs_window"], out["cytotrace_window"] = run(x[inside], procs=a.procs, tag=f"{geo} window")
+        out["genes_window"], out["gcs_window"], out["cytotrace_window"] = run(x[inside], load_genes(geo), procs=a.procs, tag=f"{geo} window")
         keep, xt = thin_counts(x, THIN_PRIMARY, (4, SERIES.index(geo), THIN_PRIMARY))    # the draw controls.py thin makes
         sel = inside[keep]
         out["window_thinned_cells"] = keep[sel]
         out["genes_window_thinned"], out["gcs_window_thinned"], out["cytotrace_window_thinned"] = run(
-            xt[sel], procs=a.procs, tag=f"{geo} window thinned")
+            xt[sel], load_genes(geo), procs=a.procs, tag=f"{geo} window thinned")
         path = WORK / f"{geo}_window.npz"
         np.savez(path, **out)
         record[geo] = {"series": geo, "window_hpf": list(WINDOW), "cells_in_window": int(inside.sum()),

@@ -460,7 +460,7 @@ def draw_check(cap, phone=False):
 # README.md, "What the audit found": GSE106474, 39,505 cells, 12 stages.
 # (score, primitive, registered tau_b, its floor, authors'-direction tau_b, its floor)
 AUDIT = [
-    ("CytoTRACE v1", "gene count",       0.653, 0.0247,  0.653, 0.0249),
+    ("CytoTRACE v1", "gene count",       0.655, 0.0247,  0.655, 0.0249),
     ("SCENT SR",     "PCC(x, degree)",   0.430, 0.0311, -0.430, 0.0326),
     ("ORIGINS",      "PCC(x, degree)",   0.402, 0.0247, -0.402, 0.0249),
     ("NCG †",        "PCC(x, degree)",   0.402, 0.0411,  0.402, 0.0414),
@@ -669,7 +669,7 @@ def _finish_audit(W, H, body, frames):
 # cells, holds over the 28 samples), all at raw depth. At 1,000 counts per cell
 # ORIGINS loses its place and its trend, and StemFinder gains a trend.
 RANDOM_ROWS = [
-    ("CytoTRACE v1",  0.288, True,  True,  True),
+    ("CytoTRACE v1",  0.296, True,  True,  True),
     ("SCENT SR",      0.183, True,  True,  False),
     ("StemFinder",    0.167, True,  True,  False),
     ("ORIGINS",       0.156, True,  True,  True),

@@ -49,7 +49,7 @@ import sprint12_common as c  # noqa: E402
 import unit_level_controls as u  # noqa: E402
 from breadth_analyse import sample_trend_test, supported  # noqa: E402
 from common import load_degree, lognorm, scaffold_columns  # noqa: E402
-from controls import cytotrace_pipeline, gene_count_signature, pcc_degree, thin_counts  # noqa: E402
+from controls import cytotrace_v1, pcc_degree, thin_counts  # noqa: E402
 from equal_depth_scores import MCE_SERIES, mce_scores, network, scent  # noqa: E402
 from own_baseline.conditional_null import m_for, strata_1d  # noqa: E402
 from stats import conditional_skill, residual  # noqa: E402
@@ -62,6 +62,7 @@ COVS = {**{q: (q,) for q in PRIMS}, "joint": PRIMS}
 SCORES = {"CytoTRACE": "detected_genes", "GCS": "detected_genes", "SR": "pcc_x_degree", "CCAT": "pcc_x_degree", "MCE": "pcc_x_degree"}
 Z1, Z2, XE, MM, S1, S2 = "GSE106474", "GSE112294", "GSE113074", "GSE169210", "GSE223922", "GSE223922b"
 ORDER = (Z1, Z2, MM, S1, S2, XE)                                         # the largest last
+EARLIER = "port_until_2026_12_20"                                      # blind files with CytoTRACE from the earlier port, see experiments/cytotrace_r_check
 K_STRATA, K_FLOOR, K_UNIT_STRATA, K_UNIT, K_CHECK, K_HALVES, K_UNIT_SETS = range(1210, 1217)       # random streams of this plan
 
 
@@ -96,9 +97,9 @@ def gate(keep, detected, november, n):
         raise GateFailed("the thinned matrix is not the November draw")
 
 
-def cytotrace(xn, detected, procs, tag):
-    gcs, _ = gene_count_signature(xn, detected)
-    return {"GCS": gcs, "CytoTRACE": cytotrace_pipeline(xn, gcs[:, None], procs, tag)[:, 0]}
+def cytotrace(x, genes, procs, tag):
+    r = cytotrace_v1(x, list(genes)[:x.shape[1]], procs, tag=tag)
+    return {"GCS": r["gcs"], "CytoTRACE": r["ct_v1"]}
 
 
 def build(run, geo):
@@ -116,7 +117,7 @@ def build(run, geo):
     if "cytotrace_thinned" in nov:
         thin |= {"GCS": nov["gcs_thinned"][:k], "CytoTRACE": nov["cytotrace_thinned"][:k]}
     else:
-        thin |= cytotrace(xn, thin["detected_genes"], run.procs, f"{geo} thinned")
+        thin |= cytotrace(xt, genes, run.procs, f"{geo} thinned")
     del xn
     if "scores_depth3" in src:                                          # the deposit's series: scored in November
         d3 = np.load(src["scores_depth3"])
@@ -142,12 +143,34 @@ def build(run, geo):
     del x
     raw, xn = arm(xk, genes, geo, sets)
     raw |= ({"GCS": nov["gcs_kept_raw"][:k], "CytoTRACE": nov["cytotrace_kept_raw"][:k]} if "cytotrace_kept_raw" in nov
-            else cytotrace(xn, raw["detected_genes"], run.procs, f"{geo} raw"))
+            else cytotrace(xk, genes, run.procs, f"{geo} raw"))
     raw |= {name: stored[name][keep] for name in ("SR", "CCAT", *(("MCE",) if has_mce else ()))}
     was = c.primitives(geo, run.n)
     for q in PRIMS:
         chk[f"{q}_max_abs_diff_vs_raw_primitive"] = float(np.max(np.abs(raw[q] - was[q][keep])))
     yield "raw", {"keep": keep, **raw, "checks": json.dumps(chk)}
+
+
+def build_again(run, geo):
+    """
+    With --reuse: both arms from the blind files of the earlier run, in <work>/port_until_2026_12_20, with CytoTRACE and its
+    signature computed again. The primitives, the random sets and the other scores do not depend on them.
+    """
+    nov = np.load(c.sources(geo)["thinned"])
+    old = {a: np.load(run.work / EARLIER / f"{geo}_{a}.npz") for a in ("thinned", "raw")}
+    if "cytotrace_thinned" in nov:
+        new = {a: {"GCS": nov[f"gcs_{k}"], "CytoTRACE": nov[f"cytotrace_{k}"]} for a, k in (("thinned", "thinned"), ("raw", "kept_raw"))}
+    else:
+        x, genes = c.counts(geo)
+        keep, xt = thin_counts(x, DEPTH, (4, c.sid_of(geo), DEPTH))
+        gate(keep, np.asarray((xt > 0).sum(axis=1)).ravel(), nov, x.shape[0])
+        new = {"thinned": cytotrace(xt, genes, run.procs, f"{geo} thinned")}
+        del xt
+        new["raw"] = cytotrace(x[keep], genes, run.procs, f"{geo} raw")
+    for a, z in old.items():
+        if not np.array_equal(z["keep"], nov["keep_1000"]):
+            raise SystemExit(f"{geo}: the earlier {a} file holds other cells")
+        yield a, {k: z[k] for k in z.files if k != "code"} | new[a]
 
 
 def by_column(a, b):
@@ -171,11 +194,17 @@ def reliability(run, geo):
     deep = np.flatnonzero(np.asarray(x.sum(axis=1)).ravel() >= 2 * DEPTH)
     cells = np.sort(c.rng_for(K_HALVES, sid, 2).permutation(deep)[:300 if run.dry else HALVES_CELLS])
     x = x[cells]
+    if run.reuse:                                                      # the earlier values, and CytoTRACE with its signature again
+        old = np.load(run.work / EARLIER / f"{geo}_reliability.npz")
+        if not np.array_equal(old["cells"], cells):
+            raise SystemExit(f"{geo}: the earlier reliability file holds other cells")
+        one, two = (cytotrace(half, genes, run.procs, f"{geo} half") for half in two_halves(x, (K_HALVES, sid)))
+        return {k: old[k] for k in old.files if k != "code"} | {k: by_column(one[k][:, None], two[k][:, None])[0] for k in one}
     sets, net = np.load(c.sources(geo)["signatures"])["a1_g200_sets"][:12 if run.dry else None], network(geo, genes)
     every, halves = np.arange(len(cells)), []
     for half in two_halves(x, (K_HALVES, sid)):
         v, xn = arm(half, genes, geo, sets)
-        v |= cytotrace(xn, v["detected_genes"], run.procs, f"{geo} half")
+        v |= cytotrace(half, genes, run.procs, f"{geo} half")
         v["SR"], v["CCAT"] = scent(half, every, *net)
         if geo in MCE_SERIES:
             v["MCE"] = mce_scores(half, every[:20] if run.dry else every, *net[:2], procs=run.procs)
@@ -192,7 +221,7 @@ def blind(run):
         inputs += [src[k] for k in ("counts", "cells", "thinned", "signatures", "scores", "pcc_depth2", "scores_depth3") if k in src]
         try:
             if not all([run.kept(geo, a) for a in ARMS]):
-                for name, arrays in build(run, geo):
+                for name, arrays in (build_again if run.reuse else build)(run, geo):
                     run.write_blind(geo, name, arrays)
         except GateFailed as e:
             checks[geo] = {"void": str(e)}

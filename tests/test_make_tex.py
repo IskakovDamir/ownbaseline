@@ -15,9 +15,10 @@ sys.path.insert(0, str(SPECIFICITY))
 import floor_predictions  # noqa: E402
 import make_tex  # noqa: E402
 
-# sha256 of generated_numbers.tex and generated_tables.tex as shipped with the manuscript of 22 November 2026
-NOVEMBER = ("da62038eb8822b6e4a65897a999339a7b36735366f5ae3f0bbe3eaddb64edaa1",
-            "efcde094be3f9699d28bc896cfa404b278a8dcb5fa29cec078cbf01c75792bb5")
+# sha256 of the macros and tables of 22 November 2026, with CytoTRACE by the steps of the R function since 20 December: 158 of the 902 macros and 44 table lines moved,
+# all of CytoTRACE, its signature, the sets in its pipeline and the outcomes counted from them; four macros are new (ablFCtAbove and its like)
+NOVEMBER = ("0b0e6af84f1150a004f631062da635ca8c9b691d3a67fcc8cffa4b6b9e595c3e",
+            "bcb437ac68a94a9129abb9a26c34eb42f3a2f81df483501d762560f438812e1f")
 MACRO = re.compile(r"^\\newcommand\{\\([A-Za-z]+)\}\{", re.M)
 
 
@@ -144,29 +145,50 @@ def new_tables():
 def test_a_prediction_with_one_failed_row_counts_as_failed():
     """The tally of a plan counts rows, one per data set. The text counts predictions."""
     record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
-    for pre, file, failed, rows in (("eqd", make_tex.CONTROLS_AT_DEPTH, {"E2", "E3", "E7", "E8"}, ("42", "34")), ("mtc", make_tex.MATCHED, {"K2", "K4"}, ("24", "22")),
+    for pre, file, failed, rows in (("eqd", make_tex.CONTROLS_AT_DEPTH, {"E2", "E3", "E7", "E8"}, ("42", "34")), ("mtc", make_tex.MATCHED, {"K3"}, ("24", "7")),
                                     ("ctt", make_tex.TRAINED, set(), ("4", "4"))):
         d = plan(file)
         assert {r["id"] for r in d["predictions"] if r["verdict"] == "failed"} == failed
-        every = {r["id"] for r in d["predictions"]}
-        assert (record[f"{pre}PredFailed"], record[f"{pre}PredHeld"]) == (str(len(failed)), str(len(every - failed)))
+        every, part = {r["id"] for r in d["predictions"]}, {r["id"] for r in d["predictions"] if r["verdict"] == "void"} - failed
+        assert part == ({"K1", "K2", "K4", "K5"} if pre == "mtc" else set())
+        assert tuple(record[f"{pre}Pred{o}"] for o in ("Failed", "Held", "Part")) == tuple(str(len(x)) for x in (failed, every - failed - part, part))
         assert record[f"{pre}PredAllWord"] == make_tex.word(len(every))
         assert (record[f"{pre}Rows"], record[f"{pre}RowsHeld"]) == rows
-        d["predictions"][0]["verdict"] = "void"
-        assert "void" in raises(lambda: make_tex.prediction_outcomes(d))
+
+
+def test_the_commit_printed_for_a_plan_is_older_than_its_result():
+    """The reruns of 20 December for CytoTRACE wrote their own commit into the result files. The paper names the one that fixed the plan."""
+    record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
+    for pre, name in (("eqd", "equal_depth_controls"), ("mtc", "matched_controls")):
+        assert record[f"{pre}Commit"] == make_tex.PLAN_LOCK[pre]
+        assert make_tex.PLAN_LOCK[pre] in (SPECIFICITY.parent / "PREREG_errata_2026_12.md").read_text(), name
+
+
+def test_the_sentence_on_batches_covers_every_batch():
+    d = plan(make_tex.R_CHECK + "inside_batches.json")["inside"]["GSE106474"]
+    assert d["sets"] == 150 and len(d["groups"]) == 4 and all(g["read"] for g in d["groups"].values())
+
+
+def test_a_void_row_never_turns_into_a_held_prediction():
+    """The shared rules of December: one failed row fails the prediction, and without one the void rows leave it held on the others only."""
+    rows = lambda *v: {"plan": "x", "predictions": [{"id": "P", "verdict": x} for x in v]}  # noqa: E731
+    for verdicts, outcome in ((("held", "held"), "held"), (("held", "void"), "part"), (("void", "void"), "void"), (("failed", "void"), "failed"),
+                              (("held", "failed", "void"), "failed")):
+        assert make_tex.prediction_outcomes(rows(*verdicts)) == {"P": outcome}
+    assert "no rule" in raises(lambda: make_tex.prediction_outcomes(rows("held", "unknown")))
 
 
 def test_a_number_of_the_two_plans_sits_where_its_name_says():
     record = {k: r["value"] for k, r in make_tex.registered("numbers", set())[1].items()}
     d, m = plan(make_tex.CONTROLS_AT_DEPTH)["data_sets"], plan(make_tex.MATCHED)["data_sets"]
     ct = lambda g, a: d[g][a]["rows"]["CytoTRACE"]  # noqa: E731
-    assert record["eqdSurRawCytoTRACEJointNotBelow"] == str(ct("GSE223922", "raw")["jointly"]["at_or_above_the_score"]) == "144"
-    assert record["eqdSurbCytoTRACENotBelow"] == str(ct("GSE223922b", "thinned")["on_primitive"]["at_or_above_the_score"]) == "121"
+    assert record["eqdSurRawCytoTRACEJointNotBelow"] == str(ct("GSE223922", "raw")["jointly"]["at_or_above_the_score"]) == "53"
+    assert record["eqdSurbCytoTRACENotBelow"] == str(ct("GSE223922b", "thinned")["on_primitive"]["at_or_above_the_score"]) == "128"
     assert record["eqdMouCytoTRACESampleP"] == "below 0.0001" and ct("GSE169210", "thinned")["trend_over_units"]["p_two_sided"] < 1e-4
     assert record["eqdXLostPct"] == "29.7" and 1 - d["GSE113074"]["thinned"]["cells"] / 127607 == make_tex.lost(d["GSE113074"]["raw"]["cells_kept_per_stage"].values())
-    assert record["mtcSurCtNotBelow"] == str(m["GSE223922"]["rows"]["CytoTRACE"]["gene_count"]["at_or_above_the_score"]) == "105"
-    assert record["mtcSurSigJointNotBelow"] == "1,000" and record["mtcXSigJointMed"] == "$-$0.041"
-    assert (record["mtcCommonMin"], record["mtcCommonMax"]) == ("29.5", "45.5")          # 59 and 91 of 200 genes
+    assert record["mtcSurCtNotBelow"] == str(m["GSE223922"]["rows"]["CytoTRACE"]["gene_count"]["at_or_above_the_score"]) == "147"
+    assert record["mtcSurSigJointNotBelow"] == "1,000" and record["mtcXSigJointMed"] == "0.069"
+    assert (record["mtcCommonMin"], record["mtcCommonMax"]) == ("59.5", "72.0")          # GSE113074 and GSE106474, the two adequately matched
 
 
 def test_a_number_of_the_checks_on_equal_depth_sits_where_its_name_says():
@@ -178,9 +200,10 @@ def test_a_number_of_the_checks_on_equal_depth_sits_where_its_name_says():
         assert [record[f"eqyLib{tag}{end}"] for end in ("", "Lo", "Hi")] == [str(n), *(f"{100 * v:.1f}" for v in make_tex.wilson(n, 1000))]
     for g, tag in make_tex.TAGS.items():
         for end, cond in (("", "gene_count"), ("Joint", "joint")):
-            assert record.get(f"eqyMatch{tag}{end}") == (None if tag == "Mou" else str(matched[g]["rows"]["CytoTRACE"][cond]["at_or_above_the_score"]))
-    assert record["eqyMatchXSig"] == str(matched["GSE113074"]["rows"]["signature"]["gene_count"]["at_or_above_the_score"])
-    assert all(x["balance"]["adequate"] for x in matched.values()) and float(record["eqyMatchBalance"]) <= 10
+            assert record.get(f"eqyMatch{tag}{end}") == (None if tag == "Mou" else f"{matched[g]['rows']['CytoTRACE'][cond]['at_or_above_the_score']:,}")
+    assert record["eqyMatchXSig"] == f"{matched['GSE113074']['rows']['signature']['gene_count']['at_or_above_the_score']:,}"
+    assert record["eqyMatchSur"] == record["eqyMatchSurb"] == "1,000"            # the abstract says in words that every matched set reaches CytoTRACE there
+    assert {g for g, x in matched.items() if not x["balance"]["adequate"]} == {"GSE169210"} and float(record["eqyMatchBalance"]) <= 10      # mouse has no macro
     out = left["GSE106474"]["without_sample"]
     assert record["eqyLooSamples"] == str(len(out)) == str(left["GSE106474"]["all_samples"]["samples"])
     assert record["eqyLooFailed"] == str(sum(t["p_two_sided"] >= 0.05 for t in out.values()))                    # no sign turns: only p decides
@@ -210,13 +233,13 @@ def test_bold_and_the_double_dagger_follow_the_counts():
                 assert (r"\ddagger" in cell) == (lo <= 0.025 <= hi)
             if r"\ddagger" in cell:
                 marked.add((make_tex.TAGS[g], s, reading, arm))
-    own = {(tag, "SR", "on_primitive", arm) for tag in "FWX" for arm in ("november", "raw")} | {
-        ("Mou", s, "on_primitive", arm) for s in ("CytoTRACE", "GCS") for arm in ("november", "raw")}
-    assert marked == own | {("Sur", "CytoTRACE", "jointly", "november"), ("Surb", "CytoTRACE", "jointly", "november")}
+    assert marked == {(tag, "SR", "on_primitive", arm) for tag in "FWX" for arm in ("november", "raw")}          # none of CytoTRACE since its correction
     assert [r"\ddagger" in cell for line in tables["eqdunitstable"] for cell in line].count(True) == 1         # CCAT on the second draw, raw
     assert [line[0] for line in tables["eqdsharestable"] if r"\ddagger" in " ".join(line)] == ["GSE106474", "GSE169210"]
     assert r"\ddagger" not in str(tables["mtctable"])
-    ways = {line[1]: line[2] for line in tables["mtctable"][6:]}                                           # CytoTRACE's three rows
+    poor = {make_tex.DRAW.get(g, g) for g, x in plan(make_tex.MATCHED)["data_sets"].items() if not x["balance"]["adequate"]}
+    assert all(line[1].endswith(r"$\dagger$") == (line[1].removesuffix(r"$\dagger$") in poor) for line in tables["mtctable"])      # the void rows
+    ways = {line[1].removesuffix(r"$\dagger$"): line[2] for line in tables["mtctable"][6:]}                 # CytoTRACE's three rows
     assert ["against" in ways[g] for g in ("GSE106474", "GSE112294", "GSE223922")] == [False, True, False]
     # the main table is CytoTRACE's part of the long one
     for i, g in enumerate(make_tex.ROW_ORDER):
@@ -321,7 +344,7 @@ def test_the_longest_runs_are_read_from_their_own_records():
     for log, g in zip(make_tex.MCE_LOGS, ("GSE169210", "GSE223922b")):                # the log prints another series' name, so the cells decide
         cells = re.search(r"^MCE \S+ (\d+) cells in", (make_tex.HERE / "results" / log).read_text(), flags=re.M)[1]
         assert int(cells) == plan(f"breadth_{g}.json")["n"]
-    november = ("secondsMceMou", "secondsMceSurb", "secondsXenopus", "secondsSmoothF", "secondsSmoothW")
+    november = ("secondsMceMou", "secondsMceSurb")          # the other November times are those of the reruns of 20 December, and the text does not quote them
     assert [seconds[k] for k in november] == sorted((seconds[k] for k in november), reverse=True)              # the order in which the text names them
     assert seconds["secondsFloorAll"] == max(seconds.values())
 

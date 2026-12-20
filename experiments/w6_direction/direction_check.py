@@ -37,6 +37,9 @@ Inputs (all under $OWNBASELINE_DATA_ROOT, default data/runs; git-ignored):
   track2/results/{cytotrace,scent,origins,ncg,dpath,slice}_scores.npz
   w5_new_rows/inputs/GSE106474/cells.txt
   w5_new_rows/scores/GSE106474/{mce,stemfinder}.csv
+On 20 December 2026 CytoTRACE's row was run again on the steps of the authors' R
+function (experiments/cytotrace_r_check); the other rows did not change.
+
 Output: experiments/w6_direction/results/direction.json (copied to
 data/run_record/w6/direction.json by hand, with its sha256 in that README).
 """
@@ -61,7 +64,7 @@ from own_baseline.paths import data_root  # noqa: E402
 NULL_TABLE = REPO / "own_baseline" / "data" / "null_floors.csv.gz"
 FIG2_VALUES = REPO / "figures" / "fig2_values.json"
 JOINT_FROZEN = {  # registered joint values: (artefact, how to read it)
-    "CytoTRACE v1": 0.2881, "SCENT SR": 0.1829, "ORIGINS": 0.1564, "dpath": 0.1341,
+    "CytoTRACE v1": 0.2960, "SCENT SR": 0.1829, "ORIGINS": 0.1564, "dpath": 0.1341,
 }
 
 # Authors' polarity, +1 = high means more potent. Sources are the authors' own

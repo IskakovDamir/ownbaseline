@@ -212,8 +212,17 @@ def boosted_residual(s, covs, o, key):
     return y - crossfit(y, x, folds)
 
 
-def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
+REUSED = ("controls", "controls_permutation_floor", "controls_subsample")
+
+
+def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None, reuse=None):
+    """
+    reuse: a folder with an earlier result of this series. The random sets, their floors and the rows of the other scores do not
+    depend on CytoTRACE; they are taken from there, and only CytoTRACE, its signature, the sets smoothed as it is and the depth
+    part are computed. With the scores that made the earlier result this returns that result (experiments/cytotrace_r_check).
+    """
     t0 = time.time()
+    was = json.loads((Path(reuse) / f"specificity_{geo}.json").read_text()) if reuse else None
     sid = SERIES.index(geo)
     cells = load_cells(geo)
     o = num(cells["ordinal"])
@@ -233,14 +242,20 @@ def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
     out = {"series": geo, "n": n, "levels": int(len(np.unique(o))), "dry_run": bool(dry_run), "locked_at_commit": _LOCK["head"]}
 
     # ---- Part A: the control distributions on all cells
-    out["controls"], raw = control_distributions(pool, geo, mats, o, "full", FAMILIES, conds, geo == "GSE106474")
+    if was:
+        stored = np.load(Path(reuse) / f"specificity_{geo}_control_values.npz")
+        raw = {k: stored[k] for k in stored.files if "|a3" not in k}
+        out |= {k: was[k] for k in REUSED if k in was}
+    else:
+        out["controls"], raw = control_distributions(pool, geo, mats, o, "full", FAMILIES, conds, geo == "GSE106474")
 
     # permutation floors for the first controls of the primary family, one primitive at a time
     m = m_for(n)
     n_sub = PERM_SUBSET[geo] if max_controls is None else min(PERM_SUBSET[geo], 4)
-    out["controls_permutation_floor"] = {"m": m, "controls": n_sub, "n_draws": n_draws, "by_primitive": {}}
+    if not was:
+        out["controls_permutation_floor"] = {"m": m, "controls": n_sub, "n_draws": n_draws, "by_primitive": {}}
     sub = mats["a1_g200"][:, :n_sub]
-    for pi, p in enumerate(JOINT):
+    for pi, p in enumerate(() if was else JOINT):
         labels = strata_1d(frame[p], m, rng_for(5, sid, pi))
         jobs = [(sub[:, sl], frame[p], o, labels, (6, sid, pi, sl.start), n_draws) for sl in chunks(sub.shape[1], 2)]
         fl = np.concatenate(pool.map(perm_floor_block, jobs, chunksize=1))
@@ -265,13 +280,17 @@ def series(pool, geo, n_draws, n_perm, dry_run=False, max_controls=None):
         smats = {f: mats[f][ci] for f in ("a1_g200", "a2")}
         sconds = {p: [sframe[p]] for p in ("pcc_x_degree", "shannon_entropy")}
         sconds["joint"] = [sframe[p] for p in JOINT]
-        out["controls_subsample"], sraw = control_distributions(pool, geo, smats, o[ci], "sub", ("a1_g200", "a2"),
-                                                               sconds, geo == "GSE106474", size=100)
-        raw.update(sraw)
+        if not was:
+            out["controls_subsample"], sraw = control_distributions(pool, geo, smats, o[ci], "sub", ("a1_g200", "a2"),
+                                                                   sconds, geo == "GSE106474", size=100)
+            raw.update(sraw)
         blocks.append(("sub", SUB[geo], sframe, {c: num(st[c]) for _, c, _ in SUB[geo]}, o[ci],
                        None if sample is None else sample[ci], None if batch is None else batch[ci]))
     for bi, (tag, defs, fr, sc, oo, smp, bat) in enumerate(blocks):
         for ri, (name, col, prim) in enumerate(defs):
+            if was and name not in ("CytoTRACE", "GCS"):
+                rows[name] = was["rows"][name]
+                continue
             s, p = sc[col], fr[prim]
             cs = conditional_skill(s, [p], oo)
             row = {"n": int(len(oo)), "primitive": prim, "conditional_skill": cs, "marginal_tau": kang_taub(s, oo),
@@ -401,6 +420,7 @@ def main():
     ap.add_argument("--out", default=str(HERE / "results"))
     ap.add_argument("--max-controls", type=int, default=None, help="dry run only: truncate every control family")
     ap.add_argument("--dry-run", action="store_true", help="shuffle the stage labels between cells; writes to <out>/dryrun")
+    ap.add_argument("--reuse", help="a folder with an earlier result: take from it whatever does not depend on CytoTRACE")
     a = ap.parse_args()
     if a.max_controls is not None and not a.dry_run:
         raise SystemExit("--max-controls is for --dry-run only")
@@ -410,7 +430,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     with Pool(a.procs) as pool:
         for geo in a.series.split(","):
-            res, raw = series(pool, geo, a.n_draws, a.n_perm, a.dry_run, a.max_controls)
+            res, raw = series(pool, geo, a.n_draws, a.n_perm, a.dry_run, a.max_controls, a.reuse)
             (out_dir / f"specificity_{geo}.json").write_text(json.dumps(res, indent=1))
             np.savez(out_dir / f"specificity_{geo}_control_values.npz", **raw)
 

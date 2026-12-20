@@ -140,7 +140,7 @@ def made_up_series(repo, geo, n=1200, genes=300):
             tf.addfile(info, io.BytesIO(table))
         files = (run / "blind" / "signatures.npz", prep / "primitives.npz", run / "labels" / "labels.tsv")
         return {f"{geo}/{f.name}": {"sha256": c.sha256(f)} for f in files}, ""
-    folder, work = repo / "data" / "deposit" / "ownbaseline-data-v1" / "datasets" / geo, repo / "data" / "scratch" / "specificity"
+    folder, work = repo / "data" / "deposit" / "ownbaseline-data-v2" / "datasets" / geo, repo / "data" / "scratch" / "specificity"
     folder.mkdir(parents=True)
     work.mkdir(parents=True, exist_ok=True)
     sp.save_npz(work / f"{geo}_counts_csr.npz", x.astype(np.float32))
@@ -158,7 +158,7 @@ def rehearsal():
     with tempfile.TemporaryDirectory() as tmp:
         repo = Path(tmp).resolve() / "repo"
         exp = repo / "experiments"
-        here, november, deposit = exp / "cytotrace2_staged", exp / "specificity", repo / "data" / "deposit" / "ownbaseline-data-v1"
+        here, november, deposit = exp / "cytotrace2_staged", exp / "specificity", repo / "data" / "deposit" / "ownbaseline-data-v2"
         keep = shutil.ignore_patterns("results", "__pycache__", "blind_manifest*")
         for d in ("experiments/cytotrace2_staged", "experiments/specificity", "own_baseline"):
             shutil.copytree(c.REPO / d, repo / d, ignore=keep)

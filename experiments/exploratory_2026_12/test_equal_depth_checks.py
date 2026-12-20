@@ -43,16 +43,6 @@ def test_at_equal_depth_the_logarithm_is_the_whole_normalisation():
     assert np.array_equal(e.plan.lognorm(x)[0].data, np.log1p(x.data))
 
 
-def test_the_signature_in_blocks_is_the_one_of_controls(monkeypatch):
-    x = e.plan.lognorm(made_up())[0]
-    detected = np.diff(x.indptr).astype(np.float64)
-    monkeypatch.setattr(e, "GCS_TOP_N", 7)
-    monkeypatch.setitem(e.plan.gene_count_signature.__globals__, "GCS_TOP_N", 7)
-    (value, genes, cells, mean), (want, top) = e.signature_of(x, detected, rows=11), e.plan.gene_count_signature(x, detected)
-    assert genes.tolist() == top.tolist() and np.allclose(value, want, atol=1e-12) and np.allclose(mean, x.toarray().mean(axis=0), atol=1e-12)
-    assert cells.tolist() == (x.toarray() > 0).sum(axis=0).tolist()
-
-
 def test_sets_scored_into_one_array_are_the_registered_scores():
     x, sets = e.plan.lognorm(made_up())[0], np.array([[0, 5, 9], [3, 20, 39]])
     assert np.array_equal(e.scores_of(x, sets, rows=11), e.c.score_sets(x, sets))

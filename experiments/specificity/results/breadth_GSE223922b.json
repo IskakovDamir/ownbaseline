@@ -5,7 +5,7 @@
  "samples": 182,
  "batches": 58,
  "dry_run": false,
- "locked_at_commit": "e218439ce6703c3961c510a3b0493e19b6ec28ee",
+ "locked_at_commit": "ae6efd17fd4c9c8c645152303a61baa11935c8ff",
  "controls": {
   "a1_g200": {
    "marginal_abs_tau": {
@@ -389,40 +389,40 @@
   "CytoTRACE": {
    "n": 39279,
    "primitive": "detected_genes",
-   "conditional_skill": 0.25862805592596055,
-   "permutation_floor": 0.01795790251768249,
+   "conditional_skill": 0.20878580458256282,
+   "permutation_floor": 0.008824126848912324,
    "clears_permutation_floor": true,
-   "marginal_tau": -0.2681866749642208,
-   "spearman_with_stage": -0.38518677031562026,
-   "spearman_with_primitive": 0.31001221814013674,
-   "conditional_skill_joint": 0.1280793648222353,
-   "max_abs_spearman_with_joint_covariates": 0.6845029743679855,
+   "marginal_tau": -0.21226975672680298,
+   "spearman_with_stage": -0.2965709079400875,
+   "spearman_with_primitive": 0.5055161406830249,
+   "conditional_skill_joint": 0.08046660498113092,
+   "max_abs_spearman_with_joint_covariates": 0.7252369986981899,
    "vs_controls": {
     "a1_g200": {
-     "percentile": 1.0,
+     "percentile": 0.996,
      "control_p975": 0.1594747171781829,
      "exceeds_p975": true,
      "control_median_abs_spearman_with_primitive": 0.5111852775762162,
-     "joint_percentile": 0.98,
+     "joint_percentile": 0.89,
      "joint_control_p975": 0.1182338404336449,
-     "joint_exceeds_p975": true,
-     "fraction_of_controls_with_larger_abs_marginal_tau": 0.0
+     "joint_exceeds_p975": false,
+     "fraction_of_controls_with_larger_abs_marginal_tau": 0.002
     },
     "a2": {
-     "percentile": 1.0,
+     "percentile": 0.997,
      "control_p975": 0.16684565272174093,
      "exceeds_p975": true,
      "control_median_abs_spearman_with_primitive": 0.10265520457722041,
-     "joint_percentile": 0.989,
+     "joint_percentile": 0.898,
      "joint_control_p975": 0.11346253498956743,
-     "joint_exceeds_p975": true,
-     "fraction_of_controls_with_larger_abs_marginal_tau": 0.0
+     "joint_exceeds_p975": false,
+     "fraction_of_controls_with_larger_abs_marginal_tau": 0.004
     }
    },
    "sample_test": {
-    "S": 126.0,
-    "tau": 0.34806629834254144,
-    "p_two_sided": 9.99990000099999e-06,
+    "S": 90.0,
+    "tau": 0.24861878453038674,
+    "p_two_sided": 0.0006399936000639994,
     "samples": 182,
     "samples_dropped": 0,
     "batches": 26,
@@ -431,8 +431,8 @@
     "n_perm": 100000
    },
    "sample_test_no_batch_strata": {
-    "S": 9135.0,
-    "tau": 0.5642023346303502,
+    "S": 8863.0,
+    "tau": 0.5474028781421778,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -442,8 +442,8 @@
     "n_perm": 100000
    },
    "sample_test_batch2": {
-    "S": 2842.0,
-    "tau": 0.5362264150943397,
+    "S": 2642.0,
+    "tau": 0.49849056603773584,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -453,9 +453,9 @@
     "n_perm": 100000
    },
    "sample_test_linear": {
-    "S": 128.0,
-    "tau": 0.35359116022099446,
-    "p_two_sided": 9.99990000099999e-06,
+    "S": 88.0,
+    "tau": 0.2430939226519337,
+    "p_two_sided": 0.0007099929000709993,
     "samples": 182,
     "samples_dropped": 0,
     "batches": 26,
@@ -464,8 +464,8 @@
     "n_perm": 100000
    },
    "sample_test_linear_no_batch_strata": {
-    "S": 9261.0,
-    "tau": 0.5719844357976653,
+    "S": 9153.0,
+    "tau": 0.5653140633685381,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -475,8 +475,8 @@
     "n_perm": 100000
    },
    "sample_test_linear_batch2": {
-    "S": 2824.0,
-    "tau": 0.5328301886792453,
+    "S": 2592.0,
+    "tau": 0.4890566037735849,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -789,40 +789,40 @@
   "GCS": {
    "n": 39279,
    "primitive": "detected_genes",
-   "conditional_skill": 0.18289545779002442,
-   "permutation_floor": 0.010737002004620272,
+   "conditional_skill": 0.20183957460803587,
+   "permutation_floor": 0.01220179088601305,
    "clears_permutation_floor": true,
-   "marginal_tau": -0.17036210066934254,
-   "spearman_with_stage": -0.24747885351569185,
-   "spearman_with_primitive": 0.693364745294028,
-   "conditional_skill_joint": -0.09237749498433506,
-   "max_abs_spearman_with_joint_covariates": 0.8879878334635987,
+   "marginal_tau": -0.1384402058978008,
+   "spearman_with_stage": -0.19954171269839502,
+   "spearman_with_primitive": 0.9161691599479425,
+   "conditional_skill_joint": -0.0937393051986499,
+   "max_abs_spearman_with_joint_covariates": 0.9161691599479425,
    "vs_controls": {
     "a1_g200": {
-     "percentile": 0.991,
+     "percentile": 0.995,
      "control_p975": 0.1594747171781829,
      "exceeds_p975": true,
      "control_median_abs_spearman_with_primitive": 0.5111852775762162,
      "joint_percentile": 0.0,
      "joint_control_p975": 0.1182338404336449,
      "joint_exceeds_p975": false,
-     "fraction_of_controls_with_larger_abs_marginal_tau": 0.013
+     "fraction_of_controls_with_larger_abs_marginal_tau": 0.046
     },
     "a2": {
-     "percentile": 0.986,
+     "percentile": 0.994,
      "control_p975": 0.16684565272174093,
      "exceeds_p975": true,
      "control_median_abs_spearman_with_primitive": 0.10265520457722041,
      "joint_percentile": 0.0,
      "joint_control_p975": 0.11346253498956743,
      "joint_exceeds_p975": false,
-     "fraction_of_controls_with_larger_abs_marginal_tau": 0.034
+     "fraction_of_controls_with_larger_abs_marginal_tau": 0.085
     }
    },
    "sample_test": {
-    "S": 66.0,
-    "tau": 0.18232044198895028,
-    "p_two_sided": 0.012489875101248988,
+    "S": 58.0,
+    "tau": 0.16022099447513813,
+    "p_two_sided": 0.028319716802831973,
     "samples": 182,
     "samples_dropped": 0,
     "batches": 26,
@@ -831,8 +831,8 @@
     "n_perm": 100000
    },
    "sample_test_no_batch_strata": {
-    "S": 7577.0,
-    "tau": 0.4679760360694213,
+    "S": 8565.0,
+    "tau": 0.5289975912544006,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -842,8 +842,8 @@
     "n_perm": 100000
    },
    "sample_test_batch2": {
-    "S": 2296.0,
-    "tau": 0.4332075471698113,
+    "S": 2328.0,
+    "tau": 0.43924528301886795,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -853,9 +853,9 @@
     "n_perm": 100000
    },
    "sample_test_linear": {
-    "S": 60.0,
-    "tau": 0.16574585635359115,
-    "p_two_sided": 0.023059769402305978,
+    "S": 52.0,
+    "tau": 0.143646408839779,
+    "p_two_sided": 0.05002949970500295,
     "samples": 182,
     "samples_dropped": 0,
     "batches": 26,
@@ -864,8 +864,8 @@
     "n_perm": 100000
    },
    "sample_test_linear_no_batch_strata": {
-    "S": 7191.0,
-    "tau": 0.4441356309060589,
+    "S": 8741.0,
+    "tau": 0.539867827805571,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -875,8 +875,8 @@
     "n_perm": 100000
    },
    "sample_test_linear_batch2": {
-    "S": 1718.0,
-    "tau": 0.3241509433962264,
+    "S": 2418.0,
+    "tau": 0.45622641509433964,
     "p_two_sided": 9.99990000099999e-06,
     "samples": 182,
     "samples_dropped": 0,
@@ -891,8 +891,8 @@
   "spearman_library_size_with_stage": -0.11084838656956611,
   "spearman_detected_genes_with_stage": -0.09987516769545306,
   "spearman_detected_genes_with_stage_given_library_size": 0.03670571201256324,
-  "spearman_gene_count_signature_with_stage": -0.24747885351569185,
-  "spearman_cytotrace_with_stage": -0.38518677031562026,
+  "spearman_gene_count_signature_with_stage": -0.19954171269839502,
+  "spearman_cytotrace_with_stage": -0.2965709079400875,
   "per_stage": {
    "14.0": {
     "cells": 660,
@@ -1220,9 +1220,9 @@
      "120.0": 1102
     },
     "spearman_detected_genes_with_stage": 0.05027550515621149,
-    "spearman_cytotrace_with_stage": -0.09167347405827099,
-    "spearman_gene_count_signature_with_stage": -0.06569215291744682,
-    "cytotrace_conditional_skill_on_thinned_gene_count": 0.11731431588313737
+    "spearman_cytotrace_with_stage": -0.08702395303555188,
+    "spearman_gene_count_signature_with_stage": -0.048072538591634295,
+    "cytotrace_conditional_skill_on_thinned_gene_count": 0.11435638078111186
    },
    "500": {
     "cells_kept": 38470,
@@ -1348,20 +1348,20 @@
   "kept_cells_raw_depth": {
    "cells": 33566,
    "spearman_detected_genes_with_stage": -0.13679892106625702,
-   "spearman_gene_count_signature_with_stage": -0.24226110822646404,
-   "spearman_cytotrace_with_stage": -0.35641211068835577
+   "spearman_gene_count_signature_with_stage": -0.23253610104323086,
+   "spearman_cytotrace_with_stage": -0.3450729555180554
   },
   "over_samples": {
    "samples": 182,
    "spearman_median_library_size_with_stage": -0.32049168335525113,
    "spearman_median_detected_genes_with_stage": -0.3236757875748247,
-   "spearman_median_cytotrace_with_stage": -0.676634311850806,
+   "spearman_median_cytotrace_with_stage": -0.5364254853144088,
    "thinned_1000": {
     "samples": 182,
     "spearman_median_detected_genes_with_stage": 0.08749799905073588,
-    "spearman_median_cytotrace_with_stage": -0.3522107950336959
+    "spearman_median_cytotrace_with_stage": -0.35307450863666545
    }
   }
  },
- "seconds": 1177.4
+ "seconds": 94.0
 }

@@ -24,7 +24,7 @@
  },
  "GSE169210/scores.npz": {
   "bytes": 1351158,
-  "sha256": "fe71fae305243706fe3ba638bf571bb53ba22a480001891af3bd2aa35c289edd",
+  "sha256": "059729fd91e4231d2538f1293221729fa24552dcc7fbbc3363359a20685805f8",
   "shapes": {
    "cytotrace_gene_count_signature": [
     33700
@@ -72,7 +72,7 @@
  },
  "GSE169210/thinned.npz": {
   "bytes": 2664856,
-  "sha256": "d10732c94f5ad659f2ea2bbb4449e8432500207fb4a23bd5d8274565083bade3",
+  "sha256": "b51efa0fdc638c80971e71c5e420eda6b2eaf282a6b3f7ee71d03241fc43fe97",
   "shapes": {
    "cytotrace_kept_raw": [
     33700
@@ -131,7 +131,7 @@
  },
  "GSE223922/scores.npz": {
   "bytes": 1607478,
-  "sha256": "eb86f6a218e439367f0756de12dadceefbe7025b33f9b0366c9a0e75caa53d6a",
+  "sha256": "820f955930daa6f6fd01a03cc1efd841ca5e13a232e742f4ab9b959125f101b0",
   "shapes": {
    "cytotrace_gene_count_signature": [
     40108
@@ -179,7 +179,7 @@
  },
  "GSE223922/thinned.npz": {
   "bytes": 2712248,
-  "sha256": "48a7a97c7c9ae484ec9301a349f72e471ef0acb5d3f8f35e84eff860c8c37de4",
+  "sha256": "37aa4637a138e10850cbc2a274890b737f662b2a59d82f2b4a2464d5994864dc",
   "shapes": {
    "cytotrace_kept_raw": [
     33955
@@ -238,7 +238,7 @@
  },
  "GSE223922b/scores.npz": {
   "bytes": 1574318,
-  "sha256": "9eeb0b7a00422abb6e4a72932cba1a5e0ca2454d59df919c573fbd27be3a09ea",
+  "sha256": "9e711deb2df6328671ccb1e6393b5008c73f2ac14e6cfea3df10532d811de75e",
   "shapes": {
    "cytotrace_gene_count_signature": [
     39279
@@ -286,7 +286,7 @@
  },
  "GSE223922b/thinned.npz": {
   "bytes": 2677160,
-  "sha256": "c2d1a9421f7a02a9859777a2feeab7cd45209191b45b77b701ddb094f6316787",
+  "sha256": "57419b7b725128ea924dd09ffca8408d3af3c9eef858efeceec865eff2e5bcc3",
   "shapes": {
    "cytotrace_kept_raw": [
     33566

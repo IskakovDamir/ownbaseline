@@ -712,7 +712,7 @@ def test_the_author_line_lives_in_exactly_one_place():
         pytest.skip("this is the anonymised copy")
     hits = []
     for p in sorted(root.rglob("*.py")):
-        if ".git" in p.parts or "__pycache__" in p.parts:
+        if {".git", ".claude", "__pycache__"} & set(p.parts):
             continue
         for i, line in enumerate(p.read_text(errors="replace").splitlines(), 1):
             if author in line:

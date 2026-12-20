@@ -1,0 +1,269 @@
+{
+ "made_by": "refresh_appendix.py",
+ "what": "CytoTRACE's gene-count signature on the ranked cells of GSE117498, by the functions of experiments/w4/scripts/w4_gate2_run.py under Kendall's tau_b; h: the gene names of the two groups of files merged",
+ "floor": "not registered: a design point of run_missing_cells.py at these cells, four levels and the signature's correlation with gene count, run on 20 December 2026 after the value was known",
+ "port": {
+  "GSE117498h": {
+   "n_ranked_cells": 12354,
+   "skill_score": 0.09150441367958795,
+   "skill_score_CI95": [
+    0.07701635061178255,
+    0.1060666206364948
+   ],
+   "skill_primitive": -0.08907422363061017,
+   "skill_primitive_CI95": [
+    -0.10113681571390656,
+    -0.07781429673499492
+   ],
+   "marginal_delta": 0.18057863731019813,
+   "marginal_delta_CI95": [
+    0.1691146720366786,
+    0.19267092257573165
+   ],
+   "conditional_skill": 0.1954788278073881,
+   "conditional_skill_CI95": [
+    0.18152450388933464,
+    0.21000997883046824
+   ],
+   "AUROC_score_top_vs_bot": 0.2691079934494005,
+   "AUROC_primitive_top_vs_bot": 0.37831208452600984,
+   "verdict": "SCORE-BEATS-PRIMITIVE",
+   "spearman_with_gene_count": 0.6274165452887821,
+   "conditional_skill_multi_covariate": 0.1954788278073881
+  },
+  "GSE117498": {
+   "n_ranked_cells": 12354,
+   "skill_score": 0.13995481068041593,
+   "skill_score_CI95": [
+    0.12530470825146475,
+    0.1543163961980028
+   ],
+   "skill_primitive": -0.08891639113762903,
+   "skill_primitive_CI95": [
+    -0.10099040878596464,
+    -0.07764674699612584
+   ],
+   "marginal_delta": 0.22887120181804496,
+   "marginal_delta_CI95": [
+    0.2165369734665528,
+    0.241845893152049
+   ],
+   "conditional_skill": 0.2315560807416508,
+   "conditional_skill_CI95": [
+    0.2175032244064296,
+    0.24655307558476486
+   ],
+   "AUROC_score_top_vs_bot": 0.2721336277962664,
+   "AUROC_primitive_top_vs_bot": 0.37837207626848596,
+   "verdict": "SCORE-BEATS-PRIMITIVE",
+   "spearman_with_gene_count": 0.573683205191678,
+   "conditional_skill_multi_covariate": 0.2315560807416508
+  },
+  "floor": {
+   "rho": 0.627,
+   "floor": {
+    "1": 0.035357246506257635
+   },
+   "rows": [
+    {
+     "design": "n=12354,rho=0.627,levels=4,k=1",
+     "design_id": 49272808,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.627,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.45,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.019376419194046705,
+     "sd": 0.005488373012535445,
+     "mcse": 0.00038808657748450536,
+     "p2.5": 0.009031537900871876,
+     "p97.5": 0.02992451912390784,
+     "min": 0.006070050532344932,
+     "max": 0.03672144888228976,
+     "seconds": 11.5
+    },
+    {
+     "design": "n=12354,rho=0.627,levels=4,k=1",
+     "design_id": 173300073,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.627,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.55,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.02331596226579986,
+     "sd": 0.005797313059028998,
+     "mcse": 0.0004099319376700732,
+     "p2.5": 0.012226843310234532,
+     "p97.5": 0.03465558355954581,
+     "min": 0.003419980581758463,
+     "max": 0.0382324584572627,
+     "seconds": 11.5
+    },
+    {
+     "design": "n=12354,rho=0.627,levels=4,k=1",
+     "design_id": 174195717,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.627,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.63,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.02530963010017735,
+     "sd": 0.005520617948579577,
+     "mcse": 0.00039036663877807856,
+     "p2.5": 0.014310382272823555,
+     "p97.5": 0.035357246506257635,
+     "min": 0.007539416323890814,
+     "max": 0.03780545835524789,
+     "seconds": 7.3
+    }
+   ]
+  }
+ },
+ "r_steps": {
+  "GSE117498h": {
+   "n_ranked_cells": 12354,
+   "skill_score": -0.0731553441957518,
+   "skill_score_CI95": [
+    -0.08509297518762633,
+    -0.061824526229740134
+   ],
+   "skill_primitive": -0.08907422363061017,
+   "skill_primitive_CI95": [
+    -0.10113681571390656,
+    -0.07781429673499492
+   ],
+   "marginal_delta": 0.01591887943485837,
+   "marginal_delta_CI95": [
+    0.013162960491966158,
+    0.01849672463543017
+   ],
+   "conditional_skill": 0.03067042651100297,
+   "conditional_skill_CI95": [
+    0.0174718594109244,
+    0.04352805142223765
+   ],
+   "AUROC_score_top_vs_bot": 0.4029095302355611,
+   "AUROC_primitive_top_vs_bot": 0.37831208452600984,
+   "verdict": "TAUTOLOG",
+   "spearman_with_gene_count": 0.9791496853550232,
+   "conditional_skill_multi_covariate": 0.03067042651100297
+  },
+  "GSE117498": {
+   "n_ranked_cells": 12354,
+   "skill_score": -0.03023169026095174,
+   "skill_score_CI95": [
+    -0.04306974126063705,
+    -0.018575386674476453
+   ],
+   "skill_primitive": -0.08891639113762903,
+   "skill_primitive_CI95": [
+    -0.10099040878596464,
+    -0.07764674699612584
+   ],
+   "marginal_delta": 0.05868470087667729,
+   "marginal_delta_CI95": [
+    0.05498741564990031,
+    0.062254061276895145
+   ],
+   "conditional_skill": 0.2131502803875063,
+   "conditional_skill_CI95": [
+    0.19952131761177147,
+    0.22573961778275226
+   ],
+   "AUROC_score_top_vs_bot": 0.3995571972079594,
+   "AUROC_primitive_top_vs_bot": 0.37837207626848596,
+   "verdict": "inconclusive",
+   "spearman_with_gene_count": 0.9655411899338379,
+   "conditional_skill_multi_covariate": 0.2131502803875063
+  },
+  "floor": {
+   "rho": 0.979,
+   "floor": {
+    "1": 0.028421124066311528
+   },
+   "rows": [
+    {
+     "design": "n=12354,rho=0.979,levels=4,k=1",
+     "design_id": 107340514,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.979,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.45,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.01351045603734394,
+     "sd": 0.006252452532289718,
+     "mcse": 0.000442115158462906,
+     "p2.5": 0.000610772211622635,
+     "p97.5": 0.02482174684732094,
+     "min": -0.006829323234828981,
+     "max": 0.02842701200095232,
+     "seconds": 11.9
+    },
+    {
+     "design": "n=12354,rho=0.979,levels=4,k=1",
+     "design_id": 183339192,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.979,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.55,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.016212272020563828,
+     "sd": 0.005733722804440097,
+     "mcse": 0.00040543542764635414,
+     "p2.5": 0.005231750730748003,
+     "p97.5": 0.02582508208242127,
+     "min": -0.005097807405459564,
+     "max": 0.03128045856827559,
+     "seconds": 12.0
+    },
+    {
+     "design": "n=12354,rho=0.979,levels=4,k=1",
+     "design_id": 99588110,
+     "null": "B",
+     "n": 12354,
+     "rho_target": 0.979,
+     "levels": 4,
+     "k_covariates": 1,
+     "align": 1,
+     "nullB_strength": 0.63,
+     "kernel": "kendalltau",
+     "n_seeds": 200,
+     "n_finite": 200,
+     "mean": 0.01775914987648541,
+     "sd": 0.005722651326480954,
+     "mcse": 0.00040465255593208734,
+     "p2.5": 0.006893130378501841,
+     "p97.5": 0.028421124066311528,
+     "min": 0.00554871636569194,
+     "max": 0.03488757892824715,
+     "seconds": 8.0
+    }
+   ]
+  }
+ }
+}

@@ -5,7 +5,7 @@
  "inputs_sha256": {
   "track2/data/prepared/primitives.npz": "e9e467db02381fa461e7b292b2dfbedbe05bdd805ffced6d02460cf333f197ac",
   "track2/data/prepared/cells.tsv": "543319e6462d891770ce9c22bc4d13558155b4e0d9b5b7dbd4af49dd6b61bf9f",
-  "track2/results/cytotrace_scores.npz": "383b543851eb7ef36671e298ed3538dcde84fc6134a2d9d45d093435d322a5e2",
+  "track2/results/cytotrace_scores.npz": "0afa330bc08bfa6bcca62bc4014f3b8a824ac38b2e4d1677d3984460dc720fc0",
   "track2/results/scent_scores.npz": "9f42fc5e3fda20eaf416b21cacb0867b762bc83bda617d10831c52924f9beddf",
   "track2/results/origins_scores.npz": "7605fc4763908b55a49b7e78a99e99599e2840bc641c03071effbbff0aa9c85f",
   "track2/results/ncg_scores.npz": "330794b21c6c200e38156ec3a6232cd65e15316c0a0ead57c649865160b9b533",
@@ -54,18 +54,18 @@
    "score": "CytoTRACE v1",
    "n": 39505,
    "primitive": "gene count",
-   "rhoS_score_stage": -0.9328459390006424,
-   "taub_score_stage": -0.8092852744922946,
+   "rhoS_score_stage": -0.9157674676668822,
+   "taub_score_stage": -0.7847614261635888,
    "rhoS_primitive_stage": -0.4544217981352392,
-   "rho_score_primitive": 0.48435464052856564,
+   "rho_score_primitive": 0.6209845053617935,
    "authors_polarity": 1,
    "polarity_source": "Gulati et al. 2020: '0 = more differentiated; 1 = less differentiated' (quoted at scores/cytotrace_full.py:384-385)",
    "marginal_runs_with_authors": true,
    "align_sign": -1.0,
-   "cs_registered": 0.6530681030073291,
+   "cs_registered": 0.6554723452985008,
    "cs_registered_CI95": [
-    0.6479361189145809,
-    0.6578909422465541
+    0.6503091596962837,
+    0.6606828636474562
    ],
    "floor_registered": 0.024699989425226325,
    "null_cell_align_on": {
@@ -82,10 +82,10 @@
     ]
    },
    "clears_registered": true,
-   "cs_authors_polarity": 0.6530681030073291,
+   "cs_authors_polarity": 0.6554723452985008,
    "cs_authors_polarity_CI95": [
-    0.6479361189145809,
-    0.6578909422465541
+    0.6503091596962837,
+    0.6606828636474562
    ],
    "floor_align_off": 0.024914753268416114,
    "null_cell_align_off": {
@@ -104,8 +104,8 @@
    "clears_authors_polarity": true,
    "below_null_p2_5_align_on": false,
    "joint4": {
-    "cs_registered": 0.28811998409761913,
-    "cs_authors_polarity": 0.28811998409761913,
+    "cs_registered": 0.29599913813576967,
+    "cs_authors_polarity": 0.29599913813576967,
     "floor_registered_k4": 0.017087757564997804,
     "null_cell_k4": {
      "n": 39505,

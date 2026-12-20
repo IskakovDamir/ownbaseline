@@ -341,6 +341,12 @@ class NullGrid:
 # The `n` and `rho` a row reports are read from the artefact too, because they
 # select the null cell and a typo in either would silently move the floor.
 
+
+def signed(v):
+    """Three decimals with a sign, and a minus sign, not a hyphen, as on the axes."""
+    return f"{v:+.3f}".replace("-", "\u2212")
+
+
 MEASURED = [
     dict(score="CytoTRACE v1", primitive="gene count",
          art="track2/gate2_conditional_skill.json",
@@ -348,6 +354,8 @@ MEASURED = [
          report_row="CytoTRACE_v1 | gene_count",
          ci="conditional_skill/CytoTRACE_v1 | gene_count/kang_wdm_taub/CI95",
          rho="spearman_score_vs_primitive/CytoTRACE_v1 | gene_count",
+         # from the record: the table of report.txt holds the score of the earlier port
+         wtau="conditional_skill/CytoTRACE_v1 | gene_count/scipy_weightedtau/tau",
          n="n_cells_full", subsample=False),
     dict(score="SCENT SR", primitive="PCC(x, degree)",
          art="track2/gate2_conditional_skill.json",
@@ -689,8 +697,8 @@ def build_rows(grid: NullGrid):
                     parts.append(f"{key}: not in this checkout")
                     continue
                 ds = rec["dataset"] + (" (gene names merged)" if rec.get("sensitivity_of") else "")
-                parts.append(f"{ds} {rec['conditional_taub']:+.3f} vs floor "
-                             f"{rec['floor_taub']:+.3f}, "
+                parts.append(f"{ds} {signed(rec['conditional_taub'])} vs floor "
+                             f"{signed(rec['floor_taub'])}, "
                              f"{'above' if rec['verdict_taub'] == 'ABOVE FLOOR' else 'not above'}")
             row.reason = (f"{spec['reason']}; joint four-primitive residual, $\\tau_b$: "
                           + "; ".join(parts))
@@ -1054,10 +1062,10 @@ def _draw_bar_row(ax, r, y, bar_h, pt_value):
     for e in (r.lo, r.hi):
         ax.plot([e, e], [y - bar_h * 0.30, y + bar_h * 0.30], color="#111", lw=1.0, zorder=5)
     if r.tau >= 0:
-        ax.text(max(r.tau, r.hi) + 0.012, y, f"{r.tau:+.3f}", va="center",
+        ax.text(max(r.tau, r.hi) + 0.012, y, signed(r.tau), va="center",
                 ha="left", fontsize=pt_value, zorder=6)
     else:
-        ax.text(min(r.tau, r.lo) - 0.012, y, f"{r.tau:+.3f}", va="center",
+        ax.text(min(r.tau, r.lo) - 0.012, y, signed(r.tau), va="center",
                 ha="right", fontsize=pt_value, zorder=6)
     if r.floor is not None:
         # this row's floor only, never a line across the plot: floors differ by

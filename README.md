@@ -130,7 +130,7 @@ four under both: CytoTRACE, NCG, dpath and StemFinder.
 
 | score | primitive | τ_b, registered | τ_b, authors' direction | joint-4, registered |
 |---|---|---|---|---|
-| CytoTRACE v1 | gene count | 0.653 vs 0.0247 ✓ | 0.653 vs 0.0249 ✓ | 0.288 |
+| CytoTRACE v1 | gene count | 0.655 vs 0.0247 ✓ | 0.655 vs 0.0249 ✓ | 0.296 |
 | SCENT SR | `PCC(x, degree)` | 0.430 vs 0.0311 ✓ | −0.430 vs 0.0326 | 0.183 |
 | ORIGINS | `PCC(x, degree)` | 0.402 vs 0.0247 ✓ | −0.402 vs 0.0249 | 0.156 |
 | NCG † | `PCC(x, degree)` | 0.402 vs 0.0411 ✓ | 0.402 vs 0.0414 ✓ | - |
@@ -170,10 +170,10 @@ pushed as `f8808f6` before the run):
 - StemFinder and dpath fall below their floors inside sequencing batch DS4, at
   −0.049 and −0.037. CytoTRACE, SR, ORIGINS and NCG stay above theirs in all four
   batches.
-- On GSE112294 the verdicts of CytoTRACE (0.823), SR (0.214), CCAT (−0.190) and
+- On GSE112294 the verdicts of CytoTRACE (0.783), SR (0.214), CCAT (−0.190) and
   MCE (−0.219) replicate. Two direction predictions failed: gene count does not
-  fall with stage there, and CytoTRACE runs at Spearman +0.939 with stage against
-  −0.933 on GSE106474, the opposite of its authors' direction.
+  fall with stage there, and CytoTRACE runs at Spearman +0.916 with stage against
+  −0.916 on GSE106474, the opposite of its authors' direction.
 - On all three series SR clears `PCC(x, degree)` against its authors' direction
   and CCAT's residual is negative.
 
@@ -187,7 +187,7 @@ by a count of links between clusters; SLICE leaves a negative residual against
 its own under either reading. It is false for CytoTRACE and NCG; dpath and
 StemFinder clear under both readings and fail inside one batch at raw depth, so
 the claim is withdrawn for them. CytoTRACE keeps τ_b
-0.288 after four primitives are removed at once. The two
+0.296 after four primitives are removed at once. The two
 entropy-rate scores split: signalling entropy's residual beyond the degree
 correlation runs toward the later stages and MCE's toward the earlier ones, so
 the registered rule credits the first and the authors' direction the second.
@@ -200,23 +200,33 @@ deeper sense.
 ### CytoTRACE keeps stage ordering beyond gene count, and depth sets its sign
 
 On GSE106474 (zebrafish, 12 stages, 39,505 cells) CytoTRACE v1 keeps a Kendall
-τ_b of 0.653 after rank residualization on gene count, against a floor of
-0.0247, and 0.288 after four primitives are removed at once. The verdict
-replicates on GSE112294, at 0.823. Most random gene sets pass the same test. Of
+τ_b of 0.655 after rank residualization on gene count, against a floor of
+0.0247, and 0.296 after four primitives are removed at once. The verdict
+replicates on GSE112294, at 0.783. Most random gene sets pass the same test. Of
 1,000 sets of 200 genes, 78.5 percent clear the registered floor once gene count
 is removed. With four primitives removed the 97.5th percentile of those sets is
 0.118, and CytoTRACE sits above it. Depth sets its sign. CytoTRACE runs at
-Spearman −0.933 with stage on GSE106474 and +0.939 on GSE112294, and at −0.912
-and −0.920 once every cell is drawn down to 1,000 counts.
+Spearman −0.916 with stage on GSE106474 and +0.916 on GSE112294, and at −0.911
+and −0.929 once every cell is drawn down to 1,000 counts.
 
 Plans registered on 19 December 2026 narrow this result. The random sets above
 are drawn from all genes and are not smoothed over similar cells as CytoTRACE is.
 At 1,000 counts per cell, with gene count removed, CytoTRACE still exceeds such
 sets on the two early zebrafish series and no longer on the later one, GSE223922.
 Against 150 sets of equally expressed and equally detected genes, passed through
-its own pipeline at raw depth, none reaches it on GSE106474 or GSE112294, and 105
-do on the one draw of GSE223922 that was read. On GSE112294 it runs against its
-authors' direction at raw depth, so that row is no support for the score. The
+its own pipeline at raw depth, none reaches it on GSE106474. On the other two
+zebrafish series its genes are too highly expressed to be matched, so that the
+comparison is void there by the plan's own rule. At 1,000 counts such sets exist. In
+an unregistered check none of 1,000 reaches it on the two early series and every one
+does on GSE223922, so there it does no better than equally expressed genes. On
+GSE112294 it runs against its authors' direction at raw depth, so that row is no
+support for the score.
+
+CytoTRACE is computed by the steps of the authors' R function and orders cells as
+it does on 30 chunks of 1,000 cells from six data sets. Until 20 December 2026 this
+repository ran a port that missed the Census step and agreed with the R function
+at a Spearman of 0.80 to 0.97. Every CytoTRACE number here was computed again;
+`experiments/cytotrace_r_check` has the comparison and both sets of values. The
 plans, results and errata are in `experiments/`, starting from
 `PREREG_common_rules_2026_12.md` and `PREREG_errata_2026_12.md`.
 
@@ -660,7 +670,7 @@ default inside the repository and all defaults are git-ignored:
 |---|---|---|
 | `OWNBASELINE_DATA_ROOT` | `<repo>/data/runs` | downloads, prepared matrices, results |
 | `OWNBASELINE_SCRATCH` | `<repo>/data/scratch` | the R ↔ Python handoff |
-| `OWNBASELINE_DEPOSIT` | `<repo>/data/deposit/ownbaseline-data-v1` | the data deposit, read by `reproduce.py --recompute` |
+| `OWNBASELINE_DEPOSIT` | `<repo>/data/deposit/ownbaseline-data-v2` | the data deposit, read by `reproduce.py --recompute` |
 
 The R score wrappers read the first two, so setting them once lines
 both halves up.
@@ -691,7 +701,7 @@ before 22 November, which no generator writes.
 
 **Reproducible end to end**, from public accessions with `pip` and no R: the
 three primitives (gene count, `PCC(x, degree)` on STRING v12, Shannon entropy),
-**CytoTRACE v1** (the full MVG → GCS → NNLS → Markov-diffusion port in
+**CytoTRACE v1** (the steps of the authors' R function in
 `scores/cytotrace_full.py`), and **SCENT's SR and CCAT** (the Python
 implementations in `own_baseline/potency_metrics.py`).
 
@@ -703,7 +713,7 @@ including both bootstrap bounds under both kernels:
 
 | row | τ_b (reproduced) | 95% CI | weighted τ | 95% CI | τ_b floor | verdict |
 |---|---|---|---|---|---|---|
-| CytoTRACE v1 \| gene count | +0.6531 | [+0.6479, +0.6579] | +0.7901 | [+0.7672, +0.8067] | 0.0247 | CLEARS |
+| CytoTRACE v1 \| gene count | +0.6555 | [+0.6503, +0.6607] | +0.7184 | [+0.6820, +0.7521] | 0.0247 | CLEARS |
 | SR \| `PCC(x, degree)` | +0.4300 | [+0.4248, +0.4350] | +0.7366 | [+0.7174, +0.7611] | 0.0311 | CLEARS |
 | SR \| CCAT | +0.4678 | [+0.4626, +0.4727] | +0.7522 | [+0.7347, +0.7766] | 0.0311 | CLEARS |
 | CCAT \| `PCC(x, degree)` | −0.2209 | [−0.2267, −0.2151] | +0.1716 | [+0.1186, +0.2104] | 0.0115 | DOES NOT CLEAR |
@@ -713,7 +723,7 @@ reports, as `experiments/null_calibration/results/report.txt` (section 2) gives
 them. The retired interval rule labelled the first three rows `ADDS-BEYOND` and
 the CCAT row `INCONCLUSIVE-kernel-disagree`.
 
-That is the audit's largest effect (CytoTRACE, τ_b 0.653), the signalling-entropy
+That is the audit's largest effect (CytoTRACE, τ_b 0.655), the signalling-entropy
 row (SR, 0.430), and the CCAT row the reduction thesis survives on. Read the last row with the scope note above and defect **F-2**
 below in mind: the two kernels disagree at a near-null, and that disagreement is
 also the signature of the F-2 artefact.
@@ -892,7 +902,7 @@ own_baseline/          the diagnostic
   paths.py / paths.R   where this repository reads and writes
   synthetic.py         synthetic generators for the self-tests
 scores/                score implementations used in the audit
-  cytotrace_full.py    R-faithful CytoTRACE v1 port
+  cytotrace_full.py    CytoTRACE v1 by the steps of the authors' R function
   run_*.R              wrappers calling the real R packages
   mce/                 no code: where the authors publish MCE.m, and why it is not here
 experiments/           every run script, verbatim, organized as it was run
@@ -922,8 +932,9 @@ machine.
 
 The audit ran published implementations wherever one existed: SCENT
 ([`aet21/SCENT`](https://github.com/aet21/SCENT), SR + CCAT), SLICE ([`xu-lab/SLICE`](https://github.com/xu-lab/SLICE)), dpath ([`gongx030/dpath`](https://github.com/gongx030/dpath)),
-ORIGINS ([`danielasenraoka/ORIGINS`](https://github.com/danielasenraoka/ORIGINS)), NCG ([`Xinzhe-Ni/NCG`](https://github.com/Xinzhe-Ni/NCG)). CytoTRACE v1 is a
-port of the Gulati 2020 R algorithm. The SR, CCAT and ORIGINS **Python**
+ORIGINS ([`danielasenraoka/ORIGINS`](https://github.com/danielasenraoka/ORIGINS)), NCG ([`Xinzhe-Ni/NCG`](https://github.com/Xinzhe-Ni/NCG)). CytoTRACE v1 is
+computed by the steps of the Gulati 2020 R function and checked against it
+(`experiments/cytotrace_r_check`). The SR, CCAT and ORIGINS **Python**
 implementations were checked against the R packages on a 500-cell subsample
 before use at scale, SR and CCAT to machine precision (Spearman 1.000,
 max |Δ| < 1e-13), ORIGINS to rank agreement only (Spearman 1.000).

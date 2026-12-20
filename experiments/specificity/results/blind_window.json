@@ -7,9 +7,9 @@
   ],
   "cells_in_window": 38994,
   "cells_in_window_thinned": 38804,
-  "seconds": 54.1,
+  "seconds": 24.0,
   "file": "GSE106474_window.npz",
-  "sha256": "4da76fab6f8d3c93a97b413553e64082d239e22638c66cec10607d7cd74bc165"
+  "sha256": "f3d9458931f9f23641112e5beb9e636d1f7290f80018e053b2fe375d1ff2b5e4"
  },
  "GSE112294": {
   "series": "GSE112294",
@@ -19,8 +19,8 @@
   ],
   "cells_in_window": 17817,
   "cells_in_window_thinned": 17817,
-  "seconds": 39.9,
+  "seconds": 29.0,
   "file": "GSE112294_window.npz",
-  "sha256": "10fd2eeda6644a191793b2fcd5446c592417309f8724363e6a8e24ad9961783f"
+  "sha256": "0d9553ec207477ed1cacd9d9785c4e3dd80ee9f446352eb64e83e063dc1fd1ea"
  }
 }

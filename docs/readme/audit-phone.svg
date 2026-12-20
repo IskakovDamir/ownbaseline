@@ -20,7 +20,7 @@ g,rect,text,path{transform-box:fill-box}
 @keyframes rd1{0%,42.00%{opacity:1}44.00%,93.00%{opacity:0}95.00%,100%{opacity:1}}
 @keyframes rd2{0%,45.00%{opacity:0}47.00%,90.00%{opacity:1}92.00%,100%{opacity:0}}
 .rd1{animation:rd1 13.0s infinite ease-in-out}.rd2{animation:rd2 13.0s infinite ease-in-out}
-@keyframes r0{0%,42.00%{transform:scaleX(0.653);fill:#A855F7}48.00%,90.00%{transform:scaleX(0.653);fill:#A855F7}96.00%,100%{transform:scaleX(0.653);fill:#A855F7}}
+@keyframes r0{0%,42.00%{transform:scaleX(0.655);fill:#A855F7}48.00%,90.00%{transform:scaleX(0.655);fill:#A855F7}96.00%,100%{transform:scaleX(0.655);fill:#A855F7}}
 .r0{transform-box:view-box;transform-origin:178.16px 185.00px;animation:r0 13.0s infinite cubic-bezier(.65,0,.35,1)}
 @keyframes g0{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .g0{transform-box:view-box;transform-origin:178.16px 185.00px;animation:g0 .9s 0.15s both cubic-bezier(.2,.7,.2,1)}
@@ -145,10 +145,10 @@ g,rect,text,path{transform-box:fill-box}
 <text x="284.08" y="130.00" class="d" font-size="10.20">vs its own floor</text>
 <text x="18.00" y="156.00" class="b" font-size="12.0">CytoTRACE v1</text>
 <text x="18.00" y="170.00" class="d" font-size="10.80">gene count</text>
-<g class="g0"><rect class="r0" x="178.16" y="179.00" width="291.20" height="12" fill="#A855F7" style="transform:scaleX(0.653)"/></g>
+<g class="g0"><rect class="r0" x="178.16" y="179.00" width="291.20" height="12" fill="#A855F7" style="transform:scaleX(0.655)"/></g>
 <rect class="f0" x="184.35" y="175.00" width="2" height="20" fill="#C7F23C"/>
-<g class="rd1"><text x="216.40" y="156.00" font-size="12.0">0.653 vs 0.0247</text><text x="338.80" y="156.00" class="vo b" font-size="12.0">clears</text></g>
-<g class="rd2" opacity="0"><text x="216.40" y="156.00" font-size="12.0">0.653 vs 0.0249</text><text x="338.80" y="156.00" class="vo b" font-size="12.0">clears</text></g>
+<g class="rd1"><text x="216.40" y="156.00" font-size="12.0">0.655 vs 0.0247</text><text x="338.80" y="156.00" class="vo b" font-size="12.0">clears</text></g>
+<g class="rd2" opacity="0"><text x="216.40" y="156.00" font-size="12.0">0.655 vs 0.0249</text><text x="338.80" y="156.00" class="vo b" font-size="12.0">clears</text></g>
 <text x="18.00" y="214.00" class="b" font-size="12.0">SCENT SR</text>
 <text x="18.00" y="228.00" class="d" font-size="10.80">PCC(x, degree)</text>
 <g class="g1"><rect class="r1" x="178.16" y="237.00" width="291.20" height="12" fill="#A855F7" style="transform:scaleX(0.43)"/></g>

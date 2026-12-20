@@ -64,7 +64,7 @@ embryo cells), of the seven scores that could be placed on the ordinal, five
 carry ordering skill beyond their own primitive, measured as Kendall tau_b
 after rank residualization:
 
-    CytoTRACE  0.653     SR (SCENT)  0.430     ORIGINS  0.402
+    CytoTRACE  0.655     SR (SCENT)  0.430     ORIGINS  0.402
     NCG        0.402 *   dpath       0.120
     CCAT       no measurable residual (rho = 0.998 with its primitive)
     SLICE      near zero (rho = 0.932 with its entropy primitive)
@@ -74,7 +74,7 @@ after rank residualization:
 Residualizing on four low-order statistics at once — gene count, transcriptome-
 connectome correlation, Shannon entropy, log library size — all four
 substantive scores survive, with bootstrap intervals excluding zero under both
-kernels: CytoTRACE 0.653 -> 0.288, SR 0.430 -> 0.183, ORIGINS 0.402 -> 0.156,
+kernels: CytoTRACE 0.655 -> 0.296, SR 0.430 -> 0.183, ORIGINS 0.402 -> 0.156,
 dpath 0.120 -> 0.134.
 
 So the reduction is real for the identity and entropy constructions (CCAT is
@@ -299,8 +299,8 @@ _ALGEBRA_HINT = {
         "The real CytoTRACE v1 adds an NNLS + Markov-diffusion smoothing "
         "step on top of the gene-count ranking, and in this repo's audit that "
         "full algorithm carries the LARGEST conditional skill beyond gene "
-        "count of any score tested (tau_b 0.653). To measure it, run the "
-        "R-faithful port in scores/cytotrace_full.py and pass the result as "
+        "count of any score tested (tau_b 0.655). To measure it, run "
+        "cytotrace_v1 in scores/cytotrace_full.py and pass the result as "
         "a callable."
     ),
     "scent_sr": (
@@ -452,7 +452,7 @@ def _score_from_name(
     is CytoTRACE v1's *primitive*, not CytoTRACE v1. Delta against nnz is then
     exactly 0 by construction. It is kept as a plumbing self-test and as a
     demonstration of the identity; it is not a measurement of CytoTRACE. The
-    full algorithm (MVG -> GCS -> NNLS -> Markov diffusion) is in
+    full algorithm (Census step, gene-count signature, NNLS, diffusion) is in
     scores/cytotrace_full.py -- pass its output as a callable instead.
 
     For 'scent_sr' and 'ccat' the caller MUST supply ppi_edges (edge list of

@@ -2,7 +2,7 @@
 
 The plans were ratified on 2026-12-19 at 02:02 and are not edited after that. What is found wrong or unclear in them is recorded here, with the time, before the analysis it concerns has read a label.
 
-Added on 2026-12-19, 16:20: the judges, auditors, sceptics, readers and reviewers named below are AI agents (Claude Code) that the working session asked to check a plan, a result or the text. No outside person took part. Sections written after a run say so in their heading.
+Added on 2026-12-19, 16:20: the judges, auditors, sceptics, readers and reviewers named below are AI agents that the working session asked to check a plan, a result or the text. No outside person took part. Sections written after a run say so in their heading.
 
 ## `unit_level_controls`, 2026-12-19 02:15, before its run
 
